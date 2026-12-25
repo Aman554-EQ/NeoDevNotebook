@@ -1,0 +1,684 @@
+<svg role="img" aria-label="Figure: Learning-rate sweep on standardised features" style="width:100%;height:auto;max-width:547px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 410.120781 249.014125" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="lab-house-prices-from-scratch-c8-1-figure_1">
+  <g id="lab-house-prices-from-scratch-c8-1-patch_1">
+   <path d="M 0 249.014125 
+L 410.120781 249.014125 
+L 410.120781 -0 
+L 0 -0 
+L 0 249.014125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="lab-house-prices-from-scratch-c8-1-axes_1">
+   <g id="lab-house-prices-from-scratch-c8-1-patch_2">
+    <path d="M 45.800781 210.814125 
+L 402.920781 210.814125 
+L 402.920781 22.318125 
+L 45.800781 22.318125 
+L 45.800781 210.814125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="lab-house-prices-from-scratch-c8-1-matplotlib.axis_1">
+    <g id="lab-house-prices-from-scratch-c8-1-xtick_1">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_1">
+      <path d="M 62.033509 210.814125 
+L 62.033509 22.318125 
+" clip-path="url(#lab-house-prices-from-scratch-c8-1-p4af2ceeffd)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_2">
+      <defs>
+       <path id="lab-house-prices-from-scratch-c8-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-mb1acc0306a" x="62.033509" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="62.033509" y="225.411781" transform="rotate(-0 62.033509 225.411781)">0</text>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-xtick_2">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_3">
+      <path d="M 102.819255 210.814125 
+L 102.819255 22.318125 
+" clip-path="url(#lab-house-prices-from-scratch-c8-1-p4af2ceeffd)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_4">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-mb1acc0306a" x="102.819255" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="102.819255" y="225.411781" transform="rotate(-0 102.819255 225.411781)">25</text>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-xtick_3">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_5">
+      <path d="M 143.605002 210.814125 
+L 143.605002 22.318125 
+" clip-path="url(#lab-house-prices-from-scratch-c8-1-p4af2ceeffd)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_6">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-mb1acc0306a" x="143.605002" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="143.605002" y="225.411781" transform="rotate(-0 143.605002 225.411781)">50</text>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-xtick_4">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_7">
+      <path d="M 184.390749 210.814125 
+L 184.390749 22.318125 
+" clip-path="url(#lab-house-prices-from-scratch-c8-1-p4af2ceeffd)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_8">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-mb1acc0306a" x="184.390749" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="184.390749" y="225.411781" transform="rotate(-0 184.390749 225.411781)">75</text>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-xtick_5">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_9">
+      <path d="M 225.176496 210.814125 
+L 225.176496 22.318125 
+" clip-path="url(#lab-house-prices-from-scratch-c8-1-p4af2ceeffd)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_10">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-mb1acc0306a" x="225.176496" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="225.176496" y="225.411781" transform="rotate(-0 225.176496 225.411781)">100</text>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-xtick_6">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_11">
+      <path d="M 265.962243 210.814125 
+L 265.962243 22.318125 
+" clip-path="url(#lab-house-prices-from-scratch-c8-1-p4af2ceeffd)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_12">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-mb1acc0306a" x="265.962243" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="265.962243" y="225.411781" transform="rotate(-0 265.962243 225.411781)">125</text>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-xtick_7">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_13">
+      <path d="M 306.74799 210.814125 
+L 306.74799 22.318125 
+" clip-path="url(#lab-house-prices-from-scratch-c8-1-p4af2ceeffd)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_14">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-mb1acc0306a" x="306.74799" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="306.74799" y="225.411781" transform="rotate(-0 306.74799 225.411781)">150</text>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-xtick_8">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_15">
+      <path d="M 347.533737 210.814125 
+L 347.533737 22.318125 
+" clip-path="url(#lab-house-prices-from-scratch-c8-1-p4af2ceeffd)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_16">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-mb1acc0306a" x="347.533737" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="347.533737" y="225.411781" transform="rotate(-0 347.533737 225.411781)">175</text>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-xtick_9">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_17">
+      <path d="M 388.319484 210.814125 
+L 388.319484 22.318125 
+" clip-path="url(#lab-house-prices-from-scratch-c8-1-p4af2ceeffd)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_18">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-mb1acc0306a" x="388.319484" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="388.319484" y="225.411781" transform="rotate(-0 388.319484 225.411781)">200</text>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-text_10">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="224.360781" y="239.411781" transform="rotate(-0 224.360781 239.411781)">step</text>
+    </g>
+   </g>
+   <g id="lab-house-prices-from-scratch-c8-1-matplotlib.axis_2">
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_1">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_19">
+      <path d="M 45.800781 210.814125 
+L 402.920781 210.814125 
+" clip-path="url(#lab-house-prices-from-scratch-c8-1-p4af2ceeffd)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_20">
+      <defs>
+       <path id="lab-house-prices-from-scratch-c8-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m1d6ed24c6e" x="45.800781" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-text_11">
+      <!-- $\mathdefault{10^{3}}$ -->
+      <g style="fill: var(--ink)" transform="translate(21.200781 215.514125)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">3</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_2">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_21">
+      <path d="M 45.800781 163.690125 
+L 402.920781 163.690125 
+" clip-path="url(#lab-house-prices-from-scratch-c8-1-p4af2ceeffd)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_22">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m1d6ed24c6e" x="45.800781" y="163.690125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-text_12">
+      <!-- $\mathdefault{10^{4}}$ -->
+      <g style="fill: var(--ink)" transform="translate(21.200781 168.340125)">
+       <text>
+        <tspan x="0" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">4</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_3">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_23">
+      <path d="M 45.800781 116.566125 
+L 402.920781 116.566125 
+" clip-path="url(#lab-house-prices-from-scratch-c8-1-p4af2ceeffd)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_24">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m1d6ed24c6e" x="45.800781" y="116.566125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-text_13">
+      <!-- $\mathdefault{10^{5}}$ -->
+      <g style="fill: var(--ink)" transform="translate(21.200781 121.216125)">
+       <text>
+        <tspan x="0" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">5</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_4">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_25">
+      <path d="M 45.800781 69.442125 
+L 402.920781 69.442125 
+" clip-path="url(#lab-house-prices-from-scratch-c8-1-p4af2ceeffd)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_26">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m1d6ed24c6e" x="45.800781" y="69.442125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-text_14">
+      <!-- $\mathdefault{10^{6}}$ -->
+      <g style="fill: var(--ink)" transform="translate(21.200781 74.142125)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">6</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_5">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_27">
+      <path d="M 45.800781 22.318125 
+L 402.920781 22.318125 
+" clip-path="url(#lab-house-prices-from-scratch-c8-1-p4af2ceeffd)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_28">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m1d6ed24c6e" x="45.800781" y="22.318125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c8-1-text_15">
+      <!-- $\mathdefault{10^{7}}$ -->
+      <g style="fill: var(--ink)" transform="translate(21.200781 26.968125)">
+       <text>
+        <tspan x="0" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">7</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_6">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_29">
+      <defs>
+       <path id="lab-house-prices-from-scratch-c8-1-m9387bbe9c0" d="M 0 0 
+L -2 0 
+" style="stroke: var(--muted); stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="196.628387" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_7">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_30">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="188.330263" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_8">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_31">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="182.44265" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_9">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_32">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="177.875863" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_10">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_33">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="174.144525" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_11">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_34">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="170.989725" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_12">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_35">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="168.256912" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_13">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_36">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="165.846401" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_14">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_37">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="149.504387" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_15">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_38">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="141.206263" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_16">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_39">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="135.31865" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_17">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_40">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="130.751863" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_18">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_41">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="127.020525" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_19">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_42">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="123.865725" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_20">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_43">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="121.132912" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_21">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_44">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="118.722401" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_22">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_45">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="102.380387" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_23">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_46">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="94.082263" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_24">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_47">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="88.19465" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_25">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_48">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="83.627863" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_26">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_49">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="79.896525" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_27">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_50">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="76.741725" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_28">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_51">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="74.008912" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_29">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_52">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="71.598401" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_30">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_53">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="55.256387" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_31">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_54">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="46.958263" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_32">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_55">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="41.07065" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_33">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_56">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="36.503863" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_34">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_57">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="32.772525" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_35">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_58">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="29.617725" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_36">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_59">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="26.884912" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-ytick_37">
+     <g id="lab-house-prices-from-scratch-c8-1-line2d_60">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c8-1-m9387bbe9c0" x="45.800781" y="24.474401" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-text_16">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.798438" y="116.566125" transform="rotate(-90 14.798438 116.566125)">cost J (log)</text>
+    </g>
+   </g>
+   <g id="lab-house-prices-from-scratch-c8-1-line2d_61">
+    <path d="M 62.033509 153.742956 
+L 151.762152 160.479253 
+L 238.227935 166.747979 
+L 319.799429 172.441032 
+L 386.688054 176.929366 
+L 386.688054 176.929366 
+" clip-path="url(#lab-house-prices-from-scratch-c8-1-p4af2ceeffd)" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="lab-house-prices-from-scratch-c8-1-line2d_62">
+    <path d="M 62.033509 153.742956 
+L 71.822088 161.188056 
+L 81.610667 168.337197 
+L 89.767816 174.043417 
+L 97.924966 179.488194 
+L 106.082115 184.632232 
+L 112.607835 188.501193 
+L 119.133554 192.126116 
+L 125.659274 195.485463 
+L 132.184993 198.56144 
+L 138.710713 201.341961 
+L 145.236432 203.822154 
+L 151.762152 206.005105 
+L 158.287871 207.901698 
+L 164.813591 209.529584 
+L 171.33931 210.911528 
+L 177.86503 212.073465 
+L 186.022179 213.257922 
+L 194.179329 214.193088 
+L 203.967908 215.053008 
+L 213.756487 215.692973 
+L 226.807926 216.300123 
+L 243.122225 216.79679 
+L 264.330813 217.189206 
+L 295.327981 217.51177 
+L 347.533737 217.800962 
+L 386.688054 217.937626 
+L 386.688054 217.937626 
+" clip-path="url(#lab-house-prices-from-scratch-c8-1-p4af2ceeffd)" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="lab-house-prices-from-scratch-c8-1-line2d_63">
+    <path d="M 62.033509 153.742956 
+L 63.664938 168.187318 
+L 65.296368 181.135763 
+L 66.927798 192.306017 
+L 68.559228 201.219018 
+L 70.190658 207.620374 
+L 71.822088 211.748915 
+L 73.453518 214.19878 
+L 75.084948 215.589195 
+L 76.716377 216.375154 
+L 78.347807 216.834208 
+L 81.610667 217.312321 
+L 86.504957 217.656523 
+L 94.662106 217.967325 
+L 107.713545 218.210197 
+L 128.922133 218.34095 
+L 186.022179 218.380728 
+L 386.688054 218.381563 
+L 386.688054 218.381563 
+" clip-path="url(#lab-house-prices-from-scratch-c8-1-p4af2ceeffd)" style="fill: none; stroke: var(--simple); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="lab-house-prices-from-scratch-c8-1-line2d_64">
+    <path d="M 62.033509 153.742956 
+L 63.664938 201.026455 
+L 65.296368 205.131027 
+L 66.927798 208.488855 
+L 68.559228 211.144299 
+L 70.190658 213.17718 
+L 71.822088 214.690504 
+L 73.453518 215.791644 
+L 75.084948 216.578756 
+L 76.716377 217.133938 
+L 78.347807 217.52173 
+L 81.610667 217.976382 
+L 86.504957 218.251779 
+L 94.662106 218.36226 
+L 128.922133 218.381557 
+L 386.688054 218.381563 
+L 386.688054 218.381563 
+" clip-path="url(#lab-house-prices-from-scratch-c8-1-p4af2ceeffd)" style="fill: none; stroke: var(--hard); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="lab-house-prices-from-scratch-c8-1-line2d_65">
+    <path d="M 62.033509 153.742956 
+L 63.664938 162.946213 
+L 65.296368 150.293663 
+L 66.927798 126.00041 
+L 74.697401 -1 
+L 74.697401 -1 
+" clip-path="url(#lab-house-prices-from-scratch-c8-1-p4af2ceeffd)" style="fill: none; stroke: var(--intuition); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="lab-house-prices-from-scratch-c8-1-patch_3">
+    <path d="M 45.800781 210.814125 
+L 45.800781 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-house-prices-from-scratch-c8-1-patch_4">
+    <path d="M 402.920781 210.814125 
+L 402.920781 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-house-prices-from-scratch-c8-1-patch_5">
+    <path d="M 45.800781 210.814125 
+L 402.920781 210.814125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-house-prices-from-scratch-c8-1-patch_6">
+    <path d="M 45.800781 22.318125 
+L 402.920781 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-house-prices-from-scratch-c8-1-text_17">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="224.360781" y="16.318125" transform="rotate(-0 224.360781 16.318125)">Learning-rate sweep on standardised features</text>
+   </g>
+   <g id="lab-house-prices-from-scratch-c8-1-legend_1">
+    <g id="lab-house-prices-from-scratch-c8-1-line2d_66">
+     <path d="M 315.667656 35.416562 
+L 325.667656 35.416562 
+L 335.667656 35.416562 
+" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-text_18">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="343.667656" y="38.916562" transform="rotate(-0 343.667656 38.916562)">lr = 0.003</text>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-line2d_67">
+     <path d="M 315.667656 50.417344 
+L 325.667656 50.417344 
+L 335.667656 50.417344 
+" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-text_19">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="343.667656" y="53.917344" transform="rotate(-0 343.667656 53.917344)">lr = 0.03</text>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-line2d_68">
+     <path d="M 315.667656 65.418125 
+L 325.667656 65.418125 
+L 335.667656 65.418125 
+" style="fill: none; stroke: var(--simple); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-text_20">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="343.667656" y="68.918125" transform="rotate(-0 343.667656 68.918125)">lr = 0.3</text>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-line2d_69">
+     <path d="M 315.667656 80.418906 
+L 325.667656 80.418906 
+L 335.667656 80.418906 
+" style="fill: none; stroke: var(--hard); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-text_21">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="343.667656" y="83.918906" transform="rotate(-0 343.667656 83.918906)">lr = 1.0</text>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-line2d_70">
+     <path d="M 315.667656 95.419687 
+L 325.667656 95.419687 
+L 335.667656 95.419687 
+" style="fill: none; stroke: var(--intuition); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="lab-house-prices-from-scratch-c8-1-text_22">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="343.667656" y="98.919687" transform="rotate(-0 343.667656 98.919687)">lr = 1.6</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="lab-house-prices-from-scratch-c8-1-p4af2ceeffd">
+   <rect x="45.800781" y="22.318125" width="357.12" height="188.496"/>
+  </clipPath>
+ </defs>
+</svg>

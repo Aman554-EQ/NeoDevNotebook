@@ -1,0 +1,379 @@
+---
+title: PyTorch essentials for this module
+summary: "Just enough PyTorch to train every network in the rest of the module: tensors (shape, dtype, device), autograd (requires_grad, backward, .grad), nn.Module, Dataset and DataLoader, the five-line training loop, train() vs eval() and torch.no_grad(), each checked against a hand calculation."
+estimatedMinutes: 30
+difficulty: medium
+section: Neural networks & deep learning
+hardware: cpu-gpu
+objectives:
+  - Create and reshape tensors and predict their shape, dtype and device
+  - Use autograd to get gradients and check them against a hand derivation
+  - Write a model as an nn.Module and feed it with a Dataset and DataLoader
+  - Write the five-line training loop from memory and explain what each line does
+  - Know when to call model.train(), model.eval() and torch.no_grad(), and why
+prerequisites:
+  - From neuron to neural network
+  - The training vocabulary
+  - Gradient descent
+tags: [pytorch, tensors, autograd, nn-module, dataloader, training-loop, no-grad, device]
+---
+
+## Analogy
+
+NumPy is a calculator for arrays. PyTorch is the same calculator with two extras: a **tape recorder**
+and a **second engine**. The tape recorder (autograd) writes down every operation you do on tensors
+that ask for it, so it can play the tape backwards and tell you how the result depends on each input:
+the gradients. The second engine (the GPU) runs the same operations on thousands of numbers at once.
+
+Where it breaks down: the tape is erased after each playback (each `.backward()`), and it only records
+operations on tensors; a Python `float` or a NumPy array taken out of the tensor falls off the tape.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Tensor**: an n-dimensional array with a **shape**, a **dtype** (`float32` by default for floats, `int64` for integers) and a **device** (`cpu` or `cuda`). Most NumPy operations exist with the same names.
+- **Autograd**: PyTorch's automatic differentiation. A tensor with `requires_grad=True` (every model parameter) records the operations applied to it in a **computation graph**; `loss.backward()` walks that graph backwards and stores $\partial\,\text{loss}/\partial\,\theta$ in each parameter's `.grad`.
+- **Leaf tensor**: a tensor you created (like a weight), not the result of an operation. Gradients are kept only for leaves.
+- **`nn.Module`**: the base class for models and layers. It registers its `nn.Parameter`s and sub-modules, so `model.parameters()` finds every weight. You write `__init__` (the layers) and `forward` (how data flows).
+- **`Dataset` / `DataLoader`**: a dataset returns example $i$; a loader groups examples into shuffled mini-batches.
+- **Optimizer**: `torch.optim.SGD`, `Adam`, …: holds references to the parameters and updates them from their `.grad` (lesson 36).
+- **`model.train()` / `model.eval()`**: switch layers like dropout and batch norm between training and inference behaviour. **`torch.no_grad()`**: turn off graph recording (inference, evaluation).
+
+</Callout>
+
+The rest of this module uses only what's on this page. Part 5 of the site (the PyTorch module) goes
+deep: custom autograd functions, distributed training, compilation, profiling.
+
+## See it
+
+<AutogradGraphViz />
+
+What to notice: the forward pass computes values left to right and leaves a graph behind. The backward
+pass runs right to left, multiplying local derivatives (the chain rule, lesson 04). Each node needs only
+its own local derivative; autograd chains them for you.
+
+## The formulas
+
+<Formula title="What loss.backward() computes">
+
+$$
+\frac{\partial L}{\partial \theta} = \frac{\partial L}{\partial v_k}\,\frac{\partial v_k}{\partial v_{k-1}}\cdots\frac{\partial v_1}{\partial \theta}
+\qquad
+\text{stored in } \texttt{theta.grad}\ \ (\text{added to what's already there})
+$$
+
+<InPlainWords>
+
+- The forward pass is a chain of operations $\theta \to v_1 \to \dots \to v_k \to L$. `backward()` multiplies the local derivatives from the loss back to each parameter: the chain rule, applied automatically.
+- The result is **added** to `.grad`, not written over it. That's why every training step starts with `optimizer.zero_grad()`.
+- `backward()` needs a scalar to start from (the loss). The graph is freed afterwards, so a second `backward()` through the same graph is an error unless you ask to keep it.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="One optimizer step (plain SGD)">
+
+$$
+\theta \leftarrow \theta - \alpha\,\frac{\partial L}{\partial \theta}
+\qquad\Longleftrightarrow\qquad
+\texttt{optimizer.step()}
+$$
+
+<InPlainWords>
+
+- `optimizer.step()` applies the update rule from lesson 09 to every parameter, using the `.grad` that `backward()` just filled. Other optimizers (Adam, lesson 36) change the rule, not the loop.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="gradients of one squared error, by hand">
+
+A one-weight model $\hat y = wx + b$ with $w = 2$, $b = 1$, one example $x = 3$, target $t = 5$, loss $L = (\hat y - t)^2$:
+
+- Forward: $\hat y = 2 \cdot 3 + 1 = 7$, error $e = 7 - 5 = 2$, $L = 4$.
+- Backward: $\frac{\partial L}{\partial \hat y} = 2e = 4$; $\frac{\partial \hat y}{\partial w} = x = 3$ and $\frac{\partial \hat y}{\partial b} = 1$; so $\frac{\partial L}{\partial w} = 4 \cdot 3 = 12$ and $\frac{\partial L}{\partial b} = 4$.
+- One SGD step with $\alpha = 0.01$: $w = 2 - 0.12 = 1.88$, $b = 1 - 0.04 = 0.96$; the new prediction $1.88 \cdot 3 + 0.96 = 6.60$ is closer to 5, and the new loss is $1.6^2 = 2.56$.
+
+Cell 2 gets the same numbers from autograd.
+
+</WorkedExample>
+
+## Algorithm
+
+The training loop every later lesson uses:
+
+1. Build the model (`nn.Module`), the loss function and the optimizer (given `model.parameters()`).
+2. For each epoch, call `model.train()`, then for each mini-batch `(xb, yb)` from the `DataLoader`:
+   1. `optimizer.zero_grad()`: clear the old gradients.
+   2. `pred = model(xb)`: forward pass (records the graph).
+   3. `loss = loss_fn(pred, yb)`: a scalar.
+   4. `loss.backward()`: fill every parameter's `.grad`.
+   5. `optimizer.step()`: update the parameters.
+3. To evaluate: `model.eval()` and `with torch.no_grad():` around the forward passes; compute metrics.
+
+## Code
+
+**Tensors**: shape, dtype, device, and moving to and from NumPy:
+
+```python cell
+import numpy as np
+import torch
+
+a = torch.tensor([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
+print(a.shape, a.dtype, a.device)
+print("integers default to", torch.tensor([1, 2]).dtype, "| NumPy floats arrive as", torch.from_numpy(np.ones(2)).dtype)
+print("reshape:", a.reshape(3, 2).shape, "| add a batch axis:", a.unsqueeze(0).shape, "| transpose:", a.T.shape)
+print("broadcasting (2, 3) + (3,):", (a + torch.tensor([10.0, 20.0, 30.0])).tolist())
+print("matrix product (2, 3) @ (3, 2):", (a @ a.T).tolist(), "| a scalar out:", (a.sum()).item())
+
+shared = np.zeros(3)
+view = torch.from_numpy(shared)       # shares memory with the NumPy array
+copy = torch.tensor(shared)           # copies the data
+shared[0] = 7
+print("after changing the NumPy array: from_numpy sees", view.tolist(), "| torch.tensor copy keeps", copy.tolist())
+```
+
+- Shapes are the first thing to check whenever anything goes wrong. Floats default to `float32` (what GPUs are fast at); NumPy's default is `float64`, which matters in the common mistakes below.
+- `.item()` turns a one-element tensor into a Python number; `.tolist()` turns any tensor into nested lists.
+
+**Autograd** on the worked example:
+
+```python cell
+w = torch.tensor(2.0, requires_grad=True)
+b = torch.tensor(1.0, requires_grad=True)
+x, t = torch.tensor(3.0), torch.tensor(5.0)
+
+y_hat = w * x + b
+loss = (y_hat - t) ** 2
+print(f"forward: y_hat = {y_hat.item()}, loss = {loss.item()} | the graph ends in {loss.grad_fn.__class__.__name__}")
+loss.backward()
+print(f"backward: dL/dw = {w.grad.item()}, dL/db = {b.grad.item()}   (by hand: 12 and 4)")
+
+with torch.no_grad():                  # the update itself must not be recorded
+    w -= 0.01 * w.grad
+    b -= 0.01 * b.grad
+print(f"after one SGD step: w = {w.item():.2f}, b = {b.item():.2f}, new loss = {((w * x + b - t) ** 2).item():.4f}")
+```
+
+- `grad_fn` is the node that produced a tensor; following `grad_fn` links backwards is the graph that `backward()` walks.
+- The update happens inside `torch.no_grad()`: changing a weight is not part of the model's computation.
+
+**A model as an `nn.Module`**:
+
+```python cell
+from torch import nn
+
+class TwoLayerNet(nn.Module):
+    def __init__(self, d_in, d_hidden, d_out):
+        super().__init__()
+        self.hidden = nn.Linear(d_in, d_hidden)
+        self.out = nn.Linear(d_hidden, d_out)
+
+    def forward(self, x):
+        return self.out(torch.relu(self.hidden(x)))
+
+torch.manual_seed(0)
+model = TwoLayerNet(3, 8, 1)
+print(model)
+for name, p in model.named_parameters():
+    print(f"{name:>14}: shape {tuple(p.shape)}, requires_grad={p.requires_grad}")
+print("parameters:", sum(p.numel() for p in model.parameters()), "| output for a batch of 4:", tuple(model(torch.randn(4, 3)).shape))
+```
+
+- Assigning an `nn.Linear` to `self.hidden` registers it, so its weight and bias show up in `model.parameters()` and the optimizer finds them. You call `model(x)`, never `model.forward(x)`, so PyTorch's hooks run.
+
+**`Dataset` and `DataLoader`**: batches, shuffling and the number of steps per epoch:
+
+```python cell
+from torch.utils.data import DataLoader, TensorDataset
+
+torch.manual_seed(0)
+X = torch.randn(1000, 3)
+true_w, true_b = torch.tensor([[1.5], [-2.0], [0.5]]), 0.7
+y = X @ true_w + true_b + 0.1 * torch.randn(1000, 1)
+
+data = TensorDataset(X, y)
+loader = DataLoader(data, batch_size=64, shuffle=True)
+xb, yb = next(iter(loader))
+print(f"dataset size {len(data)} | one example: x {tuple(data[0][0].shape)}, y {tuple(data[0][1].shape)}")
+print(f"one batch: x {tuple(xb.shape)}, y {tuple(yb.shape)} | batches per epoch = ceil(1000 / 64) = {len(loader)}")
+print("last batch size:", [len(b[0]) for b in loader][-1], "| with drop_last=True:", len(DataLoader(data, batch_size=64, drop_last=True)), "batches")
+```
+
+- 1000 examples in batches of 64 make 16 steps per epoch, the last one with only 40 examples (lesson 06's `steps = ceil(n / batch) × epochs`). `shuffle=True` gives a new order every epoch.
+
+**The training loop**, recovering the true weights:
+
+```python cell
+torch.manual_seed(0)
+model = nn.Linear(3, 1)
+loss_fn = nn.MSELoss()
+optimizer = torch.optim.SGD(model.parameters(), lr=0.1)
+
+for epoch in range(20):
+    model.train()
+    for xb, yb in loader:
+        optimizer.zero_grad()            # 1. clear old gradients
+        pred = model(xb)                 # 2. forward
+        loss = loss_fn(pred, yb)         # 3. loss
+        loss.backward()                  # 4. gradients
+        optimizer.step()                 # 5. update
+    if epoch in (0, 4, 19):
+        model.eval()
+        with torch.no_grad():
+            print(f"epoch {epoch + 1:>2}: MSE on all data {loss_fn(model(X), y).item():.5f}")
+print("learned w:", model.weight.data.numpy().round(3), "b:", round(model.bias.item(), 3), "| true w: [1.5, -2.0, 0.5], b: 0.7")
+```
+
+- Twenty epochs of 16 steps each recover the weights to about two decimals; the remaining MSE (≈ 0.01) is the noise we added ($0.1^2$). Every network in the rest of the module is trained by these same five lines.
+
+**`train()` vs `eval()`, and `no_grad()`**:
+
+```python cell
+torch.manual_seed(0)
+net = nn.Sequential(nn.Linear(4, 4), nn.Dropout(p=0.5))
+x = torch.ones(1, 4)
+net.train()
+print("train mode, two calls:", net(x).detach().numpy().round(2), net(x).detach().numpy().round(2))
+net.eval()
+print("eval mode, two calls: ", net(x).detach().numpy().round(2), net(x).detach().numpy().round(2))
+with torch.no_grad():
+    out = net(x)
+print("inside no_grad: requires_grad =", out.requires_grad, "| outside:", net(x).requires_grad)
+```
+
+- In training mode dropout (lesson 38) zeroes random units, so two calls differ; in eval mode the output is deterministic. `no_grad()` stops recording the graph, which saves memory and time during evaluation. The two switches are independent: use both when evaluating.
+
+**The same code on the GPU**: only the device changes:
+
+```python gpu cell
+device = "cuda" if torch.cuda.is_available() else "cpu"
+model_gpu = nn.Linear(3, 1).to(device)                # moves the parameters
+model_gpu.load_state_dict(model.state_dict())         # same weights as the CPU model
+X_gpu = X.to(device)                                  # data must be on the same device
+with torch.no_grad():
+    same = torch.allclose(model_gpu(X_gpu).cpu(), model(X), atol=1e-5)
+print(f"device: {device} | parameters on {next(model_gpu.parameters()).device} | same predictions as on CPU: {same}")
+```
+
+- `.to(device)` on a module moves its parameters in place; on a tensor it returns a copy. A model and its inputs must live on the same device. Lesson 39 covers when the GPU is worth it and how to keep it busy.
+
+## Applications & trade-offs
+
+- **Why PyTorch here**: it's the default framework in research and most industry deep learning (Hugging Face, most LLM training code), and its eager, line-by-line execution makes it easy to debug with `print`. JAX and TensorFlow/Keras fill the same role with different styles; the ideas transfer.
+- **Autograd vs hand-written gradients**: autograd is exact (not a numerical approximation) and handles any graph you build, including loops and conditionals. You still need to understand backprop (lesson 35) to debug vanishing gradients, memory use and custom layers.
+- **Cost of the graph**: recording the graph stores every intermediate activation until `backward()`, which is where most training memory goes. That's why evaluation runs under `no_grad()`.
+
+## Common mistakes
+
+<Callout type="warning" title="Forgetting optimizer.zero_grad()">
+
+Gradients accumulate across `backward()` calls. Without clearing them, each step uses the sum of all
+previous gradients:
+
+</Callout>
+
+```python cell
+w = torch.tensor(2.0, requires_grad=True)
+for step in range(3):
+    loss = (w * 3 + 1 - 5) ** 2           # same loss as the worked example; w stays at 2
+    loss.backward()
+    print(f"call {step + 1}: w.grad = {w.grad.item()}")
+```
+
+The true gradient is 12 every time; the stored one grows to 24, 36: the effective learning rate
+keeps growing and training becomes unstable. Fix: call `optimizer.zero_grad()` (or `w.grad = None`)
+at the start of every step. Accumulating on purpose over several mini-batches is a technique of its own
+(gradient accumulation, lesson 06), done deliberately.
+
+<Callout type="warning" title="Calling .numpy() on a tensor that is part of the graph">
+
+A model's output still carries its graph (it requires gradients), and NumPy can't follow it:
+
+</Callout>
+
+```python cell raises
+pred = model(X[:3])
+pred.numpy()
+```
+
+Fix: `pred.detach().numpy()` (or compute it under `torch.no_grad()`); for a GPU tensor,
+`pred.detach().cpu().numpy()`.
+
+<Callout type="warning" title="Feeding float64 NumPy data to a float32 model">
+
+`torch.from_numpy` keeps NumPy's `float64`, while layers are created in `float32`:
+
+</Callout>
+
+```python cell raises
+features = np.random.default_rng(0).normal(size=(5, 3))
+model(torch.from_numpy(features))
+```
+
+Fix: convert once when building the dataset, `torch.tensor(features, dtype=torch.float32)` or
+`torch.from_numpy(features).float()`.
+
+<Callout type="warning" title="Changing a weight in place while it's being recorded">
+
+Updating a parameter outside `torch.no_grad()` is itself recorded as part of the graph, which PyTorch
+refuses for leaf tensors:
+
+</Callout>
+
+```python cell raises
+w = torch.tensor(2.0, requires_grad=True)
+w -= 0.1
+```
+
+Fix: wrap manual updates in `with torch.no_grad():`, as cell 2 does, or let an optimizer do them.
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: a DataLoader over 50,000 images with batch_size=128. How many optimizer steps in 10 epochs?">
+
+$\lceil 50{,}000 / 128 \rceil = 391$ batches per epoch, so $3{,}910$ steps (the last batch of each epoch has $80$ images).
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why is the update in a manual training loop written inside torch.no_grad()?">
+
+The update is not part of the function being differentiated. Without `no_grad()`, PyTorch would try to record it in the graph (and refuses for leaf tensors that require gradients).
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: you evaluate with torch.no_grad() but forgot model.eval(). What can go wrong?">
+
+Dropout stays active (random, scaled outputs) and batch norm uses the batch's statistics instead of the running ones, so metrics are noisy and lower. `no_grad()` only turns off gradient recording; it doesn't change layer behaviour.
+
+</Reveal>
+
+## Say it in an interview
+
+> "A PyTorch training step is five lines: zero the gradients, forward pass, compute the loss, `loss.backward()`,
+> `optimizer.step()`. Autograd records operations on tensors that require gradients into a graph, and backward
+> applies the chain rule through it, accumulating into each parameter's `.grad`, which is why you zero them every
+> step. `model.eval()` switches dropout and batch norm to inference behaviour, and `torch.no_grad()` stops graph
+> recording to save memory; for evaluation you want both. Models, data and parameters must share a device and dtype."
+
+<KeyTakeaways>
+
+- A tensor has a shape, a dtype and a device; check all three when something breaks.
+- `requires_grad=True` + `loss.backward()` fills `.grad` with exact gradients, **added** to what's there.
+- `nn.Module` registers parameters; `DataLoader` makes shuffled mini-batches; steps per epoch $= \lceil n / \text{batch} \rceil$.
+- The loop: `zero_grad → forward → loss → backward → step`.
+- Evaluate with `model.eval()` **and** `torch.no_grad()`; move model and data with `.to(device)`.
+
+</KeyTakeaways>
+
+<References>
+
+- Adam Paszke et al., ["PyTorch: An Imperative Style, High-Performance Deep Learning Library"](https://arxiv.org/abs/1912.01703), NeurIPS (2019).
+- PyTorch, [Learn the Basics](https://pytorch.org/tutorials/beginner/basics/intro.html) tutorial series (tensors, datasets, autograd, optimisation).
+- PyTorch, [Autograd mechanics](https://pytorch.org/docs/stable/notes/autograd.html): how the graph is recorded, leaf tensors, in-place operations.
+- Atılım Güneş Baydin et al., ["Automatic Differentiation in Machine Learning: a Survey"](https://arxiv.org/abs/1502.05767), JMLR (2018).
+
+</References>

@@ -8,6 +8,7 @@ import { ModuleIcon } from "@/components/layout/module-icon"
 import { ModuleParts } from "@/components/layout/module-parts"
 import { getModule, getNavTree } from "@/lib/content"
 import { groupBySection, sectionId } from "@/lib/content/sections"
+import { cn } from "@/lib/utils"
 
 export const ensureStatic = "navigation"
 // Fully prerendered, so the complete page is in the first paint. Opting out of instant-navigation
@@ -62,8 +63,13 @@ export default async function ModulePage({ params }: PageProps<"/learn/[module]"
                     href={`/learn/${m.slug}/${l.slug}`}
                     className="group border-rule bg-surface hover:border-accent flex gap-4 rounded-[var(--radius-card)] border p-4"
                   >
-                    <span className="text-muted font-mono text-2xl tabular-nums">
-                      {String(l.order).padStart(2, "0")}
+                    <span
+                      className={cn(
+                        "text-muted shrink-0 font-mono tabular-nums",
+                        l.kind === "lab" ? "text-accent pt-1 text-sm font-semibold" : "text-2xl",
+                      )}
+                    >
+                      {l.number}
                     </span>
                     <span className="min-w-0">
                       <span className="font-display group-hover:text-accent block text-lg font-semibold">

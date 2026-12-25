@@ -1,0 +1,383 @@
+---
+title: Data, features & splits
+summary: How a dataset becomes the X and y a model trains on. Feature types, missing values, scaling and encoding, the train / validation / test split, and data leakage, the bug that makes a model look better than it is.
+estimatedMinutes: 30
+difficulty: easy
+section: Foundations
+hardware: cpu
+objectives:
+  - Describe a dataset as a feature matrix X of shape (n, d) and a label vector y
+  - Split data into training, validation and test sets, with stratification when classes are imbalanced
+  - Standardise, min-max scale, impute and one-hot encode features using statistics from the training set only
+  - Build the same preprocessing with a scikit-learn Pipeline and ColumnTransformer
+  - Spot data leakage (train-test contamination and target leakage) before it fools you
+prerequisites:
+  - What machine learning is
+  - pandas basics (DataFrame, columns)
+tags: [data, features, preprocessing, train-test-split, leakage, scaling, one-hot]
+---
+
+## Analogy
+
+Preparing for an exam. The **practice questions** you study from are the training set. A **mock
+exam** you take to decide whether to study more, or differently, is the validation set. The **real
+exam** is the test set: you see it once, at the end, and it measures what you actually learned.
+
+If you saw the real exam questions while studying, you'd ace it, and the score would mean nothing.
+That is **data leakage**: information from the test data reaching training. It is the most common
+reason a model that looked great fails in production.
+
+## Fundamentals & key terms
+
+A dataset for supervised learning is a table. Each row is a **sample**, each column a **feature**,
+plus one column for the **label**. Models want numbers, so we write it as
+
+- $X$: the **feature matrix**, shape $(n, d)$: $n$ samples, $d$ features. Row $i$ is $x^{(i)}$.
+- $y$: the **label vector**, shape $(n,)$.
+
+<Callout type="intuition" title="Key terms">
+
+- **Numerical features**: continuous (area 72.5 m²) or discrete counts (3 rooms).
+- **Categorical features**: _nominal_ (district: Centre, Harbour; no order) or _ordinal_ (energy rating A > B > C).
+- **Missing values**: blanks (`NaN`). Models can't use them directly; we **impute** (fill) them or drop rows.
+- **Scaling**: putting numerical features on comparable ranges. **Standardisation** gives mean 0 and
+  standard deviation 1; **min-max** squeezes values into [0, 1].
+- **One-hot encoding**: a nominal feature with $k$ categories becomes $k$ columns of 0/1.
+- **Training / validation / test sets**: fit on the first, tune choices on the second, report the third once.
+- **Stratified split**: every split keeps the same class proportions as the full data.
+- **i.i.d.**: samples are independent and identically distributed. Splits are fair only if this holds;
+  time-ordered data breaks it (lesson 17).
+- **Data leakage**: any information at training time that won't exist at prediction time.
+
+</Callout>
+
+Two kinds of leakage to know by name:
+
+- **Train-test contamination**: preprocessing statistics (a mean, the list of categories, a feature
+  selection) computed on data that includes the test rows.
+- **Target leakage**: a feature that is derived from the label or only known after it, like a
+  "refund issued" column when predicting whether an order will be returned.
+
+## See it
+
+<DataSplitterViz />
+
+## The formulas
+
+<Formula title="Standardisation (z-score)">
+
+$$
+z = \frac{x - \mu_{\text{train}}}{\sigma_{\text{train}}}, \qquad
+\mu_{\text{train}} = \frac{1}{n}\sum_{i=1}^{n} x^{(i)}, \qquad
+\sigma_{\text{train}} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}\big(x^{(i)} - \mu_{\text{train}}\big)^2}
+$$
+
+<InPlainWords>
+
+- $\mu_{\text{train}}$ is the average of the feature over the **training** rows; $\sigma_{\text{train}}$ is their standard deviation (the typical distance from that average).
+- $z$ says "how many standard deviations above (positive) or below (negative) the training average this value is".
+- The same $\mu_{\text{train}}$ and $\sigma_{\text{train}}$ are used for validation, test and future data. Never recompute them on those.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Min-max scaling and one-hot encoding">
+
+$$
+x' = \frac{x - \min_{\text{train}}}{\max_{\text{train}} - \min_{\text{train}}}
+\qquad\qquad
+\text{one-hot}(\text{Harbour}) = [\,0,\ 1,\ 0,\ 0\,] \text{ for categories [Centre, Harbour, Old Town, Suburbs]}
+$$
+
+<InPlainWords>
+
+- Min-max maps the training minimum to 0 and the training maximum to 1. New data can fall outside [0, 1]; that's expected.
+- One-hot gives each category its own column, with a 1 in the column of the sample's category. It
+  avoids inventing an order (Harbour isn't "2 × Centre"), which plain integer codes would imply.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="scaling a new flat with training statistics">
+
+Training areas: 50, 70, 90 m². Mean $\mu = 70$. Deviations $-20, 0, 20$; squared $400, 0, 400$;
+average $800/3 \approx 266.7$; so $\sigma = \sqrt{266.7} \approx 16.33$.
+
+A new flat of 110 m²: $z = (110 - 70) / 16.33 \approx 2.449$, about two and a half standard
+deviations above a typical training flat. With min-max: $(110 - 50) / (90 - 50) = 1.5$, above 1
+because it is bigger than any training flat. Cell 2 computes both.
+
+</WorkedExample>
+
+## Algorithm
+
+1. **Split first.** Separate the test set (and validation set) before any analysis that could
+   influence modelling choices. Use `stratify=y` for classification.
+2. **Fit preprocessing on the training set**: imputation values, scaling statistics, category lists.
+3. **Transform** training, validation and test sets with those fitted values.
+4. **Train** the model on the transformed training set; tune on validation.
+5. **Evaluate once** on the transformed test set.
+
+A scikit-learn `Pipeline` bundles steps 2–4 so `fit` only ever sees training data.
+
+## Code
+
+**A messy, realistic table.** 200 flat listings with a categorical district, missing values and a
+listing date. We write it to CSV and read it back, exactly as you would with a real file.
+
+```python cell
+import numpy as np
+import pandas as pd
+
+rng = np.random.default_rng(42)
+n = 200
+district = rng.choice(["Centre", "Harbour", "Old Town", "Suburbs"], size=n, p=[0.2, 0.25, 0.25, 0.3])
+area = rng.normal(75, 22, n).clip(25, 180).round()
+rooms = np.clip(np.round(area / 25 + rng.normal(0, 0.6, n)), 1, 6).astype(int)
+floor = rng.integers(0, 12, n).astype(float)
+balcony = rng.random(n) < 0.45
+price_per_m2 = pd.Series(district).map({"Centre": 5200, "Harbour": 4300, "Old Town": 4700, "Suburbs": 3100}).to_numpy()
+price = area * price_per_m2 * (1 + 0.01 * floor) * (1 + 0.05 * balcony) * rng.normal(1, 0.08, n) / 1000
+listed = pd.Timestamp("2025-01-01") + pd.to_timedelta(np.sort(rng.integers(0, 365, n)), unit="D")
+
+df = pd.DataFrame({"listed": listed, "district": district, "area": area, "rooms": rooms,
+                   "floor": floor, "balcony": balcony, "price_k": price.round(1)})
+df.loc[rng.choice(n, 12, replace=False), "area"] = np.nan      # some listings lack an area
+df.loc[rng.choice(n, 8, replace=False), "floor"] = np.nan
+df.to_csv("flats.csv", index=False)
+
+df = pd.read_csv("flats.csv", parse_dates=["listed"])
+print("shape (rows, columns):", df.shape)
+print("missing values per column:", df.isna().sum()[lambda s: s > 0].to_dict())
+df.head()
+```
+
+- `df.shape` is $(n, \text{columns})$; one column (`price_k`, price in thousands) will be the label, so $d$ is one fewer.
+- `isna().sum()` counts blanks per column. Here `area` and `floor` have gaps to fill.
+- `head()` shows the first rows. Notice the mix: a date, a text category, numbers and a boolean.
+
+**The worked example**, by hand with NumPy:
+
+```python cell
+train_area = np.array([50.0, 70.0, 90.0])
+mu, sigma = train_area.mean(), train_area.std()        # np.std divides by n by default
+lo, hi = train_area.min(), train_area.max()
+print(f"mu = {mu:.2f}, sigma = {sigma:.2f}")
+print(f"z(110)       = {(110 - mu) / sigma:.3f}")
+print(f"min-max(110) = {(110 - lo) / (hi - lo):.3f}")
+```
+
+**Split 60 / 20 / 20.** `train_test_split` twice: first carve off the test set, then split the rest.
+
+```python cell
+from sklearn.model_selection import train_test_split
+
+X = df.drop(columns=["price_k"])
+y = df["price_k"]
+X_rest, X_test, y_rest, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
+X_train, X_val, y_train, y_val = train_test_split(X_rest, y_rest, test_size=0.25, random_state=0)
+print("train / val / test sizes:", len(X_train), len(X_val), len(X_test))
+
+# For classification, stratify so rare classes appear in every split in the same proportion.
+expensive = (y > y.quantile(0.9)).astype(int)                  # top 10% = 1
+_, _, e_train, e_test = train_test_split(X, expensive, test_size=0.2, random_state=1, stratify=expensive)
+print("share expensive: all", expensive.mean().round(3), "| train", e_train.mean().round(3), "| test", e_test.mean().round(3))
+```
+
+- `test_size=0.25` of the remaining 80% is 20% of the whole, which gives 120 / 40 / 40.
+- With `stratify=expensive`, the 10% "expensive" class is 10% of every split. Without it, a small
+  test set can end up with too few rare cases to measure anything.
+
+**Preprocessing by hand**, fitted on the training rows only:
+
+```python cell
+num_cols = ["area", "rooms", "floor"]
+medians = X_train[num_cols].median()                            # learned from train
+filled_train = X_train[num_cols].fillna(medians)
+means, stds = filled_train.mean(), filled_train.std(ddof=0)      # learned from train
+
+def numeric_features(frame):
+    filled = frame[num_cols].fillna(medians)                     # train's medians, always
+    return ((filled - means) / stds).to_numpy()
+
+categories = sorted(X_train["district"].unique())                # learned from train
+def one_hot(frame):
+    return np.stack([(frame["district"] == c).to_numpy(dtype=float) for c in categories], axis=1)
+
+def prepare(frame):
+    return np.hstack([numeric_features(frame), one_hot(frame), frame[["balcony"]].to_numpy(dtype=float)])
+
+A_train, A_val = prepare(X_train), prepare(X_val)
+print("categories:", categories)
+print("train matrix:", A_train.shape, "| val matrix:", A_val.shape)
+print("train column means (≈0 for scaled columns):", A_train[:, :3].mean(axis=0).round(6) + 0.0)
+print("val column means (not exactly 0, and that's correct):", A_val[:, :3].mean(axis=0).round(3))
+```
+
+- Three things were **learned from training data**: the medians for filling gaps, the means and
+  standard deviations for scaling, and the list of districts. Validation reuses all three.
+- The scaled training columns average 0 by construction; the validation columns don't, because
+  they're new data seen through the training set's lens. That small mismatch is honest.
+
+**The same, with scikit-learn.** A `ColumnTransformer` applies the right steps to each column type,
+and the `Pipeline` makes `fit` learn from training data only.
+
+```python cell
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+preprocess = ColumnTransformer([
+    ("num", Pipeline([("impute", SimpleImputer(strategy="median")), ("scale", StandardScaler())]), num_cols),
+    ("cat", OneHotEncoder(handle_unknown="ignore"), ["district"]),
+    ("bool", "passthrough", ["balcony"]),
+])
+B_train = preprocess.fit_transform(X_train)        # fit = learn medians, means, categories
+B_val = preprocess.transform(X_val)                # transform only: reuse what was learned
+print("output columns:", list(preprocess.get_feature_names_out()))
+print("same numbers as the manual version:", np.allclose(B_train.astype(float), A_train), np.allclose(B_val.astype(float), A_val))
+```
+
+- `fit_transform` on training data, `transform` on everything else. That rule is the whole lesson.
+- `handle_unknown="ignore"` makes a district never seen in training become all zeros instead of an error.
+- `np.allclose(...)` confirms the library did exactly what we did by hand.
+
+**Leakage, measured.** First, contamination: the scaler's mean changes if test rows sneak in.
+Then target leakage: a feature computed from the price makes a model look much better than it is.
+
+```python cell
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score
+
+print("area mean from train only:", round(X_train["area"].mean(), 2), "| from all rows:", round(X["area"].mean(), 2))
+
+honest = Pipeline([("prep", preprocess), ("model", LinearRegression())]).fit(X_train, y_train)
+print("honest model, validation R²:", round(r2_score(y_val, honest.predict(X_val)), 3))
+
+leaky_train = X_train.assign(price_per_m2=y_train / X_train["area"])     # uses the label!
+leaky_val = X_val.assign(price_per_m2=y_val / X_val["area"])
+leaky_prep = ColumnTransformer([
+    ("num", Pipeline([("impute", SimpleImputer(strategy="median")), ("scale", StandardScaler())]), num_cols + ["price_per_m2"]),
+    ("cat", OneHotEncoder(handle_unknown="ignore"), ["district"]),
+])
+leaky = Pipeline([("prep", leaky_prep), ("model", LinearRegression())]).fit(leaky_train, y_train)
+print("leaky model,  validation R²:", round(r2_score(y_val, leaky.predict(leaky_val)), 3))
+```
+
+- R² (lesson 16) is 1.0 for perfect predictions. The leaky model jumps from 0.856 to 0.94 because
+  `price_per_m2` contains the answer. At prediction time you don't know the price, so this feature
+  doesn't exist and the model is useless. Real-world leaks are subtler: "days until sold", "final
+  status", an ID that encodes the date.
+
+## Applications & trade-offs
+
+- **Which scaler?** Standardisation is the default for linear models, SVMs, k-NN, PCA and neural
+  networks. Min-max suits bounded inputs like pixel values. **Tree models** (random forests,
+  XGBoost) don't need scaling at all: they split on thresholds, which scaling doesn't change.
+- **Which encoding?** One-hot for nominal categories with few values. Ordinal codes when the order
+  is real. For thousands of categories (zip codes, user IDs), use target encoding (with care: it can
+  leak) or learned embeddings (lesson 48).
+- **How big a test set?** Enough to measure the metric precisely: thousands of samples give a
+  tight estimate; 40 samples (as above) give a rough one. With little data, use cross-validation (lesson 17).
+- **Time series:** never shuffle. Train on the past, validate and test on the future.
+
+## Common mistakes
+
+<Callout type="warning" title="Fitting a transformer on the test set">
+
+`scaler.fit_transform(X_test)` learns new statistics from the test rows, so train and test are
+scaled differently and the test set has influenced the pipeline. Fit once on training data, then
+only `transform`.
+
+</Callout>
+
+<Callout type="warning" title="A category the encoder never saw">
+
+By default `OneHotEncoder` refuses categories it didn't see during `fit`. In production, a new
+district _will_ appear one day:
+
+</Callout>
+
+```python cell raises
+strict = OneHotEncoder().fit(X_train[["district"]])
+new_listing = pd.DataFrame({"district": ["Riverside"]})
+strict.transform(new_listing)
+```
+
+Fix: `OneHotEncoder(handle_unknown="ignore")` (all zeros for unknown values), or group rare and new
+values into an "other" category.
+
+<Callout type="warning" title="Preprocessing before splitting">
+
+Filling missing values with the overall median, scaling the whole table, or dropping outliers
+before the split all leak information from the test rows. Split first; put every learned step in a
+`Pipeline`.
+
+</Callout>
+
+<Callout type="warning" title="Shuffling time-ordered data">
+
+If you shuffle listings from all of 2025 and split randomly, the model trains on December and is
+tested on March. In reality you'll always predict the future from the past. Split by date instead.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: a dataset has 1,000 rows and 12 columns, one of which is the label. What is the shape of X and of y?">
+
+$X$ is (1000, 11) and $y$ is (1000,).
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why do validation features standardised with training statistics not have mean exactly 0?">
+
+They're different samples. Their average differs a little from the training average. That's
+correct: forcing them to mean 0 would mean computing statistics on validation data.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: predicting hospital readmission, you have a column 'discharge_medication_count' recorded at discharge. Leak or not?">
+
+Not a leak if predictions are made at discharge time, since the value is known then. It _is_ a
+leak if you need predictions at admission, before discharge happens. Leakage depends on _when_ the
+prediction is made.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: does a random forest need standardised features?">
+
+No. Trees split on thresholds such as "area < 80", and scaling moves the threshold without
+changing which samples go left or right.
+
+</Reveal>
+
+## Say it in an interview
+
+> "I split the data first, then put every learned preprocessing step (imputation, scaling,
+> encoding) in a pipeline that's fit on the training set only and applied unchanged to validation
+> and test. The two leaks I check for are train-test contamination through preprocessing and target
+> leakage through features that wouldn't exist at prediction time."
+
+<KeyTakeaways>
+
+- Data for supervised learning is a feature matrix $X$ of shape $(n, d)$ plus a label vector $y$.
+- **Split first**: train to fit, validation to tune, test once at the end. Stratify for classification.
+- Anything learned from data (medians, means, categories) is learned from **training data only**.
+- Standardise for distance- and gradient-based models; trees don't need scaling. One-hot nominal categories.
+- Leakage makes models look better than they are; a suspiciously great score is a reason to look for it.
+
+</KeyTakeaways>
+
+<References>
+
+- scikit-learn user guide, [Common pitfalls and recommended practices](https://scikit-learn.org/stable/common_pitfalls.html): inconsistent preprocessing and data leakage, with code.
+- scikit-learn user guide, [Column transformer with mixed types](https://scikit-learn.org/stable/auto_examples/compose/plot_column_transformer_mixed_types.html).
+- Shachar Kaufman, Saharon Rosset, Claudia Perlich, ["Leakage in Data Mining: Formulation, Detection, and Avoidance"](https://doi.org/10.1145/2382577.2382579), ACM TKDD (2012).
+- Kaggle Learn, [Data Leakage](https://www.kaggle.com/code/alexisbcook/data-leakage) (Intermediate Machine Learning course).
+- Andrew Ng, [Machine Learning Specialization](https://www.coursera.org/specializations/machine-learning-introduction), course 1, week 2: feature scaling.
+
+</References>

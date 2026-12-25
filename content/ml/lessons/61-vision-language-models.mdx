@@ -1,0 +1,402 @@
+---
+title: Vision-language models (VLMs)
+summary: "Connecting images and text: CLIP's contrastive pre-training (a symmetric cross-entropy over an image–caption similarity matrix, with a learned temperature), zero-shot classification by writing the class names as captions, prompt engineering and ensembling, and modern VLMs in the LLaVA style: a vision encoder, a projector that turns patch features into image tokens, and a language model. A tiny CLIP trained on digits and the real CLIP on CIFAR-10."
+estimatedMinutes: 25
+difficulty: hard
+section: Modern architectures & generative models
+hardware: cpu-gpu
+objectives:
+  - Compute CLIP's contrastive loss from a batch of image and text embeddings
+  - Explain how zero-shot classification works and why prompt wording changes accuracy
+  - Describe a LLaVA-style VLM and compute its number of image tokens and projector size
+  - Choose between zero-shot CLIP, a linear probe, fine-tuning and a generative VLM for a task
+prerequisites:
+  - Vision Transformer (ViT)
+  - Segmentation & other vision tasks
+  - Semi- & self-supervised learning
+tags:
+  [clip, vlm, contrastive-learning, zero-shot, infonce, llava, projector, image-tokens, multimodal]
+---
+
+## Analogy
+
+Imagine a party game: a pile of 32 photos and a pile of 32 captions, shuffled. Your job is to deal
+them out in matching pairs. To get good at it you have to learn what the words in the captions look
+like. Play this game with 400 million photo–caption pairs from the web and you have learned a shared
+language for pictures and words. After that, classifying a new photo is just asking which caption
+fits it best, from a list of captions you write yourself ("a photo of a dog", "a photo of a cat").
+
+Where it breaks down: matching isn't describing. CLIP can pick the best caption from a list, but it
+can't write one. For that, a VLM connects the image to a language model that generates text.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Contrastive learning**: learn embeddings by pulling matching pairs together and pushing non-matching pairs apart (lesson 45's triplet loss is a small version).
+- **CLIP** (Contrastive Language–Image Pre-training): an image encoder (a ViT or ResNet) and a text encoder (a transformer), each followed by a linear projection into a shared space (512-d for ViT-B/32), trained on 400 million image–caption pairs.
+- **Similarity matrix**: for a batch of $N$ pairs, the $N \times N$ table of cosine similarities between every image and every caption. The diagonal holds the true pairs.
+- **InfoNCE / symmetric cross-entropy**: each row (image → which caption?) and each column (caption → which image?) is a classification over the batch, with the diagonal as the answer.
+- **Temperature** $\tau$ (or **logit scale** $1/\tau$): divides the similarities before the softmax; CLIP learns it, and it ends at the clamp $1/\tau = 100$.
+- **Zero-shot classification**: write one caption per class, embed them, and predict the class whose caption is most similar to the image. No training images of those classes are needed.
+- **Prompt ensembling**: average the text embeddings of several templates (`"a photo of a {}."`, `"a blurry photo of a {}."`) per class.
+- **VLM (LLaVA style)**: a vision encoder's patch features → a small **projector** (an MLP) → **image tokens** in the language model's embedding space, placed before the text tokens; the LLM then answers questions about the image (**VQA**) or writes captions.
+
+</Callout>
+
+## See it
+
+<ClipMatrixViz />
+
+What to notice: training only ever asks one question per row and per column, "which entry is the
+diagonal one?". Zero-shot classification reuses exactly that machinery with captions you write
+yourself.
+
+## The formulas
+
+<Formula title="The CLIP loss">
+
+$$
+S_{ij} = \frac{\mathbf{u}_i^\top \mathbf{v}_j}{\lVert \mathbf{u}_i\rVert\,\lVert \mathbf{v}_j\rVert},
+\qquad
+\mathcal{L} = \frac{1}{2N}\sum_{i=1}^{N}\left[-\log \frac{e^{S_{ii}/\tau}}{\sum_{j} e^{S_{ij}/\tau}} \;-\; \log \frac{e^{S_{ii}/\tau}}{\sum_{j} e^{S_{ji}/\tau}}\right]
+$$
+
+<InPlainWords>
+
+- $\mathbf{u}_i$ is image $i$'s embedding, $\mathbf{v}_j$ caption $j$'s. $S_{ij}$ is their cosine similarity, between −1 and 1.
+- The first term is a cross-entropy over row $i$: how much probability image $i$ gives to its own caption among all $N$ captions. The second is the same over column $i$: caption $i$ choosing among all images. The loss averages both directions over the batch.
+- Every other pair in the batch acts as a negative: a batch of 32,768 (CLIP's size) gives each image 32,767 wrong captions to beat, which is why contrastive models like big batches.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Zero-shot classification">
+
+$$
+\hat{y} = \arg\max_{c}\ \frac{\mathbf{u}^\top \mathbf{t}_c}{\lVert \mathbf{u}\rVert\,\lVert \mathbf{t}_c\rVert},
+\qquad
+\mathbf{t}_c = \text{TextEncoder}(\text{"a photo of a } \langle c \rangle\text{."})
+$$
+
+<InPlainWords>
+
+- The class names become captions, the captions become a set of class vectors $\mathbf{t}_c$, and the image is assigned to the nearest one. The text encoder has in effect written the weights of a linear classifier from words.
+- With prompt ensembling, $\mathbf{t}_c$ is the normalised mean of the embeddings of several templates for class $c$.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Image tokens in a VLM">
+
+$$
+N_{\text{img}} = \left(\frac{H}{P}\right)^{2},
+\qquad
+\mathbf{h}_i = W_2\,\mathrm{GELU}(W_1 \mathbf{f}_i + \mathbf{b}_1) + \mathbf{b}_2 \in \mathbb{R}^{d_{\text{LLM}}}
+$$
+
+<InPlainWords>
+
+- The vision encoder (a CLIP ViT) turns the image into $N_{\text{img}}$ patch features $\mathbf{f}_i$; the projector maps each to the language model's embedding size $d_{\text{LLM}}$. The LLM then reads $N_{\text{img}}$ image tokens followed by the text tokens.
+- LLaVA-1.5 uses CLIP ViT-L/14 at 336×336 (1024-d features) and a 4096-d LLM: $(336/14)^2 = 576$ image tokens per image, a sizeable part of the context window.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="a 4×4 batch, a temperature and a projector">
+
+- **Four pairs** (cell 1): the diagonal similarities are about 0.98 and the largest off-diagonal one is 0.782 (image 2 and caption 4). With $\tau = 0.1$, image 1's row softmax gives its own caption 0.938; the symmetric loss is 0.0843.
+- **Temperature**: the same similarities with $\tau = 1$ give a loss of 1.02 (the softmax is too flat to separate 0.98 from 0.78); with $\tau = 0.01$, the loss is 0.0000. A learned $\tau$ finds the scale that makes the model confident without saturating.
+- **LLaVA-1.5 projector**: $1024 \cdot 4096 + 4096 + 4096 \cdot 4096 + 4096 = 20{,}979{,}712$ parameters, tiny next to a 7-billion-parameter LLM; 576 image tokens plus a 20-token question is a 596-token input.
+
+</WorkedExample>
+
+## Algorithm
+
+CLIP pre-training, then zero-shot classification:
+
+1. **Batch**: $N$ image–caption pairs.
+2. **Encode**: images through the image encoder, captions through the text encoder; project both to $d$ dimensions and L2-normalise.
+3. **Similarities**: $S = UV^\top$, scaled by the learned $1/\tau$.
+4. **Loss**: cross-entropy with targets $0, 1, \dots, N-1$ over the rows and over the columns; average the two. Backpropagate into both encoders and $\tau$.
+5. **Zero-shot**: write a caption (or several templates) per class, embed and normalise them once; for each image, predict the class with the highest cosine similarity.
+
+A LLaVA-style VLM adds two training stages: train only the projector on image–caption pairs (aligning image tokens with the frozen LLM), then fine-tune the projector and LLM on instruction data (questions and answers about images).
+
+## Code
+
+**The CLIP loss**, by hand, on four pairs:
+
+```python cell
+import time
+import numpy as np
+import torch
+import torch.nn.functional as F
+from torch import nn
+
+img = torch.tensor([[0.9, 0.1, 0.2], [0.1, 0.8, 0.3], [0.2, 0.2, 0.9], [0.7, 0.6, 0.1]])   # 4 image embeddings
+txt = torch.tensor([[1.0, 0.0, 0.1], [0.0, 1.0, 0.2], [0.1, 0.1, 1.0], [0.6, 0.7, 0.0]])   # their 4 captions
+S = F.normalize(img, dim=1) @ F.normalize(txt, dim=1).T                                    # cosine similarities
+labels = torch.arange(4)                                                                    # pair i is on the diagonal
+
+def clip_loss(S, tau):
+    logits = S / tau
+    return (F.cross_entropy(logits, labels) + F.cross_entropy(logits.T, labels)) / 2       # rows and columns
+
+print("cosine similarities (rows: images, columns: captions):\n", S.numpy().round(3))
+print("image → caption probabilities at τ = 0.1 (row softmax):\n", (S / 0.1).softmax(1).numpy().round(3))
+for tau in [1.0, 0.1, 0.01]:
+    print(f"τ = {tau}: CLIP loss {clip_loss(S, tau):.4f}")
+```
+
+- Image 4's row is the least confident (0.871 for its own caption, 0.096 for caption 1): its embedding sits between those of images 1 and 2, as does its caption.
+
+**A tiny CLIP for digits**: a CNN image encoder, a bag-of-words text encoder, captions from templates:
+
+```python gpu cell
+from torchvision import datasets
+
+device = "cuda" if torch.cuda.is_available() else "cpu"
+torch.backends.cudnn.deterministic = True
+torch.backends.cudnn.benchmark = False
+mnist, mnist_test = datasets.MNIST("data", train=True, download=True), datasets.MNIST("data", train=False, download=True)
+prep = lambda d: ((d.data.float() / 255 - 0.1307) / 0.3081)[:, None].to(device)
+X, y, X_te, y_te = prep(mnist), mnist.targets.to(device), prep(mnist_test), mnist_test.targets.to(device)
+
+WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
+TRAIN_TEMPLATES = ["a photo of the digit {}", "the number {}", "a handwritten {}", "{}"]
+VOCAB = sorted({w for t in TRAIN_TEMPLATES + ["an image showing {}"] for w in t.replace("{}", "").split()} | set(WORDS))
+word_id = {w: i for i, w in enumerate(VOCAB)}
+
+def tokenize(sentences):
+    ids = [[word_id[w] for w in s.split()] for s in sentences]
+    L = max(map(len, ids))
+    return torch.tensor([s + [-1] * (L - len(s)) for s in ids], device=device)           # −1 = padding
+
+class TextEncoder(nn.Module):
+    def __init__(self, vocab, dim=64):
+        super().__init__()
+        self.emb = nn.Embedding(vocab, dim)
+        self.proj = nn.Sequential(nn.Linear(dim, dim), nn.ReLU(), nn.Linear(dim, dim))
+    def forward(self, ids):
+        mask = (ids >= 0).float()[..., None]
+        return self.proj((self.emb(ids.clamp(min=0)) * mask).sum(1) / mask.sum(1))       # mean of word vectors
+
+def train_clip(fixed_tau=None, steps=1500):
+    torch.manual_seed(0)
+    image_enc = nn.Sequential(nn.Conv2d(1, 32, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2), nn.Conv2d(32, 64, 3, padding=1),
+                              nn.ReLU(), nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Linear(64, 64)).to(device)
+    text_enc = TextEncoder(len(VOCAB)).to(device)
+    log_scale = nn.Parameter(torch.tensor(np.log(1 / (fixed_tau or 0.07)), dtype=torch.float32, device=device))   # CLIP starts at τ = 0.07
+    params = [*image_enc.parameters(), *text_enc.parameters()] + ([] if fixed_tau else [log_scale])               # learned unless fixed
+    opt = torch.optim.AdamW(params, lr=1e-3)
+    g, g_cpu = torch.Generator(device=device).manual_seed(0), torch.Generator().manual_seed(0)
+    for step in range(steps):
+        idx = torch.randint(0, len(X), (256,), device=device, generator=g)
+        templates = torch.randint(0, len(TRAIN_TEMPLATES), (256,), generator=g_cpu).tolist()
+        captions = [TRAIN_TEMPLATES[k].format(WORDS[d]) for k, d in zip(templates, y[idx].tolist())]
+        u, v = F.normalize(image_enc(X[idx]), dim=1), F.normalize(text_enc(tokenize(captions)), dim=1)
+        logits = log_scale.exp() * u @ v.T
+        # with only ten digits, every caption of the same digit is a correct match, not a negative
+        target = (y[idx][:, None] == y[idx][None]).float()
+        target = target / target.sum(1, keepdim=True)
+        loss = (F.cross_entropy(logits, target) + F.cross_entropy(logits.T, target)) / 2
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+    return image_enc, text_enc, loss.item(), 1 / log_scale.exp().item()
+
+def zero_shot(image_enc, text_enc, template):
+    with torch.no_grad():
+        t = F.normalize(text_enc(tokenize([template.format(w) for w in WORDS])), dim=1)
+        pred = torch.cat([(F.normalize(image_enc(X_te[i:i + 2000]), dim=1) @ t.T).argmax(1) for i in range(0, len(X_te), 2000)])
+    return (pred == y_te).float().mean().item()
+
+image_enc, text_enc, final_loss, tau = train_clip()
+print(f"final loss {final_loss:.3f} (lowest possible ≈ ln(256/10) = {np.log(25.6):.2f}) | learned τ = {tau:.3f}")
+for template in ["a photo of the digit {}", "the number {}", "an image showing {}"]:
+    print(f"zero-shot test accuracy, captions '{template}': {zero_shot(image_enc, text_enc, template):.3f}")
+```
+
+- The model never saw a class label, only captions, yet classifying the test set by "which caption fits best" gets it about 97% right.
+- `"an image showing {}"` was never used in training: the words "an", "image" and "showing" kept their random initial embeddings. Accuracy barely drops, because the digit word dominates the average. Real CLIP's transformer text encoder handles new phrasings far better than this bag of words.
+- The loss can't go below about 3.24 here: a batch of 256 holds about 26 captions of each digit, all equally correct, so the best the model can do is spread probability over them.
+
+**The real CLIP** (ViT-B/32, 151 million parameters) on 1,000 CIFAR-10 test images, zero-shot:
+
+```python gpu cell
+import transformers
+from transformers import CLIPModel, CLIPProcessor
+
+transformers.utils.logging.disable_progress_bar()
+clip = CLIPModel.from_pretrained("openai/clip-vit-base-patch32").to(device).eval()      # ~600 MB download, once
+processor = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")
+cifar = datasets.CIFAR10("data", train=False, download=True)
+CLASSES = cifar.classes
+images = [cifar[i][0] for i in range(1000)]
+labels = torch.tensor([cifar[i][1] for i in range(1000)], device=device)
+
+with torch.no_grad():
+    pixels = processor(images=images, return_tensors="pt")["pixel_values"].to(device)  # resized to 224, normalised
+    image_raw = torch.cat([clip.get_image_features(pixel_values=pixels[i:i + 250]).pooler_output for i in range(0, 1000, 250)])
+image_emb = F.normalize(image_raw, dim=1)
+
+def text_embeddings(prompts, normalise=True):
+    with torch.no_grad():
+        tokens = processor(text=prompts, return_tensors="pt", padding=True).to(device)
+        out = clip.get_text_features(**tokens).pooler_output
+    return F.normalize(out, dim=1) if normalise else out
+
+def accuracy(class_vectors, images=image_emb):
+    return ((images @ class_vectors.T).argmax(1) == labels).float().mean().item()
+
+print(f"parameters {sum(p.numel() for p in clip.parameters()):,} | embedding size {image_emb.shape[1]} | learned 1/τ = {clip.logit_scale.exp().item():.1f}")
+print(f"{'bare class names':>24}: {accuracy(text_embeddings(CLASSES)):.3f}")
+print(f"{'a photo of a {}.':>24}: {accuracy(text_embeddings([f'a photo of a {c}.' for c in CLASSES])):.3f}")
+TEMPLATES = ["a photo of a {}.", "a blurry photo of a {}.", "a low resolution photo of a {}.", "a photo of the small {}.", "a pixelated photo of the {}."]
+ensemble = F.normalize(torch.stack([text_embeddings([t.format(c) for c in CLASSES]) for t in TEMPLATES]).mean(0), dim=1)
+print(f"{'ensemble of 5 templates':>24}: {accuracy(ensemble):.3f}")
+```
+
+- CLIP never trained on CIFAR-10, yet its zero-shot accuracy is around 90%, as good as Lab G's small CNN trained from scratch on all 45,000 CIFAR-10 training images (87.6%), and it reaches it from ten captions.
+- Wording matters: a sentence ("a photo of a dog.") beats a bare word because CLIP's training captions were sentences; templates that describe CIFAR's tiny, blurry images ("a low resolution photo of a …") help more. The CLIP paper reports gains of several points from prompt engineering and ensembling.
+
+**The real CLIP's similarity matrix**: four test images against their four class captions:
+
+```python gpu cell
+pick = [int(torch.nonzero(labels == c)[0]) for c in labels.unique()[:4]]   # the first image of four different classes
+prompts = [f"a photo of a {CLASSES[labels[i]]}." for i in pick]
+S_real = image_emb[pick] @ text_embeddings(prompts).T
+print("captions:", prompts)
+print("cosine similarities (rows: images):\n", S_real.cpu().numpy().round(3))
+print("row softmax with CLIP's 1/τ = 100:\n", (100 * S_real).softmax(1).cpu().numpy().round(3))
+```
+
+- Real CLIP similarities are small (0.18 to 0.27 here) and close together. The learned scale of 100 is what turns differences of a few hundredths into confident probabilities: the car image's 0.258 against at most 0.187 becomes 0.998.
+- The airplane image is a near tie: 0.236 for "airplane" and 0.234 for "bird", so it splits 0.53 against 0.436. A small, blurry shape against the sky fits both captions; many of CLIP's CIFAR errors look like this.
+
+**A LLaVA-style projector**: from patch features to image tokens for a language model:
+
+```python cell
+vision_dim, llm_dim = 1024, 4096                       # CLIP ViT-L/14 features, a 7B LLM's embedding size
+n_image_tokens = (336 // 14) ** 2                      # 336×336 input, 14×14 patches
+projector = nn.Sequential(nn.Linear(vision_dim, llm_dim), nn.GELU(), nn.Linear(llm_dim, llm_dim))
+patch_features = torch.zeros(1, n_image_tokens, vision_dim)
+question = torch.zeros(1, 20, llm_dim)                 # 20 embedded text tokens
+sequence = torch.cat([projector(patch_features), question], dim=1)
+print(f"{n_image_tokens} image tokens {tuple(projector(patch_features).shape)} + 20 text tokens → LLM input {tuple(sequence.shape)}")
+print(f"projector parameters {sum(p.numel() for p in projector.parameters()):,}")
+```
+
+- The LLM treats the 576 projected vectors exactly like word embeddings. Training the projector first (with the LLM frozen) teaches it to "speak" the LLM's embedding language; instruction tuning then teaches the LLM to answer questions about what it sees.
+
+## Applications & trade-offs
+
+- **Zero-shot classification and search**: image search by text ("red sneakers on a beach"), content moderation, tagging, with no labelled data; CLIP embeddings power most text-to-image retrieval.
+- **A backbone for other models**: CLIP's text encoder guides text-to-image diffusion models (lesson 55: Stable Diffusion v1 conditions on it); its image encoder is the eye of most VLMs.
+- **Generative VLMs** (LLaVA, Qwen-VL, GPT-4o, Gemini, Claude): captioning, visual question answering, reading charts and documents (OCR), grounding answers in images.
+- **Zero-shot vs a linear probe vs fine-tuning**: zero-shot needs no labels; a logistic regression on frozen CLIP embeddings (a **linear probe**) with a few hundred labels usually beats it; full fine-tuning is best with plenty of data but can erode CLIP's robustness.
+- **Limits**: CLIP is weak at counting, spatial relations ("left of"), and fine-grained or specialised domains (medical images, satellite imagery); it inherits the biases of web captions. Each image costs a VLM hundreds of context tokens.
+
+## Common mistakes
+
+<Callout type="warning" title="Comparing embeddings without normalising them">
+
+CLIP is trained on cosine similarities. Raw dot products of unnormalised embeddings mix in the vector
+lengths, which carry no meaning for the match. On the 1,000 CIFAR images:
+
+</Callout>
+
+```python gpu cell
+raw_text = text_embeddings([f"a photo of a {c}." for c in CLASSES], normalise=False)
+print(f"text embedding lengths per class: {raw_text.norm(dim=1).cpu().numpy().round(2)}")
+print(f"accuracy with cosine similarity {accuracy(F.normalize(raw_text, dim=1)):.3f} | with raw dot products {accuracy(raw_text, image_raw):.3f}")
+```
+
+The class whose caption happens to have the longest embedding gets a head start on every image. Fix:
+L2-normalise both sides (`F.normalize(..., dim=-1)`) before comparing.
+
+<Callout type="warning" title="Fixing the temperature at 1">
+
+Cosine similarities lie between −1 and 1, so with $\tau = 1$ the logits of a row differ by at most 2:
+even a perfect model can't make the softmax confident, and the gradients keep pushing on pairs that
+are already right. The tiny CLIP from cell 2, retrained with $\tau$ fixed at 1:
+
+</Callout>
+
+```python gpu cell
+flat_image_enc, flat_text_enc, flat_loss, _ = train_clip(fixed_tau=1.0)
+print(f"τ fixed at 1: final loss {flat_loss:.3f} | zero-shot accuracy {zero_shot(flat_image_enc, flat_text_enc, 'the number {}'):.3f}")
+print(f"τ learned:    final loss {final_loss:.3f} | zero-shot accuracy {zero_shot(image_enc, text_enc, 'the number {}'):.3f}")
+```
+
+Accuracy falls from 96.8% to 94.8%, which is 60% more errors, and the loss stays at 4.78 instead of
+approaching its floor of 3.24. Fix: learn $\tau$ (as a log-scale parameter, so it stays positive),
+starting from CLIP's 0.07, and clamp $1/\tau$ at 100 as CLIP does so it can't grow without bound.
+
+<Callout type="warning" title="Swapping the vision encoder without changing the projector">
+
+The projector's input size is the vision encoder's feature size. Replacing ViT-L/14 (1024-d) with a
+ViT-B (768-d) breaks it:
+
+</Callout>
+
+```python cell raises
+vit_b_features = torch.zeros(1, 196, 768)
+projector(vit_b_features)
+```
+
+Fix: a new projector for the new encoder, trained again in stage 1 (and usually stage 2 as well); the image token count also changes, $(224/16)^2 = 196$.
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: a batch of 4,096 image–caption pairs. How many negatives does each image see, and what are the shapes of the similarity matrix and the loss targets?">
+
+4,095 negative captions per image. $S$ is $4096 \times 4096$; the targets are $0, 1, \dots, 4095$ for the rows and the same for the columns.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: zero-shot CLIP labels most X-ray images as 'a photo of a person'. Name two things to try before full fine-tuning.">
+
+Better prompts written for the domain ("a chest X-ray showing pneumonia"), with an ensemble of templates; then a linear probe (logistic regression) on frozen CLIP image embeddings with a few hundred labelled X-rays. If both are weak, the domain is too far from CLIP's training data: fine-tune, or use a model pretrained on medical images.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: a VLM uses a ViT-L/14 at 448×448 and the LLM has a 4,096-token context. How many tokens does one image use, and how many images fit with a 500-token prompt?">
+
+$(448/14)^2 = 32^2 = 1{,}024$ image tokens. $(4096 - 500)/1024 \approx 3.5$: three images. This is why many VLMs pool or compress image tokens.
+
+</Reveal>
+
+## Say it in an interview
+
+> "CLIP trains an image encoder and a text encoder jointly on image–caption pairs with a contrastive loss: for a
+> batch of N pairs it builds the N by N cosine-similarity matrix, divides by a learned temperature, and applies
+> cross-entropy over the rows and over the columns with the diagonal as the target, so each image must pick its
+> own caption out of the batch and vice versa. Zero-shot classification then writes one caption per class, like
+> 'a photo of a dog', and predicts the most similar one; prompt wording and ensembling move the accuracy by a few
+> points. Generative VLMs like LLaVA take a CLIP ViT's patch features, map them with a small MLP projector into
+> the LLM's embedding space as image tokens, put them before the text, and train the projector first and then the
+> LLM on instruction data."
+
+<KeyTakeaways>
+
+- CLIP: two encoders, a shared normalised space, symmetric cross-entropy over the similarity matrix.
+- The temperature turns small cosine differences into confident probabilities; CLIP learns it.
+- Zero-shot = class names as captions; prompts and ensembles matter.
+- VLM = vision encoder → projector → image tokens → LLM; tokens per image $= (H/P)^2$.
+- Normalise embeddings and learn the temperature; with few classes, count same-class captions as positives.
+
+</KeyTakeaways>
+
+<References>
+
+- Alec Radford et al., ["Learning Transferable Visual Models From Natural Language Supervision"](https://arxiv.org/abs/2103.00020) (CLIP), ICML (2021).
+- Haotian Liu, Chunyuan Li, Qingyang Wu, Yong Jae Lee, ["Visual Instruction Tuning"](https://arxiv.org/abs/2304.08485) (LLaVA), NeurIPS (2023); and ["Improved Baselines with Visual Instruction Tuning"](https://arxiv.org/abs/2310.03744) (LLaVA-1.5), CVPR (2024).
+- Aaron van den Oord, Yazhe Li, Oriol Vinyals, ["Representation Learning with Contrastive Predictive Coding"](https://arxiv.org/abs/1807.03748) (InfoNCE), 2018.
+- Hugging Face, [CLIP model documentation](https://huggingface.co/docs/transformers/model_doc/clip), and OpenAI, [CLIP repository with the prompt templates](https://github.com/openai/CLIP).
+
+</References>

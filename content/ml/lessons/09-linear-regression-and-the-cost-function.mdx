@@ -1,0 +1,399 @@
+---
+title: Linear regression & the cost function
+summary: The first real model. A line with two parameters, the squared-error cost J(w, b) that scores it, why that cost is a bowl with exactly one bottom, and how to jump straight to the bottom with the normal equation, checked against NumPy and scikit-learn.
+estimatedMinutes: 25
+difficulty: simple
+section: Regression & regularisation
+hardware: cpu
+objectives:
+  - Write the linear-regression model and its squared-error cost J(w, b), and compute J by hand for a given line
+  - Explain why J(w, b) is a convex bowl and what its lowest point means
+  - Derive and apply the closed-form solution for one feature and the normal equation for many
+  - Interpret the fitted slope and intercept in the units of the problem, and know where the fit stops being valid
+prerequisites:
+  - Supervised learning, formally
+tags: [linear-regression, cost-function, mse, normal-equation, least-squares, convexity]
+---
+
+## Analogy
+
+Push ten pins into a board, one for each house (size across, price up). Lay a stiff rod across them
+and tie each pin to the rod with a **vertical rubber band**. The bands pull the rod towards the pins;
+the rod settles where the total tension is smallest. A spring's stored energy grows with the
+**square** of its stretch, so one long band pulls far harder than two short ones.
+
+That resting position is the least-squares line. The **cost function** is the total energy in the
+bands; the **normal equation** is solving for the resting position directly instead of letting the
+rod wobble into place.
+
+Where it breaks down: real rubber bands would also pull sideways. Least squares only counts the
+**vertical** gap, because only the price (the target) is being predicted; the size is taken as exact.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Linear regression**: predict a number $\hat{y}$ as a straight-line function of the input, $f_{w,b}(x) = wx + b$.
+- **Feature** $x$ and **target** $y$: here, house size (in 100 m²) and price (in \$100k). A training example is a pair $(x^{(i)}, y^{(i)})$; there are $m$ of them.
+- **Parameters**: the **weight** (slope) $w$ and the **bias** (intercept) $b$. Learning means choosing them.
+- **Residual** (error) $e^{(i)} = \hat{y}^{(i)} - y^{(i)}$: how far the prediction misses example $i$.
+- **Cost function** $J(w, b)$: one number scoring a choice of parameters on the whole training set. For linear regression it's half the mean squared error.
+- **Least squares / OLS** (ordinary least squares): choose $w, b$ that minimise the sum of squared residuals.
+- **Convex**: shaped like a bowl. Any local minimum is the global minimum, so "downhill" always leads to the answer.
+- **Normal equation**: the formula that gives the minimum of $J$ in one step, by setting its gradient to zero.
+
+</Callout>
+
+Lesson 07 introduced the recipe (model + loss + optimizer) and fitted a line four ways. This lesson
+opens the box: what exactly the cost measures, what its shape looks like, and where the closed-form
+answer comes from. Lesson 09 then walks down the same bowl with gradient descent.
+
+## See it
+
+<CostBowlViz />
+
+What to notice: every line on the left is **one point** on the bowl on the right. Better lines sit
+lower. The bowl is a long, narrow valley rather than a round dish; lesson 10 explains why and how
+feature scaling makes it round.
+
+## The formulas
+
+<Formula title="The model and its cost">
+
+$$
+f_{w,b}(x) = wx + b,
+\qquad
+J(w, b) = \frac{1}{2m}\sum_{i=1}^{m}\big(f_{w,b}(x^{(i)}) - y^{(i)}\big)^2
+$$
+
+<InPlainWords>
+
+- The model draws a line: $w$ is how much the price rises per unit of size, $b$ is the price the line predicts at size 0.
+- For each house, square the miss (so positives and negatives can't cancel, and big misses count much more), add them up, divide by $m$ to get an average.
+- The extra $\tfrac{1}{2}$ is a convention (Andrew Ng's course uses it): it cancels the 2 that appears when you differentiate a square. It doesn't move the minimum; scikit-learn and PyTorch report plain MSE, which is exactly $2J$.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="The bottom of the bowl, for one feature">
+
+$$
+w^\star = \frac{\sum_{i}(x^{(i)} - \bar{x})(y^{(i)} - \bar{y})}{\sum_{i}(x^{(i)} - \bar{x})^2},
+\qquad
+b^\star = \bar{y} - w^\star \bar{x}
+$$
+
+<InPlainWords>
+
+- Set both partial derivatives of $J$ to zero (lesson 04: at a minimum the slope is zero in every direction) and solve the two equations.
+- $w^\star$ is "how $x$ and $y$ move together" (covariance) divided by "how much $x$ moves" (variance).
+- $b^\star$ makes the line pass through the centre of the data, the point $(\bar{x}, \bar{y})$.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="The normal equation, for any number of features">
+
+$$
+\nabla_\theta J = \frac{1}{m} X^\top (X\theta - y) = 0
+\quad\Longrightarrow\quad
+X^\top X\,\theta = X^\top y
+\quad\Longrightarrow\quad
+\theta^\star = (X^\top X)^{-1} X^\top y
+$$
+
+<InPlainWords>
+
+- $X$ is the $(m, d+1)$ data matrix with a leading column of 1s, so $\theta = (b, w_1, \dots, w_d)$ and the bias is just one more weight.
+- The gradient is "the residuals $X\theta - y$, weighted by each feature, averaged". Setting it to zero gives a linear system, the **normal equations**.
+- It has a unique solution when the columns of $X$ are linearly independent (no feature is a combination of others). Then $X^\top X$ is invertible and $J$ is strictly convex.
+- In code you **solve** the system (`np.linalg.solve`, `lstsq`) rather than computing the inverse: it's faster and more accurate.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="three houses by hand">
+
+Data: $(1, 2), (2, 3), (3, 5)$. Means: $\bar{x} = 2$, $\bar{y} = 10/3 \approx 3.333$.
+
+- Numerator: $(-1)(2 - 3.333) + 0 + (1)(5 - 3.333) = 1.333 + 1.667 = 3$. Denominator: $1 + 0 + 1 = 2$.
+- $w^\star = 3/2 = 1.5$ and $b^\star = 3.333 - 1.5 \cdot 2 = 0.333$.
+- Predictions $1.833, 3.333, 4.833$; residuals $-0.167, 0.333, -0.167$ (they sum to 0, which always happens with an intercept).
+- $J = \frac{1}{2 \cdot 3}(0.0278 + 0.1111 + 0.0278) = 0.1667 / 6 = 0.0278$.
+
+Cell 6 checks every number.
+
+</WorkedExample>
+
+## Algorithm
+
+Fitting linear regression with the normal equation:
+
+1. Build $X$: one row per example, a column of 1s, then the feature columns. Build $y$.
+2. Compute $A = X^\top X$ (a small $(d+1) \times (d+1)$ matrix) and $v = X^\top y$.
+3. Solve $A\theta = v$ for $\theta$ (or call a least-squares solver on $X, y$ directly).
+4. Predict with $\hat{y} = X_{\text{new}}\,\theta$.
+
+Cost: forming $X^\top X$ is $O(md^2)$ and solving is $O(d^3)$. Fine up to a few thousand features;
+beyond that, or for models that aren't linear, use gradient descent (lesson 09).
+
+## Code
+
+**The data**: ten houses. Size in units of 100 m², price in units of \$100k.
+
+```python cell
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.array([0.6, 0.8, 1.0, 1.1, 1.3, 1.5, 1.6, 1.8, 2.0, 2.3])   # size (100 m²)
+y = np.array([1.9, 2.4, 2.6, 3.1, 3.3, 3.9, 3.8, 4.6, 4.7, 5.6])   # price ($100k)
+m = len(x)
+print(f"m = {m} houses | size {x.min()}–{x.max()} | price {y.min()}–{y.max()}")
+
+fig, ax = plt.subplots(figsize=(6.0, 3.4))
+ax.scatter(x, y, color="C0")
+ax.set_xlabel("size (100 m²)")
+ax.set_ylabel("price ($100k)")
+ax.set_title("Ten houses: bigger costs more, roughly in a straight line")
+plt.show()
+```
+
+**The model and the cost**, written straight from the formulas, and three guesses scored:
+
+```python cell
+def predict(x, w, b):
+    return w * x + b
+
+def cost(x, y, w, b):
+    residuals = predict(x, w, b) - y
+    return np.sum(residuals ** 2) / (2 * len(x))
+
+for w, b in [(0.5, 2.5), (3.0, 0.0), (2.0, 0.8)]:
+    print(f"w = {w}, b = {b}: J = {cost(x, y, w, b):.3f}")
+```
+
+- The three guesses are the first three steps of the visual above: same numbers.
+- Lower $J$ means a better line on _this_ data; the lowest possible $J$ is what training looks for.
+
+**The whole cost surface**, as a contour map (each ring joins $(w, b)$ pairs with equal cost):
+
+```python cell
+ws = np.linspace(-0.2, 4.2, 200)
+bs = np.linspace(-1.6, 2.8, 200)
+W, B = np.meshgrid(ws, bs)
+# cost for every (w, b) on the grid at once: broadcast (200, 200, 1) against the (10,) data
+Jgrid = np.mean((W[..., None] * x + B[..., None] - y) ** 2, axis=-1) / 2
+
+i, j = np.unravel_index(np.argmin(Jgrid), Jgrid.shape)
+print(f"lowest grid cell: w ≈ {W[i, j]:.3f}, b ≈ {B[i, j]:.3f}, J ≈ {Jgrid[i, j]:.4f}")
+
+fig, ax = plt.subplots(figsize=(6.0, 3.8))
+cs = ax.contour(W, B, Jgrid, levels=[0.05, 0.25, 0.75, 1.5, 3, 5], colors="C0")
+ax.clabel(cs, fontsize=8)
+for (w, b) in [(0.5, 2.5), (3.0, 0.0), (2.0, 0.8)]:
+    ax.plot(w, b, "o", color="C3")
+ax.plot(W[i, j], B[i, j], "x", color="C1", markersize=10, mew=2)
+ax.set_xlabel("w (slope)")
+ax.set_ylabel("b (intercept)")
+ax.set_title("J(w, b): a long, narrow valley with one lowest point")
+plt.show()
+```
+
+- The rings are ellipses: $J$ is a quadratic in $w$ and $b$. The three red dots are the guesses; the cross is the lowest grid cell.
+- The valley runs diagonally: increase $w$ and decrease $b$ together and the line pivots around the data's centre, so the cost barely changes along that direction.
+- A grid search got within about 0.015 of the answer with 40,000 cost evaluations. With 10 parameters a grid would need $200^{10}$; that's why we need formulas or gradient descent.
+
+**The exact bottom, for one feature**: the covariance-over-variance formula.
+
+```python cell
+x_bar, y_bar = x.mean(), y.mean()
+w_star = np.sum((x - x_bar) * (y - y_bar)) / np.sum((x - x_bar) ** 2)
+b_star = y_bar - w_star * x_bar
+print(f"w* = {w_star:.4f}, b* = {b_star:.4f}, J(w*, b*) = {cost(x, y, w_star, b_star):.5f}")
+print(f"the line passes through the centre: f(x̄) = {predict(x_bar, w_star, b_star):.4f}, ȳ = {y_bar:.4f}")
+residuals = predict(x, w_star, b_star) - y
+print(f"residuals sum to {residuals.sum():+.1e} and are uncorrelated with x: {np.sum(residuals * x):+.1e}")
+```
+
+- $w^\star = 2.1174$: each extra 100 m² adds about \$211,700 to the predicted price.
+- $b^\star = 0.6256$: the line's price at size 0. It's not a real house; an intercept often has no physical meaning outside the data range.
+- The two zero sums are the two equations $\partial J/\partial b = 0$ and $\partial J/\partial w = 0$, checked numerically (up to rounding at $10^{-15}$).
+
+**The normal equation, in matrix form**, then the same answer from two libraries:
+
+```python cell
+from sklearn.linear_model import LinearRegression
+
+X = np.column_stack([np.ones(m), x])          # (10, 2): the column of 1s carries the bias
+A, v = X.T @ X, X.T @ y                        # the normal equations  A θ = v
+theta = np.linalg.solve(A, v)
+theta_lstsq, *_ = np.linalg.lstsq(X, y, rcond=None)
+sk = LinearRegression().fit(x.reshape(-1, 1), y)
+
+print("X.T @ X =\n", A.round(2))
+print(f"solve:   b = {theta[0]:.4f}, w = {theta[1]:.4f}")
+print(f"lstsq:   b = {theta_lstsq[0]:.4f}, w = {theta_lstsq[1]:.4f}")
+print(f"sklearn: b = {sk.intercept_:.4f}, w = {sk.coef_[0]:.4f}")
+print(f"sklearn's MSE = {np.mean((sk.predict(x.reshape(-1, 1)) - y) ** 2):.5f} = 2 × J = {2 * cost(x, y, *theta[::-1]):.5f}")
+```
+
+- All three agree with the one-feature formula. $X^\top X$ holds $m$, $\sum x$ and $\sum x^2$: everything the solution needs about the inputs.
+- Plain MSE is exactly twice Ng's $J$; the minimum is the same point.
+
+**The worked example**: three houses.
+
+```python cell
+xs, ys = np.array([1.0, 2.0, 3.0]), np.array([2.0, 3.0, 5.0])
+w3 = np.sum((xs - xs.mean()) * (ys - ys.mean())) / np.sum((xs - xs.mean()) ** 2)
+b3 = ys.mean() - w3 * xs.mean()
+print(f"w* = {w3:.4f}, b* = {b3:.4f}")
+print("predictions:", predict(xs, w3, b3).round(3), "| residuals:", (predict(xs, w3, b3) - ys).round(3))
+print(f"J = {cost(xs, ys, w3, b3):.4f}")
+```
+
+**Why there is exactly one bottom.** $J$'s curvature is the same everywhere: its Hessian (matrix of
+second derivatives) is $\frac{1}{m}X^\top X$. Both eigenvalues positive means a convex bowl.
+
+```python cell
+H = X.T @ X / m
+eigenvalues = np.linalg.eigvalsh(H)
+print("Hessian:\n", H.round(3))
+print(f"eigenvalues: {eigenvalues.round(4)} → all positive: {bool(np.all(eigenvalues > 0))}")
+print(f"ratio (largest / smallest) = {eigenvalues.max() / eigenvalues.min():.1f}")
+```
+
+- Two positive curvatures: the bowl curves up in every direction, so there's one minimum and no local traps.
+- The ratio 37.3 says the bowl is 37 times more curved in one direction than the other: the long valley in the plot. That ratio (the **condition number**) decides how hard gradient descent's job is (lessons 09 and 10).
+
+**Using the model.** Predict, and know the limits:
+
+```python cell
+for size in [1.2, 1.7]:
+    print(f"{size * 100:.0f} m² → predicted price ${predict(size, w_star, b_star) * 100:.0f}k")
+rmse = np.sqrt(np.mean(residuals ** 2))
+print(f"typical miss on the training houses (RMSE): ${rmse * 100:.0f}k")
+```
+
+- 120 m² → about \$317k; 170 m² → about \$423k. Both are inside the sizes we've seen (60–230 m²).
+- The root-mean-squared error says a typical miss is about \$13k on the training houses (lesson 16 covers RMSE; it's optimistic on training data, lesson 07).
+
+## Applications & trade-offs
+
+- **Where it's used**: price and demand forecasting baselines, A/B-test effect estimates, calibrating sensors, economics and the social sciences (where the coefficients themselves are the result), and as the last layer of most neural networks (a linear map on learned features).
+- **Strengths**: one exact answer, no hyperparameters, instant to fit, coefficients you can read, and a strong baseline. Always fit it before anything fancier.
+- **Limits**: it can only draw straight lines (lesson 10 adds curves with polynomial features); squared error lets outliers pull the line (lesson 12); with many correlated features the coefficients become unstable (lesson 13's ridge fixes that).
+- **Normal equation vs gradient descent**: closed form for $d$ up to thousands and data that fits in memory; gradient descent for huge $d$, streaming data, or any non-linear model.
+
+## Common mistakes
+
+<Callout type="warning" title="The dummy-variable trap: X^T X is singular, and nothing warns you">
+
+One-hot encode a category with **all** its columns and also keep the intercept: the one-hot columns
+sum to the column of 1s, so $X$ has dependent columns and $X^\top X$ has no inverse. In exact
+arithmetic `solve` would fail; in floating point, rounding leaves a tiny non-zero pivot and it
+returns numbers without any error. Three neighbourhoods (A, B, C) for the ten houses:
+
+</Callout>
+
+```python cell
+hood = np.array(["A", "B", "A", "C", "B", "A", "C", "B", "C", "A"])
+onehot = (hood[:, None] == np.array(["A", "B", "C"])).astype(float)   # all 3 columns
+X_bad = np.column_stack([np.ones(m), x, onehot])                       # intercept + A + B + C
+X_ok = np.column_stack([np.ones(m), x, onehot[:, 1:]])                 # drop A: it becomes the baseline
+
+print(f"condition number of X_bad.T @ X_bad: {np.linalg.cond(X_bad.T @ X_bad):.1e}")
+print("solve, all 3 columns:  ", np.linalg.solve(X_bad.T @ X_bad, X_bad.T @ y).round(3))
+print("lstsq, all 3 columns:  ", np.linalg.lstsq(X_bad, y, rcond=None)[0].round(3))
+print("solve, A dropped:      ", np.linalg.solve(X_ok.T @ X_ok, X_ok.T @ y).round(3))
+```
+
+- A condition number around $10^{16}$ means "singular to machine precision". `solve` returned an
+  intercept of −5.17 and +5.78 for every neighbourhood: meaningless numbers that happen to cancel.
+- `lstsq` picks a different one of the infinitely many solutions. Both give the same predictions,
+  but no single coefficient can be interpreted.
+- Fix: drop one category (`OneHotEncoder(drop="first")`, `pd.get_dummies(..., drop_first=True)`). The
+  dropped one becomes the baseline: B is +0.040 (\$4k) and C is −0.097 (−\$9.7k) relative to A.
+  The size coefficient, 2.140, is the same in every version. Check `np.linalg.cond` when a fit looks odd.
+
+<Callout type="warning" title="Forgetting the intercept">
+
+Without the column of 1s the line is forced through $(0, 0)$:
+
+</Callout>
+
+```python cell
+w_origin = np.sum(x * y) / np.sum(x * x)          # best line through the origin
+print(f"through the origin: w = {w_origin:.4f}, J = {cost(x, y, w_origin, 0):.4f}")
+print(f"with an intercept:  w = {w_star:.4f}, J = {cost(x, y, w_star, b_star):.4f}")
+```
+
+The forced line is steeper and its cost is about 3.7 times higher. scikit-learn adds the intercept by
+default (`fit_intercept=True`); a hand-built $X$ needs the column of 1s.
+
+<Callout type="warning" title="Extrapolating far outside the data">
+
+`predict(10.0, w_star, b_star)` happily returns \$2.18 million for a 1,000 m² house. Nothing in the
+data (60–230 m²) says the trend continues; mansions are priced differently. A model is only checked
+where it has seen data.
+
+</Callout>
+
+<Callout type="warning" title="Computing the inverse explicitly">
+
+`np.linalg.inv(X.T @ X) @ X.T @ y` works on this tiny problem but is slower and loses accuracy when
+features are nearly dependent (a large condition number). Use `np.linalg.solve(A, v)` or
+`np.linalg.lstsq(X, y)`, which never forms the inverse.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: compute J for the line ŷ = 2x + 1 on the three houses (1, 2), (2, 3), (3, 5).">
+
+Predictions 3, 5, 7; residuals 1, 2, 2; squares 1, 4, 4, sum 9. $J = 9 / (2 \cdot 3) = 1.5$. (The best line had $J = 0.0278$.)
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why does the least-squares line always pass through (x̄, ȳ)?">
+
+Because $\partial J/\partial b = 0$ says the residuals sum to zero, i.e. $w\bar{x} + b = \bar{y}$. That's
+the formula $b^\star = \bar{y} - w^\star\bar{x}$.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: you have 2 million examples and 50 features. Normal equation or gradient descent?">
+
+The normal equation is fine: $X^\top X$ is only $51 \times 51$, and forming it is one pass over the data.
+With 50,000 features (a $50{,}001^2$ matrix and an $O(d^3)$ solve) gradient descent wins.
+
+</Reveal>
+
+## Say it in an interview
+
+> "Linear regression predicts ŷ = wᵀx + b and minimises the mean squared error. That cost is a convex
+> quadratic, so it has one global minimum, which the normal equation XᵀXθ = Xᵀy gives in closed form;
+> in practice you solve it with a least-squares solver, and switch to gradient descent when the number
+> of features or examples is too large."
+
+<KeyTakeaways>
+
+- The model is a line $f_{w,b}(x) = wx + b$; the cost $J(w, b)$ is half the mean squared residual.
+- Every choice of $(w, b)$ is one point on the cost surface; training looks for its lowest point.
+- For linear regression $J$ is a **convex bowl** (positive-definite Hessian $\tfrac{1}{m}X^\top X$): one minimum, no local traps.
+- The **normal equation** $X^\top X\theta = X^\top y$ finds it in one step; solve it, don't invert.
+- Read the coefficients in the problem's units, and only trust predictions inside the data's range.
+
+</KeyTakeaways>
+
+<References>
+
+- Andrew Ng, [CS229 lecture notes](https://cs229.stanford.edu/main_notes.pdf), chapter 1: linear regression, the LMS algorithm and the normal equations.
+- Andrew Ng, [Machine Learning Specialization](https://www.coursera.org/specializations/machine-learning-introduction), course 1, week 1 (model representation, cost function).
+- Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani, [_An Introduction to Statistical Learning_](https://www.statlearning.com/) (free PDF), chapter 3: linear regression.
+- Stephen Stigler, ["Gauss and the Invention of Least Squares"](https://doi.org/10.1214/aos/1176345451), The Annals of Statistics (1981): where least squares came from.
+- scikit-learn user guide, [Ordinary Least Squares](https://scikit-learn.org/stable/modules/linear_model.html#ordinary-least-squares) and NumPy, [`numpy.linalg.lstsq`](https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html).
+
+</References>

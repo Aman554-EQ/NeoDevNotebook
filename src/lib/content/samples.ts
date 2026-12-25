@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto"
 import type { ContentBundle } from "./load"
 
 /** A runnable Python snippet found in content, plus how to check it. */
@@ -35,7 +36,8 @@ function fromMarkdown(md: string, source: string, module: string): CodeSample[] 
   const blocks = parseFences(md)
   const samples: CodeSample[] = []
   blocks.forEach((b, i) => {
-    if (!isPython(b.lang)) return
+    // Notebook cells share one interpreter per lesson, so `pnpm notebooks` runs them, not this.
+    if (!isPython(b.lang) || flagsOf(b.meta).includes("cell")) return
     const next = blocks[i + 1]
     const expectedOutput =
       next && next.lang === "text" && /title="Output"/i.test(next.meta) ? next.code : undefined
@@ -85,4 +87,51 @@ export function extractSamples(bundles: ContentBundle[]): CodeSample[] {
     }
   }
   return samples
+}
+
+/**
+ * Notebook cells: ```python cell fences in a lesson run in order in ONE interpreter (like a Jupyter
+ * kernel), so a later cell can use what an earlier one defined. Flags: `gpu` (needs or prefers a
+ * GPU), `raises` (the cell is meant to fail and show its error).
+ */
+export type NotebookCell = { index: number; code: string; flags: string[]; hash: string }
+export type LessonNotebook = {
+  module: string
+  lesson: string
+  title: string
+  cells: NotebookCell[]
+}
+
+/**
+ * Chained hash: a cell's recorded output depends on every cell before it, so its hash does too.
+ * scripts/run_notebooks.py computes the same value.
+ */
+export function cellHashes(cells: { code: string; flags: string[] }[]): string[] {
+  let previous = ""
+  return cells.map(({ code, flags }) => {
+    const text = `${previous}\n${code.replace(/\n+$/, "")}\n${[...flags].sort().join(" ")}`
+    previous = createHash("sha256").update(text, "utf8").digest("hex").slice(0, 16)
+    return previous
+  })
+}
+
+export function notebookCells(md: string): NotebookCell[] {
+  const cells = parseFences(md)
+    .filter((b) => isPython(b.lang) && flagsOf(b.meta).includes("cell"))
+    .map((b) => ({ code: b.code, flags: flagsOf(b.meta).filter((f) => f !== "cell") }))
+  const hashes = cellHashes(cells)
+  return cells.map((c, i) => ({ index: i + 1, ...c, hash: hashes[i]! }))
+}
+
+export function extractNotebooks(bundles: ContentBundle[]): LessonNotebook[] {
+  return bundles.flatMap(({ module, lessons }) =>
+    lessons
+      .map((l) => ({
+        module: module.slug,
+        lesson: l.slug,
+        title: l.title,
+        cells: notebookCells(l.body),
+      }))
+      .filter((n) => n.cells.length > 0),
+  )
 }

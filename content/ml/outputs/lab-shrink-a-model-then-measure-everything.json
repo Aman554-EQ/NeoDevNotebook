@@ -1,0 +1,133 @@
+{
+  "module": "ml",
+  "lesson": "lab-shrink-a-model-then-measure-everything",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "c6b4a2ac2c52a386",
+      "stdout": "torch 2.11.0+cu128 | threads 6\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 2.24,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "5b0bfc4fa9031784",
+      "stdout": "train 55,000 | validation 5,000 | test 10,000 | classes: T-shirt/top, Trouser, Pullover, Dress, Coat, Sandal, Shirt, Sneaker, Bag, Ankle boot\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.12,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "dbab637679e0981b",
+      "stdout": "          step test accuracy parameters stored size multiply-adds\n1. teacher CNN        90.69%    824,458    3,221 KB         4.64M\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 78.84,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "ddd6b5e06a76ef82",
+      "stdout": "hard labels only  : validation accuracy 87.50%\ndistilled, T = 1  : validation accuracy 87.98%\ndistilled, T = 2  : validation accuracy 87.92%\ndistilled, T = 4  : validation accuracy 87.14%\nchosen on validation: distilled, T = 1 | student 26,698 parameters, 31× fewer than the teacher\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 94.11,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "6722e1150dd38b4f",
+      "stdout": "right after pruning 50%: validation 86.58%\nafter one epoch of fine-tuning: validation 88.74% | 50% of all parameters are zero\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 4.39,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "4f0150713838a2e3",
+      "stdout": "validation accuracy: float32 88.74% | int8 88.60% | pruned zeros stay zero: True\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.79,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "8db88c5e06a0167c",
+      "stdout": "                             step test accuracy parameters stored size multiply-adds\n                   1. teacher CNN        90.69%    824,458    3,221 KB         4.64M\n    2. student (distilled, T = 1)        87.84%     26,698      104 KB         0.31M\n       3. + 50% magnitude pruning        88.27%     26,698       52 KB         0.31M\n4. + int8 weights and activations        88.22%     26,698       13 KB         0.31M\nteacher → final: 248× smaller, 2.5 points of accuracy\n",
+      "result": null,
+      "images": [
+        "cell-07-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "53261fb97feace16",
+      "stdout": "             teacher  compressed  change (points)\nShirt          0.756       0.608            -14.8\nPullover       0.848       0.796             -5.2\nAnkle boot     0.974       0.950             -2.4\nSandal         0.980       0.966             -1.4\nCoat           0.884       0.871             -1.3\nTrouser        0.984       0.975             -0.9\nBag            0.979       0.978             -0.1\nT-shirt/top    0.826       0.829              0.3\nDress          0.893       0.896              0.3\nSneaker        0.945       0.953              0.8\nmost frequent mistakes of the compressed model: ['Shirt → T-shirt/top: 139', 'Pullover → Coat: 117', 'Shirt → Coat: 111']\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 2.26,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "302fbd15c9c162ca",
+      "stdout": "new head only           :   330 trainable parameters | digit test accuracy 73.35%\nLoRA (r = 4) + new head : 3,594 trainable parameters | digit test accuracy 92.82%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 9.68,
+      "device": "cpu"
+    },
+    {
+      "index": 10,
+      "hash": "3c1c570c3e4ff969",
+      "stdout": "IoU vs torchvision (500 random box pairs)   : PASS (every difference below 1e-6)\nBLEU vs sacreBLEU (50 random corpora)       : PASS (every difference below 1e-6)\nROUGE-2 vs rouge-score (250 random pairs)   : PASS (every difference below 1e-6)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 2.74,
+      "device": "cpu"
+    },
+    {
+      "index": 11,
+      "hash": "ce497e387135d990",
+      "stdout": "COCO mAP@[.5:.95] vs pycocotools (5 random problems): PASS (every difference below 1e-6)\nperplexity vs the transformers loss (3 sentences)   : PASS (relative differences below 1e-5)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 5.64,
+      "device": "cpu"
+    }
+  ]
+}

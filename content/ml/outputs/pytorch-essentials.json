@@ -1,0 +1,131 @@
+{
+  "module": "ml",
+  "lesson": "pytorch-essentials",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "13d45aa08421c0f0",
+      "stdout": "torch.Size([2, 3]) torch.float32 cpu\nintegers default to torch.int64 | NumPy floats arrive as torch.float64\nreshape: torch.Size([3, 2]) | add a batch axis: torch.Size([1, 2, 3]) | transpose: torch.Size([3, 2])\nbroadcasting (2, 3) + (3,): [[11.0, 22.0, 33.0], [14.0, 25.0, 36.0]]\nmatrix product (2, 3) @ (3, 2): [[14.0, 32.0], [32.0, 77.0]] | a scalar out: 21.0\nafter changing the NumPy array: from_numpy sees [7.0, 0.0, 0.0] | torch.tensor copy keeps [0.0, 0.0, 0.0]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "e5036be71fa054dc",
+      "stdout": "forward: y_hat = 7.0, loss = 4.0 | the graph ends in PowBackward0\nbackward: dL/dw = 12.0, dL/db = 4.0   (by hand: 12 and 4)\nafter one SGD step: w = 1.88, b = 0.96, new loss = 2.5600\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "fb7258caf9d34e03",
+      "stdout": "TwoLayerNet(\n  (hidden): Linear(in_features=3, out_features=8, bias=True)\n  (out): Linear(in_features=8, out_features=1, bias=True)\n)\n hidden.weight: shape (8, 3), requires_grad=True\n   hidden.bias: shape (8,), requires_grad=True\n    out.weight: shape (1, 8), requires_grad=True\n      out.bias: shape (1,), requires_grad=True\nparameters: 41 | output for a batch of 4: (4, 1)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "5901bb2a139ec0c1",
+      "stdout": "dataset size 1000 | one example: x (3,), y (1,)\none batch: x (64, 3), y (64, 1) | batches per epoch = ceil(1000 / 64) = 16\nlast batch size: 40 | with drop_last=True: 15 batches\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "b21aaf305d84b5a4",
+      "stdout": "epoch  1: MSE on all data 0.01672\nepoch  5: MSE on all data 0.00994\nepoch 20: MSE on all data 0.00994\nlearned w: [[ 1.501 -2.002  0.497]] b: 0.706 | true w: [1.5, -2.0, 0.5], b: 0.7\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.32,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "2bc853db08eb4f17",
+      "stdout": "train mode, two calls: [[-0.63  1.26 -1.   -0.  ]] [[-0.63  1.26 -1.   -2.43]]\neval mode, two calls:  [[-0.32  0.63 -0.5  -1.21]] [[-0.32  0.63 -0.5  -1.21]]\ninside no_grad: requires_grad = False | outside: True\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "616b7927054f74ff",
+      "stdout": "device: cuda | parameters on cuda:0 | same predictions as on CPU: True\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.39,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 8,
+      "hash": "a1d8fc5bcbdac429",
+      "stdout": "call 1: w.grad = 12.0\ncall 2: w.grad = 24.0\ncall 3: w.grad = 36.0\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "a6d496d0eddaeb16",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "RuntimeError: Can't call numpy() on Tensor that requires grad. Use tensor.detach().numpy() instead.",
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 10,
+      "hash": "6f793f625c6f38c9",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "RuntimeError: mat1 and mat2 must have the same dtype, but got Double and Float",
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 11,
+      "hash": "9c5f74adbf37bc6b",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "RuntimeError: a leaf Variable that requires grad is being used in an in-place operation.",
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

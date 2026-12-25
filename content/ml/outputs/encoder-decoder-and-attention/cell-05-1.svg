@@ -1,0 +1,391 @@
+<svg role="img" aria-label="Figure: attention weights" style="width:100%;height:auto;max-width:357px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 267.619844 293.366906" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="encoder-decoder-and-attention-c5-1-figure_1">
+  <g id="encoder-decoder-and-attention-c5-1-patch_1">
+   <path d="M 0 293.366906 
+L 267.619844 293.366906 
+L 267.619844 0 
+L 0 0 
+L 0 293.366906 
+z
+" style="fill: none"/>
+  </g>
+  <g id="encoder-decoder-and-attention-c5-1-axes_1">
+   <g id="encoder-decoder-and-attention-c5-1-patch_2">
+    <path d="M 48.739844 255.166125 
+L 260.419844 255.166125 
+L 260.419844 22.318125 
+L 48.739844 22.318125 
+L 48.739844 255.166125 
+z
+" style="fill: none"/>
+   </g>
+   <g clip-path="url(#encoder-decoder-and-attention-c5-1-p113501ad90)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAASYAAAFDCAYAAACX/aMzAAAFPklEQVR4nO3WMYpeVRyH4XsmBLFI8bUiYuMOnGAjVhZauo4RrNTCRkRLU5i9CBapxMJsJIU6WMjFfMqxtxTnnndmnmcDv8MpXv7jvSc/zu1gn73/1tGT29tvnLYVHr36cMku3GYXqx8A8G/CBOQIE5AjTECOMAE5wgTkCBOQI0xAjjABOcIE5AgTkCNMQI4wATnCBOQIE5AjTECOMAE5wgTkCBOQI0xAjjABOcIE5AgTkCNMQI4wATnCBOQIE5AjTEDOePH7y3n06JsffXv05Pbb959uK4wxluzCbeZiAnKECcgRJiBHmIAcYQJyhAnIESYgR5iAHGECcoQJyBEmIEeYgBxhAnKECcgRJiBHmIAcYQJyhAnIESYgR5iAHGECcoQJyBEmIEeYgBxhAnKECcgRJiBHmIAcYQJyxn6ec7sHTpdXS3avnz9dsgu3mYsJyBEmIEeYgBxhAnKECcgRJiBHmIAcYQJyhAnIESYgR5iAHGECcoQJyBEmIEeYgBxhAnKECcgRJiBHmIAcYQJyhAnIESYgR5iAHGECcoQJyBEmIEeYgBxhAnLGfp5z9SPustM7nxy++etPT7YVLi7Gkl3uHhcTkCNMQI4wATnCBOQIE5AjTECOMAE5wgTkCBOQI0xAjjABOcIE5AgTkCNMQI4wATnCBOQIE5AjTECOMAE5wgTkCBOQI0xAjjABOcIE5AgTkCNMQI4wATnCBOQIE5Az9vOcqx9xl+0v/z5887UPv9lW+OWHLw7ffHAxDt/k5rmYgBxhAnKECcgRJiBHmIAcYQJyhAnIESYgR5iAHGECcoQJyBEmIEeYgBxhAnKECcgRJiBHmIAcYQJyhAnIESYgR5iAHGECcoQJyBEmIEeYgBxhAnKECcgRJiBn7Oc5Vz+C/9cff/615Etf/+Crwzevn315+CY3z8UE5AgTkCNMQI4wATnCBOQIE5AjTECOMAE5wgTkCBOQI0xAjjABOcIE5AgTkCNMQI4wATnCBOQIE5AjTECOMAE5wgTkCBOQI0xAjjABOcIE5AgTkCNMQI4wATljP8+5+hHwX53e/fzwz3vx7OtthVcePtjuCxcTkCNMQI4wATnCBOQIE5AjTECOMAE5wgTkCBOQI0xAjjABOcIE5AgTkCNMQI4wATnCBOQIE5AjTECOMAE5wgTkCBOQI0xAjjABOcIE5AgTkCNMQI4wATnCBOQIE5Az9vOcqx8Bt8np8mrJ7vXzp9t94WICcoQJyBEmIEeYgBxhAnKECcgRJiBHmIAcYQJyhAnIESYgR5iAHGECcoQJyBEmIEeYgBxhAnKECcgRJiBHmIAcYQJyhAnIESYgR5iAHGECcoQJyBEmIEeYgJyxn+dc/Yi7bC743jHG4ZvcvNPjjw//5uufv9tWcDEBOcIE5AgTkCNMQI4wATnCBOQIE5AjTECOMAE5wgTkCBOQI0xAjjABOcIE5AgTkCNMQI4wATnCBOQIE5AjTECOMAE5wgTkCBOQI0xAjjABOcIE5AgTkCNMQI4wATljP8+5+hFA0+nyasmuiwnIESYgR5iAHGECcoQJyBEmIEeYgBxhAnKECcgRJiBHmIAcYQJyhAnIESYgR5iAHGECcoQJyBEmIEeYgBxhAnKECcgRJiBHmIAcYQJyhAnIESYgR5iAHGECcoQJyBEmIEeYgBxhAnKECcgRJiBHmIAcYQJyhAnIESYgR5iAHGECcoQJyBEmIEeYgBxhAnKECcgRJiBHmIAcYQJyhAnIESYgR5iAHGECcoQJyBEmIEeYgBxhAnKECdhq/gENukuPvX1IywAAAABJRU5ErkJggg==" id="encoder-decoder-and-attention-c5-1-image07a8e9af83" transform="scale(1 -1) translate(0 -232.56)" x="48.96" y="-22.646906" width="211.68" height="232.56"/>
+   </g>
+   <g id="encoder-decoder-and-attention-c5-1-matplotlib.axis_1">
+    <g id="encoder-decoder-and-attention-c5-1-xtick_1">
+     <g id="encoder-decoder-and-attention-c5-1-line2d_1">
+      <path d="M 59.323844 255.166125 
+L 59.323844 22.318125 
+" clip-path="url(#encoder-decoder-and-attention-c5-1-p113501ad90)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-line2d_2">
+      <defs>
+       <path id="encoder-decoder-and-attention-c5-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#encoder-decoder-and-attention-c5-1-mb1acc0306a" x="59.323844" y="255.166125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="59.323844" y="269.763781" transform="rotate(-0 59.323844 269.763781)">6</text>
+     </g>
+    </g>
+    <g id="encoder-decoder-and-attention-c5-1-xtick_2">
+     <g id="encoder-decoder-and-attention-c5-1-line2d_3">
+      <path d="M 80.491844 255.166125 
+L 80.491844 22.318125 
+" clip-path="url(#encoder-decoder-and-attention-c5-1-p113501ad90)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-line2d_4">
+      <g>
+       <use xlink:href="#encoder-decoder-and-attention-c5-1-mb1acc0306a" x="80.491844" y="255.166125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="80.491844" y="269.763781" transform="rotate(-0 80.491844 269.763781)">6</text>
+     </g>
+    </g>
+    <g id="encoder-decoder-and-attention-c5-1-xtick_3">
+     <g id="encoder-decoder-and-attention-c5-1-line2d_5">
+      <path d="M 101.659844 255.166125 
+L 101.659844 22.318125 
+" clip-path="url(#encoder-decoder-and-attention-c5-1-p113501ad90)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-line2d_6">
+      <g>
+       <use xlink:href="#encoder-decoder-and-attention-c5-1-mb1acc0306a" x="101.659844" y="255.166125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="101.659844" y="269.763781" transform="rotate(-0 101.659844 269.763781)">7</text>
+     </g>
+    </g>
+    <g id="encoder-decoder-and-attention-c5-1-xtick_4">
+     <g id="encoder-decoder-and-attention-c5-1-line2d_7">
+      <path d="M 122.827844 255.166125 
+L 122.827844 22.318125 
+" clip-path="url(#encoder-decoder-and-attention-c5-1-p113501ad90)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-line2d_8">
+      <g>
+       <use xlink:href="#encoder-decoder-and-attention-c5-1-mb1acc0306a" x="122.827844" y="255.166125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="122.827844" y="269.763781" transform="rotate(-0 122.827844 269.763781)">2</text>
+     </g>
+    </g>
+    <g id="encoder-decoder-and-attention-c5-1-xtick_5">
+     <g id="encoder-decoder-and-attention-c5-1-line2d_9">
+      <path d="M 143.995844 255.166125 
+L 143.995844 22.318125 
+" clip-path="url(#encoder-decoder-and-attention-c5-1-p113501ad90)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-line2d_10">
+      <g>
+       <use xlink:href="#encoder-decoder-and-attention-c5-1-mb1acc0306a" x="143.995844" y="255.166125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="143.995844" y="269.763781" transform="rotate(-0 143.995844 269.763781)">7</text>
+     </g>
+    </g>
+    <g id="encoder-decoder-and-attention-c5-1-xtick_6">
+     <g id="encoder-decoder-and-attention-c5-1-line2d_11">
+      <path d="M 165.163844 255.166125 
+L 165.163844 22.318125 
+" clip-path="url(#encoder-decoder-and-attention-c5-1-p113501ad90)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-line2d_12">
+      <g>
+       <use xlink:href="#encoder-decoder-and-attention-c5-1-mb1acc0306a" x="165.163844" y="255.166125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="165.163844" y="269.763781" transform="rotate(-0 165.163844 269.763781)">7</text>
+     </g>
+    </g>
+    <g id="encoder-decoder-and-attention-c5-1-xtick_7">
+     <g id="encoder-decoder-and-attention-c5-1-line2d_13">
+      <path d="M 186.331844 255.166125 
+L 186.331844 22.318125 
+" clip-path="url(#encoder-decoder-and-attention-c5-1-p113501ad90)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-line2d_14">
+      <g>
+       <use xlink:href="#encoder-decoder-and-attention-c5-1-mb1acc0306a" x="186.331844" y="255.166125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="186.331844" y="269.763781" transform="rotate(-0 186.331844 269.763781)">4</text>
+     </g>
+    </g>
+    <g id="encoder-decoder-and-attention-c5-1-xtick_8">
+     <g id="encoder-decoder-and-attention-c5-1-line2d_15">
+      <path d="M 207.499844 255.166125 
+L 207.499844 22.318125 
+" clip-path="url(#encoder-decoder-and-attention-c5-1-p113501ad90)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-line2d_16">
+      <g>
+       <use xlink:href="#encoder-decoder-and-attention-c5-1-mb1acc0306a" x="207.499844" y="255.166125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="207.499844" y="269.763781" transform="rotate(-0 207.499844 269.763781)">7</text>
+     </g>
+    </g>
+    <g id="encoder-decoder-and-attention-c5-1-xtick_9">
+     <g id="encoder-decoder-and-attention-c5-1-line2d_17">
+      <path d="M 228.667844 255.166125 
+L 228.667844 22.318125 
+" clip-path="url(#encoder-decoder-and-attention-c5-1-p113501ad90)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-line2d_18">
+      <g>
+       <use xlink:href="#encoder-decoder-and-attention-c5-1-mb1acc0306a" x="228.667844" y="255.166125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="228.667844" y="269.763781" transform="rotate(-0 228.667844 269.763781)">2</text>
+     </g>
+    </g>
+    <g id="encoder-decoder-and-attention-c5-1-xtick_10">
+     <g id="encoder-decoder-and-attention-c5-1-line2d_19">
+      <path d="M 249.835844 255.166125 
+L 249.835844 22.318125 
+" clip-path="url(#encoder-decoder-and-attention-c5-1-p113501ad90)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-line2d_20">
+      <g>
+       <use xlink:href="#encoder-decoder-and-attention-c5-1-mb1acc0306a" x="249.835844" y="255.166125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="249.835844" y="269.763781" transform="rotate(-0 249.835844 269.763781)">8</text>
+     </g>
+    </g>
+    <g id="encoder-decoder-and-attention-c5-1-text_11">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="154.579844" y="283.764563" transform="rotate(-0 154.579844 283.764563)">input digit</text>
+    </g>
+   </g>
+   <g id="encoder-decoder-and-attention-c5-1-matplotlib.axis_2">
+    <g id="encoder-decoder-and-attention-c5-1-ytick_1">
+     <g id="encoder-decoder-and-attention-c5-1-line2d_21">
+      <path d="M 48.739844 32.902125 
+L 260.419844 32.902125 
+" clip-path="url(#encoder-decoder-and-attention-c5-1-p113501ad90)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-line2d_22">
+      <defs>
+       <path id="encoder-decoder-and-attention-c5-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#encoder-decoder-and-attention-c5-1-m1d6ed24c6e" x="48.739844" y="32.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="41.739844" y="36.700953" transform="rotate(-0 41.739844 36.700953)">8</text>
+     </g>
+    </g>
+    <g id="encoder-decoder-and-attention-c5-1-ytick_2">
+     <g id="encoder-decoder-and-attention-c5-1-line2d_23">
+      <path d="M 48.739844 54.070125 
+L 260.419844 54.070125 
+" clip-path="url(#encoder-decoder-and-attention-c5-1-p113501ad90)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-line2d_24">
+      <g>
+       <use xlink:href="#encoder-decoder-and-attention-c5-1-m1d6ed24c6e" x="48.739844" y="54.070125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="41.739844" y="57.868953" transform="rotate(-0 41.739844 57.868953)">2</text>
+     </g>
+    </g>
+    <g id="encoder-decoder-and-attention-c5-1-ytick_3">
+     <g id="encoder-decoder-and-attention-c5-1-line2d_25">
+      <path d="M 48.739844 75.238125 
+L 260.419844 75.238125 
+" clip-path="url(#encoder-decoder-and-attention-c5-1-p113501ad90)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-line2d_26">
+      <g>
+       <use xlink:href="#encoder-decoder-and-attention-c5-1-m1d6ed24c6e" x="48.739844" y="75.238125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="41.739844" y="79.036953" transform="rotate(-0 41.739844 79.036953)">7</text>
+     </g>
+    </g>
+    <g id="encoder-decoder-and-attention-c5-1-ytick_4">
+     <g id="encoder-decoder-and-attention-c5-1-line2d_27">
+      <path d="M 48.739844 96.406125 
+L 260.419844 96.406125 
+" clip-path="url(#encoder-decoder-and-attention-c5-1-p113501ad90)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-line2d_28">
+      <g>
+       <use xlink:href="#encoder-decoder-and-attention-c5-1-m1d6ed24c6e" x="48.739844" y="96.406125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-text_15">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="41.739844" y="100.204953" transform="rotate(-0 41.739844 100.204953)">4</text>
+     </g>
+    </g>
+    <g id="encoder-decoder-and-attention-c5-1-ytick_5">
+     <g id="encoder-decoder-and-attention-c5-1-line2d_29">
+      <path d="M 48.739844 117.574125 
+L 260.419844 117.574125 
+" clip-path="url(#encoder-decoder-and-attention-c5-1-p113501ad90)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-line2d_30">
+      <g>
+       <use xlink:href="#encoder-decoder-and-attention-c5-1-m1d6ed24c6e" x="48.739844" y="117.574125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-text_16">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="41.739844" y="121.372953" transform="rotate(-0 41.739844 121.372953)">7</text>
+     </g>
+    </g>
+    <g id="encoder-decoder-and-attention-c5-1-ytick_6">
+     <g id="encoder-decoder-and-attention-c5-1-line2d_31">
+      <path d="M 48.739844 138.742125 
+L 260.419844 138.742125 
+" clip-path="url(#encoder-decoder-and-attention-c5-1-p113501ad90)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-line2d_32">
+      <g>
+       <use xlink:href="#encoder-decoder-and-attention-c5-1-m1d6ed24c6e" x="48.739844" y="138.742125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-text_17">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="41.739844" y="142.540953" transform="rotate(-0 41.739844 142.540953)">7</text>
+     </g>
+    </g>
+    <g id="encoder-decoder-and-attention-c5-1-ytick_7">
+     <g id="encoder-decoder-and-attention-c5-1-line2d_33">
+      <path d="M 48.739844 159.910125 
+L 260.419844 159.910125 
+" clip-path="url(#encoder-decoder-and-attention-c5-1-p113501ad90)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-line2d_34">
+      <g>
+       <use xlink:href="#encoder-decoder-and-attention-c5-1-m1d6ed24c6e" x="48.739844" y="159.910125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-text_18">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="41.739844" y="163.708953" transform="rotate(-0 41.739844 163.708953)">2</text>
+     </g>
+    </g>
+    <g id="encoder-decoder-and-attention-c5-1-ytick_8">
+     <g id="encoder-decoder-and-attention-c5-1-line2d_35">
+      <path d="M 48.739844 181.078125 
+L 260.419844 181.078125 
+" clip-path="url(#encoder-decoder-and-attention-c5-1-p113501ad90)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-line2d_36">
+      <g>
+       <use xlink:href="#encoder-decoder-and-attention-c5-1-m1d6ed24c6e" x="48.739844" y="181.078125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-text_19">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="41.739844" y="184.876953" transform="rotate(-0 41.739844 184.876953)">7</text>
+     </g>
+    </g>
+    <g id="encoder-decoder-and-attention-c5-1-ytick_9">
+     <g id="encoder-decoder-and-attention-c5-1-line2d_37">
+      <path d="M 48.739844 202.246125 
+L 260.419844 202.246125 
+" clip-path="url(#encoder-decoder-and-attention-c5-1-p113501ad90)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-line2d_38">
+      <g>
+       <use xlink:href="#encoder-decoder-and-attention-c5-1-m1d6ed24c6e" x="48.739844" y="202.246125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-text_20">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="41.739844" y="206.044953" transform="rotate(-0 41.739844 206.044953)">6</text>
+     </g>
+    </g>
+    <g id="encoder-decoder-and-attention-c5-1-ytick_10">
+     <g id="encoder-decoder-and-attention-c5-1-line2d_39">
+      <path d="M 48.739844 223.414125 
+L 260.419844 223.414125 
+" clip-path="url(#encoder-decoder-and-attention-c5-1-p113501ad90)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-line2d_40">
+      <g>
+       <use xlink:href="#encoder-decoder-and-attention-c5-1-m1d6ed24c6e" x="48.739844" y="223.414125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-text_21">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="41.739844" y="227.212953" transform="rotate(-0 41.739844 227.212953)">6</text>
+     </g>
+    </g>
+    <g id="encoder-decoder-and-attention-c5-1-ytick_11">
+     <g id="encoder-decoder-and-attention-c5-1-line2d_41">
+      <path d="M 48.739844 244.582125 
+L 260.419844 244.582125 
+" clip-path="url(#encoder-decoder-and-attention-c5-1-p113501ad90)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-line2d_42">
+      <g>
+       <use xlink:href="#encoder-decoder-and-attention-c5-1-m1d6ed24c6e" x="48.739844" y="244.582125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="encoder-decoder-and-attention-c5-1-text_22">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="41.739844" y="248.380953" transform="rotate(-0 41.739844 248.380953)">EOS</text>
+     </g>
+    </g>
+    <g id="encoder-decoder-and-attention-c5-1-text_23">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.798438" y="138.742125" transform="rotate(-90 14.798438 138.742125)">output digit</text>
+    </g>
+   </g>
+   <g id="encoder-decoder-and-attention-c5-1-patch_3">
+    <path d="M 48.739844 255.166125 
+L 48.739844 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="encoder-decoder-and-attention-c5-1-patch_4">
+    <path d="M 260.419844 255.166125 
+L 260.419844 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="encoder-decoder-and-attention-c5-1-patch_5">
+    <path d="M 48.739844 255.166125 
+L 260.419844 255.166125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="encoder-decoder-and-attention-c5-1-patch_6">
+    <path d="M 48.739844 22.318125 
+L 260.419844 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="encoder-decoder-and-attention-c5-1-text_24">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="154.579844" y="16.318125" transform="rotate(-0 154.579844 16.318125)">attention weights</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="encoder-decoder-and-attention-c5-1-p113501ad90">
+   <rect x="48.739844" y="22.318125" width="211.68" height="232.848"/>
+  </clipPath>
+ </defs>
+</svg>

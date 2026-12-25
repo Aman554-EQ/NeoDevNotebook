@@ -1,0 +1,111 @@
+{
+  "module": "ml",
+  "lesson": "regression-metrics",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "48f468bd73e59fbc",
+      "stdout": "MAE   by hand   16.6667 | scikit-learn   16.6667\nMSE   by hand  366.6667 | scikit-learn  366.6667\nRMSE  by hand   19.1485 | scikit-learn   19.1485\nR²    by hand    0.9450 | scikit-learn    0.9450\nMAPE  by hand    0.0833 | scikit-learn    0.0833\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.42,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "2aa9305fec7561e2",
+      "stdout": "all 10 forecasts:    MAE  6.20 | RMSE 12.91 | R²  -0.50 | MAPE 18.7%\nwithout the big miss: MAE  2.44 | RMSE  2.71 | R²   0.94 | MAPE 6.0%\nshare of the squared error from the one miss: 96%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "392cfb01820ddcd1",
+      "stdout": "narrow range: RMSE 1.88 | R² 0.18\nwide range  : RMSE 2.05 | R² 0.95\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "9b5b101fe2f24fbc",
+      "stdout": "2 real features      train R² 0.737 | adjusted 0.728 | R² on new data 0.674\n+ 30 noise features  train R² 0.878 | adjusted 0.734 | R² on new data 0.477\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.07,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "78239196c7ef1dec",
+      "stdout": "errors [5.  4.  1.5] → MAPE 103% | sMAPE 43% | MAE 3.50\nunder-forecast 100 → 50:  MAPE 50%\nover-forecast  100 → 150: MAPE 50% | 50 → 100: 100%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "df0a27a173eebec7",
+      "stdout": "every forecast 10% high  RMSE   502.5 | RMSLE 0.0930\nlargest one 20% high     RMSE  1000.0 | RMSLE 0.0912\nRMSLE equals RMSE on log1p: True\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "2630e83ac5e0cd7f",
+      "stdout": "A (rare disasters)  MAE  1.95 | RMSE  8.48 | 90% pinball 0.52\nB (steady)          MAE  4.98 | RMSE  6.33 | 90% pinball 2.38\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "300e3105dabd4d49",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "TypeError: got an unexpected keyword argument 'squared'",
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "78a6b03e1721253c",
+      "stdout": "r2_score(actual, predicted) = -0.498\nr2_score(predicted, actual) = 0.055   (wrong order)\nMAPE right / wrong order: 0.187 / 0.111\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "module": "ml",
+  "lesson": "lstm-and-gru",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "d7e60ed33e6f704f",
+      "stdout": "LSTM: scratch = nn.LSTMCell (to 1e-12): h True, c True\nGRU:  scratch = nn.GRUCell (to 1e-12): True\nparameters for D = 100, H = 128: RNN 29,440 | GRU 88,320 (3×) | LSTM 117,760 (4×)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "7a6c88e4b99acdeb",
+      "stdout": "f = 0.8808, i = 0.5000, g = 0.7616, o = 0.7311 → c_t = 1.2616, h_t = 0.6225\nforget pre-activation 0.0: f = 0.500 → gradient along the cell state after 50 steps: 8.88e-16\nforget pre-activation 1.0: f = 0.731 → gradient along the cell state after 50 steps: 1.58e-07\nforget pre-activation 2.0: f = 0.881 → gradient along the cell state after 50 steps: 1.75e-03\nforget pre-activation 4.6: f = 0.990 → gradient along the cell state after 50 steps: 6.06e-01\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "6ec37421460f5ccd",
+      "stdout": "RNN:                       |∂L/∂x_1| / |∂L/∂x_50| = 3.0e-10\nLSTM, forget-gate bias 0:  |∂L/∂x_1| / |∂L/∂x_50| = 1.7e-10\nLSTM, forget-gate bias 1:  |∂L/∂x_1| / |∂L/∂x_50| = 3.6e-04\nLSTM, forget-gate bias 3:  |∂L/∂x_1| / |∂L/∂x_50| = 9.5e-01\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.09,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "872e541ea228ef83",
+      "stdout": "T = 30 | RNN  gate bias 0 | test accuracy 100.0% | batch accuracy > 97% from step 1170\nT = 30 | LSTM gate bias 0 | test accuracy  50.7% | never solved\nT = 30 | LSTM gate bias 1 | test accuracy 100.0% | batch accuracy > 97% from step 330\nT = 30 | GRU  gate bias 0 | test accuracy  50.8% | never solved\nT = 30 | GRU  gate bias 1 | test accuracy 100.0% | batch accuracy > 97% from step 260\nT = 60 | LSTM gate bias 1 | test accuracy  49.3% | never solved\nT = 60 | LSTM gate bias 3 | test accuracy 100.0% | batch accuracy > 97% from step 70\nT = 60 | GRU  gate bias 3 | test accuracy 100.0% | batch accuracy > 97% from step 180\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 103.86,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "9684f1a919f486da",
+      "stdout": "out (4, 10, 32) = (batch, time, 2·hidden): forward and backward states, concatenated, from the top layer\nh_n (4, 4, 16) = (layers·directions, batch, hidden): [layer 0 fwd, layer 0 bwd, layer 1 fwd, layer 1 bwd]\nlast layer's forward final state = out[:, -1, :16]: True\nlast layer's backward final state = out[:, 0, 16:]: True\nparameters: 9,728 (layer 1 reads the 32 numbers of layer 0's two directions)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "7006880e20f5eacc",
+      "stdout": "short sequence: |out[:, -1] − its true final state| = 0.103\nshort sequence: h_n from the packed batch = its true final state (to 1e-6): True\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "197939ad2055659a",
+      "stdout": "tuple 2 tensors: [(1, 4, 8), (1, 4, 8)]\n",
+      "result": null,
+      "images": [],
+      "error": "TypeError: linear(): argument 'input' (position 1) must be Tensor, not tuple",
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "6f39a521adece6c9",
+      "stdout": "backward half of out[:, -1] equals the backward state after reading 1 input: True\nthe backward direction's real final state (all 20 inputs) is out[:, 0, 8:] = h_n[1]: True\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

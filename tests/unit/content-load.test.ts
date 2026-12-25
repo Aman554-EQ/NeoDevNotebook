@@ -83,6 +83,34 @@ describe("content loader", () => {
     expect(lessons[0]!.body).toContain("## Body")
   })
 
+  it("numbers lessons and labs in order, skipping numbers reserved for an unbuilt section", () => {
+    const lab = (title: string) =>
+      lesson(title).replace("difficulty: easy", "difficulty: easy\nkind: lab")
+    const files = {
+      "a/lessons/01-one.mdx": lesson("One"),
+      "a/lessons/02-lab-one.mdx": lab("Lab one"),
+      "a/lessons/10-later.mdx": lesson("Later"),
+      "a/lessons/11-lab-later.mdx": lab("Lab later"),
+    }
+    const plain = makeContent({ "a/module.yaml": moduleYaml(), ...files })
+    expect(loadAllContent(plain)[0]!.lessons.map((l) => l.number)).toEqual([
+      "01",
+      "Lab A",
+      "02",
+      "Lab B",
+    ])
+    const gapped = makeContent({
+      "a/module.yaml": moduleYaml("reserved:\n  - { from: 10, lessons: 3, labs: 1 }"),
+      ...files,
+    })
+    expect(loadAllContent(gapped)[0]!.lessons.map((l) => l.number)).toEqual([
+      "01",
+      "Lab A",
+      "05",
+      "Lab C",
+    ])
+  })
+
   it("rejects a lesson file name without the NN- prefix", () => {
     const root = makeContent({ "a/module.yaml": moduleYaml(), "a/lessons/intro.mdx": lesson("X") })
     expect(() => loadLessons("a", root)).toThrow(/01-my-lesson\.mdx/)

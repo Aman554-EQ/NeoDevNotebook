@@ -1,0 +1,66 @@
+<svg role="img" aria-label="Figure: Reconstruction improves as components are added; 5 comp. (err 3.6); 15 comp. (err 1.4); 40 comp. (err 0.1); 64 comp. (err 0.0)" style="width:100%;height:auto;max-width:540px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 405 126.696522" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="dimensionality-reduction-c4-1-figure_1">
+  <g id="dimensionality-reduction-c4-1-patch_1">
+   <path d="M 0 126.696522 
+L 405 126.696522 
+L 405 0 
+L 0 0 
+L 0 126.696522 
+z
+" style="fill: none"/>
+  </g>
+  <g id="dimensionality-reduction-c4-1-axes_1">
+   <g clip-path="url(#dimensionality-reduction-c4-1-pc54c2b56ac)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAHYAAAB2CAYAAAAdp2cRAAACYklEQVR4nO3dPWpqYRhF4eP1h1gYBBFCGiutxCKQGQhW4gRsBQdgkbEEMgWbOIkMIa2NlZ5YCFZ657AP3FwW6+k3b2DxVYcktbIs70XodrtFu+12m54sNptNvJ1MJvF2vV5Hu/l8Ht9stVrx9k+81H/NsFCGhTIslGGhDAtlWCjDQhkWyrBQhoUyLJRhoQwL1bjf4692xfl8jnbv7+/xzeVyGW8Hg0G8/fj4iHZPT0/xzdfX13jri4UyLJRhoQwLZVgow0IZFsqwUIaFMiyUYaEMC2VYqEaV8ff3d7Sr1+vxzdVqFW97vV68/fz8jHZfX1/xzZeXl3jri4UyLJRhoQwLZVgow0IZFsqwUIaFMiyUYaEMC2VYKMNCNWq1Wjze7/fR7uHhIb5Z5ef9+fmJt6fTKdpdLpfiN/hioQwLZVgow0IZFsqwUIaFMiyUYaEMC2VYKMNCGRbKsFCVftuu3W5Hu8PhEN/s9/vx9ng8xttmsxntHh8fi9/gi4UyLJRhoQwLZVgow0IZFsqwUIaFMiyUYaEMC2VYKMNCVfpsl36SSv+4ZtU/sDkej+Pt9XqNdsPhML5Z5d/T+WKhDAtlWCjDQhkWyrBQhoUyLJRhoQwLZVgow0IZFqrS153RaBTtWq1WfHOxWMTb6XQabzudTrR7fn6Ob95ut3jri4UyLJRhoQwLZVgow0IZFsqwUIaFMiyUYaEMC2VYKMNC1cqyvP/rz0q73S49Wby9vcXbbrcbb9frdbSbzWbxzV6vF299sVCGhTIslGGhDAtlWCjDQhkWyrBQhoUyLJRhoQwLZdiC6S+Kck//1G0+ggAAAABJRU5ErkJggg==" id="dimensionality-reduction-c4-1-image819e7a20e9" transform="scale(1 -1) translate(0 -84.96)" x="7.2" y="-34.536522" width="84.96" height="84.96"/>
+   </g>
+   <g id="dimensionality-reduction-c4-1-text_1">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="49.656522" y="28.583478" transform="rotate(-0 49.656522 28.583478)">5 comp. (err 3.6)</text>
+   </g>
+  </g>
+  <g id="dimensionality-reduction-c4-1-axes_2">
+   <g clip-path="url(#dimensionality-reduction-c4-1-pd4659363ba)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAHUAAAB2CAYAAAD2kNwSAAACS0lEQVR4nO3dMY7pUQBGcV4UU6gkoh3FFHYgwUJQTpQqy2ABFiNsQaMQCQoNOhKJSLyX2cInMS8n59d/uZOc3Opm/orr9fpvIfB8Pgup2WwWb0ejUbT7+vqKz5xOp/G23W7H28PhEO3+xCfqv2VUIKMCGRXIqEBGBTIqkFGBjApkVCCjAhkVyKhARgUqpk9vp9MpPrTX68Xbbrcb7TabTXzmcrmMt4vFovBu3lQgowIZFcioQEYFMiqQUYGMCmRUIKMCGRXIqEBGBSqlw/1+Hx9aqVTi7ff3d7S73+/xmf1+P97O5/N42+l0op03FcioQEYFMiqQUYGMCmRUIKMCGRXIqEBGBTIqkFGBjAoUP72dz+f40EajEW+LxWK0q9Vq8ZmvfNdwu93G21arFe28qUBGBTIqkFGBjApkVCCjAhkVyKhARgUyKpBRgYwKZFSg+OmtXC7Hhx6Px3hbKmV/8u12i8+8Xq/x9nK5FN7NmwpkVCCjAhkVyKhARgUyKpBRgYwKZFQgowIZFcioQEYFip/eqtXqr/xU1mq1inafn5/xmbvd7u0fjfzxfD6jnTcVyKhARgUyKpBRgYwKZFQgowIZFcioQEYFMiqQUYHiV5p6vR4f+vHxEW8Hg0G0azab8ZmvfNfwldehx+MR7bypQEYFMiqQUYGMCmRUIKMCGRXIqEBGBTIqkFGBjApkVKDSbzyfjcfjeDuZTN76c2I/hsNh4Tf+kSzlTQUyKpBRgYwKZFQgowIZFcioQEYFMiqQUYGMCmRUIKMWeP4B2UFUW7PR2PcAAAAASUVORK5CYII=" id="dimensionality-reduction-c4-1-image10def464a0" transform="scale(1 -1) translate(0 -84.96)" x="109.44" y="-34.536522" width="84.24" height="84.96"/>
+   </g>
+   <g id="dimensionality-reduction-c4-1-text_2">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="151.552174" y="28.583478" transform="rotate(-0 151.552174 28.583478)">15 comp. (err 1.4)</text>
+   </g>
+  </g>
+  <g id="dimensionality-reduction-c4-1-axes_3">
+   <g clip-path="url(#dimensionality-reduction-c4-1-pff5a426132)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAHYAAAB2CAYAAAAdp2cRAAACZ0lEQVR4nO3doU7qcRyGcThicRSEmQwWopMR3LgCAhtXQHTzMnRegOMmDFaDZm4AColBIFJoMBgDzk4+7WVT9+z59Hff8Oxn+U8trlarYyF0OBzSaeHt7S3a9fv9+ObNzU28/fj4iHbn5+fxzeVyGW//xEv9aoaFMiyUYaEMC2VYKMNCGRbKsFCGhTIslGGhDAtlWKjiKZ/tFotFfLjZbEa719fX+Obn52e8nc1m0e7r6yu+eXFxEW99sVCGhTIslGGhDAtlWCjDQhkWyrBQhoUyLJRhoQwLVTplPBqN4u3t7W206/V68c12ux1vO51OtHt/f49vPjw8xFtfLJRhoQwLZVgow0IZFsqwUIaFMiyUYaEMC2VYKMNCGRbqpM926/U63rZarWi32Wzim5eXl/G20WhEu+l0WvgJvlgow0IZFsqwUIaFMiyUYaEMC2VYKMNCGRbKsFCGhTIsVKlYLMbjWq327X/X8OXlJb653+/jbaVSiXZnZ2eFn+CLhTIslGGhDAtlWCjDQhkWyrBQhoUyLJRhoQwLZVgow0Kd9Nt25XI53o7H42g3mUzim/V6Pd4Oh8Nv/Vdv/+x2u3jri4UyLJRhoQwLZVgow0IZFsqwUIaFMiyUYaEMC2VYqJO+7tzf38fb6+vraHd3dxff7Ha78XYwGES7x8fH+KZfd/QffxRDGRbKsFCGhTIslGGhDAtlWCjDQhkWyrBQhoUyLFTpeDz+yN8mfHp6inbPz8/xzWq1Gm/n83m0u7q6im9ut9t464uFMiyUYaEMC2VYKMNCGRbKsFCGhTIslGGhDAtlWCjDFpj+Anr+Xb5QANQdAAAAAElFTkSuQmCC" id="dimensionality-reduction-c4-1-image4f6a162039" transform="scale(1 -1) translate(0 -84.96)" x="210.96" y="-34.536522" width="84.96" height="84.96"/>
+   </g>
+   <g id="dimensionality-reduction-c4-1-text_3">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="253.447826" y="28.583478" transform="rotate(-0 253.447826 28.583478)">40 comp. (err 0.1)</text>
+   </g>
+  </g>
+  <g id="dimensionality-reduction-c4-1-axes_4">
+   <g clip-path="url(#dimensionality-reduction-c4-1-p55027ef0be)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAHYAAAB2CAYAAAAdp2cRAAAB9klEQVR4nO3dYbGCQBRA4fUNBYgARtAIVrACFaggFYyAEaCCNsAIGoE3VLjM25135nz/76Ce2V93Vg7ruq4ps/v9Hp693W7h2fP5HJobxzH9Nz+lP4D+hmGhDAtlWCjDQhkWyrBQhoUyLJRhoQwLZVgow0IZFuoQXdu93+/wQ0+nU5GV3+PxCM0tyxJ+5vP5TCV4YqEMC2VYKMNCGRbKsFCGhTIslGGhDAtlWCjDQhkWqooO7tnuRC9Hba7Xa3j2crlkndsMwxCe7fs+POuJhTIslGGhDAtlWCjDQhkWyrBQhoUyLJRhoQwLZVgow0KF13bf77fIpaw96rrOvmbc8zvt4YmFMiyUYaEMC2VYKMNCGRbKsFCGhTIslGGhDAtlWCjDQlW5V2CbaZqKvAKtxHctxRMLZVgow0IZFsqwUIaFMiyUYaEMC2VYKMNCGRbKsFCGhSqytnu9XqnEn3O2bZv9NWalbhZ6YqEMC2VYKMNCGRbKsFCGhTIslGGhDAtlWCjDQhkWqiqxtWiaJjx7PB6zvz5tnufwM7uuSyV4YqEMC2VYKMNCGRbKsFCGhTIslGGhDAtlWCjDQhkWyrBQ4bXdHsMwhGf7vk+5L5J9Pp/sz9zLEwtlWCjDQhkWyrBQhoUyLJRhoQwLZVgow0IZFsqwUIZNTL8kfkOEj+84owAAAABJRU5ErkJggg==" id="dimensionality-reduction-c4-1-imagefd0a5731e1" transform="scale(1 -1) translate(0 -84.96)" x="313.2" y="-34.536522" width="84.96" height="84.96"/>
+   </g>
+   <g id="dimensionality-reduction-c4-1-text_4">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="355.343478" y="28.583478" transform="rotate(-0 355.343478 28.583478)">64 comp. (err 0.0)</text>
+   </g>
+  </g>
+  <g id="dimensionality-reduction-c4-1-text_5">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="196.2" y="16.318125" transform="rotate(-0 196.2 16.318125)">Reconstruction improves as components are added</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="dimensionality-reduction-c4-1-pc54c2b56ac">
+   <rect x="7.2" y="34.583478" width="84.913043" height="84.913043"/>
+  </clipPath>
+  <clipPath id="dimensionality-reduction-c4-1-pd4659363ba">
+   <rect x="109.095652" y="34.583478" width="84.913043" height="84.913043"/>
+  </clipPath>
+  <clipPath id="dimensionality-reduction-c4-1-pff5a426132">
+   <rect x="210.991304" y="34.583478" width="84.913043" height="84.913043"/>
+  </clipPath>
+  <clipPath id="dimensionality-reduction-c4-1-p55027ef0be">
+   <rect x="312.886957" y="34.583478" width="84.913043" height="84.913043"/>
+  </clipPath>
+ </defs>
+</svg>

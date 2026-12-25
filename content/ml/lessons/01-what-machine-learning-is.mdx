@@ -1,0 +1,383 @@
+---
+title: What machine learning is
+summary: Programs that learn rules from examples instead of being told them. The five ways a machine can learn (supervised, unsupervised, semi-supervised, self-supervised, reinforcement), the words everyone uses, and the workflow every ML project follows.
+estimatedMinutes: 25
+difficulty: easy
+section: Foundations
+hardware: cpu
+objectives:
+  - Explain how machine learning differs from writing rules by hand
+  - Tell supervised, unsupervised, semi-supervised, self-supervised and reinforcement learning apart, with an example of each
+  - Use the core vocabulary correctly (sample, feature, label, model, parameter, training, inference)
+  - Describe the steps of an ML project, from defining the problem to monitoring
+  - Recognise when ML is the wrong tool
+prerequisites:
+  - Python basics (lists, functions, loops)
+tags: [machine-learning, supervised, unsupervised, reinforcement-learning, workflow]
+---
+
+## Analogy
+
+Think of how a child learns to tell a ripe mango from an unripe one. Nobody gives them a rulebook
+with exact colour values and firmness thresholds. They see many mangoes, someone says "ripe" or
+"not yet", and after a while they can judge a mango they've never seen.
+
+Traditional programming is the rulebook: **rules + data → answers**. Machine learning flips it:
+**data + answers → rules**. You show the program examples with the right answers, and it works out
+a rule (a _model_) that also gives good answers for new examples.
+
+Where the analogy breaks: a child also uses common sense, smell and a lifetime of other knowledge.
+An ML model knows only what is in its training data. If every mango it saw was green-skinned, a
+ripe yellow one may fool it.
+
+## Fundamentals & key terms
+
+Tom Mitchell's classic definition: a program **learns** from experience **E** with respect to a
+task **T** and a performance measure **P** if its performance at T, measured by P, improves with E.
+For a spam filter: T = label emails, P = the share labelled correctly, E = a pile of emails people
+already marked as spam or not.
+
+**AI ⊃ ML ⊃ DL.** Artificial intelligence is the broad goal (machines doing things that need
+intelligence). Machine learning is the part of AI that learns from data. Deep learning is the part
+of ML that uses neural networks with many layers. LLMs are deep learning models trained on text.
+
+<Callout type="intuition" title="Key terms">
+
+- **Sample** (example, row, instance): one thing you have data about, e.g. one email or one flat.
+- **Feature** (input, attribute, $x$): a measurable property of a sample, e.g. floor area.
+  A sample with $d$ features is a vector $x \in \mathbb{R}^d$.
+- **Label** (target, $y$): the answer you want to predict, e.g. the price, or "spam".
+- **Model** ($f_\theta$): the function that maps features to a prediction $\hat{y}$.
+- **Parameters** ($\theta$, weights): the numbers inside the model that training adjusts.
+- **Training**: choosing parameters from data. **Inference**: using the trained model on new data.
+- **Regression**: the label is a number (price). **Classification**: the label is a category (spam / not spam).
+
+</Callout>
+
+The five kinds of learning differ in **what signal the model learns from**:
+
+| Kind                | What the data looks like                         | Example task                                         | Where in this course      |
+| ------------------- | ------------------------------------------------ | ---------------------------------------------------- | ------------------------- |
+| **Supervised**      | every sample has a label                         | predict house prices; detect spam                    | Sections B–D, F–H         |
+| **Unsupervised**    | no labels at all                                 | group customers into segments; compress data         | Section E                 |
+| **Semi-supervised** | a few labelled samples, many unlabelled          | label 1 million photos when people tagged 1,000      | lesson 31                 |
+| **Self-supervised** | labels are made from the data itself             | hide a word in a sentence and predict it (BERT, GPT) | lesson 31, the LLM module |
+| **Reinforcement**   | no fixed dataset; an agent acts and gets rewards | play a game; control a robot; tune an LLM's answers  | Section J                 |
+
+## See it
+
+<LearningTypesViz />
+
+## The formulas
+
+Supervised learning in one line: there is some unknown relationship between features and labels,
+and we look for a function that approximates it.
+
+<Formula title="Learning as choosing parameters">
+
+$$
+\hat{\theta} = \arg\min_{\theta} \; \frac{1}{n} \sum_{i=1}^{n} L\big(f_\theta(x^{(i)}),\, y^{(i)}\big)
+$$
+
+<InPlainWords>
+
+- $(x^{(i)}, y^{(i)})$ is the $i$-th training example: its features and its correct label. There are $n$ of them.
+- $f_\theta(x^{(i)})$ is what the model predicts for that example, using parameters $\theta$.
+- $L(\text{prediction}, \text{truth})$ is the **loss**: a number saying how wrong one prediction is (0 = perfect).
+- The sum divided by $n$ is the **average loss** over the training set.
+- $\arg\min_\theta$ means "the $\theta$ that makes this as small as possible". The hat on $\hat{\theta}$ marks it as the value we learned.
+
+So: **learning = picking the parameters that make the model's average mistake on the examples as small as possible.**
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="learning one parameter by trying values">
+
+Three examples: $(x, y) = (1, 3), (2, 5), (3, 7)$. The model is $f_w(x) = w \cdot x$ (one parameter, $w$).
+The loss is the squared error $L = (\hat{y} - y)^2$.
+
+- $w = 2$: predictions $2, 4, 6$; errors $-1, -1, -1$; squared $1, 1, 1$; **average loss = 1.0**.
+- $w = 2.5$: predictions $2.5, 5, 7.5$; errors $-0.5, 0, 0.5$; squared $0.25, 0, 0.25$; **average loss ≈ 0.167**.
+
+$w = 2.5$ is the better parameter. Trying every $w$ from 0 to 4 in steps of 0.5 and keeping the
+best is a (slow) learning algorithm. Cell 1 below does exactly that and also finds $w = 2.5$.
+Later lessons replace "try every value" with gradient descent, which scales to millions of parameters.
+
+</WorkedExample>
+
+## Algorithm
+
+The workflow of almost every ML project:
+
+1. **Define the problem**: what is predicted, for whom, and which metric means success (and which mistake is worse).
+2. **Get data**: collect, label if needed, and understand it (exploratory analysis).
+3. **Split it**: training, validation and test sets (lesson 02), before looking at results.
+4. **Build a baseline**: the simplest thing that works (predict the average; a rule; logistic regression).
+5. **Train a model** on the training set.
+6. **Evaluate on the validation set**; analyse the errors; improve features, model or data; repeat 5–6.
+7. **Test once** on the held-out test set to estimate real-world performance.
+8. **Deploy and monitor**: real data drifts, so track performance and retrain when it drops.
+
+## Code
+
+Every code block in ML lessons is a **notebook cell**: they run in order in one Python session, like
+Kaggle or Jupyter, and the output under each cell was recorded from a real run. Download the whole
+lesson as a notebook from the top of the page.
+
+First, the worked example: learning $w$ by trying values.
+
+```python cell
+import numpy as np
+
+x = np.array([1.0, 2.0, 3.0])
+y = np.array([3.0, 5.0, 7.0])
+
+def average_loss(w):
+    predictions = w * x
+    return np.mean((predictions - y) ** 2)
+
+for w in [2.0, 2.5]:
+    print(f"w = {w}: average loss = {average_loss(w):.3f}")
+
+candidates = np.arange(0, 4.01, 0.5)          # 0.0, 0.5, ..., 4.0
+losses = [average_loss(w) for w in candidates]
+best = candidates[int(np.argmin(losses))]
+print(f"best w among {len(candidates)} candidates: {best}")
+```
+
+- `average_loss(w)` is the formula above with $f_w(x) = w \cdot x$ and squared error.
+- `np.arange(0, 4.01, 0.5)` makes the candidate values; `np.argmin` returns the position of the smallest loss.
+- The best $w$ is 2.5, not the true relationship $y = 2x + 1$: a model can only be as good as its
+  **family** of functions allows. $w \cdot x$ has no intercept, so it can't represent the "+ 1".
+
+**Supervised classification.** Two groups of points with labels; the model learns to separate them.
+
+```python cell
+from sklearn.datasets import make_blobs
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+
+X, labels = make_blobs(n_samples=300, centers=2, cluster_std=1.5, random_state=0)
+X_train, X_test, y_train, y_test = train_test_split(X, labels, test_size=0.25, random_state=0)
+
+clf = LogisticRegression().fit(X_train, y_train)          # training
+print("train accuracy:", round(clf.score(X_train, y_train), 3))
+print("test accuracy: ", round(clf.score(X_test, y_test), 3))
+print("prediction for a new point (1, 4):", clf.predict([[1.0, 4.0]])[0])   # inference
+```
+
+- `make_blobs` creates 300 samples with 2 features each, plus a label (0 or 1) per sample.
+- `train_test_split` keeps 25% aside; the model never sees those labels while training.
+- `.fit()` is training; `.predict()` is inference on a point the model has never seen.
+- Accuracy on the **test** set is the honest number: it estimates performance on new data.
+
+**Unsupervised clustering.** Same points, labels thrown away. Can the model rediscover the groups?
+
+```python cell
+from sklearn.cluster import KMeans
+from sklearn.metrics import adjusted_rand_score
+
+kmeans = KMeans(n_clusters=2, n_init=10, random_state=0).fit(X)   # no labels passed
+clusters = kmeans.labels_
+print("first 10 cluster ids:", clusters[:10])
+print("first 10 true labels:", labels[:10])
+print("agreement with the true labels (ARI, 1 = perfect):", round(adjusted_rand_score(labels, clusters), 3))
+```
+
+- `KMeans` gets only `X`. It returns a cluster id per point.
+- Cluster ids are arbitrary names: cluster 0 may be class 1. That's why we compare with the
+  **adjusted Rand index**, which ignores the naming and measures whether the same points are grouped together.
+
+**Semi-supervised.** Keep only 10% of the labels and let the unlabelled points help.
+
+```python cell
+from sklearn.semi_supervised import SelfTrainingClassifier
+
+rng = np.random.default_rng(0)
+y_partial = y_train.copy()
+hidden = rng.random(len(y_partial)) > 0.10          # hide ~90% of the labels
+y_partial[hidden] = -1                              # -1 means "no label" in scikit-learn
+print("labelled training samples:", int((y_partial != -1).sum()), "of", len(y_partial))
+
+only_labelled = LogisticRegression().fit(X_train[~hidden], y_train[~hidden])
+self_trained = SelfTrainingClassifier(LogisticRegression()).fit(X_train, y_partial)
+print("labelled-only model, test accuracy:", round(only_labelled.score(X_test, y_test), 3))
+print("self-training model, test accuracy:", round(self_trained.score(X_test, y_test), 3))
+```
+
+- Self-training fits on the labelled points, labels the unlabelled points it is confident about
+  (pseudo-labels), refits, and repeats. Here it edges out the labelled-only model (0.92 vs 0.907)
+  using just 26 labels. The gain is bigger when labels are scarce and the classes are harder to
+  separate (lesson 31).
+
+**Self-supervised.** The labels come from the data itself: predict the next value of a series from the previous three.
+
+```python cell
+from sklearn.linear_model import LinearRegression
+
+series = np.sin(np.arange(200) * 0.1)               # a signal; nobody labelled anything
+window = 3
+inputs = np.array([series[i : i + window] for i in range(len(series) - window)])
+targets = series[window:]                           # the "label" is just the next value
+print("first input:", inputs[0].round(3), "→ target:", round(targets[0], 3))
+
+model = LinearRegression().fit(inputs[:150], targets[:150])
+error = np.abs(model.predict(inputs[150:]) - targets[150:]).max()
+print(f"largest error on the last 47 points: {error:.2e}")
+```
+
+- We turned raw data into (input, label) pairs with no human labelling. LLMs are trained the same
+  way: the input is the text so far and the label is the next word.
+- The error is at floating-point level because a pure sine wave is exactly predictable from its
+  last values. Real data is noisy, so expect real errors.
+
+**Reinforcement learning.** Three slot machines with hidden win rates. The agent learns which one to play only from rewards.
+
+```python cell
+rng = np.random.default_rng(1)
+true_win_rate = np.array([0.2, 0.5, 0.7])            # hidden from the agent
+estimates = np.zeros(3)
+plays = np.zeros(3)
+epsilon = 0.1                                        # explore 10% of the time
+
+for t in range(2000):
+    if rng.random() < epsilon:
+        arm = rng.integers(3)                        # explore: try a random machine
+    else:
+        arm = int(np.argmax(estimates))              # exploit: play the best so far
+    reward = float(rng.random() < true_win_rate[arm])
+    plays[arm] += 1
+    estimates[arm] += (reward - estimates[arm]) / plays[arm]   # running average
+
+print("estimated win rates:", estimates.round(2))
+print("times each machine was played:", plays.astype(int))
+```
+
+- There is no dataset of correct answers: the agent produces its own experience by acting.
+- **Exploration vs exploitation**: always playing the current best (exploit) may miss a better
+  machine; trying random ones (explore) costs reward now but improves estimates. ε-greedy mixes both.
+
+## Applications & trade-offs
+
+| Problem                               | Kind of learning                      | Typical approach (lesson)                      |
+| ------------------------------------- | ------------------------------------- | ---------------------------------------------- |
+| Spam filter, fraud flag, disease test | supervised classification             | logistic regression, boosted trees (11, 24–25) |
+| House price, demand forecast          | supervised regression                 | linear models, gradient boosting (8–10, 25)    |
+| Customer segments                     | unsupervised clustering               | k-means, GMMs (26–27)                          |
+| Rare-failure detection                | unsupervised / anomaly detection      | density models, isolation forest (29)          |
+| "You may also like"                   | recommender (often self-supervised)   | matrix factorisation (30)                      |
+| Chat assistants                       | self-supervised, then supervised + RL | transformers (LLM module)                      |
+| Robots, games                         | reinforcement                         | Q-learning, PPO (56–57)                        |
+
+**When not to use ML:** the rule is simple and known (VAT = 20% of the price); you have no data,
+or no way to get labels; every answer must be exactly right and explainable (a bank balance); or
+a wrong prediction is dangerous and can't be caught. ML gives answers that are _usually_ right.
+
+## Common mistakes
+
+<Callout type="warning" title="Judging a model on the data it trained on">
+
+A model can memorise its training set. A deep decision tree scores perfectly on the data it saw and
+worse on new data. The test score is the one that matters:
+
+</Callout>
+
+```python cell
+from sklearn.tree import DecisionTreeClassifier
+
+X_noisy, y_noisy = make_blobs(n_samples=300, centers=2, cluster_std=3.0, random_state=0)
+Xa, Xb, ya, yb = train_test_split(X_noisy, y_noisy, test_size=0.3, random_state=0)
+tree = DecisionTreeClassifier(random_state=0).fit(Xa, ya)
+print("accuracy on its own training data:", tree.score(Xa, ya))
+print("accuracy on unseen test data:     ", round(tree.score(Xb, yb), 3))
+```
+
+<Callout type="warning" title="Using a classifier for a numeric target">
+
+Prices are numbers, not categories. A classifier refuses a continuous target, and the error tells
+you so. Use a regression model (`LinearRegression`) instead:
+
+</Callout>
+
+```python cell raises
+prices = np.array([210.5, 180.0, 333.25, 250.0])
+features = np.array([[52.0], [45.0], [99.0], [75.0]])
+LogisticRegression().fit(features, prices)
+```
+
+<Callout type="warning" title="Reading cluster ids as class labels">
+
+In cell 3, k-means called its groups 0 and 1, and here they happen to line up with the dataset's
+labels. Nothing guarantees that: with another `random_state` the names can swap. Clusters are
+discovered groups without names. Map them to meanings yourself, and use metrics like ARI that don't
+depend on the naming.
+
+</Callout>
+
+<Callout type="warning" title="Reaching for ML first">
+
+Start with a baseline: a simple rule or "always predict the most common class". If a complex model
+can't beat it clearly, the problem is the data or the framing, not the algorithm.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: a bank wants to predict whether a loan will default (yes / no). Which kind of learning, and is it regression or classification?">
+
+Supervised learning (past loans have known outcomes), and classification (the label is a category).
+If they wanted to predict the _amount_ lost, that would be regression.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: name the task T, performance P and experience E for a model that recommends songs.">
+
+T = choose songs a listener will like. P = for example, the share of recommended songs played to
+the end. E = the listening history of many users.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why is GPT's pre-training called self-supervised and not unsupervised?">
+
+It is trained with a supervised loss (predict the next token, compare with the real next token), but
+nobody wrote those labels: they come from the text itself. "Self-supervised" names exactly that.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: in the slot-machine cell, what happens if epsilon = 0?">
+
+The agent never explores: it keeps playing whichever machine first looked best, which may be the
+worst one. With no exploration it can't discover that the others pay more.
+
+</Reveal>
+
+## Say it in an interview
+
+> "Machine learning means learning a function from data instead of hand-writing rules: we choose a
+> model family and pick the parameters that minimise a loss on training examples, then check it on
+> data it hasn't seen. The type of learning depends on the signal: labels (supervised), structure
+> only (unsupervised), a few labels (semi-supervised), labels made from the data (self-supervised),
+> or rewards from acting (reinforcement)."
+
+<KeyTakeaways>
+
+- ML learns **rules from data + answers**; traditional code applies rules written by hand.
+- Training picks the parameters $\theta$ that minimise the **average loss** on training examples.
+- The five kinds of learning differ in their **signal**: labels, none, a few, self-made, or rewards.
+- Always judge a model on **data it didn't train on**; a training score can be perfect and meaningless.
+- Start with a **baseline**, and don't use ML where a simple, known rule does the job.
+
+</KeyTakeaways>
+
+<References>
+
+- Andrew Ng, [Machine Learning Specialization](https://www.coursera.org/specializations/machine-learning-introduction) (Coursera), course 1, week 1: the course structure this module follows.
+- Tom M. Mitchell, [_Machine Learning_](https://www.cs.cmu.edu/~tom/mlbook.html) (1997), chapter 1: the T / P / E definition.
+- Arthur L. Samuel, ["Some Studies in Machine Learning Using the Game of Checkers"](https://doi.org/10.1147/rd.33.0210), IBM Journal (1959): the paper that named the field.
+- Pedro Domingos, ["A Few Useful Things to Know About Machine Learning"](https://doi.org/10.1145/2347736.2347755), CACM (2012): short, practical lessons.
+- Martin Zinkevich, [Rules of Machine Learning](https://developers.google.com/machine-learning/guides/rules-of-ml) (Google): "don't be afraid to launch a product without ML", and 42 more rules.
+- Richard S. Sutton & Andrew G. Barto, [_Reinforcement Learning: An Introduction_](http://incompleteideas.net/book/the-book-2nd.html), chapter 2: multi-armed bandits and ε-greedy.
+
+</References>

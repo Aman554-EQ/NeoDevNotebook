@@ -1,0 +1,113 @@
+{
+  "module": "ml",
+  "lesson": "encoder-decoder-and-attention",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "65c835f9ae5857e9",
+      "stdout": "input 039737316698668          → target 866896613737930 + EOS\ninput 4369144                  → target 4419634 + EOS\ninput 199901230552918836       → target 638819255032109991 + EOS\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "638a75ac9dde3b9a",
+      "stdout": "scores [2.0, 1.0, 3.0] → weights [0.2447 0.09   0.6652] → context [0.91   0.7553]\nsame as F.scaled_dot_product_attention (scale 1): True\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "130642c9102e233f",
+      "stdout": "without attention: 38,893 parameters, final training loss 0.505\nwith attention:    52,013 parameters, final training loss 0.126\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 152.86,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "f670d9ac98863f81",
+      "stdout": "without attention: all 36.3% | 4–8:  97.2% | 9–13:  57.7% | 14–18:   4.5% | 19–24:   0.0%\n   with attention: all 93.9% | 4–8:  98.7% | 9–13:  97.2% | 14–18:  92.2% | 19–24:  89.0%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.26,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "2ef7307ae7c05fc9",
+      "stdout": "input 6672774728 → output 8274772766\nweights (rows: output steps 1–11, the last one writes EOS; columns: input positions 1–10):\n  0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 1.00\n  0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 1.00\n  0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 1.00 0.00\n  0.00 0.00 0.00 0.00 0.00 0.00 0.00 1.00 0.00 0.00\n  0.00 0.00 0.00 0.00 0.00 0.00 0.97 0.03 0.00 0.00\n  0.00 0.00 0.00 0.00 0.05 0.95 0.00 0.00 0.00 0.00\n  0.00 0.00 0.00 0.05 0.94 0.01 0.00 0.00 0.00 0.00\n  0.00 0.00 0.00 0.99 0.01 0.00 0.00 0.00 0.00 0.00\n  0.00 0.00 1.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00\n  0.07 0.92 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00\n  0.63 0.30 0.07 0.00 0.00 0.00 0.00 0.00 0.00 0.00\n",
+      "result": null,
+      "images": [
+        "cell-05-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.03,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "dfcb8293f8c4616b",
+      "stdout": "without attention, first 300 test sequences, beam 1: exact match 36.7%\nwithout attention, first 300 test sequences, beam 4: exact match 38.0%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 3.26,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "d8cb92421828899d",
+      "stdout": "without attention: token accuracy with teacher forcing 83.1% | from its own predictions 63.3%\n   with attention: token accuracy with teacher forcing 99.1% | from its own predictions 96.3%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.4,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "7ff62a4f8b4dfdb9",
+      "stdout": "training loss after 400 steps: 0.0007 (the correct model needed 2,500 steps to reach 0.126)\nexact match with teacher forcing and the same leak: 100.0%\nexact match from its own predictions: 0.0%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 14.97,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "d6b15595a5a43b00",
+      "stdout": "24 columns, mask on : attention on padding   0.0% | exact match 93.9%\n24 columns, mask off: attention on padding   0.4% | exact match 93.9%\n40 columns, mask on : attention on padding   0.0% | exact match 93.9%\n40 columns, mask off: attention on padding   2.4% | exact match 93.9%\n64 columns, mask on : attention on padding   0.0% | exact match 93.9%\n64 columns, mask off: attention on padding  31.4% | exact match 93.3%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.53,
+      "device": "cpu"
+    }
+  ]
+}

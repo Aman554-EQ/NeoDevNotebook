@@ -1,0 +1,371 @@
+<svg role="img" aria-label="Figure: Decision boundary p = 0.5 and the 0.1 / 0.9 lines" style="width:100%;height:auto;max-width:447px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 335.399375 282.278125" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="logistic-regression-c5-1-figure_1">
+  <g id="logistic-regression-c5-1-patch_1">
+   <path d="M 0 282.278125 
+L 335.399375 282.278125 
+L 335.399375 0 
+L 0 0 
+L 0 282.278125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="logistic-regression-c5-1-axes_1">
+   <g id="logistic-regression-c5-1-patch_2">
+    <path d="M 40.925 244.078125 
+L 319.925 244.078125 
+L 319.925 22.318125 
+L 40.925 22.318125 
+L 40.925 244.078125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="logistic-regression-c5-1-PathCollection_1">
+    <defs>
+     <path id="logistic-regression-c5-1-mee49a13921" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: var(--accent)"/>
+    </defs>
+    <g clip-path="url(#logistic-regression-c5-1-p02207b4ef8)">
+     <use xlink:href="#logistic-regression-c5-1-mee49a13921" x="166.475" y="111.022125" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#logistic-regression-c5-1-mee49a13921" x="222.275" y="133.198125" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#logistic-regression-c5-1-mee49a13921" x="194.375" y="88.846125" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#logistic-regression-c5-1-mee49a13921" x="236.225" y="99.934125" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#logistic-regression-c5-1-mee49a13921" x="264.125" y="155.374125" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#logistic-regression-c5-1-mee49a13921" x="208.325" y="66.670125" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#logistic-regression-c5-1-mee49a13921" x="250.175" y="66.670125" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#logistic-regression-c5-1-mee49a13921" x="138.575" y="55.582125" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#logistic-regression-c5-1-mee49a13921" x="180.425" y="144.286125" style="fill: var(--accent); stroke: var(--accent)"/>
+    </g>
+   </g>
+   <g id="logistic-regression-c5-1-PathCollection_2">
+    <defs>
+     <path id="logistic-regression-c5-1-m66196576d7" d="M -3 3 
+L 3 3 
+L 3 -3 
+L -3 -3 
+z
+" style="stroke: var(--hard)"/>
+    </defs>
+    <g clip-path="url(#logistic-regression-c5-1-p02207b4ef8)">
+     <use xlink:href="#logistic-regression-c5-1-m66196576d7" x="96.725" y="177.550125" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#logistic-regression-c5-1-m66196576d7" x="124.625" y="199.726125" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#logistic-regression-c5-1-m66196576d7" x="110.675" y="122.110125" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#logistic-regression-c5-1-m66196576d7" x="152.525" y="166.462125" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#logistic-regression-c5-1-m66196576d7" x="82.775" y="88.846125" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#logistic-regression-c5-1-m66196576d7" x="180.425" y="199.726125" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#logistic-regression-c5-1-m66196576d7" x="138.575" y="133.198125" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#logistic-regression-c5-1-m66196576d7" x="208.325" y="166.462125" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#logistic-regression-c5-1-m66196576d7" x="152.525" y="88.846125" style="fill: var(--hard); stroke: var(--hard)"/>
+    </g>
+   </g>
+   <g id="logistic-regression-c5-1-matplotlib.axis_1">
+    <g id="logistic-regression-c5-1-xtick_1">
+     <g id="logistic-regression-c5-1-line2d_1">
+      <path d="M 40.925 244.078125 
+L 40.925 22.318125 
+" clip-path="url(#logistic-regression-c5-1-p02207b4ef8)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="logistic-regression-c5-1-line2d_2">
+      <defs>
+       <path id="logistic-regression-c5-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#logistic-regression-c5-1-mb1acc0306a" x="40.925" y="244.078125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="logistic-regression-c5-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="40.925" y="258.675781" transform="rotate(-0 40.925 258.675781)">0</text>
+     </g>
+    </g>
+    <g id="logistic-regression-c5-1-xtick_2">
+     <g id="logistic-regression-c5-1-line2d_3">
+      <path d="M 96.725 244.078125 
+L 96.725 22.318125 
+" clip-path="url(#logistic-regression-c5-1-p02207b4ef8)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="logistic-regression-c5-1-line2d_4">
+      <g>
+       <use xlink:href="#logistic-regression-c5-1-mb1acc0306a" x="96.725" y="244.078125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="logistic-regression-c5-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="96.725" y="258.675781" transform="rotate(-0 96.725 258.675781)">2</text>
+     </g>
+    </g>
+    <g id="logistic-regression-c5-1-xtick_3">
+     <g id="logistic-regression-c5-1-line2d_5">
+      <path d="M 152.525 244.078125 
+L 152.525 22.318125 
+" clip-path="url(#logistic-regression-c5-1-p02207b4ef8)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="logistic-regression-c5-1-line2d_6">
+      <g>
+       <use xlink:href="#logistic-regression-c5-1-mb1acc0306a" x="152.525" y="244.078125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="logistic-regression-c5-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="152.525" y="258.675781" transform="rotate(-0 152.525 258.675781)">4</text>
+     </g>
+    </g>
+    <g id="logistic-regression-c5-1-xtick_4">
+     <g id="logistic-regression-c5-1-line2d_7">
+      <path d="M 208.325 244.078125 
+L 208.325 22.318125 
+" clip-path="url(#logistic-regression-c5-1-p02207b4ef8)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="logistic-regression-c5-1-line2d_8">
+      <g>
+       <use xlink:href="#logistic-regression-c5-1-mb1acc0306a" x="208.325" y="244.078125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="logistic-regression-c5-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="208.325" y="258.675781" transform="rotate(-0 208.325 258.675781)">6</text>
+     </g>
+    </g>
+    <g id="logistic-regression-c5-1-xtick_5">
+     <g id="logistic-regression-c5-1-line2d_9">
+      <path d="M 264.125 244.078125 
+L 264.125 22.318125 
+" clip-path="url(#logistic-regression-c5-1-p02207b4ef8)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="logistic-regression-c5-1-line2d_10">
+      <g>
+       <use xlink:href="#logistic-regression-c5-1-mb1acc0306a" x="264.125" y="244.078125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="logistic-regression-c5-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="264.125" y="258.675781" transform="rotate(-0 264.125 258.675781)">8</text>
+     </g>
+    </g>
+    <g id="logistic-regression-c5-1-xtick_6">
+     <g id="logistic-regression-c5-1-line2d_11">
+      <path d="M 319.925 244.078125 
+L 319.925 22.318125 
+" clip-path="url(#logistic-regression-c5-1-p02207b4ef8)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="logistic-regression-c5-1-line2d_12">
+      <g>
+       <use xlink:href="#logistic-regression-c5-1-mb1acc0306a" x="319.925" y="244.078125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="logistic-regression-c5-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="319.925" y="258.675781" transform="rotate(-0 319.925 258.675781)">10</text>
+     </g>
+    </g>
+    <g id="logistic-regression-c5-1-text_7">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="180.425" y="272.675781" transform="rotate(-0 180.425 272.675781)">exam 1</text>
+    </g>
+   </g>
+   <g id="logistic-regression-c5-1-matplotlib.axis_2">
+    <g id="logistic-regression-c5-1-ytick_1">
+     <g id="logistic-regression-c5-1-line2d_13">
+      <path d="M 40.925 244.078125 
+L 319.925 244.078125 
+" clip-path="url(#logistic-regression-c5-1-p02207b4ef8)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="logistic-regression-c5-1-line2d_14">
+      <defs>
+       <path id="logistic-regression-c5-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#logistic-regression-c5-1-m1d6ed24c6e" x="40.925" y="244.078125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="logistic-regression-c5-1-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="33.925" y="247.876953" transform="rotate(-0 33.925 247.876953)">0</text>
+     </g>
+    </g>
+    <g id="logistic-regression-c5-1-ytick_2">
+     <g id="logistic-regression-c5-1-line2d_15">
+      <path d="M 40.925 199.726125 
+L 319.925 199.726125 
+" clip-path="url(#logistic-regression-c5-1-p02207b4ef8)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="logistic-regression-c5-1-line2d_16">
+      <g>
+       <use xlink:href="#logistic-regression-c5-1-m1d6ed24c6e" x="40.925" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="logistic-regression-c5-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="33.925" y="203.524953" transform="rotate(-0 33.925 203.524953)">2</text>
+     </g>
+    </g>
+    <g id="logistic-regression-c5-1-ytick_3">
+     <g id="logistic-regression-c5-1-line2d_17">
+      <path d="M 40.925 155.374125 
+L 319.925 155.374125 
+" clip-path="url(#logistic-regression-c5-1-p02207b4ef8)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="logistic-regression-c5-1-line2d_18">
+      <g>
+       <use xlink:href="#logistic-regression-c5-1-m1d6ed24c6e" x="40.925" y="155.374125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="logistic-regression-c5-1-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="33.925" y="159.172953" transform="rotate(-0 33.925 159.172953)">4</text>
+     </g>
+    </g>
+    <g id="logistic-regression-c5-1-ytick_4">
+     <g id="logistic-regression-c5-1-line2d_19">
+      <path d="M 40.925 111.022125 
+L 319.925 111.022125 
+" clip-path="url(#logistic-regression-c5-1-p02207b4ef8)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="logistic-regression-c5-1-line2d_20">
+      <g>
+       <use xlink:href="#logistic-regression-c5-1-m1d6ed24c6e" x="40.925" y="111.022125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="logistic-regression-c5-1-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="33.925" y="114.820953" transform="rotate(-0 33.925 114.820953)">6</text>
+     </g>
+    </g>
+    <g id="logistic-regression-c5-1-ytick_5">
+     <g id="logistic-regression-c5-1-line2d_21">
+      <path d="M 40.925 66.670125 
+L 319.925 66.670125 
+" clip-path="url(#logistic-regression-c5-1-p02207b4ef8)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="logistic-regression-c5-1-line2d_22">
+      <g>
+       <use xlink:href="#logistic-regression-c5-1-m1d6ed24c6e" x="40.925" y="66.670125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="logistic-regression-c5-1-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="33.925" y="70.468953" transform="rotate(-0 33.925 70.468953)">8</text>
+     </g>
+    </g>
+    <g id="logistic-regression-c5-1-ytick_6">
+     <g id="logistic-regression-c5-1-line2d_23">
+      <path d="M 40.925 22.318125 
+L 319.925 22.318125 
+" clip-path="url(#logistic-regression-c5-1-p02207b4ef8)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="logistic-regression-c5-1-line2d_24">
+      <g>
+       <use xlink:href="#logistic-regression-c5-1-m1d6ed24c6e" x="40.925" y="22.318125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="logistic-regression-c5-1-text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="33.925" y="26.116953" transform="rotate(-0 33.925 26.116953)">10</text>
+     </g>
+    </g>
+    <g id="logistic-regression-c5-1-text_14">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.797656" y="133.198125" transform="rotate(-90 14.797656 133.198125)">exam 2</text>
+    </g>
+   </g>
+   <g id="logistic-regression-c5-1-QuadContourSet_1">
+    <path d="M 57.709458 22.318125 
+L 67.563191 33.967322 
+L 77.511058 45.719934 
+L 102.968737 75.807974 
+L 120.896943 96.98104 
+L 133.2927 111.634691 
+M 153.755448 135.81866 
+L 163.32634 147.127773 
+L 175.517965 161.520606 
+L 185.958867 173.872698 
+L 196.548116 186.372642 
+L 206.710821 198.388879 
+L 224.639149 219.561944 
+L 237.829852 235.16315 
+L 245.381306 244.078125 
+L 245.381306 244.078125 
+" clip-path="url(#logistic-regression-c5-1-p02207b4ef8)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: var(--medium); stroke-width: 1.5"/>
+    <path d="M 86.264248 22.318125 
+L 124.129851 67.059914 
+M 144.595519 91.242115 
+L 273.942884 244.078125 
+L 273.942884 244.078125 
+" clip-path="url(#logistic-regression-c5-1-p02207b4ef8)" style="fill: none; stroke: var(--simple); stroke-width: 1.5"/>
+    <path d="M 114.829689 22.318125 
+L 125.197143 34.576215 
+L 153.497095 68.007371 
+L 167.105905 84.094188 
+L 177.067996 95.866668 
+L 205.368003 129.297823 
+L 218.980276 145.388645 
+L 229.08482 157.328686 
+M 249.550155 181.510497 
+L 273.658668 209.996434 
+L 283.639897 221.790688 
+L 302.510608 244.078125 
+L 302.510608 244.078125 
+" clip-path="url(#logistic-regression-c5-1-p02207b4ef8)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: var(--medium); stroke-width: 1.5"/>
+   </g>
+   <g id="logistic-regression-c5-1-patch_3">
+    <path d="M 40.925 244.078125 
+L 40.925 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="logistic-regression-c5-1-patch_4">
+    <path d="M 319.925 244.078125 
+L 319.925 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="logistic-regression-c5-1-patch_5">
+    <path d="M 40.925 244.078125 
+L 319.925 244.078125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="logistic-regression-c5-1-patch_6">
+    <path d="M 40.925 22.318125 
+L 319.925 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="logistic-regression-c5-1-text_15">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="180.425" y="16.318125" transform="rotate(-0 180.425 16.318125)">Decision boundary p = 0.5 and the 0.1 / 0.9 lines</text>
+   </g>
+   <g id="logistic-regression-c5-1-text_16">
+    <g clip-path="url(#logistic-regression-c5-1-p02207b4ef8)">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: var(--medium)" transform="translate(134.023637 115.715446) rotate(-310.239516)">p=0.1</text>
+    </g>
+   </g>
+   <g id="logistic-regression-c5-1-text_17">
+    <g clip-path="url(#logistic-regression-c5-1-p02207b4ef8)">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: var(--simple)" transform="translate(124.86104 71.140921) rotate(-310.241624)">p=0.5</text>
+    </g>
+   </g>
+   <g id="logistic-regression-c5-1-text_18">
+    <g clip-path="url(#logistic-regression-c5-1-p02207b4ef8)">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: var(--medium)" transform="translate(229.821066 161.405092) rotate(-310.241928)">p=0.9</text>
+    </g>
+   </g>
+   <g id="logistic-regression-c5-1-legend_1">
+    <g id="logistic-regression-c5-1-PathCollection_3">
+     <g>
+      <use xlink:href="#logistic-regression-c5-1-mee49a13921" x="228.032813" y="215.05" style="fill: var(--accent); stroke: var(--accent)"/>
+     </g>
+    </g>
+    <g id="logistic-regression-c5-1-text_19">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="246.032813" y="217.675" transform="rotate(-0 246.032813 217.675)">admitted</text>
+    </g>
+    <g id="logistic-regression-c5-1-PathCollection_4">
+     <g>
+      <use xlink:href="#logistic-regression-c5-1-m66196576d7" x="228.032813" y="230.050781" style="fill: var(--hard); stroke: var(--hard)"/>
+     </g>
+    </g>
+    <g id="logistic-regression-c5-1-text_20">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="246.032813" y="232.675781" transform="rotate(-0 246.032813 232.675781)">not admitted</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="logistic-regression-c5-1-p02207b4ef8">
+   <rect x="40.925" y="22.318125" width="279" height="221.76"/>
+  </clipPath>
+ </defs>
+</svg>

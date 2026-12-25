@@ -1,0 +1,115 @@
+{
+  "module": "ml",
+  "lesson": "supervised-learning-formally",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "a1b365620307493c",
+      "stdout": "X1 shape: (12, 2) | first row: [0.086 1.   ]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "363375b957d52e23",
+      "stdout": "closed form: w = 1.6986, b = 1.1207, train MSE = 0.0260\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "aee065b1d1ae6d20",
+      "stdout": "gradient descent: w = 1.6986, b = 1.1207 after 2000 steps\nmatches the closed form: True\n",
+      "result": null,
+      "images": [
+        "cell-03-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.04,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "103fe95592ffdfed",
+      "stdout": "PyTorch: w = 1.6986, b = 1.1207\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.63,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "7912e85340b18f4a",
+      "stdout": "scikit-learn: w = 1.6986, b = 1.1207\ntrue process:  w = 2.0000, b = 1.0000\ntrain MSE 0.0260 | test MSE (≈ true risk) 0.0678 | noise variance 0.0625\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.53,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "f81e8ddb6aa3af57",
+      "stdout": "degree 1: train MSE 0.219 | test MSE 0.297 | gap +0.077\ndegree 3: train MSE 0.007 | test MSE 0.054 | gap +0.047\ndegree 9: train MSE 0.002 | test MSE 0.131 | gap +0.130\n",
+      "result": null,
+      "images": [
+        "cell-06-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "ee1e3b357b9826e9",
+      "stdout": "memoriser  train MSE 0.00 | test MSE 1.01\nline 2x+1  train MSE 0.04 | test MSE 0.01\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.04,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "2255c131b3004157",
+      "stdout": "degree 5, 12 points: test minus train MSE is positive in 100% of 200 runs (median gap 0.097)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.31,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "5e86d0f21419b97b",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "ValueError: Expected 2D array, got 1D array instead:\narray=[0.08564917 0.23681051 0.80127447 0.58216204 0.09412864 0.43312694\n 0.4790513  0.15973891 0.73457715 0.11367202 0.39122819 0.51674018].\nReshape your data either using array.reshape(-1, 1) if your data has a single feature or array.reshape(1, -1) if it contains a single sample.",
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

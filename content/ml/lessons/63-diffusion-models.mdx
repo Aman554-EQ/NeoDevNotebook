@@ -1,0 +1,428 @@
+---
+title: Diffusion models
+summary: "Generating by learning to remove noise: the forward process that adds Gaussian noise (and its closed form q(x_t | x_0)), noise schedules, the DDPM training objective (predict the noise), DDPM and DDIM sampling, the U-Net denoiser, classifier-free guidance and latent diffusion (the idea behind Stable Diffusion). A diffusion model trained from scratch on 2-D data on a CPU, sampled with 1,000 and with 5 steps, then guided."
+estimatedMinutes: 35
+difficulty: hard
+section: Modern architectures & generative models
+hardware: cpu
+objectives:
+  - Compute the noised sample x_t from x_0 in closed form for any t, and the signal-to-noise ratio of a schedule
+  - Train a denoiser with the DDPM loss and sample from it with DDPM and DDIM
+  - Explain classifier-free guidance and its trade-off between fidelity and diversity
+  - Explain why latent diffusion runs in a VAE's latent space and estimate the saving
+prerequisites:
+  - Autoencoders, VAEs & GANs
+  - Segmentation & other vision tasks
+  - Training in practice
+tags:
+  [
+    diffusion,
+    ddpm,
+    ddim,
+    noise-schedule,
+    score-matching,
+    classifier-free-guidance,
+    latent-diffusion,
+    stable-diffusion,
+    u-net,
+  ]
+---
+
+## Analogy
+
+Drop ink into a glass of water and watch it spread until the water is a uniform pale blue: that's
+easy, it happens by itself. Running the film backwards, from pale blue water to a crisp drop of ink,
+looks impossible. But each _frame_ of the reverse film is only a tiny change from the next, and a tiny
+change is something a network can learn to predict. A diffusion model learns to undo one small step of
+spreading at a time; chain a thousand of these small reversals, starting from pure noise, and a picture
+appears.
+
+Where it breaks down: real ink diffusion loses the information about where the drop was. The model
+doesn't recover a particular picture; it produces _a_ plausible picture, a fresh sample from the
+distribution it learned.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Forward process** $q$: add a little Gaussian noise at each of $T$ steps (typically $T = 1000$) until $x_T$ is pure noise $\mathcal{N}(0, I)$. It has no parameters.
+- **Noise schedule** $\beta_1, \dots, \beta_T$: the variance added at each step. **Linear** (DDPM: $10^{-4}$ to $0.02$) or **cosine** (keeps more signal at the start). $\alpha_t = 1 - \beta_t$ and $\bar\alpha_t = \prod_{s \le t} \alpha_s$, the fraction of signal variance left at step $t$.
+- **Reverse process** $p_\theta$: a network that, given $x_t$ and $t$, undoes one step. In practice it predicts the noise $\epsilon$ that was added (**$\epsilon$-prediction**).
+- **DDPM** (Denoising Diffusion Probabilistic Models): train with a simple MSE between the true and predicted noise; sample with $T$ stochastic steps.
+- **DDIM**: a deterministic sampler for the _same_ trained model that can skip steps: 50 or 20 steps instead of 1,000.
+- **Denoiser architecture**: a U-Net (lesson 45) for images, since output and input have the same shape, with the timestep fed in as an embedding; transformers (DiT) in recent models.
+- **Classifier-free guidance (CFG)**: train one model both with and without the condition (drop it 10–20% of the time); at sampling, push the prediction away from the unconditional one by a guidance scale $w$.
+- **Latent diffusion**: run diffusion on a VAE's small latent tensor instead of pixels, then decode: Stable Diffusion's design.
+
+</Callout>
+
+## See it
+
+<DiffusionSliderViz />
+
+What to notice: at $t = 100$ the two moons are still clearly visible; by $t = 500$ less than 8% of the
+signal variance is left and the shape is gone. The model is trained on every $t$ in between: early
+steps teach it fine detail, late steps teach it the overall shape.
+
+## The formulas
+
+<Formula title="The forward process, in one jump">
+
+$$
+q(x_t \mid x_{t-1}) = \mathcal{N}\big(\sqrt{1 - \beta_t}\,x_{t-1},\ \beta_t I\big),
+\qquad
+q(x_t \mid x_0) = \mathcal{N}\big(\sqrt{\bar\alpha_t}\,x_0,\ (1 - \bar\alpha_t) I\big),
+\qquad
+x_t = \sqrt{\bar\alpha_t}\,x_0 + \sqrt{1 - \bar\alpha_t}\,\epsilon
+$$
+
+<InPlainWords>
+
+- Each step shrinks the signal a little and adds a little noise, keeping the total variance at about 1. Because Gaussians compose, $t$ steps collapse into one: $x_t$ is the clean data scaled by $\sqrt{\bar\alpha_t}$ plus noise scaled by $\sqrt{1 - \bar\alpha_t}$.
+- That's what makes training cheap: any $x_t$ can be produced directly from $x_0$, with no loop over steps. The **signal-to-noise ratio** $\mathrm{SNR}(t) = \bar\alpha_t / (1 - \bar\alpha_t)$ falls from very large to almost zero.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="The DDPM loss">
+
+$$
+\mathcal{L}_{\text{simple}} = \mathbb{E}_{x_0,\ t \sim \mathcal{U}\{1..T\},\ \epsilon \sim \mathcal{N}(0, I)}\Big[\big\lVert \epsilon - \epsilon_\theta\big(\sqrt{\bar\alpha_t}\,x_0 + \sqrt{1 - \bar\alpha_t}\,\epsilon,\ t\big)\big\rVert^2\Big]
+$$
+
+<InPlainWords>
+
+- Take a training example, pick a random step $t$ and random noise $\epsilon$, make $x_t$ in one jump, and ask the network to say what noise was added. The loss is plain MSE.
+- Predicting the noise is equivalent to predicting the clean image, $\hat{x}_0 = (x_t - \sqrt{1 - \bar\alpha_t}\,\hat\epsilon)/\sqrt{\bar\alpha_t}$, and to estimating the **score** $\nabla_x \log q(x_t)$, which points towards more likely data: the link to score-based models.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Sampling: DDPM and DDIM">
+
+$$
+x_{t-1} = \frac{1}{\sqrt{\alpha_t}}\Big(x_t - \frac{\beta_t}{\sqrt{1 - \bar\alpha_t}}\,\epsilon_\theta(x_t, t)\Big) + \sqrt{\beta_t}\,z,
+\qquad
+x_{t'} = \sqrt{\bar\alpha_{t'}}\,\hat{x}_0 + \sqrt{1 - \bar\alpha_{t'}}\,\epsilon_\theta(x_t, t)
+$$
+
+<InPlainWords>
+
+- **DDPM** (left): remove the predicted noise for one step, then add a little fresh noise $z \sim \mathcal{N}(0, I)$ (none at the last step). It must walk through all $T$ steps, because the formula is only correct for one small step.
+- **DDIM** (right): estimate the clean sample $\hat{x}_0$, then jump to any earlier step $t'$ by re-noising it deterministically with the predicted noise. It can skip from $t = 999$ to $t' = 949$ and so on: 20 network calls instead of 1,000.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Classifier-free guidance">
+
+$$
+\tilde\epsilon = (1 + w)\,\epsilon_\theta(x_t, t, c) - w\,\epsilon_\theta(x_t, t, \varnothing)
+$$
+
+<InPlainWords>
+
+- $c$ is the condition (a class, or a text prompt's embedding); $\varnothing$ is the "no condition" token the model also learned. $w = 0$ is plain conditional sampling; larger $w$ exaggerates whatever makes the conditional prediction differ from the unconditional one.
+- More guidance gives samples that match the condition more strongly and look cleaner, at the cost of diversity; too much gives over-saturated, distorted images. Text-to-image models typically use a scale around 7 (in the convention $\tilde\epsilon = \epsilon_\varnothing + s(\epsilon_c - \epsilon_\varnothing)$, i.e. $s = 1 + w$).
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="how much signal is left, and how much latent diffusion saves">
+
+- **Linear schedule**, $T = 1000$ (cell 1): $\bar\alpha_{100} = 0.897$ ($\sqrt{\bar\alpha} = 0.947$ of the signal, noise $0.321$); $\bar\alpha_{250} = 0.524$ (SNR about 1.1, half signal, half noise); $\bar\alpha_{500} = 0.0786$; $\bar\alpha_{1000} \approx 0.00004$.
+- **One jump**: a value $x_0 = 2$ at $t = 500$ has mean $2 \cdot 0.280 = 0.561$ and standard deviation $0.960$. Running the 500 small steps one by one on 100,000 copies gives the same (cell 2).
+- **Latent diffusion**: a $512 \times 512 \times 3$ image has 786,432 numbers; Stable Diffusion's VAE latent is $64 \times 64 \times 4 = 16{,}384$: **48 times** fewer for every one of the denoising steps.
+
+</WorkedExample>
+
+## Algorithm
+
+Training (repeat until the loss stops improving):
+
+1. Sample a batch $x_0$ from the data, a step $t \sim \mathcal{U}\{1, \dots, T\}$ per example and noise $\epsilon \sim \mathcal{N}(0, I)$.
+2. Make $x_t = \sqrt{\bar\alpha_t}\,x_0 + \sqrt{1 - \bar\alpha_t}\,\epsilon$.
+3. For classifier-free guidance, replace the condition by $\varnothing$ with probability 0.1–0.2.
+4. Minimise $\lVert \epsilon - \epsilon_\theta(x_t, t, c) \rVert^2$.
+
+Sampling (DDPM):
+
+1. Start from $x_T \sim \mathcal{N}(0, I)$.
+2. For $t = T, \dots, 1$: predict $\epsilon$ (with guidance: two predictions, combined), apply the DDPM update, add $\sqrt{\beta_t}\,z$ except at the last step.
+3. Return $x_0$; for latent diffusion, decode it with the VAE decoder.
+
+## Code
+
+**The noise schedule**: how much signal is left at each step, linear vs cosine:
+
+```python cell
+import time
+import numpy as np
+import matplotlib.pyplot as plt
+import torch
+import torch.nn.functional as F
+from torch import nn
+from sklearn.datasets import make_moons
+
+T = 1000
+betas = torch.linspace(1e-4, 0.02, T, dtype=torch.float64)           # DDPM's linear schedule
+alphas = 1 - betas
+alpha_bar = torch.cumprod(alphas, 0)                                  # ᾱ_t, index t − 1
+s = 0.008                                                             # cosine schedule (Nichol & Dhariwal)
+f = torch.cos((torch.arange(T + 1, dtype=torch.float64) / T + s) / (1 + s) * np.pi / 2) ** 2
+alpha_bar_cos = f[1:] / f[0]
+for t in [1, 100, 250, 500, 750, 1000]:
+    a = alpha_bar[t - 1].item()
+    print(f"t = {t:>4}: linear ᾱ = {a:.4f}, √ᾱ = {a**0.5:.4f}, √(1 − ᾱ) = {(1 - a)**0.5:.4f}, SNR = {a / (1 - a):.4g} | cosine ᾱ = {alpha_bar_cos[t - 1]:.4f}")
+```
+
+- The linear schedule destroys the signal quickly: by $t = 500$ only 7.9% of the variance is signal, and the last few hundred steps are almost pure noise, which wastes model capacity. The cosine schedule still keeps 49% at $t = 500$; it was introduced for exactly this reason, and helps most on small images.
+
+**One jump equals many small steps**: the closed form, checked by simulation:
+
+```python cell
+torch.manual_seed(0)
+x = torch.full((100_000,), 2.0, dtype=torch.float64)                 # 100,000 copies of x₀ = 2
+for t in range(500):
+    x = torch.sqrt(alphas[t]) * x + torch.sqrt(betas[t]) * torch.randn_like(x)
+a = alpha_bar[499]
+print(f"500 small steps: mean {x.mean():.4f}, std {x.std():.4f} | closed form: mean {2 * a.sqrt():.4f}, std {(1 - a).sqrt():.4f}")
+```
+
+**Training a denoiser** on two moons, with a class label that's dropped 10% of the time:
+
+```python cell
+X_moons, y_moons = make_moons(20_000, noise=0.05, random_state=0)
+data = torch.tensor((X_moons - X_moons.mean(0)) / X_moons.std(0), dtype=torch.float32)     # standardised
+labels = torch.tensor(y_moons)                                          # 0 = upper moon, 1 = lower moon
+NULL = 2                                                                # the "no condition" label
+betas32, alpha_bar32 = betas.float(), alpha_bar.float()
+
+def time_embedding(t, dim=32):
+    """Sinusoidal embedding of the integer step t, as in transformers' positional encodings."""
+    freqs = torch.exp(-np.log(1000) * torch.arange(dim // 2) / (dim // 2))
+    angles = t.float()[:, None] * freqs[None]
+    return torch.cat([angles.sin(), angles.cos()], 1)
+
+class Denoiser(nn.Module):
+    """ε_θ(x_t, t, c): predicts the noise in x_t. An MLP stands in for the U-Net used on images."""
+    def __init__(self):
+        super().__init__()
+        self.label = nn.Embedding(3, 32)
+        self.net = nn.Sequential(nn.Linear(2 + 32 + 32, 256), nn.SiLU(), nn.Linear(256, 256), nn.SiLU(),
+                                 nn.Linear(256, 256), nn.SiLU(), nn.Linear(256, 2))
+    def forward(self, x, t, c):
+        return self.net(torch.cat([x, time_embedding(t), self.label(c)], 1))
+
+torch.manual_seed(0)
+model = Denoiser()
+opt = torch.optim.Adam(model.parameters(), lr=1e-3)
+sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, 6000)
+g = torch.Generator().manual_seed(0)
+for step in range(6000):
+    idx = torch.randint(0, len(data), (512,), generator=g)
+    x0, c = data[idx], labels[idx].clone()
+    c[torch.rand(512, generator=g) < 0.1] = NULL                        # condition dropout, for guidance
+    t = torch.randint(0, T, (512,), generator=g)                       # a random step per example
+    eps = torch.randn(x0.shape, generator=g)
+    a = alpha_bar32[t][:, None]
+    loss = F.mse_loss(model(a.sqrt() * x0 + (1 - a).sqrt() * eps, t, c), eps)   # predict the noise
+    opt.zero_grad()
+    loss.backward()
+    opt.step()
+    sched.step()
+    if step % 2000 == 0 or step == 5999:
+        print(f"step {step:>4}: loss {loss.item():.4f}")
+```
+
+- The loss doesn't approach 0, and shouldn't: at large $t$ the noise is almost all of $x_t$, but at small $t$ it's a tiny perturbation of a data point that can't be fully told apart from the moon's own spread. It's noisy from batch to batch because each batch mixes easy and hard steps.
+
+**Sampling**: DDPM with all 1,000 steps, DDIM with far fewer, each judged by the mean distance from a sample to the nearest real point:
+
+```python cell
+@torch.no_grad()
+def ddpm_sample(n, c=NULL, w=0.0, seed=1):
+    g = torch.Generator().manual_seed(seed)
+    x = torch.randn(n, 2, generator=g)
+    cond, uncond = torch.full((n,), c), torch.full((n,), NULL)
+    for t in reversed(range(T)):
+        tb = torch.full((n,), t)
+        eps = model(x, tb, cond)
+        if w:
+            eps = (1 + w) * eps - w * model(x, tb, uncond)                 # classifier-free guidance
+        x = (x - betas32[t] / (1 - alpha_bar32[t]).sqrt() * eps) / (1 - betas32[t]).sqrt()
+        if t > 0:
+            x = x + betas32[t].sqrt() * torch.randn(n, 2, generator=g)
+    return x
+
+@torch.no_grad()
+def ddim_sample(n, steps, seed=1):
+    g = torch.Generator().manual_seed(seed)
+    x = torch.randn(n, 2, generator=g)
+    ts = torch.linspace(T - 1, 0, steps).round().long().tolist()
+    for i, t in enumerate(ts):
+        eps = model(x, torch.full((n,), t), torch.full((n,), NULL))
+        x0_hat = (x - (1 - alpha_bar32[t]).sqrt() * eps) / alpha_bar32[t].sqrt()
+        a_next = alpha_bar32[ts[i + 1]] if i + 1 < len(ts) else torch.tensor(1.0)
+        x = a_next.sqrt() * x0_hat + (1 - a_next).sqrt() * eps            # jump to the next step, no new noise
+    return x
+
+reference = data[:5000]
+def distance_to_data(x):
+    return torch.cdist(x, reference).min(1).values.mean().item()
+
+results = {"pure noise": torch.randn(2000, 2, generator=torch.Generator().manual_seed(1))}
+results["DDPM, 1000 steps"] = ddpm_sample(2000)
+for steps in [100, 20, 5]:
+    results[f"DDIM, {steps} steps"] = ddim_sample(2000, steps)
+for name, x in results.items():
+    print(f"{name:>17}: mean distance to the nearest data point {distance_to_data(x):.3f}")
+print("network calls per sample: DDPM 1,000 | DDIM 100, 20 or 5: up to 200 times fewer")
+
+fig, axes = plt.subplots(1, 4, figsize=(10, 2.8), sharex=True, sharey=True)
+for ax, (name, x) in zip(axes, [("data", reference[:2000])] + [(k, results[k]) for k in ["DDPM, 1000 steps", "DDIM, 20 steps", "DDIM, 5 steps"]]):
+    ax.scatter(x[:, 0], x[:, 1], s=2, alpha=0.5)
+    ax.set_title(name, fontsize=10)
+    ax.set_xlim(-2.5, 2.5)
+    ax.set_ylim(-2.5, 2.5)
+plt.tight_layout()
+plt.show()
+```
+
+- Starting from pure noise, 1,000 small denoising steps put the samples 3.6 times closer to the data than noise is (0.070 against 0.253). DDIM gets close to that with 100 and even 20 steps; at 5 steps the jumps are too large and the moons blur. Faster samplers (DPM-Solver, distillation into 1–4 steps) are what make diffusion practical.
+
+**Classifier-free guidance**: ask for the lower moon, with increasing guidance:
+
+```python cell
+from sklearn.neighbors import KNeighborsClassifier
+
+which_moon = KNeighborsClassifier(5).fit(reference.numpy(), labels[:5000].numpy())
+for w in [0.0, 1.0, 3.0, 8.0]:
+    x = ddpm_sample(1000, c=1, w=w)
+    on_target = (which_moon.predict(x.numpy()) == 1).mean()
+    print(f"guidance w = {w}: on the requested moon {on_target:.3f} | distance to data {distance_to_data(x):.3f} | spread (std of x, y) {x.std(0).numpy().round(3)}")
+```
+
+- The condition alone already puts nearly every sample on the requested moon. Guidance then trades diversity for "typicality": samples move closer to the data and the spread shrinks, as they crowd into the most likely part of the moon. At $w = 8$ the spread along the moon has more than halved (0.36 against 0.82) and the distance to the data starts to rise again: the samples are being pushed past the data. (Conditioned samples are also much closer to the data than the unconditional ones in cell 4, 0.016 against 0.070: the condition removes half of the uncertainty, which moon.) In text-to-image models this is the dial between varied, loosely matching images and sharp, prompt-faithful but samey ones.
+
+**Latent diffusion**: the size of the tensor the denoiser works on:
+
+```python cell
+pixels = 512 * 512 * 3
+latent = (512 // 8) * (512 // 8) * 4                                     # Stable Diffusion's VAE: 8× smaller per side, 4 channels
+print(f"pixels {pixels:,} | latent {latent:,} | {pixels / latent:.0f}× fewer numbers per denoising step")
+print(f"50 sampling steps × 2 (guidance) = {50 * 2} U-Net calls per image, then one VAE decode")
+```
+
+## Applications & trade-offs
+
+- **Image generation**: text-to-image (Stable Diffusion, DALL·E 2 and 3, Imagen, Midjourney), conditioned on a text encoder's embeddings (CLIP's in Stable Diffusion 1, lesson 53) through cross-attention in the U-Net; inpainting, super-resolution, image editing.
+- **Beyond images**: video (Sora-style diffusion transformers), audio and speech, 3-D shapes, molecules and proteins (RFdiffusion), robot action policies (Diffusion Policy).
+- **Against GANs** (lesson 54): stable training with a simple MSE loss, excellent coverage of the data (no mode collapse) and a likelihood bound; but sampling needs many network calls. Few-step samplers and distillation (consistency models, adversarial distillation) close much of the gap.
+- **Costs**: training sees each image at all noise levels, so it needs many steps; latent diffusion cuts the cost per step by about 48× at 512×512. **Flow matching** (rectified flow), used in Stable Diffusion 3 and Flux, is a close relative with straighter sampling paths.
+
+## Common mistakes
+
+<Callout type="warning" title="Using the DDPM update with fewer steps than it was trained for">
+
+The DDPM update removes one small step's worth of noise. Applying it at only 20 of the 1,000 steps
+leaves most of the noise in place:
+
+</Callout>
+
+```python cell
+@torch.no_grad()
+def ddpm_skipping(n, steps, seed=1):
+    g = torch.Generator().manual_seed(seed)
+    x = torch.randn(n, 2, generator=g)
+    for t in torch.linspace(T - 1, 0, steps).round().long().tolist():   # the DDPM formula at 20 steps only
+        eps = model(x, torch.full((n,), t), torch.full((n,), NULL))
+        x = (x - betas32[t] / (1 - alpha_bar32[t]).sqrt() * eps) / (1 - betas32[t]).sqrt()
+        if t > 0:
+            x = x + betas32[t].sqrt() * torch.randn(n, 2, generator=g)
+    return x
+
+print(f"DDPM update at 20 steps: distance to data {distance_to_data(ddpm_skipping(2000, 20)):.3f} | DDIM at 20 steps: {distance_to_data(results['DDIM, 20 steps']):.3f} | pure noise: {distance_to_data(results['pure noise']):.3f}")
+```
+
+Fix: to sample with fewer steps, use a sampler designed to skip steps (DDIM, DPM-Solver), or the DDPM
+update with a respaced schedule that recomputes $\beta$ for the steps you keep.
+
+<Callout type="warning" title="Feeding the raw integer timestep to the network">
+
+The step $t$ is an integer from 0 to 999. Passing it straight into a linear layer fails on its dtype,
+and even as a float, a single input from 0 to 999 is a badly scaled feature:
+
+</Callout>
+
+```python cell raises
+t = torch.randint(0, T, (8,))
+nn.Linear(1, 32)(t[:, None])
+```
+
+Fix: a sinusoidal embedding (as `time_embedding` above), usually followed by a small MLP, added or
+concatenated to the network's features in every block.
+
+<Callout type="warning" title="Turning the guidance scale up too far">
+
+Cell 5 showed the trade-off: as $w$ grows, the spread of the samples shrinks. On images, a very high scale
+gives over-saturated colours, harsh contrast and the same composition every time, and it doubles the
+cost of each step at any $w > 0$. Fix: tune $w$ on a few prompts (text-to-image models usually sit between
+$s = 5$ and $9$), and report diversity metrics (FID, recall) along with prompt adherence.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: with the linear schedule, what are the signal and noise coefficients at t = 250, and what is the SNR?">
+
+$\sqrt{\bar\alpha_{250}} = 0.724$ and $\sqrt{1 - \bar\alpha_{250}} = 0.690$; SNR $= 0.524/0.476 \approx 1.1$: signal and noise have about the same variance.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why can training pick a random t for each example instead of running the forward process step by step?">
+
+Because $q(x_t \mid x_0)$ has a closed form: $x_t = \sqrt{\bar\alpha_t}\,x_0 + \sqrt{1 - \bar\alpha_t}\,\epsilon$. Any noise level can be produced in one step, so each training example costs one network call at a random $t$.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: a 1024×1024 image model uses a VAE with 8× downsampling and 16 latent channels. How many numbers does the denoiser process, compared with pixels?">
+
+$128 \times 128 \times 16 = 262{,}144$ against $1024^2 \cdot 3 = 3{,}145{,}728$ pixels: 12 times fewer. More latent channels (SD3 and Flux use 16) keep more detail at the cost of a smaller saving.
+
+</Reveal>
+
+## Say it in an interview
+
+> "A diffusion model has a fixed forward process that adds Gaussian noise over about a thousand steps, with a closed
+> form, x_t equals root alpha-bar times x_0 plus root one-minus-alpha-bar times noise. A network, a U-Net or a
+> diffusion transformer conditioned on the timestep, is trained with a plain MSE to predict the noise at a random
+> step. Sampling starts from pure noise and denoises step by step; DDPM uses all the steps, DDIM and newer solvers
+> skip most of them. Classifier-free guidance trains the model with and without the condition and extrapolates
+> between the two predictions, trading diversity for prompt adherence. Stable Diffusion runs all of this in a VAE's
+> latent space, about 48 times smaller than the pixels at 512 by 512, and decodes at the end."
+
+<KeyTakeaways>
+
+- Forward: $x_t = \sqrt{\bar\alpha_t}\,x_0 + \sqrt{1 - \bar\alpha_t}\,\epsilon$, a closed form for any $t$.
+- Train: predict the noise with an MSE at a random $t$; the denoiser takes $t$ as an embedding.
+- Sample: DDPM walks all $T$ steps; DDIM jumps deterministically with far fewer.
+- Classifier-free guidance: $(1 + w)\epsilon_c - w\epsilon_\varnothing$; more $w$ = closer to the condition, less diversity.
+- Latent diffusion: denoise a VAE latent ($64 \times 64 \times 4$ for $512^2$ images), 48× cheaper per step.
+
+</KeyTakeaways>
+
+<References>
+
+- Jonathan Ho, Ajay Jain, Pieter Abbeel, ["Denoising Diffusion Probabilistic Models"](https://arxiv.org/abs/2006.11239), NeurIPS (2020).
+- Jiaming Song, Chenlin Meng, Stefano Ermon, ["Denoising Diffusion Implicit Models"](https://arxiv.org/abs/2010.02502), ICLR (2021).
+- Alex Nichol, Prafulla Dhariwal, ["Improved Denoising Diffusion Probabilistic Models"](https://arxiv.org/abs/2102.09672) (the cosine schedule), ICML (2021).
+- Jonathan Ho, Tim Salimans, ["Classifier-Free Diffusion Guidance"](https://arxiv.org/abs/2207.12598) (2022).
+- Robin Rombach et al., ["High-Resolution Image Synthesis with Latent Diffusion Models"](https://arxiv.org/abs/2112.10752) (Stable Diffusion), CVPR (2022).
+- Lilian Weng, ["What are Diffusion Models?"](https://lilianweng.github.io/posts/2021-07-11-diffusion-models/) (2021).
+
+</References>

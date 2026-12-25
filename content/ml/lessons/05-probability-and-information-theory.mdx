@@ -1,0 +1,362 @@
+---
+title: Probability & information theory
+summary: The probability behind ML losses. Random variables and distributions, expectation and variance, Bayes' rule, likelihood and maximum likelihood estimation, and the information-theory trio of entropy, cross-entropy and KL divergence, with why MSE and cross-entropy are the losses they are.
+estimatedMinutes: 35
+difficulty: simple
+section: Foundations
+hardware: cpu
+objectives:
+  - Describe Bernoulli, categorical and Gaussian distributions and compute expectation and variance
+  - Apply Bayes' rule, including to the base-rate problem
+  - Explain likelihood and find a maximum likelihood estimate by hand and in code
+  - Compute entropy, cross-entropy and KL divergence, and explain what each measures
+  - Explain why minimising MSE and cross-entropy are both maximum likelihood
+prerequisites:
+  - Calculus for ML
+tags: [probability, bayes, likelihood, mle, entropy, cross-entropy, kl-divergence]
+---
+
+## Analogy
+
+A weather forecaster says "70% chance of rain". They can't know tomorrow, so they describe their
+uncertainty with a number. A good forecaster isn't one who is always right, but one whose "70%"
+days are rainy about 70% of the time, and who is rarely very confident and wrong.
+
+ML models are forecasters. A classifier outputs probabilities; training rewards it for putting high
+probability on what actually happened and punishes confident mistakes hardest. That reward is
+**likelihood**, and the punishment, written as a loss, is **cross-entropy**.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Random variable** $X$: a quantity whose value is uncertain (a coin flip, a house price).
+- **Distribution**: how probability is spread over the values. **Bernoulli**($p$): 1 with probability $p$, else 0.
+  **Categorical**: one of $k$ classes with probabilities summing to 1. **Gaussian** (normal) $\mathcal{N}(\mu, \sigma^2)$: the bell curve.
+- **Expectation** $\mathbb{E}[X]$: the long-run average. **Variance** $\mathrm{Var}[X] = \mathbb{E}[(X - \mathbb{E}[X])^2]$: the average squared distance from it.
+- **Conditional probability** $P(A \mid B)$: the probability of $A$ once you know $B$ happened.
+- **Likelihood**: how probable the observed data is under some parameter value. Same formula as a probability, but read as a function of the parameter.
+- **MLE** (maximum likelihood estimation): pick the parameter that makes the observed data most probable.
+- **Entropy** $H(p)$: the average surprise (uncertainty) of a distribution. **Cross-entropy** $H(p, q)$: the average surprise when the truth is $p$ but you predict with $q$. **KL divergence**: the extra surprise, $H(p, q) - H(p)$.
+
+</Callout>
+
+## See it
+
+<EntropyViz />
+
+## The formulas
+
+<Formula title="Bayes' rule">
+
+$$
+P(A \mid B) = \frac{P(B \mid A)\, P(A)}{P(B)},
+\qquad
+P(B) = P(B \mid A)P(A) + P(B \mid \lnot A)P(\lnot A)
+$$
+
+<InPlainWords>
+
+- Start with a **prior** belief $P(A)$. Observe evidence $B$. Update to the **posterior** $P(A \mid B)$.
+- $P(B \mid A)$ is how expected the evidence is if $A$ is true. The denominator adds up every way the evidence could happen, so the result is a proper probability.
+- Naive Bayes classifiers (lesson 19) are this formula applied to features.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Likelihood and maximum likelihood">
+
+$$
+\mathcal{L}(\theta) = \prod_{i=1}^{n} p(y^{(i)} \mid \theta),
+\qquad
+\hat{\theta}_{\text{MLE}} = \arg\max_\theta \sum_{i=1}^{n} \log p(y^{(i)} \mid \theta)
+$$
+
+<InPlainWords>
+
+- The likelihood multiplies the probability the model gives to each observed example.
+- Taking the log turns the product into a sum (and avoids multiplying thousands of tiny numbers to zero). Log is increasing, so the best $\theta$ is the same.
+- Maximising the log-likelihood is the same as **minimising the negative log-likelihood (NLL)**, and that is how it appears as a loss.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Entropy, cross-entropy, KL divergence">
+
+$$
+H(p) = -\sum_{k} p_k \log p_k,
+\qquad
+H(p, q) = -\sum_{k} p_k \log q_k,
+\qquad
+D_{\mathrm{KL}}(p \,\Vert\, q) = \sum_k p_k \log \frac{p_k}{q_k} = H(p, q) - H(p) \ge 0
+$$
+
+<InPlainWords>
+
+- $-\log p_k$ is the **surprise** of outcome $k$: an outcome with probability 1 has surprise 0, a 1-in-1000 outcome is very surprising.
+- Entropy is the average surprise when outcomes really happen with probabilities $p$.
+- Cross-entropy is the average surprise if outcomes happen with $p$ but you **expected** $q$. It is always at least $H(p)$.
+- KL is the gap: the cost of using the wrong distribution. It is zero only when $q = p$.
+- With $\log_2$ the unit is **bits**; with natural $\ln$ (what ML code uses) it is **nats**. 1 nat ≈ 1.443 bits.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Why the two standard losses are what they are">
+
+$$
+y \sim \mathcal{N}(f_\theta(x), \sigma^2) \;\Rightarrow\; -\log p(y \mid x) = \frac{(y - f_\theta(x))^2}{2\sigma^2} + \text{const}
+\qquad
+y \sim \text{Bernoulli}(\hat{p}) \;\Rightarrow\; -\log p(y \mid x) = -\big[y \log \hat{p} + (1 - y)\log(1 - \hat{p})\big]
+$$
+
+<InPlainWords>
+
+- If you assume the label is the model's prediction plus Gaussian noise, the negative log-likelihood is the squared error (scaled). **Minimising MSE = maximum likelihood under Gaussian noise.**
+- If you assume a yes/no label is a coin flip with probability $\hat{p}$ from the model, the NLL is **binary cross-entropy** (log loss). **Minimising cross-entropy = maximum likelihood for classification.**
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="the base-rate trap, and entropy in numbers">
+
+A disease affects 1% of people. A test catches 99% of real cases and wrongly flags 5% of healthy people. You test positive. What is the chance you have the disease?
+
+- $P(+ \mid D)P(D) = 0.99 \times 0.01 = 0.0099$.
+- $P(+ \mid \lnot D)P(\lnot D) = 0.05 \times 0.99 = 0.0495$.
+- $P(D \mid +) = 0.0099 / (0.0099 + 0.0495) = 0.0099 / 0.0594 \approx 0.167$. Only **about 17%**: most positives come from the huge healthy group.
+
+Entropy (bits) of a coin with $p = 0.9$: $-(0.9 \log_2 0.9 + 0.1 \log_2 0.1) = 0.9 \cdot 0.152 + 0.1 \cdot 3.322 \approx 0.469$.
+If a model predicts $q = (0.6, 0.4)$: $H(p, q) = -(0.9 \log_2 0.6 + 0.1 \log_2 0.4) \approx 0.795$, so $D_{\mathrm{KL}} \approx 0.326$ bits.
+
+</WorkedExample>
+
+## Algorithm
+
+Maximum likelihood estimation, the recipe behind most loss functions:
+
+1. **Choose a probability model** for a label given the features (Gaussian for numbers, Bernoulli or categorical for classes) whose parameters come from your model $f_\theta$.
+2. **Write the log-likelihood** of the training data: the sum of $\log p(y^{(i)} \mid x^{(i)}, \theta)$.
+3. **Negate and average** it: that is your loss (NLL).
+4. **Minimise** with a closed-form solution if one exists (the mean, for a Gaussian) or with gradient descent.
+
+## Code
+
+**Distributions, expectation, variance**, and the law of large numbers: sample averages approach the expectation.
+
+```python cell
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(0)
+flips = rng.random(10_000) < 0.3                       # Bernoulli(0.3)
+heights = rng.normal(loc=170, scale=8, size=10_000)    # Gaussian(170, 8²) in cm
+print(f"Bernoulli(0.3): mean {flips.mean():.3f} (E = 0.3), variance {flips.var():.3f} (p(1-p) = {0.3 * 0.7:.2f})")
+print(f"Gaussian:       mean {heights.mean():.2f} (E = 170), std {heights.std():.2f} (σ = 8)")
+
+running_mean = np.cumsum(flips) / np.arange(1, len(flips) + 1)
+fig, ax = plt.subplots()
+ax.plot(running_mean, label="average of the first n flips")
+ax.axhline(0.3, linestyle="--", color="C1", label="true probability 0.3")
+ax.set_xscale("log")
+ax.set_ylim(0, 1)
+ax.set_xlabel("number of flips n (log scale)")
+ax.set_ylabel("share of heads")
+ax.set_title("Sample averages settle on the expectation")
+ax.legend()
+plt.show()
+```
+
+- With few flips the average jumps around; with thousands it settles near 0.3. This is why more data gives more reliable estimates, and why tiny test sets give noisy scores.
+
+**Bayes' rule**, computed and then checked by simulating a million people:
+
+```python cell
+prior, sensitivity, false_positive = 0.01, 0.99, 0.05
+posterior = sensitivity * prior / (sensitivity * prior + false_positive * (1 - prior))
+print(f"P(disease | positive) by Bayes: {posterior:.3f}")
+
+people = 1_000_000
+sick = rng.random(people) < prior
+positive = np.where(sick, rng.random(people) < sensitivity, rng.random(people) < false_positive)
+print(f"by simulation:                  {sick[positive].mean():.3f}  ({positive.sum():,} positives, {(sick & positive).sum():,} truly sick)")
+```
+
+**Maximum likelihood for a coin.** We observe 7 heads in 10 flips. Which $p$ makes that most likely?
+
+```python cell
+heads, n = 7, 10
+ps = np.linspace(0.01, 0.99, 99)
+log_lik = heads * np.log(ps) + (n - heads) * np.log(1 - ps)
+best = ps[np.argmax(log_lik)]
+print(f"MLE by grid search: p = {best:.2f}   (closed form: heads / n = {heads / n})")
+
+fig, ax = plt.subplots()
+ax.plot(ps, log_lik)
+ax.axvline(best, linestyle="--", color="C1", label=f"maximum at p = {best:.2f}")
+ax.set_xlabel("p (probability of heads)")
+ax.set_ylabel("log-likelihood of 7 heads in 10")
+ax.set_title("Maximum likelihood: the peak of the log-likelihood")
+ax.legend()
+plt.show()
+```
+
+- Setting the derivative of $7 \log p + 3 \log(1 - p)$ to zero gives $7/p = 3/(1 - p)$, so $p = 0.7$: the sample frequency. MLE often recovers the "obvious" estimate, and it generalises to models where nothing is obvious.
+
+**MLE for a Gaussian mean is the average, and the NLL is the squared error.**
+
+```python cell
+data = np.array([4.0, 5.5, 6.0, 7.5])
+mus = np.linspace(3, 9, 601)
+sigma = 1.0
+nll = np.array([np.sum((data - m) ** 2) / (2 * sigma**2) + len(data) * np.log(np.sqrt(2 * np.pi) * sigma) for m in mus])
+print("μ minimising the Gaussian NLL:", round(mus[np.argmin(nll)], 2), "| mean of the data:", data.mean())
+print("μ minimising the squared error:", round(mus[np.argmin([np.sum((data - m) ** 2) for m in mus])], 2))
+```
+
+- The NLL and the plain sum of squared errors differ only by constants, so they have the same minimiser. That is the probabilistic reason linear regression uses MSE.
+
+**Entropy, cross-entropy and KL**, in bits (to match the visual) and in nats (what ML code uses):
+
+```python cell
+def entropy(p, base=np.e):
+    p = np.asarray(p, dtype=float)
+    nz = p > 0
+    return -np.sum(p[nz] * np.log(p[nz])) / np.log(base) + 0.0     # + 0.0 turns -0.0 into 0.0
+
+def cross_entropy(p, q, base=np.e):
+    p, q = np.asarray(p, dtype=float), np.asarray(q, dtype=float)
+    nz = p > 0
+    return -np.sum(p[nz] * np.log(q[nz])) / np.log(base)
+
+p, q = [0.9, 0.1], [0.6, 0.4]
+for name, dist in [("fair coin", [0.5, 0.5]), ("biased coin", p), ("certain", [1.0, 0.0]), ("fair die", [1 / 6] * 6)]:
+    print(f"H({name}) = {entropy(dist, base=2):.3f} bits")
+print(f"H(p, q) = {cross_entropy(p, q, 2):.3f} bits | KL(p‖q) = {cross_entropy(p, q, 2) - entropy(p, 2):.3f} bits")
+print(f"same in nats: H(p, q) = {cross_entropy(p, q):.3f} | KL = {cross_entropy(p, q) - entropy(p):.3f}")
+```
+
+**Cross-entropy as a classification loss, in PyTorch.** The true class is a one-hot $p$, so
+$H(p, q) = -\log q_{\text{true}}$: the negative log of the probability given to the right answer.
+
+```python cell
+import torch
+import torch.nn.functional as F
+
+logits = torch.tensor([[2.0, 0.5, -1.0],      # sample 1: confident in class 0
+                       [0.1, 0.2, 0.3]])      # sample 2: unsure
+targets = torch.tensor([0, 2])                # true classes
+probs = F.softmax(logits, dim=1)
+manual = -torch.log(probs[torch.arange(2), targets]).mean()
+print("probabilities:\n", probs.numpy().round(3))
+print(f"manual cross-entropy: {manual.item():.4f} | F.cross_entropy: {F.cross_entropy(logits, targets).item():.4f}")
+
+for prob in [0.9, 0.5, 0.1, 0.01]:
+    print(f"probability on the true class {prob:>4}: loss = {-np.log(prob):.3f}")
+```
+
+- `F.cross_entropy` takes raw scores (**logits**), applies softmax internally (in a numerically safe way) and averages $-\log q_{\text{true}}$ over the batch.
+- The loss grows slowly while the model is right and explodes as it becomes confidently wrong: 0.105 at 90%, 4.6 at 1%.
+
+## Applications & trade-offs
+
+- **Loss functions** (lesson 12): MSE and cross-entropy come from Gaussian and categorical likelihoods; other noise models give other losses (Laplace noise gives MAE).
+- **Classifier outputs** are probabilities; **calibration** (lesson 15) checks whether a "70%" means 70%.
+- **Naive Bayes** (lesson 19) and **Gaussian mixtures** (lesson 27) are probability models end to end.
+- **KL divergence** appears in VAEs (lesson 54), knowledge distillation (lesson 59) and the KL penalty in RLHF (LLM module).
+- **Perplexity** (lesson 61) is $e^{\text{cross-entropy}}$ for language models.
+- MLE can **overfit** with little data (one flip, one heads → $p = 1$). Priors (MAP estimation) and regularisation (lesson 13) fix that.
+
+## Common mistakes
+
+<Callout type="warning" title="Ignoring the base rate">
+
+A 99%-accurate test for a rare condition gives mostly false alarms, as computed above. The same
+trap catches fraud and anomaly detectors: with 0.1% fraud, even a good model flags mostly honest
+transactions. Evaluate with precision and recall (lesson 14), not accuracy.
+
+</Callout>
+
+<Callout type="warning" title="Taking log of a probability of exactly 0">
+
+$\log 0 = -\infty$. A model that outputs probability 0 for a class that then happens gets an
+infinite loss, and NaN gradients follow. Libraries work on logits (`F.cross_entropy`,
+`BCEWithLogitsLoss`) or clip probabilities to $[\epsilon, 1 - \epsilon]$.
+
+</Callout>
+
+```python cell
+p_hat = np.array([0.0, 0.5, 1.0])
+with np.errstate(divide="ignore"):
+    print("log of predicted probabilities:", np.log(p_hat))
+eps = 1e-7
+print("clipped:", np.log(np.clip(p_hat, eps, 1 - eps)).round(3) + 0.0)
+```
+
+<Callout type="warning" title="Passing class labels with the wrong type">
+
+With targets of shape `(batch,)`, `F.cross_entropy` reads them as class indices, which must be
+integers (`torch.long`). Labels loaded as floats (common after pandas or NumPy) are rejected:
+
+</Callout>
+
+```python cell raises
+float_targets = torch.tensor([0.0, 2.0])
+F.cross_entropy(logits, float_targets)
+```
+
+Fix: `float_targets.long()` or build them as integers, `torch.tensor([0, 2])`. Only targets of shape
+`(batch, classes)` are read as probabilities (soft labels, used in distillation, lesson 59).
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: you flip a coin 4 times and get 4 heads. What is the MLE of p, and why is it a bad estimate?">
+
+$\hat{p} = 4/4 = 1$. It claims tails is impossible, after only four flips. With little data MLE
+overfits; a prior (e.g. adding one imaginary head and one tail gives $5/6$) is more sensible.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: a 3-class model assigns probability 0.05 to the true class. What is its cross-entropy loss for that sample (in nats)?">
+
+$-\ln 0.05 \approx 3.0$.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: is KL(p‖q) equal to KL(q‖p)?">
+
+No. KL is not symmetric. $D_{\mathrm{KL}}(p \Vert q)$ heavily penalises $q$ putting near-zero
+probability where $p$ has mass; the reverse direction penalises the opposite.
+
+</Reveal>
+
+## Say it in an interview
+
+> "Most losses are negative log-likelihoods: assuming Gaussian noise gives MSE, assuming a
+> Bernoulli or categorical label gives cross-entropy. Cross-entropy is the expected surprise of the
+> true labels under the model's probabilities, which equals the entropy of the labels plus the KL
+> divergence from the truth to the model, so minimising it pulls the model's distribution towards the data's."
+
+<KeyTakeaways>
+
+- **Bayes' rule** updates a prior with evidence; ignoring the base rate is a classic error.
+- **MLE** picks parameters that make the data most probable; its negative log is a loss.
+- **MSE** ⇔ Gaussian noise; **cross-entropy** ⇔ Bernoulli / categorical labels.
+- **Entropy** = average surprise; **cross-entropy** = surprise under the model; **KL** = the gap, ≥ 0.
+- Work with **logits** and library losses to avoid $\log 0$ and other numerical traps.
+
+</KeyTakeaways>
+
+<References>
+
+- Claude E. Shannon, ["A Mathematical Theory of Communication"](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x), Bell System Technical Journal (1948).
+- Christopher Olah, [Visual Information Theory](https://colah.github.io/posts/2015-09-Visual-Information/) (2015): entropy and cross-entropy drawn as code lengths.
+- Ian Goodfellow, Yoshua Bengio, Aaron Courville, [_Deep Learning_](https://www.deeplearningbook.org/contents/prob.html), chapter 3 (Probability and Information Theory) and §5.5 (Maximum Likelihood).
+- Marc Peter Deisenroth et al., [_Mathematics for Machine Learning_](https://mml-book.github.io/), chapters 6 and 8.
+- PyTorch documentation, [torch.nn.functional.cross_entropy](https://pytorch.org/docs/stable/generated/torch.nn.functional.cross_entropy.html).
+
+</References>

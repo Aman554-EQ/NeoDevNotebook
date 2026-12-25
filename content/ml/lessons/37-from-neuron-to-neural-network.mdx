@@ -1,0 +1,433 @@
+---
+title: From neuron to neural network
+summary: "A neuron is a weighted sum plus a non-linearity; a network is layers of them. Why stacking linear layers is still linear, every common activation function (sigmoid, tanh, ReLU, Leaky ReLU, GELU, SiLU, softmax) with its derivative, layers and shapes, and what the universal approximation theorem does and doesn't promise."
+estimatedMinutes: 25
+difficulty: medium
+section: Neural networks & deep learning
+hardware: cpu
+objectives:
+  - Compute a neuron's and a layer's output by hand and in matrix form, with the shape of every array
+  - Show that stacked linear layers collapse into one, and why an activation function prevents it
+  - Choose between sigmoid, tanh, ReLU, Leaky ReLU, GELU, SiLU and softmax, and state each one's derivative
+  - Explain the universal approximation theorem in plain words, including what it does not guarantee
+prerequisites:
+  - Logistic regression
+  - Linear algebra for ML
+  - Calculus for ML
+tags:
+  [
+    neural-networks,
+    perceptron,
+    mlp,
+    activation-functions,
+    relu,
+    gelu,
+    softmax,
+    universal-approximation,
+  ]
+---
+
+## Analogy
+
+Think of a neuron as a **dimmer switch with a rule**: it listens to several inputs, weighs each one by
+how much it cares about it, adds a personal bias, and turns its light up according to a fixed curve
+(the activation). One switch can only say "more of this, less of that". A **network** is rows of
+switches feeding the next row: the first row detects simple patterns, the next combines them, and the
+combinations can be as intricate as you need.
+
+Where it breaks down: real neurons spike in time and learn by local chemistry. An artificial neuron
+is just $g(\mathbf{w}^\top\mathbf{x} + b)$, and it learns only through the gradient of a loss
+(backpropagation, lesson 35).
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Neuron (unit)**: computes $z = \mathbf{w}^\top\mathbf{x} + b$ (the **pre-activation**) and outputs $a = g(z)$ (the **activation**). Logistic regression (lesson 11) is one neuron with $g = $ sigmoid.
+- **Perceptron**: the 1958 neuron with a step function $g(z) = [z > 0]$, trained by Rosenblatt's update rule. It can only learn linearly separable classes.
+- **Layer**: many neurons reading the same input. A **dense** (fully connected, `nn.Linear`) layer maps $d_{\text{in}}$ features to $d_{\text{out}}$ with a weight matrix $W$ of shape $(d_{\text{in}}, d_{\text{out}})$ and a bias vector of length $d_{\text{out}}$.
+- **Hidden layer**: a layer between the input and the output. **Width** = neurons per layer, **depth** = number of layers.
+- **MLP (multilayer perceptron)**: dense layers with activations in between. Also called a feed-forward network.
+- **Activation function** $g$: the non-linearity. **Logits**: the raw outputs of the last layer before softmax or sigmoid.
+- **Universal approximation**: one hidden layer, wide enough, can approximate any continuous function on a bounded region as closely as you like.
+
+</Callout>
+
+Logistic regression draws one straight boundary. Put a layer of neurons in front of it and the final
+neuron no longer sees the raw features: it sees **features the network learned**, each a non-linear
+function of the inputs. That's the whole idea of deep learning: learn the features and the classifier
+together, instead of engineering features by hand (lesson 10).
+
+## See it
+
+<ActivationGalleryViz />
+
+What to notice: sigmoid and tanh flatten out on both sides, so their slope (the dashed derivative)
+is almost zero for large $|z|$. ReLU's slope is exactly 1 for every positive input, which is why
+deep networks train much faster with ReLU-like activations (lesson 37 measures this).
+
+## The formulas
+
+<Formula title="A neuron and a layer">
+
+$$
+a = g\big(\mathbf{w}^\top\mathbf{x} + b\big),
+\qquad
+\underbrace{A}_{(n,\ d_{\text{out}})} = g\Big(\underbrace{X}_{(n,\ d_{\text{in}})}\ \underbrace{W}_{(d_{\text{in}},\ d_{\text{out}})} + \underbrace{\mathbf{b}}_{(d_{\text{out}})}\Big)
+$$
+
+<InPlainWords>
+
+- One neuron: multiply each input by its weight, add them up, add the bias, then bend the result with $g$.
+- A layer does this for $d_{\text{out}}$ neurons and all $n$ examples at once: one matrix product. Row $i$ of $A$ is example $i$'s new features; column $j$ is neuron $j$'s output for every example. The bias is broadcast over the rows.
+- PyTorch's `nn.Linear(d_in, d_out)` stores the weight as $(d_{\text{out}}, d_{\text{in}})$ and computes $XW^\top + \mathbf{b}$: the same thing with $W$ stored transposed.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Why a network needs non-linear activations">
+
+$$
+W_2\big(W_1\mathbf{x} + \mathbf{b}_1\big) + \mathbf{b}_2 = \underbrace{(W_2W_1)}_{W}\,\mathbf{x} + \underbrace{(W_2\mathbf{b}_1 + \mathbf{b}_2)}_{\mathbf{b}}
+$$
+
+<InPlainWords>
+
+- Two linear layers in a row are exactly one linear layer with weight $W_2W_1$. So are a hundred. Without an activation between them, depth adds parameters but no power: the network can still only draw straight boundaries.
+- A non-linear $g$ between the layers breaks this collapse; that's its only job, and it's essential.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="The common activation functions and their derivatives">
+
+$$
+\begin{aligned}
+\sigma(z) &= \frac{1}{1 + e^{-z}}, & \sigma'(z) &= \sigma(z)\big(1 - \sigma(z)\big) \\
+\tanh(z) &= \frac{e^{z} - e^{-z}}{e^{z} + e^{-z}}, & \tanh'(z) &= 1 - \tanh^2(z) \\
+\mathrm{ReLU}(z) &= \max(0, z), & \mathrm{ReLU}'(z) &= [z > 0] \\
+\mathrm{LeakyReLU}(z) &= \max(\alpha z, z), & \mathrm{LeakyReLU}'(z) &= 1 \text{ if } z > 0 \text{ else } \alpha \\
+\mathrm{GELU}(z) &= z\,\Phi(z), & \mathrm{GELU}'(z) &= \Phi(z) + z\,\varphi(z) \\
+\mathrm{SiLU}(z) &= z\,\sigma(z), & \mathrm{SiLU}'(z) &= \sigma(z)\big(1 + z(1 - \sigma(z))\big) \\
+\mathrm{softmax}(\mathbf{z})_k &= \frac{e^{z_k}}{\sum_j e^{z_j}}, & \frac{\partial\,\mathrm{softmax}_k}{\partial z_j} &= s_k\big([k = j] - s_j\big)
+\end{aligned}
+$$
+
+<InPlainWords>
+
+- **Sigmoid** squashes to $(0, 1)$: right for a probability output. Its slope is at most $0.25$ (at $z = 0$), so gradients shrink through every sigmoid layer.
+- **tanh** squashes to $(-1, 1)$ and is centred at 0; its slope is at most 1. Still flat for large $|z|$.
+- **ReLU** passes positives through unchanged and zeroes negatives. Slope 1 or 0: no shrinking, and very cheap. A unit whose input is always negative gets slope 0 forever: a "dead" ReLU.
+- **Leaky ReLU** keeps a small slope $\alpha$ (e.g. 0.01) for negatives, so units can't die.
+- **GELU** weights $z$ by $\Phi(z)$, the probability that a standard normal is below $z$: a smooth ReLU. Transformers (BERT, GPT) use it. **SiLU** (also called Swish) does the same with the sigmoid; LLaMA-style models use it.
+- **Softmax** turns a vector of logits into probabilities that sum to 1 (lesson 11). It's an output activation, applied across classes, never inside hidden layers.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="one neuron, four activations">
+
+Input $\mathbf{x} = (1, 2)$, weights $\mathbf{w} = (0.5, -0.4)$, bias $b = 0.1$:
+
+- Pre-activation: $z = 0.5 \cdot 1 + (-0.4) \cdot 2 + 0.1 = 0.5 - 0.8 + 0.1 = -0.2$.
+- Sigmoid: $\sigma(-0.2) = 1/(1 + e^{0.2}) = 1/2.2214 = 0.4502$; slope $0.4502 \cdot 0.5498 = 0.2475$.
+- tanh: $\tanh(-0.2) = -0.1974$; slope $1 - 0.0390 = 0.9610$.
+- ReLU: $\max(0, -0.2) = 0$; slope $0$ (this neuron passes no gradient back for this input).
+- GELU: $-0.2 \cdot \Phi(-0.2) = -0.2 \cdot 0.4207 = -0.0841$; unlike ReLU, slightly negative and still with a slope.
+
+**Collapse.** $W_1 = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$, $W_2 = \begin{pmatrix} 3 & -1 \end{pmatrix}$ (no biases): $W_2W_1 = \begin{pmatrix} 3 & 5 \end{pmatrix}$. For $\mathbf{x} = (1, 1)$, two layers give $W_1\mathbf{x} = (3, 1)$ then $3 \cdot 3 - 1 = 8$; one layer gives $3 + 5 = 8$. With a ReLU in between and $\mathbf{x} = (1, -1)$: $W_1\mathbf{x} = (-1, -1) \to (0, 0) \to 0$, while $W_2W_1\mathbf{x} = -2$. The activation changed the function.
+
+Cell 1 and cell 3 reproduce these numbers.
+
+</WorkedExample>
+
+## Algorithm
+
+Forward pass of an MLP with $L$ layers, for a batch $X$ of shape $(n, d_0)$:
+
+1. Set $A^{[0]} = X$.
+2. For each layer $l = 1, \dots, L$: $Z^{[l]} = A^{[l-1]}W^{[l]} + \mathbf{b}^{[l]}$, shape $(n, d_l)$; then $A^{[l]} = g^{[l]}(Z^{[l]})$.
+3. Hidden layers use ReLU (or GELU/SiLU); the output layer uses no activation for regression, sigmoid for binary classification, softmax for multi-class (or returns logits and lets the loss apply it, the PyTorch convention).
+4. The parameter count is $\sum_l (d_{l-1} + 1)\,d_l$: each layer's weights plus biases.
+
+Training (choose weights that minimise a loss) is the next three lessons: autograd (lesson 33),
+forward pass and graphs (lesson 34), backpropagation (lesson 35).
+
+## Code
+
+**One neuron by hand**, then the same with PyTorch's activation functions:
+
+```python cell
+import numpy as np
+import torch
+import torch.nn.functional as F
+from scipy.stats import norm
+
+x, w, b = np.array([1.0, 2.0]), np.array([0.5, -0.4]), 0.1
+z = w @ x + b
+sigmoid = 1 / (1 + np.exp(-z))
+by_hand = {
+    "sigmoid": sigmoid,
+    "tanh": np.tanh(z),
+    "relu": max(0.0, z),
+    "leaky_relu": max(0.01 * z, z),
+    "gelu": z * norm.cdf(z),
+    "silu": z * sigmoid,
+}
+zt = torch.tensor(z)
+in_torch = {
+    "sigmoid": torch.sigmoid(zt),
+    "tanh": torch.tanh(zt),
+    "relu": F.relu(zt),
+    "leaky_relu": F.leaky_relu(zt, 0.01),
+    "gelu": F.gelu(zt),
+    "silu": F.silu(zt),
+}
+print(f"z = w·x + b = {z:.4f}")
+for name in by_hand:
+    print(f"{name:>10}: by hand {by_hand[name]:+.4f} | torch {in_torch[name].item():+.4f}")
+```
+
+- Every value matches the worked example and PyTorch. ReLU outputs exactly 0 for this negative pre-activation; GELU and SiLU output small negative numbers instead.
+
+**The derivatives**: the formula, a numerical check, and PyTorch's autograd agree:
+
+```python cell
+zs = torch.tensor([-3.0, -0.2, 0.5, 3.0], dtype=torch.float64, requires_grad=True)
+formulas = {
+    "sigmoid": (torch.sigmoid, lambda z: torch.sigmoid(z) * (1 - torch.sigmoid(z))),
+    "tanh": (torch.tanh, lambda z: 1 - torch.tanh(z) ** 2),
+    "relu": (F.relu, lambda z: (z > 0).double()),
+    "gelu": (F.gelu, lambda z: torch.special.ndtr(z) + z * torch.exp(-z**2 / 2) / np.sqrt(2 * np.pi)),
+    "silu": (F.silu, lambda z: torch.sigmoid(z) * (1 + z * (1 - torch.sigmoid(z)))),
+}
+h = 1e-6
+for name, (g, dg) in formulas.items():
+    autograd = torch.autograd.grad(g(zs).sum(), zs)[0]
+    numeric = (g(zs.detach() + h) - g(zs.detach() - h)) / (2 * h)
+    print(f"{name:>7}: formula {np.round(dg(zs.detach()).numpy(), 4)} | max |formula − autograd| {(dg(zs.detach()) - autograd).abs().max():.1e} | max |formula − numeric| {(dg(zs.detach()) - numeric).abs().max():.1e}")
+```
+
+- `requires_grad=True` asks PyTorch to record the computation so `autograd.grad` can differentiate it (lesson 33). The central difference $\frac{g(z+h) - g(z-h)}{2h}$ is the numerical check from lesson 04.
+- Look at $z = \pm 3$: sigmoid's slope is $0.045$, tanh's $0.010$, while ReLU's is exactly 1 on the positive side. Multiply such slopes over 10 layers and the sigmoid network's gradient has almost vanished.
+
+**Stacked linear layers collapse into one**; an activation in between prevents it:
+
+```python cell
+W1 = np.array([[1.0, 2.0], [0.0, 1.0]])
+W2 = np.array([[3.0, -1.0]])
+relu = lambda v: np.maximum(0, v)
+for x in [np.array([1.0, 1.0]), np.array([1.0, -1.0])]:
+    print(f"x = {x}: two linear layers {W2 @ (W1 @ x)} | one layer W2·W1 = {W2 @ W1} gives {(W2 @ W1) @ x} | with ReLU between {W2 @ relu(W1 @ x)}")
+
+torch.manual_seed(0)
+deep_linear = torch.nn.Sequential(*[torch.nn.Linear(4, 4) for _ in range(10)])
+X = torch.randn(5, 4)
+W, bias = torch.eye(4), torch.zeros(4)
+for layer in deep_linear:                       # fold the 10 layers into one W and b
+    W, bias = layer.weight @ W, layer.weight @ bias + layer.bias
+print(f"10 stacked nn.Linear layers vs the single folded layer: max difference {(deep_linear(X) - (X @ W.T + bias)).abs().max():.1e}")
+```
+
+- With no activation, ten layers with 200 parameters compute exactly what one layer with 20 parameters computes (the difference is float rounding).
+
+**XOR**: the classic function one neuron can't learn and two layers can:
+
+```python cell
+from sklearn.linear_model import Perceptron
+
+X_xor = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)
+y_xor = np.array([0, 1, 1, 0])
+perceptron = Perceptron(max_iter=1000, random_state=0).fit(X_xor, y_xor)
+print(f"perceptron (one linear neuron): accuracy {perceptron.score(X_xor, y_xor):.2f}")
+
+# Two hidden ReLU units by hand: h1 = x1 + x2 ("at least one"), h2 = x1 + x2 − 1 ("both"); out = h1 − 2·h2.
+W_h = np.array([[1.0, 1.0], [1.0, 1.0]])
+b_h = np.array([0.0, -1.0])
+H = relu(X_xor @ W_h + b_h)
+out = H @ np.array([1.0, -2.0])
+print("hidden features [h1, h2]:", H.tolist())
+print("network output:", out.tolist(), "= XOR", y_xor.tolist())
+```
+
+- No straight line separates $(0,1), (1,0)$ from $(0,0), (1,1)$, so any linear neuron gets at most 3 of the 4 points right; this perceptron ends on 2 of 4 (accuracy 0.50). The hand-built network solves it by first computing two **new features** ("at least one input is on", "both are on") and then combining them linearly. Training finds features like these by itself.
+
+**Universal approximation in action**: one hidden layer of ReLU units fitting $\sin$:
+
+```python cell
+import matplotlib.pyplot as plt
+
+torch.manual_seed(0)
+xs = torch.linspace(-np.pi, np.pi, 200).unsqueeze(1)
+ys = torch.sin(2 * xs)
+
+def fit(width, steps=3000):
+    torch.manual_seed(0)
+    net = torch.nn.Sequential(torch.nn.Linear(1, width), torch.nn.ReLU(), torch.nn.Linear(width, 1))
+    opt = torch.optim.Adam(net.parameters(), lr=0.01)
+    for _ in range(steps):
+        loss = F.mse_loss(net(xs), ys)
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+    return net, loss.item()
+
+fig, ax = plt.subplots(figsize=(6.4, 3.4))
+ax.plot(xs, ys, color="C5", lw=2.5, label="sin(2x)")
+for width, colour in [(2, "C3"), (8, "C1"), (64, "C0")]:
+    net, mse = fit(width)
+    print(f"{width:>3} hidden ReLU units: MSE {mse:.5f}")
+    with torch.no_grad():
+        ax.plot(xs, net(xs), color=colour, lw=1.8, label=f"{width} units")
+ax.set_xlabel("x")
+ax.legend(loc="lower left", fontsize=8)
+ax.set_title("One hidden ReLU layer: more units, closer fit")
+plt.show()
+```
+
+- A ReLU network computes a **piecewise-linear** function: each hidden unit adds one kink. Two units can only bend the line twice (MSE 0.498, barely better than a flat line); 64 units have enough kinks to trace the curve (MSE 0.0003). That's the universal approximation theorem made visible.
+- The 8-unit net is the instructive one: 8 kinks could follow the 4 humps of $\sin 2x$ roughly, yet training stalled at MSE 0.333 because several units ended up dead or redundant. Having enough units doesn't mean gradient descent finds good weights; extra width makes good solutions easier to reach.
+- What the theorem doesn't say: how many units you need (it can be astronomically many), whether gradient descent will find the weights, or whether the fit generalises beyond the training range. Outside $[-\pi, \pi]$ the 64-unit net just continues in straight lines.
+
+**Layers, shapes and parameter counts** in `nn.Sequential`:
+
+```python cell
+mlp = torch.nn.Sequential(
+    torch.nn.Linear(784, 128), torch.nn.ReLU(),
+    torch.nn.Linear(128, 64), torch.nn.ReLU(),
+    torch.nn.Linear(64, 10),                       # 10 logits: softmax is applied by the loss
+)
+batch = torch.randn(32, 784)                      # 32 flattened 28×28 images
+a = batch
+for layer in mlp:
+    a = layer(a)
+    extra = f" | weight {tuple(layer.weight.shape)}, bias {tuple(layer.bias.shape)}" if isinstance(layer, torch.nn.Linear) else ""
+    print(f"{layer.__class__.__name__:>6} → output {tuple(a.shape)}{extra}")
+print("parameters:", sum(p.numel() for p in mlp.parameters()), "=", (784 + 1) * 128 + (128 + 1) * 64 + (64 + 1) * 10)
+print("softmax of the first row sums to", round(F.softmax(a[0], dim=0).sum().item(), 6))
+```
+
+- The batch dimension (32) passes through untouched; only the feature dimension changes. Note PyTorch's weight shape $(d_{\text{out}}, d_{\text{in}})$. Lab F trains exactly this network on MNIST.
+
+## Applications & trade-offs
+
+- **Where MLPs are used**: on their own for tabular data and small signals; as building blocks everywhere else. Every transformer block contains an MLP (two linear layers with GELU or SiLU between them), and the classifier head on top of a CNN is an MLP.
+- **Which activation**: ReLU for hidden layers by default (fast, no saturation for positives); GELU or SiLU in transformers and modern CNNs (smooth, slightly better); Leaky ReLU if many units die; tanh inside RNN and LSTM cells (lesson 47); sigmoid and softmax only at the output (or for gates).
+- **Wide vs deep**: one hidden layer is enough in theory, but deep networks represent many functions with exponentially fewer units, because each layer reuses the features of the one before.
+- **vs gradient boosting on tables**: on typical tabular data, tuned gradient boosting (lesson 25) still usually beats an MLP. Neural networks win when the input has structure to exploit: images, audio, text.
+
+## Common mistakes
+
+<Callout type="warning" title="Feeding the wrong shape to a layer">
+
+The last dimension of the input must equal the layer's `in_features`. A batch of images that wasn't
+flattened, or a transposed matrix, fails with a shape error:
+
+</Callout>
+
+```python cell raises
+images = torch.randn(32, 28, 28)
+mlp(images)
+```
+
+The message names both shapes: the layer received a $(896, 28)$ matrix (PyTorch folded the $32 \times 28$ leading dimensions into 896 rows of 28 values) and expects rows of 784. Fix: flatten
+first, `images.view(32, -1)` or an `nn.Flatten()` layer, and print `x.shape` after each layer while
+debugging, as the parameter-count cell does.
+
+<Callout type="warning" title="Softmax over the wrong dimension">
+
+For a batch of logits with shape `(batch, classes)`, the probabilities must sum to 1 across classes
+(`dim=1`). `dim=0` normalises each class across the batch instead, and gives no error:
+
+</Callout>
+
+```python cell
+logits = torch.tensor([[2.0, 1.0, 0.1], [0.5, 2.5, 0.3]])
+for dim in [0, 1]:
+    p = F.softmax(logits, dim=dim)
+    print(f"dim={dim}: row sums {p.sum(dim=1).numpy().round(3)} | predicted classes {p.argmax(dim=1).tolist()}")
+```
+
+With `dim=0`, the rows don't sum to 1, so they aren't probability distributions. Always pass `dim`
+explicitly (use `dim=-1` for "the last axis, the classes").
+
+<Callout type="warning" title="Applying softmax before nn.CrossEntropyLoss">
+
+`nn.CrossEntropyLoss` expects raw logits: it applies log-softmax itself. Feeding it probabilities
+applies softmax twice. Nothing crashes, but the loss is wrong and its gradient is squashed:
+
+</Callout>
+
+```python cell
+target = torch.tensor([0, 1])
+right = F.cross_entropy(logits, target)
+double = F.cross_entropy(F.softmax(logits, dim=1), target)
+print(f"loss on logits {right:.4f} | loss on softmax outputs (double softmax) {double:.4f}")
+perfect = torch.tensor([[10.0, -10.0, -10.0], [-10.0, 10.0, -10.0]])
+print(f"a perfect prediction: on logits {F.cross_entropy(perfect, target):.6f} | double softmax {F.cross_entropy(F.softmax(perfect, dim=1), target):.4f}")
+```
+
+With double softmax even a perfect, confident prediction can't push the loss below about 0.55 for 3
+classes, so training stalls on a loss that looks "stuck". Fix: the last layer returns logits; use
+softmax only when you need probabilities for display or decisions.
+
+<Callout type="warning" title="Forgetting the activation between layers">
+
+A model like `nn.Sequential(nn.Linear(2, 16), nn.Linear(16, 1))` runs and trains, but it's a single
+linear model in disguise (cell 3): it can't fit XOR, however long you train. Put a non-linearity
+between every pair of linear layers.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: a dense layer maps 300 features to 100 units. How many parameters does it have?">
+
+$300 \cdot 100$ weights $+ 100$ biases $= 30{,}100$.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why does a 5-layer network without activations draw a straight decision boundary?">
+
+Each linear layer composes with the next into a single linear map $W_5W_4W_3W_2W_1$, so the whole network is one linear function of the input; its boundary $\mathbf{w}^\top\mathbf{x} + b = 0$ is a hyperplane.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: what is ReLU's derivative at z = −2, and what does that mean for learning?">
+
+0. No gradient flows through that unit for this input, so its incoming weights don't change from this example. If its input is negative for every example, the unit is dead and never recovers (Leaky ReLU avoids that).
+
+</Reveal>
+
+## Say it in an interview
+
+> "A neuron computes a weighted sum plus bias and passes it through a non-linear activation; a layer does this
+> for many neurons as one matrix multiply, $A = g(XW + b)$. The non-linearity is essential: without it, stacked
+> layers collapse into one linear map. ReLU is the default for hidden layers because its gradient doesn't
+> saturate for positive inputs; GELU and SiLU are smooth variants used in transformers; sigmoid and softmax
+> belong at the output. The universal approximation theorem says one wide hidden layer can approximate any
+> continuous function, but it says nothing about how many units you need or whether training finds them, which
+> is why we go deep."
+
+<KeyTakeaways>
+
+- A neuron is $g(\mathbf{w}^\top\mathbf{x} + b)$; a layer is $g(XW + \mathbf{b})$ with $W$ of shape $(d_{\text{in}}, d_{\text{out}})$.
+- Without non-linear activations, any stack of linear layers equals one linear layer.
+- ReLU (slope 0 or 1) is the hidden-layer default; GELU/SiLU are its smooth relatives; sigmoid/softmax are output activations.
+- Hidden layers learn new features: two ReLU units solve XOR, which no single neuron can.
+- Universal approximation: wide enough is enough in theory; depth makes it practical.
+
+</KeyTakeaways>
+
+<References>
+
+- Frank Rosenblatt, ["The perceptron: a probabilistic model for information storage and organization in the brain"](https://doi.org/10.1037/h0042519), Psychological Review (1958).
+- Kurt Hornik, Maxwell Stinchcombe, Halbert White, ["Multilayer feedforward networks are universal approximators"](<https://doi.org/10.1016/0893-6080(89)90020-8>), Neural Networks (1989).
+- Vinod Nair, Geoffrey Hinton, ["Rectified Linear Units Improve Restricted Boltzmann Machines"](https://www.cs.toronto.edu/~hinton/absps/reluICML.pdf), ICML (2010).
+- Dan Hendrycks, Kevin Gimpel, ["Gaussian Error Linear Units (GELUs)"](https://arxiv.org/abs/1606.08415) (2016).
+- Ian Goodfellow, Yoshua Bengio, Aaron Courville, [_Deep Learning_, chapter 6: Deep Feedforward Networks](https://www.deeplearningbook.org/contents/mlp.html) (2016); PyTorch, [`torch.nn` activation functions](https://pytorch.org/docs/stable/nn.html#non-linear-activations-weighted-sum-nonlinearity).
+
+</References>

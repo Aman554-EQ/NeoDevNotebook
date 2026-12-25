@@ -1,0 +1,113 @@
+{
+  "module": "ml",
+  "lesson": "from-neuron-to-neural-network",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "33c248c68c069941",
+      "stdout": "z = w·x + b = -0.2000\n   sigmoid: by hand +0.4502 | torch +0.4502\n      tanh: by hand -0.1974 | torch -0.1974\n      relu: by hand +0.0000 | torch +0.0000\nleaky_relu: by hand -0.0020 | torch -0.0020\n      gelu: by hand -0.0841 | torch -0.0841\n      silu: by hand -0.0900 | torch -0.0900\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 4.25,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "be8afd11c05b2c7d",
+      "stdout": "sigmoid: formula [0.0452 0.2475 0.235  0.0452] | max |formula − autograd| 0.0e+00 | max |formula − numeric| 4.0e-11\n   tanh: formula [0.0099 0.961  0.7864 0.0099] | max |formula − autograd| 0.0e+00 | max |formula − numeric| 1.2e-11\n   relu: formula [0. 0. 1. 1.] | max |formula − autograd| 0.0e+00 | max |formula − numeric| 1.4e-10\n   gelu: formula [-0.0119  0.3425  0.8675  1.0119] | max |formula − autograd| 1.7e-18 | max |formula − numeric| 7.4e-11\n   silu: formula [-0.0881  0.4007  0.74    1.0881] | max |formula − autograd| 0.0e+00 | max |formula − numeric| 1.4e-10\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "81dfb488906c2d88",
+      "stdout": "x = [1. 1.]: two linear layers [8.] | one layer W2·W1 = [[3. 5.]] gives [8.] | with ReLU between [8.]\nx = [ 1. -1.]: two linear layers [-2.] | one layer W2·W1 = [[3. 5.]] gives [-2.] | with ReLU between [0.]\n10 stacked nn.Linear layers vs the single folded layer: max difference 3.0e-08\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.04,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "b6299a7bc5f322f5",
+      "stdout": "perceptron (one linear neuron): accuracy 0.50\nhidden features [h1, h2]: [[0.0, 0.0], [1.0, 0.0], [1.0, 0.0], [2.0, 1.0]]\nnetwork output: [0.0, 1.0, 1.0, 0.0] = XOR [0, 1, 1, 0]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.79,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "be7d100261e9d95f",
+      "stdout": "  2 hidden ReLU units: MSE 0.49750\n  8 hidden ReLU units: MSE 0.33302\n 64 hidden ReLU units: MSE 0.00028\n",
+      "result": null,
+      "images": [
+        "cell-05-1.svg"
+      ],
+      "error": null,
+      "seconds": 6.98,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "036a200500e9423f",
+      "stdout": "Linear → output (32, 128) | weight (128, 784), bias (128,)\n  ReLU → output (32, 128)\nLinear → output (32, 64) | weight (64, 128), bias (64,)\n  ReLU → output (32, 64)\nLinear → output (32, 10) | weight (10, 64), bias (10,)\nparameters: 109386 = 109386\nsoftmax of the first row sums to 1.0\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "d2b61012312f2668",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "RuntimeError: mat1 and mat2 shapes cannot be multiplied (896x28 and 784x128)",
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "d6f50768b5dd5599",
+      "stdout": "dim=0: row sums [1.45 1.55] | predicted classes [0, 1]\ndim=1: row sums [1. 1.] | predicted classes [0, 1]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "162c57915e0b3c99",
+      "stdout": "loss on logits 0.3185 | loss on softmax outputs (double softmax) 0.7450\na perfect prediction: on logits 0.000000 | double softmax 0.5514\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

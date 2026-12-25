@@ -1,0 +1,138 @@
+{
+  "module": "ml",
+  "lesson": "the-kernel-trick",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "6045baef313c517b",
+      "stdout": "linear SVM on (x, y):          training accuracy 0.510\nlinear SVM on (x, y, x² + y²): training accuracy 1.000\nlifted boundary: 0.01·x + 0.03·y + -2.05·z + 1.74 = 0  (almost only z matters)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.52,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "d6131f0e6a46073e",
+      "stdout": "(x·z + 1)² = 4.0 | φ(x)·φ(z) = 4.0000000000 | sklearn = 4.0\nRBF, γ = 0.5: 0.0015 | sklearn = 0.0015\nidentity holds for 1,000 random pairs: True\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "4df858dff1aaf767",
+      "stdout": "RBF                                smallest eigenvalue     0.0000\npolynomial                         smallest eigenvalue    -0.0000\ntanh(x·z − 1)  (not always valid)  smallest eigenvalue   -23.4315\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "03c63825bacba3c8",
+      "stdout": "γ =  0.05: train 0.813 | test 0.873 | support vectors 92\nγ =     1: train 0.927 | test 0.953 | support vectors 60\nγ =    50: train 0.980 | test 0.853 | support vectors 134\n",
+      "result": null,
+      "images": [
+        "cell-04-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.96,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "82138f528464de89",
+      "stdout": "best: {'C': 10, 'gamma': 1}, CV accuracy 0.920, test accuracy 0.940\n",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "γ=0.01",
+          "γ=0.1",
+          "γ=1",
+          "γ=10",
+          "γ=100"
+        ],
+        "index": [
+          "C=0.1",
+          "C=1",
+          "C=10",
+          "C=100"
+        ],
+        "rows": [
+          [
+            "0.567",
+            "0.773",
+            "0.853",
+            "0.587",
+            "0.567"
+          ],
+          [
+            "0.807",
+            "0.793",
+            "0.913",
+            "0.893",
+            "0.793"
+          ],
+          [
+            "0.813",
+            "0.827",
+            "0.92",
+            "0.88",
+            "0.8"
+          ],
+          [
+            "0.807",
+            "0.867",
+            "0.92",
+            "0.853",
+            "0.8"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 0.21,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "4c51b92e706eac74",
+      "stdout": "linear ridge                          test MSE vs the true curve 0.2052\nkernel ridge, RBF                     test MSE vs the true curve 0.0020\nridge on 300 random Fourier features  test MSE vs the true curve 0.0016\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.03,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "2b11b6a10edaf192",
+      "stdout": "test accuracy, wrong kernel matrix: 0.540 | right one: 0.953\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

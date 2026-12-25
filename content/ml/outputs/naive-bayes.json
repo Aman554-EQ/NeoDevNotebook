@@ -1,0 +1,91 @@
+{
+  "module": "ml",
+  "lesson": "naive-bayes",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "fa498a0640b2e4e1",
+      "stdout": "prior: P(spam) = 0.400\n+ 'free': ratio   5.27 → P(spam) = 0.779\n+ 'winner': ratio  11.07 → P(spam) = 0.975\n+ 'meeting': ratio   0.14 → P(spam) = 0.848\n+ 'invoice' absent: ratio 1.054 → P(spam) = 0.854  (full Bernoulli NB)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "158164b117779e03",
+      "stdout": "scikit-learn P(spam) = 0.854\nlearned P(word | spam): {'free': 0.595, 'winner': 0.357, 'meeting': 0.071, 'invoice': 0.167}\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.37,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "c40ced2599cd9896",
+      "stdout": "product of probabilities: 0.0\nsum of log-probabilities: -2302.585092994045\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "ebe13c883ff7ecae",
+      "stdout": "'claim your free cash prize'     → P(spam) = 0.999\n'can we move the meeting'        → P(spam) = 0.010\n'free lunch at the meeting'      → P(spam) = 0.046\nstrongest spam words: ['free', 'now', 'claim', 'prize', 'your']\nstrongest ham words:  ['the', 'meeting', 'invoice', 'at', 'for']\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "7c1581530edb1f14",
+      "stdout": "Gaussian NB          accuracy 0.939 | log-loss 0.604\nlogistic regression  accuracy 0.979 | log-loss 0.074\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.25,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "ff61bea17e5f823e",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "ValueError: Negative values in data passed to MultinomialNB (input X).",
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "e86522c19a4656e6",
+      "stdout": "alpha = 1e-10: P(spam | free, winner, agenda) = 0.000000\nalpha = 1: P(spam | free, winner, agenda) = 0.949361\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

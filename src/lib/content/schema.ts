@@ -46,6 +46,22 @@ export const moduleSchema = z.object({
     })
     .strict()
     .optional(),
+  /**
+   * Numbers held free for a section planned but not built yet, so later sections keep their planned
+   * numbers: before the first lesson file whose NN- prefix is >= `from`, `lessons` lesson numbers and
+   * `labs` lab letters are skipped. Delete the entry when that section is written.
+   */
+  reserved: z
+    .array(
+      z
+        .object({
+          from: z.number().int().positive(),
+          lessons: z.number().int().min(0),
+          labs: z.number().int().min(0),
+        })
+        .strict(),
+    )
+    .optional(),
 })
 export type ModuleMeta = z.infer<typeof moduleSchema>
 
@@ -63,6 +79,10 @@ export const lessonFrontmatterSchema = z.object({
   /** Related practice problems and interview questions of the same module, shown after the lesson. */
   practice: z.array(z.string().regex(/^[a-z]{2,4}-p-\d{3}$/)).default([]),
   interview: z.array(z.string().regex(/^[a-z]{2,4}-i-\d{3}$/)).default([]),
+  /** "lab": a hands-on notebook that ends a section (numbered Lab A, Lab B … instead of 01, 02 …). */
+  kind: z.enum(["lesson", "lab"]).default("lesson"),
+  /** What the lesson's code needs: any CPU, CPU (GPU faster), or a GPU (with a small CPU fallback). */
+  hardware: z.enum(["cpu", "cpu-gpu", "gpu"]).optional(),
 })
 export type LessonFrontmatter = z.infer<typeof lessonFrontmatterSchema>
 

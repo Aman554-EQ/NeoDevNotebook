@@ -1,0 +1,161 @@
+{
+  "module": "ml",
+  "lesson": "multiple-features-and-vectorisation",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "a807b92343e9831e",
+      "stdout": "",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "size_100m2",
+          "distance_km",
+          "price_100k"
+        ],
+        "index": [
+          "mean",
+          "std",
+          "min",
+          "max"
+        ],
+        "rows": [
+          [
+            "1.5083",
+            "8.25",
+            "3.8"
+          ],
+          [
+            "0.5282",
+            "4.1751",
+            "1.2015"
+          ],
+          [
+            "0.7",
+            "2.0",
+            "2.0"
+          ],
+          [
+            "2.4",
+            "15.0",
+            "5.9"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 0.31,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "5a3a2413828cc0ab",
+      "stdout": "ŷ = [ 0.5 -0.5], J = 0.125, ∇w = [-1.  -1.5], ∂b = -0.5\nstandardised sizes: [-1.225  0.     1.225]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "027a166306f48fc2",
+      "stdout": "same result: True\nvectorised is more than 100× faster: True\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.58,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "745322a92f941c0f",
+      "stdout": "raw           condition number 1523.3, 2/λmax = 0.023 | steps: {0.01: 9699, 0.03: 'diverged', 0.1: 'diverged', 0.3: 'diverged', 1.0: 'diverged'}\nstandardised  condition number    1.1, 2/λmax = 1.904 | steps: {0.01: 788, 0.03: 260, 0.1: 76, 0.3: 23, 1.0: 3}\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "warnings": [
+        "RuntimeWarning: overflow encountered in matmul"
+      ],
+      "seconds": 0.22,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "94a0557e44ef487c",
+      "stdout": "standardised weights v = [ 0.9098 -0.6483]  (price per 1 std of each feature)\nconverted back:  w = [ 1.799  -0.1622], b = 2.4245\nfitted on raw:   w = [ 1.799  -0.1622], b = 2.4245\neach 100 m² adds $180k; each km from the centre takes off $16.2k\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "c6c6be83d515e892",
+      "stdout": "LinearRegression      training MSE 0.0158\nSGD on raw            training MSE 0.0221\nSGD + StandardScaler  training MSE 0.0158\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.14,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "645dbaf9b6a17949",
+      "stdout": "degree 1: features ['t'] → MSE 47.42\ndegree 2: features ['t' 't^2'] → MSE 1.85\nraw ranges: t up to 34.2 | t² up to 1172.0\n",
+      "result": null,
+      "images": [
+        "cell-07-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "7bd1fcb236a79923",
+      "stdout": "frontage + depth           MSE 0.0619\n+ area = frontage × depth  MSE 0.0203\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "d10d65cce7c311a0",
+      "stdout": "residual shape: (12, 12) | cost: 15.7206\ncorrect shape:  (12,) | cost: 0.008\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 10,
+      "hash": "5226fe316c071e8f",
+      "stdout": "raw input to the scaled model: 0.72   (nonsense)\nscaled with the training μ, σ: 4.17\nraw model on raw input:        4.17\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

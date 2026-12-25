@@ -1,0 +1,382 @@
+---
+title: "Lab C: Credit default, evaluated properly"
+summary: An imbalanced classification notebook from start to decision. 8,000 loan applicants, 7.5% of whom default; baselines that look good and aren't, a leak-free pipeline, every metric by hand and by scikit-learn, ROC and PR curves, a calibration check, a threshold chosen from the bank's costs, cross-validated random search, and one honest test.
+estimatedMinutes: 55
+difficulty: medium
+section: Evaluation & model selection
+kind: lab
+hardware: cpu
+objectives:
+  - Evaluate an imbalanced classifier with the metrics that matter, computed by hand and checked against scikit-learn
+  - Use ROC and precision–recall curves and a calibration check to understand a model's scores
+  - Turn a business cost matrix into a decision threshold chosen on validation data
+  - Tune a pipeline with stratified cross-validation and random search, and report one honest test result
+prerequisites:
+  - Classification metrics
+  - Thresholds, ROC & PR curves
+  - Validation & hyperparameter tuning
+tags:
+  [
+    lab,
+    imbalanced-classification,
+    credit-risk,
+    metrics,
+    threshold,
+    calibration,
+    cross-validation,
+    random-search,
+  ]
+---
+
+## Goal
+
+A lender approves or declines personal loans. About 7.5% of approved loans default, and a default costs
+the lender on average **\$4,000**; declining a customer who would have repaid loses the **\$400**
+profit on the loan. You'll build a model, evaluate it the way a risk team would, and choose the
+approval rule that minimises the expected cost, then check it once on applicants the model has never
+seen.
+
+The data is generated in the first cells (offline, reproducible) from realistic rules: defaults rise
+with debt, card utilisation and late payments, and fall with income and job tenure.
+
+<KaggleSettings accelerator="None" internet="Off" runtime="about 30 seconds" />
+
+## Steps
+
+### Step 1: Setup
+
+```python cell
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import sklearn
+
+SEED = 11
+rng = np.random.default_rng(SEED)
+pd.set_option("display.precision", 3)
+COST_FN, COST_FP = 4000, 400      # approve a defaulter | decline a good customer
+print("scikit-learn", sklearn.__version__, f"| cost ratio FN:FP = {COST_FN // COST_FP}:1")
+```
+
+### Step 2: Get the data
+
+```python cell
+n = 8000
+income = np.round(rng.lognormal(np.log(52_000), 0.45, n), -2)
+debt_ratio = np.clip(rng.beta(2, 5, n) * 1.2, 0, 1.2).round(3)
+utilisation = np.clip(rng.beta(2, 3, n) * 1.1, 0, 1.1).round(3)
+late_12m = rng.poisson(0.4 + 1.2 * utilisation, n)
+years_employed = np.clip(rng.exponential(6, n), 0, 40).round(1)
+age = np.clip(rng.normal(41, 12, n), 21, 75).round()
+loan = np.round(rng.uniform(2_000, 30_000, n), -2)
+purpose = rng.choice(["debt consolidation", "car", "home improvement", "other"], n, p=[0.45, 0.2, 0.2, 0.15])
+home = rng.choice(["rent", "mortgage", "own"], n, p=[0.45, 0.4, 0.15])
+
+logit = (-5.5 + 2.6 * debt_ratio + 1.8 * utilisation + 0.55 * late_12m - 0.9 * np.log(income / 52_000)
+         - 0.05 * years_employed + 0.6 * (loan / income) + 0.35 * (purpose == "debt consolidation")
+         - 0.25 * (home == "own") + 1.5 * debt_ratio * utilisation)
+default = (rng.random(n) < 1 / (1 + np.exp(-logit))).astype(int)
+
+pd.DataFrame({"income": income, "debt_ratio": debt_ratio, "utilisation": utilisation, "late_12m": late_12m,
+              "years_employed": years_employed, "age": age, "loan": loan, "purpose": purpose, "home": home,
+              "default": default}).to_csv("credit.csv", index=False)
+df = pd.read_csv("credit.csv")
+df.head()
+```
+
+- From here on, only `credit.csv` is used. Note the interaction term `debt_ratio × utilisation` in the true rule: a plain logistic regression can't represent it, which step 12 will test.
+
+### Step 3: First look
+
+```python cell
+print(df.shape, "| missing:", int(df.isna().sum().sum()), f"| default rate {df['default'].mean():.2%}")
+df.describe().loc[["mean", "50%", "min", "max"]]
+```
+
+- 7.5% of applicants default: an imbalanced problem. Everything below is chosen with that in mind.
+
+### Step 4: Explore
+
+```python cell
+by_late = df.groupby(df["late_12m"].clip(upper=4))["default"].agg(["mean", "size"]).rename(index={4: "4+"})
+by_util = df.groupby(pd.cut(df["utilisation"], [0, 0.2, 0.4, 0.6, 0.8, 1.1]), observed=True)["default"].mean()
+print("default rate by late payments in the last 12 months:")
+print(by_late.round(3).to_string())
+
+fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.2))
+axes[0].bar(by_late.index.astype(str), by_late["mean"], color="C0")
+axes[0].set_xlabel("late payments (12 months)")
+axes[0].set_ylabel("default rate")
+axes[0].set_title("Late payments")
+axes[1].bar([str(c) for c in by_util.index], by_util.values, color="C1")
+axes[1].set_xlabel("card utilisation")
+axes[1].set_title("Utilisation")
+axes[1].tick_params(axis="x", labelsize=7)
+fig.suptitle("Default rate rises steeply with both")
+plt.show()
+```
+
+- The default rate climbs from 4% with no late payments to 30% with four or more, and rises steadily with utilisation: strong, monotone signals, a good sign for a linear model.
+
+### Step 5: Split, stratified
+
+```python cell
+from sklearn.model_selection import train_test_split
+
+X = df.drop(columns="default")
+y = df["default"].to_numpy()
+X_tr, X_tmp, y_tr, y_tmp = train_test_split(X, y, test_size=0.4, stratify=y, random_state=SEED)
+X_val, X_te, y_val, y_te = train_test_split(X_tmp, y_tmp, test_size=0.5, stratify=y_tmp, random_state=SEED)
+for name, part in [("train", y_tr), ("validation", y_val), ("test", y_te)]:
+    print(f"{name:10s} {len(part):5d} rows, default rate {part.mean():.2%}")
+```
+
+- `stratify=` keeps the 7.5% default rate in every part (lesson 17). The test set is now locked away until step 13.
+
+### Step 6: Baselines that look good
+
+```python cell
+from sklearn.metrics import accuracy_score, recall_score
+
+def expected_cost(y_true, approve_mask):
+    """Approving a defaulter costs COST_FN; declining a good customer costs COST_FP."""
+    fn = np.sum(approve_mask & (y_true == 1))
+    fp = np.sum(~approve_mask & (y_true == 0))
+    return COST_FN * fn + COST_FP * fp
+
+approve_all = np.ones(len(y_val), dtype=bool)
+rule = X_val["late_12m"].to_numpy() < 2                     # a simple human rule: decline at 2+ late payments
+print(f"approve everyone: accuracy {accuracy_score(y_val, ~approve_all):.3f} | recall {recall_score(y_val, ~approve_all):.2f} | cost ${expected_cost(y_val, approve_all):,}")
+print(f"decline at 2+ late: accuracy {accuracy_score(y_val, ~rule):.3f} | recall {recall_score(y_val, ~rule):.2f} | cost ${expected_cost(y_val, rule):,}")
+```
+
+- "Approve everyone" is 92.5% accurate, catches no defaults and is the most expensive option. The one-line human rule is **less** accurate (76.9%) but cheaper, because it catches 56% of defaults: accuracy and cost point in opposite directions. The rule is the real baseline to beat on **cost**. (Here a "positive" prediction means "predicted to default, decline".)
+
+### Step 7: A leak-free pipeline, cross-validated
+
+```python cell
+from sklearn.compose import ColumnTransformer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import StratifiedKFold, cross_validate
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
+
+numeric = ["income", "debt_ratio", "utilisation", "late_12m", "years_employed", "age", "loan"]
+categorical = ["purpose", "home"]
+log_income = FunctionTransformer(lambda d: d.assign(income=np.log(d["income"]), loan_to_income=d["loan"] / d["income"]))
+prep = ColumnTransformer([
+    ("num", StandardScaler(), numeric + ["loan_to_income"]),
+    ("cat", OneHotEncoder(drop="first"), categorical),
+])
+pipe = Pipeline([("features", log_income), ("prep", prep), ("model", LogisticRegression(max_iter=2000))])
+
+cv = StratifiedKFold(5, shuffle=True, random_state=SEED)
+res = cross_validate(pipe, X_tr, y_tr, cv=cv, scoring=["roc_auc", "average_precision", "neg_log_loss"])
+for k in ["test_roc_auc", "test_average_precision", "test_neg_log_loss"]:
+    v = res[k]
+    print(f"{k[5:]:18s} {v.mean():.3f} ± {v.std(ddof=1) / np.sqrt(5):.3f}")
+```
+
+- All feature engineering (log income, loan-to-income) and scaling live inside the pipeline, so each CV fold fits them on its own training part.
+- ROC AUC 0.80 and average precision 0.34 (the random baseline for AP is the 7.5% default rate). These are threshold-free scores; decisions come later.
+
+### Step 8: Every metric by hand at the default threshold
+
+```python cell
+from sklearn.metrics import (confusion_matrix, f1_score, matthews_corrcoef, precision_score)
+
+pipe.fit(X_tr, y_tr)
+p_val = pipe.predict_proba(X_val)[:, 1]
+pred = (p_val >= 0.5).astype(int)
+tn, fp, fn, tp = confusion_matrix(y_val, pred).ravel()
+mine = {"precision": tp / (tp + fp), "recall": tp / (tp + fn), "F1": 2 * tp / (2 * tp + fp + fn),
+        "MCC": (tp * tn - fp * fn) / np.sqrt(float((tp + fp) * (tp + fn) * (tn + fp) * (tn + fn)))}
+theirs = {"precision": precision_score(y_val, pred), "recall": recall_score(y_val, pred),
+          "F1": f1_score(y_val, pred), "MCC": matthews_corrcoef(y_val, pred)}
+print(f"threshold 0.5: TP {tp}, FP {fp}, FN {fn}, TN {tn}")
+for k in mine:
+    print(f"{k:9s} by hand {mine[k]:.3f} | scikit-learn {theirs[k]:.3f}")
+print(f"cost at 0.5: ${expected_cost(y_val, pred == 0):,}")
+```
+
+- At 0.5 the model declines only 13 applicants: precision 0.54, recall 0.06, so 113 of 120 defaulters are still approved, and the cost is barely below approving everyone. A threshold of 0.5 assumes both mistakes cost the same; here a missed default costs 10 times more.
+
+### Step 9: ROC and precision–recall curves
+
+```python cell
+from sklearn.metrics import average_precision_score, precision_recall_curve, roc_auc_score, roc_curve
+
+fpr, tpr, _ = roc_curve(y_val, p_val)
+prec, rec, _ = precision_recall_curve(y_val, p_val)
+fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.6))
+axes[0].plot(fpr, tpr, label=f"logistic (AUC {roc_auc_score(y_val, p_val):.3f})")
+axes[0].plot([0, 1], [0, 1], ls="--", color="C2", label="random")
+axes[0].set_xlabel("false positive rate")
+axes[0].set_ylabel("true positive rate")
+axes[0].set_title("ROC")
+axes[0].legend(loc="lower right")
+axes[1].plot(rec, prec, label=f"logistic (AP {average_precision_score(y_val, p_val):.3f})")
+axes[1].axhline(y_val.mean(), ls="--", color="C2", label=f"random ({y_val.mean():.3f})")
+axes[1].set_xlabel("recall")
+axes[1].set_ylabel("precision")
+axes[1].set_title("Precision–recall")
+axes[1].legend()
+fig.suptitle("Validation set: ranking quality")
+plt.show()
+```
+
+- The ROC curve looks comfortable; the PR curve shows the harder truth: catching most defaulters means declining many good customers too (precision falls to 10–20% at high recall). With 7.5% positives, the PR view is the one the business feels (lesson 15).
+
+### Step 10: Are the probabilities honest?
+
+Compare the plain model with one trained with `class_weight="balanced"`, a common "fix" for imbalance:
+
+```python cell
+from sklearn.base import clone
+from sklearn.calibration import calibration_curve
+from sklearn.metrics import brier_score_loss
+
+balanced = clone(pipe).set_params(model__class_weight="balanced").fit(X_tr, y_tr)
+p_bal = balanced.predict_proba(X_val)[:, 1]
+
+fig, ax = plt.subplots(figsize=(5.0, 4.0))
+ax.plot([0, 0.6], [0, 0.6], ls="--", color="C5", label="perfect")
+for name, p in [("plain", p_val), ("class_weight='balanced'", p_bal)]:
+    frac, mean_pred = calibration_curve(y_val, p, n_bins=8, strategy="quantile")
+    ax.plot(mean_pred, frac, marker="o", ms=4, label=name)
+    print(f"{name:24s} mean predicted {p.mean():.3f} (actual {y_val.mean():.3f}) | Brier {brier_score_loss(y_val, p):.4f} | AUC {roc_auc_score(y_val, p):.3f}")
+ax.set_xlabel("mean predicted default probability")
+ax.set_ylabel("actual default rate")
+ax.set_title("Reliability on validation")
+ax.legend()
+plt.show()
+```
+
+- The plain model's probabilities track the actual rates; its average prediction matches the 7.5% default rate (0.076 vs 0.075).
+- Class weighting **inflates** every probability (on average 0.38, five times the real rate) without improving the ranking (same AUC). It just moves where 0.5 falls. If you're going to choose a threshold from costs anyway, the plain, calibrated model is the better base: its probabilities can be read and used directly.
+
+### Step 11: A threshold from the bank's costs
+
+```python cell
+t_theory = COST_FP / (COST_FP + COST_FN)
+grid = np.round(np.arange(0.02, 0.6, 0.01), 2)
+costs = [expected_cost(y_val, p_val < t) for t in grid]
+t_val = grid[int(np.argmin(costs))]
+print(f"theory: decline if P(default) ≥ {t_theory:.3f} | best on validation: {t_val:.2f}")
+for name, t in [("default 0.5", 0.5), ("theory", t_theory), ("validation", t_val)]:
+    decline = p_val >= t
+    print(f"{name:11s} t = {t:.3f}: decline {decline.mean():5.1%} | defaults caught {recall_score(y_val, decline):.2f} | cost ${expected_cost(y_val, ~decline):,}")
+
+fig, ax = plt.subplots(figsize=(6.4, 3.2))
+ax.plot(grid, np.array(costs) / 1e3)
+ax.axvline(t_theory, ls="--", color="C3", label=f"theory {t_theory:.2f}")
+ax.set_xlabel("decline threshold on P(default)")
+ax.set_ylabel("validation cost ($k)")
+ax.set_title("Expected cost against the threshold")
+ax.legend()
+plt.show()
+```
+
+- The formula $t^\star = C_{FP}/(C_{FP} + C_{FN}) = 400/4400 = 0.091$ and the cost curve's minimum agree closely because the model is calibrated (step 10). The cost curve is flat near its minimum, so the exact choice matters less than getting away from 0.5.
+- At the cost-optimal threshold (0.08) the bank declines 28% of applicants and catches 71% of the defaults: validation cost \$285k, against \$454k at 0.5 and \$339k for the human rule.
+
+### Step 12: Tune with cross-validated random search
+
+Can a richer model do better? Search over the regularisation strength and whether to add pairwise
+interactions (the true rule has one), scoring by average precision with stratified CV on the training set only:
+
+```python cell
+from scipy.stats import loguniform
+from sklearn.model_selection import RandomizedSearchCV
+from sklearn.preprocessing import PolynomialFeatures
+
+search_pipe = Pipeline([("features", log_income), ("prep", prep),
+                        ("poly", PolynomialFeatures(1, include_bias=False)), ("scale", StandardScaler()),
+                        ("model", LogisticRegression(max_iter=5000))])
+search = RandomizedSearchCV(search_pipe, {"poly__degree": [1, 2], "model__C": loguniform(1e-3, 1e2)},
+                            n_iter=20, scoring="average_precision", cv=cv, random_state=SEED).fit(X_tr, y_tr)
+results = pd.DataFrame(search.cv_results_)[["param_poly__degree", "param_model__C", "mean_test_score", "std_test_score"]]
+print(f"best: degree {search.best_params_['poly__degree']}, C = {search.best_params_['model__C']:.3g}, CV AP {search.best_score_:.3f}")
+print(results.groupby("param_poly__degree")["mean_test_score"].max().rename("best CV AP by degree").round(4).to_string())
+
+p_val_tuned = search.predict_proba(X_val)[:, 1]
+costs_tuned = [expected_cost(y_val, p_val_tuned < t) for t in grid]
+t_tuned = grid[int(np.argmin(costs_tuned))]
+print(f"tuned model on validation: AP {average_precision_score(y_val, p_val_tuned):.3f} (plain {average_precision_score(y_val, p_val):.3f}) | "
+      f"best threshold {t_tuned:.2f}, cost ${min(costs_tuned):,} (plain ${min(costs):,})")
+```
+
+- Degree 2 doesn't help (CV AP 0.333 vs 0.339, well within the ±0.025 fold-to-fold noise from step 7): the one true interaction is too weak to detect from about 360 training defaults. The search also prefers strong regularisation (small C).
+- The tuned model's threshold is re-chosen on validation (a new model means new scores, so a new operating point), and its validation cost is no lower than the plain pipeline's. So step 13 keeps the simpler model.
+
+### Step 13: Test once
+
+Freeze the choice (whichever had the lower validation cost, with its validation threshold) and score it on the test set, once:
+
+```python cell
+final, t_final = (search, t_tuned) if min(costs_tuned) <= min(costs) else (pipe, t_val)
+p_test = final.predict_proba(X_te)[:, 1]
+decline = p_test >= t_final
+tn, fp, fn, tp = confusion_matrix(y_te, decline.astype(int)).ravel()
+cost_model = expected_cost(y_te, ~decline)
+cost_rule = expected_cost(y_te, X_te["late_12m"].to_numpy() < 2)
+cost_all = expected_cost(y_te, np.ones(len(y_te), dtype=bool))
+print(f"chosen: {'tuned search' if final is search else 'plain pipeline'}, threshold {t_final:.2f}")
+print(f"TEST: TP {tp}, FP {fp}, FN {fn}, TN {tn} | precision {tp / (tp + fp):.3f} | recall {tp / (tp + fn):.3f} | ROC AUC {roc_auc_score(y_te, p_test):.3f}")
+print(f"cost per 1,000 applicants: model ${cost_model / len(y_te) * 1000:,.0f} | human rule ${cost_rule / len(y_te) * 1000:,.0f} | approve all ${cost_all / len(y_te) * 1000:,.0f}")
+```
+
+- The test numbers are close to validation (recall 0.69 vs 0.71), so the choices didn't overfit.
+- The sentence for the risk committee: "Per 1,000 applicants, the model costs about \$182k against \$256k for the current rule and \$303k for approving everyone. It catches about 70% of defaulters; the price is that about one in four good applicants is declined." Precision is only 0.19, and that's fine here: a declined good customer costs a tenth of an approved defaulter.
+
+## Try it yourself
+
+1. Change `COST_FN` to \$8,000 (a riskier loan product). Recompute $t^\star$ and the validation-chosen threshold. How does the share of declined applicants change?
+2. Replace `StratifiedKFold` with `KFold(5, shuffle=False)` on data sorted by `default`. What happens to the CV scores in step 7?
+3. Move the `StandardScaler` out of the pipeline (scale all of `X` first, then cross-validate). Does the score change? Why is it still wrong even if it barely changes?
+4. Use `class_weight="balanced"` in step 11. Is the cost-optimal threshold still near 0.09? What does that say about reading its probabilities?
+
+## Checkpoint questions
+
+<Reveal kind="hint" label="Why is 'approve everyone' 92.5% accurate, and why is that useless here?">
+
+92.5% of applicants repay, so predicting "repays" for all is right 92.5% of the time. It catches no defaults, and its cost is the highest of all the options. With 7.5% positives, accuracy measures almost nothing; cost, recall, precision and AP do.
+
+</Reveal>
+
+<Reveal kind="hint" label="Why does the cost-optimal threshold come out near 0.09 instead of 0.5?">
+
+A missed default costs 10 times a wrongly declined customer, so declining is worth it whenever $p \cdot 4000 > (1 - p) \cdot 400$, i.e. $p > 400/4400 \approx 0.09$. That only works because the plain model's probabilities are calibrated.
+
+</Reveal>
+
+<Reveal kind="hint" label="Why was the threshold re-chosen after tuning in step 12?">
+
+The threshold is a property of a specific model's scores. A different model (another C, or interaction terms) produces different probabilities, so the cost-minimising cut moves. Model and threshold are chosen together, both on validation data.
+
+</Reveal>
+
+<Reveal kind="hint" label="The test cost came out slightly different from the validation cost. Should you re-tune the threshold on the test set?">
+
+No. The test set estimates how the frozen decision rule performs on new applicants; tuning on it would make that estimate optimistic. Small differences are expected sampling noise (1,600 applicants, about 120 defaults).
+
+</Reveal>
+
+<KeyTakeaways>
+
+- With 7.5% positives, accuracy is meaningless; evaluate with cost, precision, recall, MCC, ROC AUC and above all PR/AP.
+- Keep every fitted step in the pipeline and every split stratified; tune with CV on the training set only.
+- A calibrated model's probabilities turn a cost matrix directly into a threshold: $C_{FP}/(C_{FP} + C_{FN})$.
+- Class weights shift probabilities without improving the ranking; choosing the threshold from costs is the cleaner fix.
+- Model and threshold are chosen together on validation, then tested once, and reported in the business's units (cost per 1,000 applicants).
+
+</KeyTakeaways>
+
+<References>
+
+- Kaggle, [Give Me Some Credit](https://www.kaggle.com/c/GiveMeSomeCredit) and [Home Credit Default Risk](https://www.kaggle.com/c/home-credit-default-risk) competitions: the real-world problems this lab is modelled on.
+- Charles Elkan, ["The Foundations of Cost-Sensitive Learning"](https://cseweb.ucsd.edu/~elkan/rescale.pdf), IJCAI (2001).
+- Naeem Siddiqi, _Credit Risk Scorecards_ (Wiley, 2nd ed. 2017), and the Bank of England / PRA [model risk management principles](https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks-ss): how lenders validate scoring models.
+- scikit-learn user guide, [Tuning the decision threshold for class prediction](https://scikit-learn.org/stable/modules/classification_threshold.html) and [Probability calibration](https://scikit-learn.org/stable/modules/calibration.html).
+
+</References>

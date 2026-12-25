@@ -1,0 +1,392 @@
+---
+title: "Lab G: CIFAR-10, from a small CNN to a fine-tuned ResNet-18"
+summary: "Classify 32×32 colour photos into 10 classes. Load and normalise CIFAR-10, augment on the GPU, train a small CNN from scratch with BatchNorm and a one-cycle schedule, then transfer an ImageNet-pretrained ResNet-18: frozen first, then fully fine-tuned with discriminative learning rates and mixed precision. Finish with per-class metrics, a confusion matrix, error analysis and one test score. GPU recommended; a SMALL setting runs on a CPU."
+estimatedMinutes: 55
+difficulty: hard
+section: Convolutional networks & vision
+kind: lab
+hardware: gpu
+objectives:
+  - Build a GPU input pipeline for CIFAR-10 with normalisation and label-preserving augmentation
+  - Train a CNN from scratch with BatchNorm, global average pooling and a one-cycle schedule
+  - Fine-tune a pretrained ResNet-18, frozen then unfrozen, and compare it with the from-scratch model
+  - Evaluate with per-class precision and recall and a confusion matrix, then test once
+prerequisites:
+  - Building & training a CNN
+  - Classic architectures & ImageNet
+  - Training, fine-tuning & transfer learning
+  - Training in practice
+tags:
+  [lab, cifar-10, cnn, resnet, transfer-learning, fine-tuning, data-augmentation, mixed-precision]
+---
+
+## Goal
+
+CIFAR-10 has 60,000 colour photos of 32 × 32 pixels in 10 classes: airplane, automobile, bird, cat,
+deer, dog, frog, horse, ship, truck. It's much harder than MNIST: objects appear at different sizes,
+angles and colours on real backgrounds, and 32 pixels leave little detail (a cat and a dog are a few
+dozen pixels each).
+
+You'll train two models and compare them honestly: a small CNN designed and trained from scratch, and
+an ImageNet-pretrained ResNet-18 adapted to CIFAR-10. Both see the same data, the same augmentation
+and the same validation set; the test set is used once, at the end.
+
+<KaggleSettings
+  accelerator="GPU T4 ×2"
+  internet="On"
+  runtime="about 2 minutes on a GPU; with SMALL = True, 2–6 minutes on a CPU"
+/>
+
+Internet is needed to download CIFAR-10 (170 MB) and the ResNet-18 weights (45 MB). Without a GPU,
+step 1 switches to `SMALL = True`: 5,000 training images and fewer epochs, so it finishes on a CPU
+with lower accuracy: in our CPU check it took 92 seconds on a desktop processor and reached 73.9% (ResNet-18) and 51% (small CNN) instead of 95.6% and 87.6%. Kaggle's 2-core CPU sessions are a few times slower.
+
+## Steps
+
+### Step 1: Setup and configuration
+
+```python gpu cell
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import torch
+import torch.nn.functional as F
+from torch import nn
+from torchvision import datasets, models
+
+device = "cuda" if torch.cuda.is_available() else "cpu"
+SMALL = device == "cpu"                          # CPU fallback: a subset and fewer epochs
+SEED = 0
+torch.manual_seed(SEED)
+torch.backends.cudnn.deterministic = True        # reproducible GPU results (a little slower)
+torch.backends.cudnn.benchmark = False
+
+N_TRAIN = 5_000 if SMALL else 45_000             # training images (the rest of the 50,000 is validation)
+BATCH = 128                                      # images per step
+EPOCHS_CNN = 3 if SMALL else 15                  # small CNN from scratch
+EPOCHS_HEAD = 1 if SMALL else 2                  # ResNet-18: train the new head only
+EPOCHS_FT = 1 if SMALL else 4                    # ResNet-18: fine-tune everything
+RESNET_SIZE = 64 if SMALL else 112               # ResNet input resolution (CIFAR images are upsampled)
+print(f"device {device} | SMALL = {SMALL} | {N_TRAIN:,} training images, batch {BATCH} → {int(np.ceil(N_TRAIN / BATCH))} steps per epoch")
+print("torch", torch.__version__, "|", torch.cuda.get_device_name(0) if device == "cuda" else "CPU")
+```
+
+- Every hyperparameter is set here, once. `RESNET_SIZE`: ResNet-18 was designed for 224×224 images and downsamples by 32; at 32×32 its last feature map would be 1×1. Upsampling to 112 keeps a 4×4 map at the cost of 12× more compute.
+
+### Step 2: Load the data and look at it
+
+```python gpu cell
+train_full = datasets.CIFAR10("data", train=True, download=True)
+test_set = datasets.CIFAR10("data", train=False, download=True)
+CLASSES = train_full.classes
+to_tensor = lambda d: torch.tensor(d.data).permute(0, 3, 1, 2).contiguous()     # (N, 32, 32, 3) uint8 → (N, 3, 32, 32)
+X_all, y_all = to_tensor(train_full), torch.tensor(train_full.targets)
+X_test, y_test = to_tensor(test_set), torch.tensor(test_set.targets)
+
+perm = torch.randperm(len(X_all), generator=torch.Generator().manual_seed(SEED))
+train_idx, val_idx = perm[:N_TRAIN], perm[45_000:]
+X_tr, y_tr = X_all[train_idx].to(device), y_all[train_idx].to(device)
+X_val, y_val = X_all[val_idx].to(device), y_all[val_idx].to(device)
+X_te, y_te = X_test.to(device), y_test.to(device)
+
+MEAN = X_tr.float().mean(dim=(0, 2, 3)) / 255                                    # per-channel, from training images only
+STD = (X_tr.float() / 255).std(dim=(0, 2, 3))
+print(f"train {tuple(X_tr.shape)}, validation {tuple(X_val.shape)}, test {tuple(X_te.shape)} | uint8 on {X_tr.device}")
+print("per-channel mean (R, G, B):", MEAN.cpu().numpy().round(3), "| std:", STD.cpu().numpy().round(3))
+print("training images per class:", torch.bincount(y_tr, minlength=10).tolist())
+
+fig, axes = plt.subplots(2, 8, figsize=(8, 2.5))
+for ax, i in zip(axes.ravel(), range(16)):
+    ax.imshow(X_tr[i].permute(1, 2, 0).cpu().numpy())
+    ax.set_title(CLASSES[y_tr[i]], fontsize=8)
+    ax.axis("off")
+plt.tight_layout()
+plt.show()
+```
+
+- The whole dataset fits on the GPU as bytes (150 MB), so no `DataLoader` is needed: batches are slices of a GPU tensor, normalised and augmented on the GPU (step 3). That's often the fastest pipeline for small datasets.
+- Mean and standard deviation come from the **training** images only (lesson 02: no peeking at validation or test data).
+
+### Step 3: Normalisation and augmentation on the GPU
+
+```python gpu cell
+def normalise(x_uint8):
+    return (x_uint8.float() / 255 - MEAN[:, None, None]) / STD[:, None, None]
+
+def augment(x, gen):
+    """Random crop with 4-pixel padding + random horizontal flip, both label-preserving for photos."""
+    n = len(x)
+    padded = F.pad(x, (4, 4, 4, 4), mode="reflect")
+    dx, dy = torch.randint(0, 9, (2, n), device=x.device, generator=gen)
+    rows = (dy[:, None] + torch.arange(32, device=x.device))[:, None, :, None]       # (n, 1, 32, 1)
+    cols = (dx[:, None] + torch.arange(32, device=x.device))[:, None, None, :]       # (n, 1, 1, 32)
+    batch_idx = torch.arange(n, device=x.device)[:, None, None, None]
+    chan = torch.arange(3, device=x.device)[None, :, None, None]
+    out = padded[batch_idx, chan, rows, cols]
+    flip = torch.rand(n, device=x.device, generator=gen) < 0.5
+    out[flip] = out[flip].flip(dims=(3,))
+    return out
+
+gen = torch.Generator(device=device).manual_seed(SEED)
+sample = augment(normalise(X_tr[:8]), gen)
+print("augmented batch:", tuple(sample.shape), "| mean after normalising ≈ 0:", round(normalise(X_tr[:2000]).mean().item(), 3))
+fig, axes = plt.subplots(1, 8, figsize=(8, 1.4))
+for ax, im in zip(axes, sample):
+    ax.imshow((im * STD[:, None, None] + MEAN[:, None, None]).clamp(0, 1).permute(1, 2, 0).cpu().numpy())
+    ax.axis("off")
+plt.suptitle("The same 8 training images after random crops and flips", fontsize=8)
+plt.tight_layout()
+plt.show()
+```
+
+- Crops shift the object by up to 4 pixels, flips mirror it: a mirrored truck is still a truck (unlike a mirrored digit, lesson 38). Fresh random transforms every epoch mean the network rarely sees exactly the same image twice.
+
+### Step 4: A baseline
+
+```python gpu cell
+def evaluate(model, X, y, size=None, batch=1000):
+    model.eval()
+    preds = []
+    with torch.no_grad(), torch.autocast(device_type=device, dtype=torch.bfloat16, enabled=device == "cuda"):
+        for i in range(0, len(X), batch):
+            xb = normalise(X[i:i + batch])
+            if size:
+                xb = F.interpolate(xb, size=size, mode="bilinear", align_corners=False)
+            preds.append(model(xb).argmax(1))
+    preds = torch.cat(preds)
+    return (preds == y).float().mean().item(), preds
+
+def fit(model, epochs, param_groups, size=None, max_lr=None):
+    opt = torch.optim.AdamW(param_groups, weight_decay=5e-4)
+    steps = epochs * int(np.ceil(len(X_tr) / BATCH))
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=max_lr or [g["lr"] for g in opt.param_groups], total_steps=steps)
+    gen = torch.Generator(device=device).manual_seed(SEED)
+    history = []
+    for epoch in range(epochs):
+        model.train()
+        losses = []
+        for idx in torch.randperm(len(X_tr), device=device, generator=gen).split(BATCH):
+            xb = augment(normalise(X_tr[idx]), gen)
+            if size:
+                xb = F.interpolate(xb, size=size, mode="bilinear", align_corners=False)
+            with torch.autocast(device_type=device, dtype=torch.bfloat16, enabled=device == "cuda"):
+                loss = F.cross_entropy(model(xb), y_tr[idx], label_smoothing=0.1)
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+            sched.step()
+            losses.append(loss.item())
+        history.append((np.mean(losses), evaluate(model, X_val, y_val, size)[0]))
+    return history
+
+torch.manual_seed(SEED)
+linear = nn.Sequential(nn.Flatten(), nn.Linear(3 * 32 * 32, 10)).to(device)
+lin_hist = fit(linear, 3, [{"params": linear.parameters(), "lr": 1e-3}])
+print(f"linear classifier on pixels, 3 epochs: validation accuracy {lin_hist[-1][1]:.3f} | chance 0.100")
+```
+
+- `fit` is the training loop for every model in this lab: AdamW with weight decay, a **one-cycle** schedule stepped once per batch (lesson 36), label smoothing 0.1 (lesson 38), augmentation, and bfloat16 autocast on the GPU (lesson 39). `evaluate` runs in eval mode without gradients.
+- A linear model on raw pixels learns little more than colour statistics ("blue background → ship or airplane"). That's the bar.
+
+### Step 5: A small CNN from scratch
+
+```python gpu cell
+def block(c_in, c_out):
+    return nn.Sequential(nn.Conv2d(c_in, c_out, 3, padding=1, bias=False), nn.BatchNorm2d(c_out), nn.ReLU(),
+                         nn.Conv2d(c_out, c_out, 3, padding=1, bias=False), nn.BatchNorm2d(c_out), nn.ReLU())
+
+torch.manual_seed(SEED)
+small_cnn = nn.Sequential(
+    block(3, 32), nn.MaxPool2d(2),           # 32×32 → 16×16
+    block(32, 64), nn.MaxPool2d(2),          # → 8×8
+    block(64, 128), nn.MaxPool2d(2),         # → 4×4
+    nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Dropout(0.2), nn.Linear(128, 10),
+).to(device)
+print(f"small CNN: {sum(p.numel() for p in small_cnn.parameters()):,} parameters")
+cnn_hist = fit(small_cnn, EPOCHS_CNN, [{"params": small_cnn.parameters(), "lr": 3e-3}])
+for epoch in sorted({0, len(cnn_hist) // 2, len(cnn_hist) - 1}):
+    print(f"epoch {epoch + 1:>2}: train loss {cnn_hist[epoch][0]:.3f} | validation accuracy {cnn_hist[epoch][1]:.3f}")
+```
+
+- Three VGG-style stages (two 3×3 convs with BatchNorm, then pooling), channels doubling as the resolution halves, global average pooling and a dropout-regularised linear head: everything from lessons 41–43 in 12 lines. 288,746 parameters, from 41% validation accuracy after one epoch to 87.6% after 15, against 38.7% for the linear baseline. The training loss (0.79, inflated by label smoothing and augmentation) is still falling: more epochs would help.
+
+### Step 6: ResNet-18, frozen backbone
+
+```python gpu cell
+torch.manual_seed(SEED)
+resnet = models.resnet18(weights=models.ResNet18_Weights.IMAGENET1K_V1)
+resnet.fc = nn.Linear(resnet.fc.in_features, 10)                                  # new head for 10 classes
+resnet = resnet.to(device)
+for name, p in resnet.named_parameters():
+    p.requires_grad = name.startswith("fc.")
+
+class FrozenBN(nn.Module):
+    """Wraps the model so the frozen backbone's BatchNorm layers stay in eval mode during training (lesson 40)."""
+    def __init__(self, model):
+        super().__init__()
+        self.model = model
+    def train(self, mode=True):
+        super().train(mode)
+        for m in self.model.modules():
+            if isinstance(m, nn.BatchNorm2d):
+                m.eval()
+        return self
+    def forward(self, x):
+        return self.model(x)
+
+frozen = FrozenBN(resnet)
+head_hist = fit(frozen, EPOCHS_HEAD, [{"params": resnet.fc.parameters(), "lr": 3e-3}], size=RESNET_SIZE)
+trainable = sum(p.numel() for p in resnet.parameters() if p.requires_grad)
+print(f"trainable parameters: {trainable:,} of {sum(p.numel() for p in resnet.parameters()):,}")
+print(f"frozen ImageNet features + new head, {EPOCHS_HEAD} epochs: validation accuracy {head_hist[-1][1]:.3f}")
+```
+
+- The CIFAR images (normalised with CIFAR's own statistics, which are close to ImageNet's) are upsampled to `RESNET_SIZE` inside the loop. Only 5,130 weights train; the BatchNorm statistics stay those learned on ImageNet. Two epochs reach 82.4%: features learned on ImageNet photos, with a linear classifier on top, already get close to what the small CNN needed 15 epochs to learn from scratch.
+
+### Step 7: Fine-tune everything with discriminative learning rates
+
+```python gpu cell
+for p in resnet.parameters():
+    p.requires_grad = True
+early = [p for n, p in resnet.named_parameters() if n.startswith(("conv1", "bn1", "layer1", "layer2"))]
+late = [p for n, p in resnet.named_parameters() if n.startswith(("layer3", "layer4"))]
+groups = [{"params": early, "lr": 2e-4}, {"params": late, "lr": 5e-4}, {"params": resnet.fc.parameters(), "lr": 1e-3}]
+ft_hist = fit(resnet, EPOCHS_FT, groups, size=RESNET_SIZE)
+for epoch, (loss, acc) in enumerate(ft_hist, start=1):
+    print(f"fine-tuning epoch {epoch}: train loss {loss:.3f} | validation accuracy {acc:.3f}")
+```
+
+- Now every layer trains, BatchNorm included (statistics adapt to CIFAR), with learning rates rising from the early, general layers to the new head (lesson 40). The head already works from step 6, so the backbone isn't hit by the large, random gradients a fresh head would send back. Four epochs take validation accuracy from 82.4% to 95.6%, eight points above the from-scratch CNN.
+
+### Step 8: Compare the learning curves
+
+```python gpu cell
+fig, ax = plt.subplots(figsize=(6.4, 3.4))
+ax.plot(range(1, len(cnn_hist) + 1), [h[1] for h in cnn_hist], marker="o", ms=3, color="C1", label="small CNN from scratch")
+resnet_curve = [h[1] for h in head_hist + ft_hist]
+ax.plot(range(1, len(resnet_curve) + 1), resnet_curve, marker="o", ms=3, color="C0", label="ResNet-18: head, then fine-tuning")
+ax.axvline(len(head_hist) + 0.5, color="C0", ls="--", lw=1)
+ax.axhline(lin_hist[-1][1], color="C3", ls=":", lw=1.2, label="linear baseline")
+ax.set_xlabel("epoch")
+ax.set_ylabel("validation accuracy")
+ax.legend(fontsize=8)
+plt.show()
+```
+
+- The dashed line marks where the backbone is unfrozen.
+
+### Step 9: Per-class metrics and the confusion matrix
+
+```python gpu cell
+from sklearn.metrics import classification_report, confusion_matrix
+
+best_name, best_model, best_size = max(
+    [("small CNN", small_cnn, None), ("ResNet-18 fine-tuned", resnet, RESNET_SIZE)],
+    key=lambda m: evaluate(m[1], X_val, y_val, m[2])[0],
+)
+val_acc, val_pred = evaluate(best_model, X_val, y_val, best_size)
+report = classification_report(y_val.cpu(), val_pred.cpu(), target_names=CLASSES, output_dict=True)
+print(f"chosen on validation: {best_name} ({val_acc:.3f})")
+cm = confusion_matrix(y_val.cpu(), val_pred.cpu())
+fig, ax = plt.subplots(figsize=(5, 4.4))
+ax.imshow(cm, cmap="Blues")
+ax.set_xticks(range(10), CLASSES, rotation=60, fontsize=7)
+ax.set_yticks(range(10), CLASSES, fontsize=7)
+ax.set_xlabel("predicted")
+ax.set_ylabel("true")
+for i in range(10):
+    for j in range(10):
+        if cm[i, j]:
+            ax.text(j, i, cm[i, j], ha="center", va="center", fontsize=6, color="C5" if i == j else "C3")
+plt.tight_layout()
+plt.show()
+pd.DataFrame(report).T.loc[CLASSES, ["precision", "recall", "f1-score"]].round(3)
+```
+
+### Step 10: Error analysis
+
+```python gpu cell
+off = cm.copy()
+np.fill_diagonal(off, 0)
+pairs = sorted(((off[i, j], CLASSES[i], CLASSES[j]) for i in range(10) for j in range(10) if off[i, j]), reverse=True)[:5]
+print("most common confusions (true → predicted):", [f"{a} → {b}: {c}" for c, a, b in pairs])
+animals = [2, 3, 4, 5, 6, 7]
+vehicles = [0, 1, 8, 9]
+cross = sum(off[i, j] for i in animals for j in vehicles) + sum(off[i, j] for i in vehicles for j in animals)
+print(f"errors between an animal and a vehicle: {cross} of {off.sum()}")
+
+wrong = torch.where(val_pred != y_val)[0][:8].cpu()
+fig, axes = plt.subplots(1, 8, figsize=(8, 1.6))
+for ax, i in zip(axes, wrong):
+    ax.imshow(X_val[i].permute(1, 2, 0).cpu().numpy())
+    ax.set_title(f"{CLASSES[y_val[i]][:4]}→{CLASSES[val_pred[i]][:4]}", fontsize=7)
+    ax.axis("off")
+plt.tight_layout()
+plt.show()
+```
+
+- Look for structure in the mistakes: are they between similar classes (cat and dog, automobile and truck) or random? Are some images ambiguous or mislabelled even for a person? Here 188 of the 222 errors (85%) stay within "animals" or within "vehicles"; cat ↔ dog alone accounts for 48. The model has the coarse picture right and struggles with fine distinctions at 32×32, which the per-class table confirms: cat (F1 0.907) and dog (0.927) are the weakest classes, frog and ship the strongest.
+
+### Step 11: Test once
+
+```python gpu cell
+test_acc, test_pred = evaluate(best_model, X_te, y_te, best_size)
+small_test = evaluate(small_cnn, X_te, y_te)[0]
+print(f"{best_name}: TEST accuracy {test_acc:.4f} (validation {val_acc:.4f})")
+print(f"for the record, the other model's test accuracy: small CNN {small_test:.4f}" if best_name != "small CNN" else "")
+```
+
+- Test accuracy 95.4% against 95.6% on validation: the validation set was a fair stand-in. The small CNN scores 88.1% on the test set. The model was chosen on validation accuracy; the test set confirms the estimate. Reporting the other model's test score is fine **after** the choice, as long as it doesn't change the choice.
+
+## Try it yourself
+
+1. Remove the augmentation (`xb = normalise(X_tr[idx])` in `fit`) and retrain the small CNN. How big is the train/validation gap now?
+2. Skip step 6 (go straight to full fine-tuning with a fresh head). Does the final accuracy change? Does the first fine-tuning epoch?
+3. Set `RESNET_SIZE = 32`. How much accuracy do you lose, and how much time do you save?
+4. Replace `resnet18` with `resnet50` (weights `ResNet50_Weights.IMAGENET1K_V2`). Is the gain worth the compute (lesson 43's table)?
+5. Run with `SMALL = True` on a GPU too. How much of the gap between the two models is due to data, and how much to pre-training?
+
+## Checkpoint questions
+
+<Reveal kind="hint" label="Why are the normalisation mean and std computed from the training images only?">
+
+Statistics from validation or test images would leak information about them into training (lesson 02). With 45,000 images the training statistics are an excellent estimate anyway.
+
+</Reveal>
+
+<Reveal kind="hint" label="Why train only the head for an epoch or two before unfreezing ResNet-18?">
+
+A freshly initialised head produces large, random gradients; sent back into the pretrained backbone, they would damage useful features in the first steps. Training the head first means the backbone is fine-tuned with sensible gradients.
+
+</Reveal>
+
+<Reveal kind="hint" label="Random horizontal flips help here but hurt on MNIST. Why?">
+
+A mirrored photo of a horse is still a horse, so the label is preserved; a mirrored 3 or 7 is not a valid digit, so flipping teaches wrong labels (lesson 38).
+
+</Reveal>
+
+<Reveal kind="hint" label="Why does the lab upsample CIFAR images before ResNet-18, and what does it cost?">
+
+ResNet-18 downsamples by 32: a 32×32 input becomes a 1×1 feature map, and its ImageNet features were learned at much larger object sizes. Upsampling to 112 keeps a 4×4 map and object sizes closer to ImageNet's, at about $(112/32)^2 \approx 12$ times the compute per image.
+
+</Reveal>
+
+<KeyTakeaways>
+
+- Small datasets fit on the GPU: normalise and augment there, slice batches, skip the DataLoader.
+- A small VGG-style CNN with BatchNorm, GAP, augmentation and one-cycle gets far beyond a linear baseline.
+- A pretrained ResNet-18, head first then fully fine-tuned with discriminative learning rates, beats it with fewer epochs.
+- Per-class metrics and the confusion matrix show where the errors are: fine distinctions between similar classes.
+- Choose the model on validation; test once.
+
+</KeyTakeaways>
+
+<References>
+
+- Alex Krizhevsky, ["Learning Multiple Layers of Features from Tiny Images"](https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf) (2009), and the [CIFAR-10 dataset page](https://www.cs.toronto.edu/~kriz/cifar.html).
+- Kaiming He et al., ["Deep Residual Learning for Image Recognition"](https://arxiv.org/abs/1512.03385), CVPR (2016).
+- Leslie Smith, Nicholay Topin, ["Super-Convergence: Very Fast Training of Neural Networks Using Large Learning Rates"](https://arxiv.org/abs/1708.07120) (the one-cycle policy), 2017.
+- PyTorch, [Transfer learning for computer vision tutorial](https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html) and [torchvision models](https://pytorch.org/vision/stable/models.html).
+
+</References>

@@ -1,0 +1,414 @@
+---
+title: Thresholds, ROC & PR curves
+summary: "A classifier outputs scores; a threshold turns them into decisions. ROC curves and AUC (and what AUC means as a probability), precision–recall curves and average precision, why PR beats ROC on imbalanced data, choosing the operating point from a cost matrix, and calibration: reliability diagrams, Brier score, Platt scaling and isotonic regression."
+estimatedMinutes: 28
+difficulty: medium
+section: Evaluation & model selection
+hardware: cpu
+objectives:
+  - Trace ROC and precision–recall curves from scores, and compute ROC AUC and average precision by hand
+  - Interpret AUC as the probability that a random positive outranks a random negative
+  - Explain why PR curves are more informative than ROC curves under heavy class imbalance
+  - Choose a threshold from a cost matrix or a precision target, and check and fix calibration
+prerequisites:
+  - Classification metrics
+tags:
+  [roc, auc, precision-recall, average-precision, threshold, calibration, platt-scaling, isotonic]
+---
+
+## Analogy
+
+A smoke detector has a sensitivity dial. Turned up, it catches every fire and also goes off whenever
+you make toast. Turned down, it stays quiet during cooking and may miss a smouldering fire. The
+detector itself (how well it tells smoke from steam) doesn't change when you turn the dial; only the
+**operating point** does.
+
+A **ROC curve** shows every dial setting at once. **AUC** scores the detector, not the setting. You
+choose the setting from what a false alarm and a missed fire each cost you.
+
+Where it breaks down: a dial works the same in every house. A model's best threshold depends on
+how common the positive class is where it's deployed, and on whether its scores are honest
+probabilities (calibration).
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Score**: the model's output before a decision (a probability, a logit, a distance). Higher = more likely positive.
+- **Threshold**: predict positive when score ≥ threshold. Each threshold gives one confusion matrix (lesson 14).
+- **ROC curve**: true positive rate (recall) against false positive rate, over all thresholds. The diagonal is random guessing.
+- **ROC AUC**: the area under the ROC curve; 1 is perfect ranking, 0.5 is random.
+- **Precision–recall (PR) curve**: precision against recall over all thresholds. The baseline is the positive rate.
+- **Average precision (AP)**: a summary of the PR curve (roughly the area under it).
+- **Operating point**: the threshold you deploy.
+- **Calibration**: whether "70%" from the model means the event happens about 70% of the time. Checked with a **reliability diagram** and the **Brier score**; fixed with **Platt scaling** (a sigmoid) or **isotonic regression** (a monotone step function).
+
+</Callout>
+
+The separation of concerns matters: **ranking** (does the model put positives above negatives?) is
+measured by AUC and AP; **decisions** are made by the threshold; **probability quality** is
+calibration. A model can be good at one and bad at another.
+
+## See it
+
+<ThresholdRocPrViz />
+
+What to notice: one threshold is one point on each curve. The ROC curve starts at (0, 0) (flag
+nothing) and ends at (1, 1) (flag everything); the PR curve starts at high precision and low recall
+and falls as recall grows.
+
+## The formulas
+
+<Formula title="The ROC curve and what its area means">
+
+$$
+\text{TPR}(t) = \frac{TP(t)}{P},
+\quad
+\text{FPR}(t) = \frac{FP(t)}{N},
+\qquad
+\text{AUC} = P\big(s(x^+) > s(x^-)\big) = \frac{1}{P \cdot N}\sum_{i \in \text{pos}}\sum_{j \in \text{neg}} \mathbb{1}\big[s_i > s_j\big]
+$$
+
+<InPlainWords>
+
+- $P$ and $N$ are the numbers of positives and negatives. Lowering the threshold $t$ moves the point up (more positives caught) and right (more false alarms).
+- The area under the curve equals the probability that a randomly chosen positive gets a higher score than a randomly chosen negative (ties count ½). It's a pure **ranking** measure: any monotone change of the scores leaves it unchanged.
+- Because TPR and FPR are each divided by their own class size, ROC doesn't change when the class balance changes. That's a strength (comparable across datasets) and a weakness (it hides what imbalance does to precision).
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Precision–recall and average precision">
+
+$$
+\text{precision}(t) = \frac{TP(t)}{TP(t) + FP(t)},
+\qquad
+\text{AP} = \sum_{k}\big(R_k - R_{k-1}\big)\,P_k
+$$
+
+<InPlainWords>
+
+- Precision divides by the number of **predicted** positives, which includes false alarms from the (possibly huge) negative class. So when negatives are 100 times more common, the same FPR means 100 times more false alarms, and precision drops. The PR curve shows that; ROC doesn't.
+- AP walks down the ranking: each time recall increases by $\Delta R$, it adds $\Delta R$ times the precision at that point. This is scikit-learn's `average_precision_score`. A random classifier's AP is about the positive rate.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="The cost-optimal threshold">
+
+$$
+\text{predict positive} \iff p \cdot C_{FN} > (1 - p)\cdot C_{FP}
+\iff
+p > t^\star = \frac{C_{FP}}{C_{FP} + C_{FN}}
+$$
+
+<InPlainWords>
+
+- $p$ is the model's probability that the example is positive. Predicting negative risks a miss costing $C_{FN}$ with probability $p$; predicting positive risks a false alarm costing $C_{FP}$ with probability $1 - p$. Pick the cheaper risk.
+- If a miss costs 10 and a false alarm 1, the threshold is $1/11 \approx 0.09$, nowhere near 0.5. A threshold of 0.5 is only optimal when the two mistakes cost the same.
+- This needs **calibrated** probabilities. If the scores aren't calibrated, choose the threshold by measuring the cost on validation data directly (cell 5 does both).
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Calibration: the Brier score and Platt scaling">
+
+$$
+\text{Brier} = \frac{1}{m}\sum_{i=1}^{m}\big(p_i - y_i\big)^2,
+\qquad
+p_{\text{calibrated}} = \sigma(a\,s + b)
+$$
+
+<InPlainWords>
+
+- The Brier score is the mean squared error of the probabilities: 0 is perfect, 0.25 is "always say 50%". It rewards both ranking and calibration.
+- Platt scaling fits a one-feature logistic regression from the model's score $s$ to the label on held-out data: two parameters, good when the distortion is S-shaped. Isotonic regression fits any increasing step function: more flexible, needs more data.
+- Calibration never changes the ranking (both maps are increasing), so AUC stays the same; it changes what the numbers mean.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="AUC by counting pairs, and a cost-based threshold">
+
+Scores: positives $0.9, 0.7, 0.4$; negatives $0.8, 0.3$. All $3 \times 2 = 6$ positive–negative pairs:
+
+- $0.9 > 0.8$ ✓, $0.9 > 0.3$ ✓, $0.7 > 0.8$ ✗, $0.7 > 0.3$ ✓, $0.4 > 0.8$ ✗, $0.4 > 0.3$ ✓.
+- AUC $= 4/6 = 0.667$.
+
+Costs: a missed fraud costs \$500, reviewing a false alarm costs \$50. $t^\star = 50/(50 + 500) = 0.091$:
+flag any transaction with a calibrated fraud probability above 9.1%.
+
+Cell 1 checks the AUC with scikit-learn.
+
+</WorkedExample>
+
+## Algorithm
+
+From scores to a deployed threshold:
+
+1. Score a **validation** set with the trained model.
+2. Draw ROC and PR curves; report ROC AUC and AP (AP when positives are rare).
+3. Check calibration (reliability diagram, Brier score). If you need probabilities and they're off, fit Platt or isotonic calibration on held-out data.
+4. Choose the operating point: the cost-optimal threshold (from calibrated probabilities, or by minimising measured cost), or the threshold that meets a constraint (precision ≥ 0.9, or recall ≥ 0.95).
+5. Freeze the threshold, then report the test-set confusion matrix and cost **at that threshold**, once.
+
+## Code
+
+**ROC by hand for the 20 emails**, then scikit-learn, then AUC three ways:
+
+```python cell
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.metrics import auc, average_precision_score, precision_recall_curve, roc_auc_score, roc_curve
+
+scores = np.array([0.95, 0.88, 0.81, 0.74, 0.66, 0.58, 0.42, 0.30,
+                   0.85, 0.62, 0.51, 0.45, 0.38, 0.33, 0.25, 0.21, 0.15, 0.12, 0.08, 0.04])
+y = np.array([1] * 8 + [0] * 12)
+
+points = []
+for t in [np.inf, *sorted(scores, reverse=True)]:
+    pred = scores >= t
+    points.append((np.sum(pred & (y == 0)) / 12, np.sum(pred & (y == 1)) / 8))   # (FPR, TPR)
+fpr_h, tpr_h = np.array(points).T
+fpr, tpr, thresholds = roc_curve(y, scores)
+
+pos, neg = scores[y == 1], scores[y == 0]
+pairwise = np.mean(pos[:, None] > neg[None, :])                 # all 8 × 12 = 96 pairs
+print(f"AUC: trapezoid by hand {np.trapezoid(tpr_h, fpr_h):.4f} | roc_auc_score {roc_auc_score(y, scores):.4f} | pairs ranked right {pairwise:.4f}")
+print(f"roc_curve keeps only the corners: {len(fpr)} of {len(points)} points")
+
+ex_pos, ex_neg = np.array([0.9, 0.7, 0.4]), np.array([0.8, 0.3])
+print(f"worked example: {np.mean(ex_pos[:, None] > ex_neg[None, :]):.3f} = {roc_auc_score([1, 1, 1, 0, 0], [*ex_pos, *ex_neg]):.3f}")
+```
+
+- The area, the library and the pair count agree: AUC really is "the share of (spam, not-spam) pairs where the spam email scores higher".
+- `roc_curve` drops points that lie on a straight segment (`drop_intermediate=True`); the area is the same.
+
+**Both curves, plotted:**
+
+```python cell
+precision, recall, pr_thresholds = precision_recall_curve(y, scores)
+ap = average_precision_score(y, scores)
+
+fig, axes = plt.subplots(1, 2, figsize=(9.0, 3.8))
+axes[0].plot(fpr, tpr, marker="o", ms=3, label=f"ROC (AUC {roc_auc_score(y, scores):.3f})")
+axes[0].plot([0, 1], [0, 1], ls="--", color="C2", label="random")
+axes[0].set_xlabel("false positive rate")
+axes[0].set_ylabel("true positive rate (recall)")
+axes[0].set_title("ROC curve")
+axes[0].legend(loc="lower right")
+axes[1].step(recall, precision, where="post", marker="o", ms=3, label=f"PR (AP {ap:.3f})")
+axes[1].axhline(y.mean(), ls="--", color="C2", label=f"random ({y.mean():.2f})")
+axes[1].set_xlabel("recall")
+axes[1].set_ylabel("precision")
+axes[1].set_title("Precision–recall curve")
+axes[1].legend(loc="lower left")
+fig.suptitle("Every threshold for the 20 emails")
+plt.show()
+print(f"average precision {ap:.4f}")
+```
+
+- These are the curves from the visual. On the PR plot, random guessing is a flat line at the share of positives (0.4 here), not a diagonal.
+
+**Why PR beats ROC under imbalance.** The same scorer (positives score higher on average), with the
+negatives multiplied by 1, 10 and 100:
+
+```python cell
+rng = np.random.default_rng(0)
+pos_scores = rng.normal(1.5, 1, 500)
+print(f"{'negatives per positive':>24} | ROC AUC | average precision | precision at recall 0.8")
+for ratio in [1, 10, 100]:
+    neg_scores = rng.normal(0, 1, 500 * ratio)
+    s = np.concatenate([pos_scores, neg_scores])
+    lab = np.concatenate([np.ones(500), np.zeros(500 * ratio)])
+    p, r, _ = precision_recall_curve(lab, s)
+    print(f"{ratio:>24} | {roc_auc_score(lab, s):7.3f} | {average_precision_score(lab, s):17.3f} | {p[r >= 0.8].max():.3f}")
+```
+
+- ROC AUC doesn't move: the scorer ranks a random positive above a random negative just as often.
+- Precision collapses: at 100 negatives per positive, catching 80% of positives means wading through mostly false alarms. If positives are rare (fraud, disease, defects), PR curves and AP tell you what you'll actually experience; ROC AUC flatters.
+
+**Choosing the operating point from costs.** A fraud model where a miss costs 10 and a false alarm 1:
+
+```python cell
+from sklearn.datasets import make_classification
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+
+X, yy = make_classification(n_samples=30_000, n_features=12, n_informative=5, weights=[0.95], class_sep=2.0, random_state=1)
+X_tr, X_tmp, y_tr, y_tmp = train_test_split(X, yy, test_size=0.5, stratify=yy, random_state=1)
+X_val, X_te, y_val, y_te = train_test_split(X_tmp, y_tmp, test_size=0.5, stratify=y_tmp, random_state=1)
+model = LogisticRegression(max_iter=1000).fit(X_tr, y_tr)
+p_val, p_te = model.predict_proba(X_val)[:, 1], model.predict_proba(X_te)[:, 1]
+
+C_FN, C_FP = 10, 1
+def cost(y_true, p, t):
+    pred = p >= t
+    return C_FN * np.sum(~pred & (y_true == 1)) + C_FP * np.sum(pred & (y_true == 0))
+
+grid = np.linspace(0.01, 0.99, 99)
+t_best = grid[np.argmin([cost(y_val, p_val, t) for t in grid])]
+t_theory = C_FP / (C_FP + C_FN)
+print(f"theory t* = {t_theory:.3f} | best on validation = {t_best:.2f}")
+for name, t in [("default 0.5", 0.5), ("theory", t_theory), ("validation-chosen", t_best)]:
+    print(f"{name:17s} t = {t:.3f}: test cost {cost(y_te, p_te, t):5d} | recall {np.mean(p_te[y_te == 1] >= t):.2f} | flagged {np.mean(p_te >= t):.1%}")
+```
+
+- The default 0.5 is far from optimal when a miss costs 10 times a false alarm. The threshold from the formula and the one found by searching the validation set are close, because logistic regression is reasonably calibrated; both cut the test cost substantially.
+- The threshold was chosen on validation data and evaluated once on the test set.
+
+**A constraint instead of costs**: the highest recall with precision at least 0.5.
+
+```python cell
+p_v, r_v, t_v = precision_recall_curve(y_val, p_val)
+ok = np.where(p_v[:-1] >= 0.5)[0]                    # the last PR point has no threshold
+i = ok[np.argmax(r_v[ok])]
+print(f"threshold {t_v[i]:.3f}: validation precision {p_v[i]:.3f}, recall {r_v[i]:.3f}")
+pred_te = p_te >= t_v[i]
+print(f"on test: precision {np.mean(y_te[pred_te]):.3f}, recall {np.mean(pred_te[y_te == 1]):.3f}")
+```
+
+- "At least half of the cases we send to investigators must be real" is a typical business constraint; the PR curve gives the best recall that meets it. On the test set the numbers wobble a little: the constraint was met on validation, not guaranteed.
+
+**Calibration**: a reliability diagram for a naive Bayes model (lesson 19) and logistic regression,
+then the naive Bayes model recalibrated:
+
+```python cell
+from sklearn.calibration import CalibratedClassifierCV, calibration_curve
+from sklearn.metrics import brier_score_loss
+from sklearn.naive_bayes import GaussianNB
+
+Xc, yc = make_classification(n_samples=20_000, n_features=20, n_informative=6, n_redundant=10, random_state=2)
+Xc_tr, Xc_te, yc_tr, yc_te = train_test_split(Xc, yc, test_size=0.5, random_state=2)
+models = {
+    "logistic regression": LogisticRegression(max_iter=1000),
+    "naive Bayes": GaussianNB(),
+    "naive Bayes + Platt": CalibratedClassifierCV(GaussianNB(), method="sigmoid", cv=5),
+    "naive Bayes + isotonic": CalibratedClassifierCV(GaussianNB(), method="isotonic", cv=5),
+}
+fig, ax = plt.subplots(figsize=(5.2, 4.2))
+ax.plot([0, 1], [0, 1], ls="--", color="C5", label="perfectly calibrated")
+for name, m in models.items():
+    p = m.fit(Xc_tr, yc_tr).predict_proba(Xc_te)[:, 1]
+    frac_pos, mean_pred = calibration_curve(yc_te, p, n_bins=10)
+    ax.plot(mean_pred, frac_pos, marker="o", ms=3, label=name)
+    print(f"{name:23s} Brier {brier_score_loss(yc_te, p):.4f} | ROC AUC {roc_auc_score(yc_te, p):.4f}")
+ax.set_xlabel("mean predicted probability")
+ax.set_ylabel("fraction actually positive")
+ax.set_title("Reliability diagram")
+ax.legend(fontsize=8)
+plt.show()
+```
+
+- Naive Bayes assumes independent features; here 10 features are combinations of others, so it counts the same evidence several times and becomes **overconfident**: its probabilities pile up near 0 and 1. In the plot, when it says 3%, about 13% of those emails are actually positive; when it says 15%, about 41% are.
+- It still ranks better than logistic regression on this data (ROC AUC 0.899 vs 0.863): good ranking and honest probabilities are different properties.
+- Platt and isotonic calibration (fitted with internal cross-validation) pull its curve towards the diagonal and lower the Brier score from 0.149 to 0.138 and 0.129. The ROC AUC doesn't change at all: calibration fixes what the probabilities mean, not how well they rank.
+
+## Applications & trade-offs
+
+- **ROC AUC**: comparing models when classes are roughly balanced or when you care about ranking across all thresholds (credit scoring uses it as the Gini coefficient, $2\,\text{AUC} - 1$).
+- **PR curves and AP**: rare positives (fraud, rare disease, defect detection, information retrieval); object-detection mAP is AP averaged over classes (lesson 44).
+- **Thresholds from costs**: fraud review queues, medical triage, content moderation; the threshold often changes per market or season while the model stays the same.
+- **Calibration**: needed whenever probabilities are used as probabilities: expected-value decisions, risk scores shown to people, combining models, the cost formula above. Boosted trees, SVMs and naive Bayes usually need it; logistic regression usually doesn't.
+
+## Common mistakes
+
+<Callout type="warning" title="Computing AUC from hard predictions">
+
+`roc_auc_score` needs scores. Given 0/1 predictions it computes the area of a curve with a single
+corner, which is just the average of recall and specificity:
+
+</Callout>
+
+```python cell
+pred_hard = (p_te >= 0.5).astype(int)
+print(f"AUC from probabilities: {roc_auc_score(y_te, p_te):.3f}")
+print(f"AUC from 0/1 predictions: {roc_auc_score(y_te, pred_hard):.3f}  (no error, just wrong)")
+```
+
+Fix: pass `predict_proba(X)[:, 1]` or `decision_function(X)`, never `predict(X)`.
+
+<Callout type="warning" title="Integrating the PR curve with the trapezoid rule">
+
+`auc(recall, precision)` draws straight lines between PR points. Precision doesn't change linearly
+between thresholds (Davis and Goadrich, 2006), so the result is a different number from AP, sometimes
+higher and sometimes lower:
+
+</Callout>
+
+```python cell
+p_all, r_all, _ = precision_recall_curve(y, scores)
+print(f"average_precision_score: {average_precision_score(y, scores):.4f}")
+print(f"trapezoid auc(recall, precision): {auc(r_all, p_all):.4f}")
+```
+
+Here the trapezoid is lower (0.776 vs 0.793); on other curves it overstates. Fix: report
+`average_precision_score` and say so. Papers that mix the two report numbers that can't be compared.
+
+<Callout type="warning" title="Choosing the threshold on the test set">
+
+The threshold is a hyperparameter: choosing it on the test set makes the reported cost optimistic,
+just like choosing $\lambda$ there (lesson 13). Pick it on validation data (or out-of-fold
+predictions, lesson 17), then measure once on test.
+
+</Callout>
+
+<Callout type="warning" title="Reading uncalibrated scores as probabilities">
+
+An SVM's `decision_function`, a boosted tree's raw output or an overconfident model's `predict_proba`
+aren't probabilities. Plugging them into $t^\star = C_{FP}/(C_{FP} + C_{FN})$ gives the wrong threshold.
+Check the reliability diagram first; calibrate on held-out data if needed.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: a model has ROC AUC 0.5 on a balanced test set. What does that mean, and what is its AP?">
+
+It ranks positives above negatives no more often than chance. AP is about the positive rate, 0.5.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: missing a defective part costs $200, a needless inspection $20. With calibrated probabilities, what is the threshold?">
+
+$t^\star = 20/(20 + 200) = 0.091$: inspect whenever the defect probability exceeds about 9%.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: after isotonic calibration a model's ROC AUC is unchanged but its log-loss improved. Is that possible?">
+
+Yes. Calibration is a monotone map: the ranking (AUC) stays the same, but probabilities closer to the true frequencies lower the log-loss and the Brier score.
+
+</Reveal>
+
+## Say it in an interview
+
+> "ROC AUC is the probability a random positive outranks a random negative; it's threshold-free and
+> insensitive to class balance, which is why for rare positives I look at the precision–recall curve
+> and average precision instead. I choose the threshold from the business costs, C_FP over C_FP plus
+> C_FN when probabilities are calibrated, or by minimising measured cost on validation data, and I check
+> calibration with a reliability diagram, fixing it with Platt or isotonic scaling."
+
+<KeyTakeaways>
+
+- Scores rank; thresholds decide. Each threshold is one point on the ROC and PR curves.
+- **ROC AUC** = probability a random positive outranks a random negative; unchanged by class balance.
+- **PR curves and AP** show what imbalance does to precision; use them when positives are rare.
+- The cost-optimal threshold is $C_{FP}/(C_{FP} + C_{FN})$ for calibrated probabilities; choose it on validation data.
+- **Calibration** (reliability diagram, Brier, Platt, isotonic) fixes what probabilities mean without changing the ranking.
+
+</KeyTakeaways>
+
+<References>
+
+- Tom Fawcett, ["An introduction to ROC analysis"](https://doi.org/10.1016/j.patrec.2005.10.010), Pattern Recognition Letters (2006).
+- Jesse Davis, Mark Goadrich, ["The Relationship Between Precision-Recall and ROC Curves"](https://doi.org/10.1145/1143844.1143874), ICML (2006); Takaya Saito, Marc Rehmsmeier, ["The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets"](https://doi.org/10.1371/journal.pone.0118432), PLOS ONE (2015).
+- Charles Elkan, ["The Foundations of Cost-Sensitive Learning"](https://cseweb.ucsd.edu/~elkan/rescale.pdf), IJCAI (2001): the cost-optimal threshold.
+- Alexandru Niculescu-Mizil, Rich Caruana, ["Predicting Good Probabilities With Supervised Learning"](https://doi.org/10.1145/1102351.1102430), ICML (2005); John Platt, "Probabilistic Outputs for Support Vector Machines" (1999).
+- scikit-learn user guide, [Receiver operating characteristic](https://scikit-learn.org/stable/modules/model_evaluation.html#roc-metrics), [Tuning the decision threshold](https://scikit-learn.org/stable/modules/classification_threshold.html) and [Probability calibration](https://scikit-learn.org/stable/modules/calibration.html).
+
+</References>

@@ -1,0 +1,353 @@
+---
+title: Anomaly detection
+summary: "Finding the rare and the strange by learning what normal looks like. Andrew Ng's Gaussian density model with ε chosen on a labelled validation set, the multivariate Gaussian for correlated features, Isolation Forest, Local Outlier Factor and one-class SVMs compared, and when to switch to supervised learning instead."
+estimatedMinutes: 22
+difficulty: medium
+section: Unsupervised & semi-supervised
+hardware: cpu
+objectives:
+  - Build a Gaussian density anomaly detector and choose its threshold ε with F1 on a labelled validation set
+  - Explain when a multivariate Gaussian catches anomalies that independent features miss
+  - Apply Isolation Forest, Local Outlier Factor and a one-class SVM, and compare them fairly
+  - Decide between anomaly detection and supervised classification for a given problem
+prerequisites:
+  - Probability & information theory
+  - Classification metrics
+  - Beyond k-means
+tags:
+  [
+    anomaly-detection,
+    density-estimation,
+    gaussian,
+    isolation-forest,
+    lof,
+    one-class-svm,
+    novelty-detection,
+  ]
+---
+
+## Analogy
+
+An experienced mechanic listens to an engine. They don't have recordings of every possible fault,
+there are too many kinds and most are rare, but they know very well what a **healthy** engine sounds
+like. Anything that sounds sufficiently unlike that is worth a look.
+
+Anomaly detection works the same way: model normal behaviour from plenty of normal data, and flag
+whatever is improbable under that model. It doesn't need examples of each fault; it needs a good idea
+of "normal" and a threshold for "too unusual".
+
+Where it breaks down: a new engine model sounds different but isn't broken. If "normal" drifts, the
+detector raises false alarms until it's re-taught.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Anomaly / outlier**: an example that differs markedly from the bulk of the data (fraud, a failing machine, a hacked account, a sensor fault).
+- **Density-based detection**: estimate $p(\mathbf{x})$ from normal data; flag $\mathbf{x}$ if $p(\mathbf{x}) < \varepsilon$.
+- **Outlier vs novelty detection**: outlier detection looks for anomalies **within** the training data; novelty detection trains on clean normal data and scores **new** points.
+- **Isolation Forest**: random trees that split on random features at random thresholds; anomalies are **isolated in few splits** (short paths).
+- **Local Outlier Factor (LOF)**: compares a point's local density with its neighbours' densities; points much sparser than their neighbourhood score high.
+- **One-class SVM**: learns a boundary enclosing most of the normal data in a kernel feature space.
+- **Contamination**: the expected share of anomalies, used by several methods to set their threshold.
+
+</Callout>
+
+This is Andrew Ng's course 3, week 2. The key design decision isn't the algorithm, it's the setup:
+train on (mostly) normal data, tune the threshold on a small labelled validation set, and evaluate with
+precision, recall and F1 (lesson 14), never accuracy: 99.9% of the data is normal.
+
+## See it
+
+<DensityThresholdViz />
+
+What to notice: the model never saw an anomaly label. It only learned the normal cloud's centre and
+spread; ε decides how far out "unusual" begins. A loose ε raises false alarms, a strict one misses
+anomalies.
+
+## The formulas
+
+<Formula title="The Gaussian density model (independent features)">
+
+$$
+p(\mathbf{x}) = \prod_{j=1}^{d} p(x_j;\,\mu_j, \sigma_j^2) = \prod_{j=1}^{d}\frac{1}{\sqrt{2\pi\sigma_j^2}}\exp\!\Big(-\frac{(x_j - \mu_j)^2}{2\sigma_j^2}\Big),
+\qquad
+\text{anomaly} \iff p(\mathbf{x}) < \varepsilon
+$$
+
+<InPlainWords>
+
+- Estimate a mean $\mu_j$ and variance $\sigma_j^2$ for each feature from normal examples. Treat features as independent and multiply their densities.
+- A point far from the mean in any feature gets a small factor and therefore a small $p(\mathbf{x})$. In practice sum $\log p$ to avoid underflow (lesson 19).
+- ε is a hyperparameter: choose it on a validation set that contains a few labelled anomalies, maximising F1.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="The multivariate Gaussian">
+
+$$
+p(\mathbf{x}) = \frac{1}{(2\pi)^{d/2}|\Sigma|^{1/2}}\exp\!\Big(-\tfrac{1}{2}(\mathbf{x} - \boldsymbol\mu)^\top\Sigma^{-1}(\mathbf{x} - \boldsymbol\mu)\Big)
+$$
+
+<InPlainWords>
+
+- With a full covariance matrix $\Sigma$, the density's contours are tilted ellipses that follow correlations between features. The independent model is the special case of a diagonal $\Sigma$ (axis-aligned ellipses).
+- The exponent is the squared **Mahalanobis distance**: distance measured in "standard deviations along the data's own axes". A point can be ordinary in every single feature and still extreme in combination (high CPU with low traffic), which only the full covariance notices.
+- It needs $m > d$ (and in practice $m \gg d$) to estimate $\Sigma$ and invert it.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Isolation Forest's score">
+
+$$
+s(\mathbf{x}) = 2^{-\,\mathbb{E}[h(\mathbf{x})]\,/\,c(n)}
+$$
+
+<InPlainWords>
+
+- $h(\mathbf{x})$ is the number of random splits needed to isolate $\mathbf{x}$ in one random tree; $\mathbb{E}[h]$ averages over the forest; $c(n)$ is the average path length in a random tree of $n$ points (a normaliser).
+- Anomalies are few and different, so random cuts separate them quickly: short paths, scores near 1. Normal points sit in dense regions and need many cuts: scores well below 0.5.
+- No distances or densities are computed, which makes it fast and robust in high dimensions.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="the density of one point">
+
+Feature 1 has $\mu_1 = 5$, $\sigma_1^2 = 1$; feature 2 has $\mu_2 = 10$, $\sigma_2^2 = 4$. Point $\mathbf{x} = (7, 12)$.
+
+- Feature 1 is 2 standard deviations out: $p_1 = \frac{1}{\sqrt{2\pi}}e^{-2} = 0.0540$.
+- Feature 2 is $2/2 = 1$ standard deviation out: $p_2 = \frac{1}{\sqrt{8\pi}}e^{-0.5} = 0.1995 \times 0.6065 = 0.1210$.
+- $p(\mathbf{x}) = 0.0540 \times 0.1210 = 0.00653$. With $\varepsilon = 0.01$ it's flagged; with $\varepsilon = 0.005$ it isn't.
+
+Cell 1 checks this.
+
+</WorkedExample>
+
+## Algorithm
+
+The density-based recipe (Ng):
+
+1. Choose features likely to separate anomalies; transform skewed ones towards Gaussian (log, square root).
+2. Fit $\mu_j, \sigma_j^2$ (or $\boldsymbol\mu, \Sigma$) on a training set of normal examples.
+3. On a validation set with a few labelled anomalies, compute $p(\mathbf{x})$ and pick the ε with the best F1.
+4. Report precision, recall and F1 on a separate test set.
+5. Error analysis: look at missed anomalies and invent features that would make them stand out.
+
+## Code
+
+**The Gaussian model from scratch** (and the worked example):
+
+```python cell
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import norm
+
+print(f"worked example: p1 = {norm.pdf(7, 5, 1):.4f}, p2 = {norm.pdf(12, 10, 2):.4f}, p = {norm.pdf(7, 5, 1) * norm.pdf(12, 10, 2):.5f}")
+
+rng = np.random.default_rng(0)
+def servers(n_normal, n_anomalies):
+    normal = np.column_stack([rng.normal(200, 30, n_normal), rng.normal(50, 10, n_normal)])   # latency ms, CPU %
+    odd = np.column_stack([rng.uniform(320, 420, n_anomalies), rng.uniform(10, 95, n_anomalies)])
+    return np.vstack([normal, odd]), np.r_[np.zeros(n_normal), np.ones(n_anomalies)].astype(int)
+
+X_train = servers(2000, 0)[0]                         # normal operation only
+X_val, y_val = servers(1000, 20)
+X_test, y_test = servers(1000, 20)
+mu, var = X_train.mean(axis=0), X_train.var(axis=0)
+
+def log_p(X):
+    return norm.logpdf(X, mu, np.sqrt(var)).sum(axis=1)   # sum of logs instead of a product
+
+print(f"fitted μ = {mu.round(1)}, σ = {np.sqrt(var).round(1)}")
+```
+
+**Choosing ε with F1 on the labelled validation set:**
+
+```python cell
+from sklearn.metrics import f1_score, precision_score, recall_score
+
+lp_val = log_p(X_val)
+candidates = np.linspace(lp_val.min(), lp_val.max(), 1000)
+f1s = [f1_score(y_val, lp_val < t) for t in candidates]
+best = candidates[int(np.argmax(f1s))]
+print(f"best log ε on validation {best:.2f} (ε = {np.exp(best):.2e}), validation F1 {max(f1s):.3f}")
+pred = log_p(X_test) < best
+print(f"test: precision {precision_score(y_test, pred):.3f} | recall {recall_score(y_test, pred):.3f} | F1 {f1_score(y_test, pred):.3f}")
+print(f"accuracy would be {np.mean(pred == y_test):.3f}, and 'never an anomaly' scores {1 - y_test.mean():.3f}")
+```
+
+- The threshold is learned from 20 labelled anomalies; the model itself never needed them. Accuracy is useless here (the trivial "never" scores 98%); F1 is what to track.
+- Validation F1 was perfect but the test F1 is 0.857: 5 of the 20 test anomalies have latencies just above the normal range and fall on the "normal" side of a threshold tuned on only 20 examples. (The missed ones sit at 324–336 ms; every caught one is above 360.) Any threshold in a wide gap gives validation F1 = 1, and the search picked the one right at the edge of the validation anomalies. With so few labelled anomalies, ε is itself noisy: collect more labels, or put ε in the middle of the gap between normal and anomalous scores.
+
+**Correlated features: independent vs multivariate Gaussian.** Request rate and CPU rise together;
+the anomaly is "high CPU without traffic", ordinary in each feature alone:
+
+```python cell
+from scipy.stats import multivariate_normal
+
+traffic = rng.normal(100, 20, 3000)
+cpu = 0.5 * traffic + rng.normal(0, 4, 3000)
+Xc = np.column_stack([traffic, cpu])
+odd_point = np.array([[75, 62]])                     # 75 req/s is normal; 62% CPU is normal; together, not
+m, cov = Xc.mean(axis=0), np.cov(Xc.T)
+indep = norm.logpdf(odd_point, m, np.sqrt(np.diag(cov))).sum()
+full = multivariate_normal(m, cov).logpdf(odd_point)
+rank_indep = np.mean(norm.logpdf(Xc, m, np.sqrt(np.diag(cov))).sum(axis=1) < indep)
+rank_full = np.mean(multivariate_normal(m, cov).logpdf(Xc) < full)
+print(f"correlation between features: {np.corrcoef(Xc.T)[0, 1]:.2f}")
+print(f"independent model: {rank_indep:.1%} of normal points look less likely than the odd one")
+print(f"multivariate model: {rank_full:.1%} of normal points look less likely")
+```
+
+- The independent model thinks the point is fairly ordinary (a sizeable share of normal points score lower). The multivariate model, which knows CPU should be about half the traffic, sees it as more extreme than every normal point.
+
+**Isolation Forest, LOF and one-class SVM** on 10-dimensional data with scattered anomalies:
+
+```python cell
+from sklearn.ensemble import IsolationForest
+from sklearn.metrics import average_precision_score, roc_auc_score
+from sklearn.neighbors import LocalOutlierFactor
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import OneClassSVM
+
+inliers = rng.normal(0, 1, (2000, 10)) @ rng.normal(0, 0.6, (10, 10))      # correlated normal data
+outliers = rng.uniform(-6, 6, (40, 10))
+X10 = StandardScaler().fit_transform(np.vstack([inliers, outliers]))
+y10 = np.r_[np.zeros(2000), np.ones(40)]
+scores = {
+    "Isolation Forest": -IsolationForest(n_estimators=300, random_state=0).fit(X10).score_samples(X10),
+    "LOF (20 neighbours)": -LocalOutlierFactor(n_neighbors=20).fit(X10).negative_outlier_factor_,
+    "one-class SVM (RBF)": -OneClassSVM(nu=0.02, gamma="scale").fit(X10).score_samples(X10),
+    "Gaussian (full cov.)": -multivariate_normal(X10.mean(0), np.cov(X10.T)).logpdf(X10),
+}
+for name, s in scores.items():
+    print(f"{name:21s} ROC AUC {roc_auc_score(y10, s):.3f} | average precision {average_precision_score(y10, s):.3f}")
+```
+
+- Higher score = more anomalous for every method (scikit-learn's conventions differ, hence the minus signs). With 2% anomalies, average precision (lesson 15) is the more telling column.
+- The full-covariance Gaussian is perfect here because the normal data **is** Gaussian (it was generated that way); LOF is close behind; Isolation Forest is good. The one-class SVM ranks well (ROC AUC 0.98) but its top scores mix in many normal points (AP 0.35): with default γ and ν its boundary is loose. It needs tuning that the others don't.
+- On real data the ranking depends on what anomalies look like: global (far from everything: Isolation Forest, Gaussian), local (sparse compared with their neighbourhood: LOF), or a boundary problem (one-class SVM). Compare methods with average precision on a labelled validation set.
+
+**Anomaly detection vs supervised learning.** With labelled examples of one known fraud pattern, a
+classifier beats the detector, until a new pattern appears:
+
+```python cell
+from sklearn.ensemble import HistGradientBoostingClassifier
+
+normal = rng.normal(0, 1, (5000, 6))
+known_fraud = rng.normal(0, 1, (300, 6)) + [3, 3, 0, 0, 0, 0]          # pattern A, labelled in training
+new_fraud = rng.normal(0, 1, (60, 6)) + [0, 0, 0, 0, -3.5, 3.5]         # pattern B, never seen
+X_sup = np.vstack([normal, known_fraud])
+y_sup = np.r_[np.zeros(5000), np.ones(300)]
+clf = HistGradientBoostingClassifier(random_state=0).fit(X_sup, y_sup)
+iso = IsolationForest(n_estimators=300, random_state=0).fit(normal)
+
+test_normal = rng.normal(0, 1, (2000, 6))
+for name, fraud in [("known pattern A", rng.normal(0, 1, (60, 6)) + [3, 3, 0, 0, 0, 0]), ("new pattern B", new_fraud)]:
+    Xt = np.vstack([test_normal, fraud])
+    yt = np.r_[np.zeros(2000), np.ones(len(fraud))]
+    print(f"{name:16s} classifier AP {average_precision_score(yt, clf.predict_proba(Xt)[:, 1]):.3f} | Isolation Forest AP {average_precision_score(yt, -iso.score_samples(Xt)):.3f}")
+```
+
+- On the pattern it was trained on, the classifier is near-perfect. On a pattern it never saw, it has no idea, while the anomaly detector, which only knows "normal", still flags it. Real fraud systems use both: supervised models for known patterns, anomaly scores for new ones.
+
+## Applications & trade-offs
+
+- **Where it's used**: fraud and intrusion detection, monitoring servers and industrial machines (predictive maintenance), manufacturing defects, data-quality checks before training (lesson 02), medical alerts.
+- **Choose anomaly detection** when anomalies are very rare, varied, or new kinds keep appearing; **choose supervised** when you have many labelled anomalies of stable types. Often both.
+- **Methods**: Gaussian / GMM (simple, interpretable, needs roughly Gaussian features); Isolation Forest (fast, high-dimensional, few assumptions: a strong default); LOF (local density differences, slow on big data); one-class SVM (flexible boundary, scales poorly, sensitive to γ and ν); autoencoders (reconstruction error, for images and sequences).
+
+## Common mistakes
+
+<Callout type="warning" title="Using LOF to score new data without novelty=True">
+
+By default LOF only scores the data it was fitted on (outlier detection). For new points it needs
+`novelty=True`:
+
+</Callout>
+
+```python cell raises
+LocalOutlierFactor(n_neighbors=20).fit(X10).predict(X10[:5])
+```
+
+Fix: `LocalOutlierFactor(n_neighbors=20, novelty=True).fit(clean_normal_data)`, then
+`predict` / `score_samples` on new points (and don't call them on the training data itself).
+
+<Callout type="warning" title="Fitting the 'normal' model on contaminated data">
+
+If the training data contains anomalies, they inflate the estimated variance and the model learns
+that unusual is normal:
+
+</Callout>
+
+```python cell
+dirty = np.vstack([X_train, servers(0, 200)[0]])                     # 200 anomalies (9%) mixed in
+mu_d, var_d = dirty.mean(axis=0), dirty.var(axis=0)
+lp_dirty = norm.logpdf(X_val, mu_d, np.sqrt(var_d)).sum(axis=1)
+best_dirty = max(f1_score(y_val, lp_dirty < t) for t in np.linspace(lp_dirty.min(), lp_dirty.max(), 1000))
+print(f"σ(latency): clean {np.sqrt(var[0]):.1f} vs contaminated {np.sqrt(var_d[0]):.1f} | best validation F1: clean {max(f1s):.3f} vs contaminated {best_dirty:.3f}")
+```
+
+Fix: train on data verified as normal where possible; otherwise use robust estimates (median and MAD,
+`EllipticEnvelope`) or methods built for contamination (Isolation Forest's `contamination`).
+
+<Callout type="warning" title="Feeding skewed features to a Gaussian model">
+
+Counts, amounts and durations are usually right-skewed; a Gaussian fitted to them places the threshold
+badly. Transform them first (`np.log1p`), as Ng recommends, and plot the histogram before and after.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: μ = 0, σ² = 1 for a single feature. p(x) at x = 0 and x = 3?">
+
+$p(0) = 1/\sqrt{2\pi} = 0.399$; $p(3) = 0.399\,e^{-4.5} = 0.0044$.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: 10,000 normal transactions and 20 confirmed frauds. How should you split them for an anomaly detector?">
+
+Train on most of the normal transactions only; put the frauds (split in two) plus some normal ones into validation (to choose ε) and test (to report precision, recall, F1).
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why can an Isolation Forest work without computing any distances?">
+
+It only needs random splits: anomalies end up alone after few splits, normal points need many. The path length is the score.
+
+</Reveal>
+
+## Say it in an interview
+
+> "Anomaly detection models normal data and flags improbable points. The classic version fits a
+> Gaussian per feature, or a multivariate Gaussian to capture correlations, and flags p(x) < ε, with ε
+> chosen by F1 on a small labelled validation set. Isolation Forest isolates anomalies with few random
+> splits and is a strong default in high dimensions. I'd use supervised learning instead when there are
+> many labelled anomalies of stable types, and combine both for things like fraud."
+
+<KeyTakeaways>
+
+- Learn "normal", flag the improbable: $p(\mathbf{x}) < \varepsilon$, with ε chosen by **F1** on labelled validation data.
+- Independent Gaussians miss anomalies that are only unusual **in combination**; a full covariance catches them.
+- **Isolation Forest** (short paths), **LOF** (local density) and **one-class SVM** (boundary) find different kinds of anomalies.
+- Evaluate with precision, recall, F1 and average precision, never accuracy.
+- Supervised models win on known patterns; anomaly detection catches the new ones.
+
+</KeyTakeaways>
+
+<References>
+
+- Andrew Ng, [Machine Learning Specialization](https://www.coursera.org/specializations/machine-learning-introduction), course 3, week 2 (anomaly detection).
+- Fei Tony Liu, Kai Ming Ting, Zhi-Hua Zhou, ["Isolation Forest"](https://doi.org/10.1109/ICDM.2008.17), ICDM (2008).
+- Markus Breunig, Hans-Peter Kriegel, Raymond Ng, Jörg Sander, ["LOF: Identifying Density-Based Local Outliers"](https://doi.org/10.1145/342009.335388), SIGMOD (2000).
+- Bernhard Schölkopf et al., ["Estimating the Support of a High-Dimensional Distribution"](https://doi.org/10.1162/089976601750264965), Neural Computation (2001): one-class SVM.
+- Varun Chandola, Arindam Banerjee, Vipin Kumar, ["Anomaly Detection: A Survey"](https://doi.org/10.1145/1541880.1541882), ACM Computing Surveys (2009); scikit-learn, [Novelty and Outlier Detection](https://scikit-learn.org/stable/modules/outlier_detection.html).
+
+</References>

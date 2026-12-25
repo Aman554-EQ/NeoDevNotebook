@@ -1,0 +1,142 @@
+{
+  "module": "ml",
+  "lesson": "lab-generative-playground",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "3bad16f1b9303e69",
+      "stdout": "device cuda | SMALL = False | 60,000 training images, 12,000 diffusion training steps\ntorch 2.11.0+cu128 | NVIDIA GeForce RTX 5060 Ti\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.74,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 2,
+      "hash": "dc9ae9572714b2a4",
+      "stdout": "train (60000, 1, 28, 28) | test (10000, 1, 28, 28) | pixel range [0, 1]\n",
+      "result": null,
+      "images": [
+        "cell-02-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.41,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 3,
+      "hash": "3af77b7604e359b5",
+      "stdout": "judge test accuracy 0.9820\nreal test digits: confidence 0.977 | share > 0.9 0.935 | effective classes 9.89\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 2.47,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 4,
+      "hash": "492d2cf0e7bfc632",
+      "stdout": "VAE test −ELBO 98.7 nats = reconstruction 77.2 + KL 21.5\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 19.73,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 5,
+      "hash": "13e310debd808035",
+      "stdout": "VAE samples: confidence 0.825 | share > 0.9 0.527 | effective classes 9.66 | 1 decoder call per sample\n",
+      "result": null,
+      "images": [
+        "cell-05-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.1,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 6,
+      "hash": "a53c4ade59c3750d",
+      "stdout": "U-Net output (2, 1, 28, 28) | parameters 535,873\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.07,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 7,
+      "hash": "8f8a1952461d1ae3",
+      "stdout": "step      0: loss 1.1488 (mean of the last 200 steps)\nstep  3,000: loss 0.0254 (mean of the last 200 steps)\nstep  6,000: loss 0.0231 (mean of the last 200 steps)\nstep  9,000: loss 0.0222 (mean of the last 200 steps)\nstep 11,999: loss 0.0218 (mean of the last 200 steps)\n",
+      "result": {
+        "kind": "text",
+        "text": "UNet(\n  (t_mlp): Sequential(\n    (0): Linear(in_features=32, out_features=128, bias=True)\n    (1): SiLU()\n    (2): Linear(in_features=128, out_features=128, bias=True)\n  )\n  (c_emb): Linear(in_features=11, out_features=128, bias=False)\n  (inc): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (d1): Block(\n    (conv1): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n    (conv2): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n    (norm1): GroupNorm(8, 32, eps=1e-05, affine=True)\n    (norm2): GroupNorm(8, 32, eps=1e-05, affine=True)\n    (emb): Linear(in_features=128, out_features=32, bias=True)\n    (skip): Identity()\n  )\n  (d2): Block(\n    (conv1): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n    (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n    (norm1): GroupNorm(8, 64, eps=1e-05, affine=True)\n    (norm2): GroupNorm(8, 64, eps=1e-05, affine=True)\n    (emb): Linear(in_features=128, out_features=64, bias=True)\n    (skip): Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1))\n  )\n  (down1): Conv2d(32, 32, kernel_size=(4, 4), stride=(2, 2), padding=(1, 1))\n  (down2): Conv2d(64, 64, kernel_size=(4, 4), stride=(2, 2), padding=(1, 1))\n  (mid): Block(\n    (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n    (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n    (norm1): GroupNorm(8, 64, eps=1e-05, affine=True)\n    (norm2): GroupNorm(8, 64, eps=1e-05, affine=True)\n    (emb): Linear(in_features=128, out_features=64, bias=True)\n    (skip): Identity()\n  )\n  (up2): ConvTranspose2d(64, 64, kernel_size=(4, 4), stride=(2, 2), padding=(1, 1))\n  (up1): ConvTranspose2d(64, 32, kernel_size=(4, 4), stride=(2, 2), padding=(1, 1))\n  (u2): Block(\n    (conv1): Conv2d(128, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n    (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n    (norm1): GroupNorm(8, 64, eps=1e-05, affine=True)\n    (norm2): GroupNorm(8, 64, eps=1e-05, affine=True)\n    (emb): Linear(in_features=128, out_features=64, bias=True)\n    (skip): Conv2d(128, 64, kernel_size=(1, 1), stride=(1, 1))\n  )\n  (u1): Block(\n    (conv1): Conv2d(64, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n    (conv2): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n    (norm1): GroupNorm(8, 32, eps=1e-05, affine=True)\n    (norm2): GroupNorm(8, 32, eps=1e-05, affine=True)\n    (emb): Linear(in_features=128, out_features=32, bias=True)\n    (skip): Conv2d(64, 32, kernel_size=(1, 1), stride=(1, 1))\n  )\n  (out): Conv2d(32, 1, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n)"
+      },
+      "images": [],
+      "error": null,
+      "seconds": 199.51,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 8,
+      "hash": "b183078e4175cf4b",
+      "stdout": "unconditional DDIM samples: confidence 0.845 | share > 0.9 0.563 | effective classes 9.66 | 50 U-Net calls per sample\n",
+      "result": null,
+      "images": [
+        "cell-08-1.svg"
+      ],
+      "error": null,
+      "seconds": 2.32,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 9,
+      "hash": "1bfe54d2eff9cae8",
+      "stdout": "real test digits: within-digit spread 0.125\n guidance w  judged as requested  confidence  share > 0.9  within-digit spread\n        0.0                0.925       0.958        0.872                0.146\n        1.0                0.997       0.995        0.986                0.073\n        3.0                0.999       0.999        0.998                0.052\n\nw = 3 without recomputing the noise after clipping: judged as requested 0.005\n",
+      "result": null,
+      "images": [
+        "cell-09-1.svg"
+      ],
+      "error": null,
+      "seconds": 15.61,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 10,
+      "hash": "7c1f26783be52dcd",
+      "stdout": "              generator  confidence  share > 0.9  effective classes  network calls per sample\n       real test digits       0.977        0.935              9.888                       NaN\n    VAE (prior samples)       0.825        0.527              9.661                       1.0\n    diffusion, no class       0.845        0.563              9.656                      50.0\ndiffusion, class, w = 0       0.958        0.872              9.957                      50.0\ndiffusion, class, w = 1       0.995        0.986             10.000                     100.0\ndiffusion, class, w = 3       0.999        0.998             10.000                     100.0\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 11,
+      "hash": "7f7024ddfda1ef08",
+      "stdout": "CLIP, paper template ('a photo of the number: \"7\".'): real test digits 0.513 | guided samples (w = 3) 0.556\nCLIP,    spelled out ('a photo of the number seven.'): real test digits 0.088 | guided samples (w = 3) 0.119\nour judge on real test digits: 0.982\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 8.68,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    }
+  ]
+}

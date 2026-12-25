@@ -1,0 +1,184 @@
+{
+  "module": "ml",
+  "lesson": "lab-mnist-from-numpy-to-pytorch",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "90d26b7799699b14",
+      "stdout": "numpy 2.5.4 | torch 2.11.0+cu128\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.32,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "4a56ea41b2c9569c",
+      "stdout": "train (50000, 784), validation (10000, 784), test (10000, 784) | pixel range 0.0–1.0\nclass counts in train: [4947, 5569, 4951, 5124, 4854, 4548, 4965, 5216, 4864, 4962]\n",
+      "result": null,
+      "images": [
+        "cell-02-1.svg"
+      ],
+      "error": null,
+      "seconds": 1.77,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "7caa50ec1f4e1c05",
+      "stdout": "always predict 1: validation accuracy 0.117\nlogistic regression (10,000 images): validation accuracy 0.908\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 2.78,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "f8cd29d33c3a0fbc",
+      "stdout": "parameters: 101,770\ninitial loss on 1,000 images 2.411 (ln 10 = 2.303)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "7badf930da7900e0",
+      "stdout": "relative error over 80 sampled gradients: 4.2e-09\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.03,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "7add4bd9aa6a3d0e",
+      "stdout": "391 steps per epoch × 5 epochs = 1955 gradient steps\nepoch 1: train loss 0.4876 | val loss 0.3039 | val acc 0.9107\nepoch 2: train loss 0.2645 | val loss 0.2382 | val acc 0.9320\nepoch 3: train loss 0.2156 | val loss 0.2052 | val acc 0.9400\nepoch 4: train loss 0.1841 | val loss 0.1830 | val acc 0.9467\nepoch 5: train loss 0.1613 | val loss 0.1659 | val acc 0.9532\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.13,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "619bd07a198855d0",
+      "stdout": "first 100 steps: largest |NumPy loss − PyTorch loss| = 2.4e-07 | loss at step 100: NumPy 0.44657, PyTorch 0.44657\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.16,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "89d436393a371cbe",
+      "stdout": "",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "final train loss",
+          "final val loss",
+          "final val acc",
+          "best val acc"
+        ],
+        "index": [
+          "NumPy SGD (step 6)",
+          "SGD",
+          "Adam",
+          "Adam + dropout",
+          "Adam + BatchNorm + dropout + cosine"
+        ],
+        "rows": [
+          [
+            "0.1613",
+            "0.1659",
+            "0.9532",
+            "0.9532"
+          ],
+          [
+            "0.1956",
+            "0.192",
+            "0.9464",
+            "0.9464"
+          ],
+          [
+            "0.1007",
+            "0.1128",
+            "0.9645",
+            "0.9645"
+          ],
+          [
+            "0.0899",
+            "0.09",
+            "0.9727",
+            "0.9727"
+          ],
+          [
+            "0.0711",
+            "0.0868",
+            "0.975",
+            "0.975"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 16.78,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "24be314591278cbf",
+      "stdout": "",
+      "result": null,
+      "images": [
+        "cell-09-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.06,
+      "device": "cpu"
+    },
+    {
+      "index": 10,
+      "hash": "b375f7585822666d",
+      "stdout": "best model: Adam + BatchNorm + dropout + cosine | 250 validation errors of 10000\nmost common confusions (true → predicted: count): ['3→5: 13', '9→7: 9', '7→9: 9', '3→2: 9', '1→2: 8']\n",
+      "result": null,
+      "images": [
+        "cell-10-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.1,
+      "device": "cpu"
+    },
+    {
+      "index": 11,
+      "hash": "33824677b9d649ab",
+      "stdout": "Adam + BatchNorm + dropout + cosine: TEST accuracy 0.9756 (validation was 0.9750)\nfirst test image (label 7): predicted 7 with probability 1.000 | top-3 [7, 3, 2]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.03,
+      "device": "cpu"
+    }
+  ]
+}

@@ -1,0 +1,775 @@
+<svg role="img" aria-label="Figure: plot" style="width:100%;height:auto;max-width:557px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 417.970781 211.720781" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="lab-sentiment-lstm-vs-distilbert-c2-1-figure_1">
+  <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_1">
+   <path d="M 0 211.720781 
+L 417.970781 211.720781 
+L 417.970781 0 
+L 0 0 
+L 0 211.720781 
+z
+" style="fill: none"/>
+  </g>
+  <g id="lab-sentiment-lstm-vs-distilbert-c2-1-axes_1">
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_2">
+    <path d="M 53.650781 173.52 
+L 410.770781 173.52 
+L 410.770781 7.2 
+L 53.650781 7.2 
+L 53.650781 173.52 
+z
+" style="fill: none"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_3">
+    <path d="M 69.883509 173.52 
+L 75.294418 173.52 
+L 75.294418 170.978546 
+L 69.883509 170.978546 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_4">
+    <path d="M 75.294418 173.52 
+L 80.705327 173.52 
+L 80.705327 146.497603 
+L 75.294418 146.497603 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_5">
+    <path d="M 80.705327 173.52 
+L 86.116236 173.52 
+L 86.116236 124.921179 
+L 80.705327 124.921179 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_6">
+    <path d="M 86.116236 173.52 
+L 91.527145 173.52 
+L 91.527145 122.327859 
+L 86.116236 122.327859 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_7">
+    <path d="M 91.527145 173.52 
+L 96.938054 173.52 
+L 96.938054 104.84888 
+L 91.527145 104.84888 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_8">
+    <path d="M 96.938054 173.52 
+L 102.348963 173.52 
+L 102.348963 22.225697 
+L 96.938054 22.225697 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_9">
+    <path d="M 102.348963 173.52 
+L 107.759872 173.52 
+L 107.759872 15.12 
+L 102.348963 15.12 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_10">
+    <path d="M 107.759872 173.52 
+L 113.170781 173.52 
+L 113.170781 54.486601 
+L 107.759872 54.486601 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_11">
+    <path d="M 113.170781 173.52 
+L 118.58169 173.52 
+L 118.58169 80.212338 
+L 113.170781 80.212338 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_12">
+    <path d="M 118.58169 173.52 
+L 123.992599 173.52 
+L 123.992599 100.492102 
+L 118.58169 100.492102 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_13">
+    <path d="M 123.992599 173.52 
+L 129.403509 173.52 
+L 129.403509 113.095639 
+L 123.992599 113.095639 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_14">
+    <path d="M 129.403509 173.52 
+L 134.814418 173.52 
+L 134.814418 122.587191 
+L 129.403509 122.587191 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_15">
+    <path d="M 134.814418 173.52 
+L 140.225327 173.52 
+L 140.225327 130.574617 
+L 134.814418 130.574617 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_16">
+    <path d="M 140.225327 173.52 
+L 145.636236 173.52 
+L 145.636236 137.16165 
+L 140.225327 137.16165 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_17">
+    <path d="M 145.636236 173.52 
+L 151.047145 173.52 
+L 151.047145 140.636699 
+L 145.636236 140.636699 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_18">
+    <path d="M 151.047145 173.52 
+L 156.458054 173.52 
+L 156.458054 143.904283 
+L 151.047145 143.904283 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_19">
+    <path d="M 156.458054 173.52 
+L 161.868963 173.52 
+L 161.868963 147.379332 
+L 156.458054 147.379332 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_20">
+    <path d="M 161.868963 173.52 
+L 167.279872 173.52 
+L 167.279872 150.180118 
+L 161.868963 150.180118 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_21">
+    <path d="M 167.279872 173.52 
+L 172.690781 173.52 
+L 172.690781 154.692495 
+L 167.279872 154.692495 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_22">
+    <path d="M 172.690781 173.52 
+L 178.10169 173.52 
+L 178.10169 156.35222 
+L 172.690781 156.35222 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_23">
+    <path d="M 178.10169 173.52 
+L 183.512599 173.52 
+L 183.512599 156.819018 
+L 178.10169 156.819018 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_24">
+    <path d="M 183.512599 173.52 
+L 188.923509 173.52 
+L 188.923509 159.723536 
+L 183.512599 159.723536 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_25">
+    <path d="M 188.923509 173.52 
+L 194.334418 173.52 
+L 194.334418 159.723536 
+L 188.923509 159.723536 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_26">
+    <path d="M 194.334418 173.52 
+L 199.745327 173.52 
+L 199.745327 161.798193 
+L 194.334418 161.798193 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_27">
+    <path d="M 199.745327 173.52 
+L 205.156236 173.52 
+L 205.156236 163.976582 
+L 199.745327 163.976582 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_28">
+    <path d="M 205.156236 173.52 
+L 210.567145 173.52 
+L 210.567145 163.613517 
+L 205.156236 163.613517 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_29">
+    <path d="M 210.567145 173.52 
+L 215.978054 173.52 
+L 215.978054 165.947505 
+L 210.567145 165.947505 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_30">
+    <path d="M 215.978054 173.52 
+L 221.388963 173.52 
+L 221.388963 165.999371 
+L 215.978054 165.999371 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_31">
+    <path d="M 221.388963 173.52 
+L 226.799872 173.52 
+L 226.799872 166.206837 
+L 221.388963 166.206837 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_32">
+    <path d="M 226.799872 173.52 
+L 232.210781 173.52 
+L 232.210781 167.866562 
+L 226.799872 167.866562 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_33">
+    <path d="M 232.210781 173.52 
+L 237.62169 173.52 
+L 237.62169 167.555363 
+L 232.210781 167.555363 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_34">
+    <path d="M 237.62169 173.52 
+L 243.032599 173.52 
+L 243.032599 168.696424 
+L 237.62169 168.696424 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_35">
+    <path d="M 243.032599 173.52 
+L 248.443509 173.52 
+L 248.443509 169.163222 
+L 243.032599 169.163222 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_36">
+    <path d="M 248.443509 173.52 
+L 253.854418 173.52 
+L 253.854418 169.111356 
+L 248.443509 169.111356 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_37">
+    <path d="M 253.854418 173.52 
+L 259.265327 173.52 
+L 259.265327 169.370688 
+L 253.854418 169.370688 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_38">
+    <path d="M 259.265327 173.52 
+L 264.676236 173.52 
+L 264.676236 170.252417 
+L 259.265327 170.252417 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_39">
+    <path d="M 264.676236 173.52 
+L 270.087145 173.52 
+L 270.087145 170.459882 
+L 264.676236 170.459882 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_40">
+    <path d="M 270.087145 173.52 
+L 275.498054 173.52 
+L 275.498054 170.408016 
+L 270.087145 170.408016 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_41">
+    <path d="M 275.498054 173.52 
+L 280.908963 173.52 
+L 280.908963 170.92668 
+L 275.498054 170.92668 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_42">
+    <path d="M 280.908963 173.52 
+L 286.319872 173.52 
+L 286.319872 170.719214 
+L 280.908963 170.719214 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_43">
+    <path d="M 286.319872 173.52 
+L 291.730781 173.52 
+L 291.730781 170.874813 
+L 286.319872 170.874813 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_44">
+    <path d="M 291.730781 173.52 
+L 297.14169 173.52 
+L 297.14169 171.704676 
+L 291.730781 171.704676 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_45">
+    <path d="M 297.14169 173.52 
+L 302.552599 173.52 
+L 302.552599 171.756542 
+L 297.14169 171.756542 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_46">
+    <path d="M 302.552599 173.52 
+L 307.963509 173.52 
+L 307.963509 171.549077 
+L 302.552599 171.549077 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_47">
+    <path d="M 307.963509 173.52 
+L 313.374418 173.52 
+L 313.374418 172.119607 
+L 307.963509 172.119607 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_48">
+    <path d="M 313.374418 173.52 
+L 318.785327 173.52 
+L 318.785327 172.015874 
+L 313.374418 172.015874 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_49">
+    <path d="M 318.785327 173.52 
+L 324.196236 173.52 
+L 324.196236 171.704676 
+L 318.785327 171.704676 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_50">
+    <path d="M 324.196236 173.52 
+L 329.607145 173.52 
+L 329.607145 171.549077 
+L 324.196236 171.549077 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_51">
+    <path d="M 329.607145 173.52 
+L 335.018054 173.52 
+L 335.018054 170.615481 
+L 329.607145 170.615481 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_52">
+    <path d="M 335.018054 173.52 
+L 340.428963 173.52 
+L 340.428963 169.889352 
+L 335.018054 169.889352 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_53">
+    <path d="M 340.428963 173.52 
+L 345.839872 173.52 
+L 345.839872 173.468134 
+L 340.428963 173.468134 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_54">
+    <path d="M 345.839872 173.52 
+L 351.250781 173.52 
+L 351.250781 173.468134 
+L 345.839872 173.468134 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_55">
+    <path d="M 351.250781 173.52 
+L 356.66169 173.52 
+L 356.66169 173.364401 
+L 351.250781 173.364401 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_56">
+    <path d="M 356.66169 173.52 
+L 362.072599 173.52 
+L 362.072599 173.364401 
+L 356.66169 173.364401 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_57">
+    <path d="M 362.072599 173.52 
+L 367.483509 173.52 
+L 367.483509 173.52 
+L 362.072599 173.52 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_58">
+    <path d="M 367.483509 173.52 
+L 372.894418 173.52 
+L 372.894418 173.52 
+L 367.483509 173.52 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_59">
+    <path d="M 372.894418 173.52 
+L 378.305327 173.52 
+L 378.305327 173.416267 
+L 372.894418 173.416267 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_60">
+    <path d="M 378.305327 173.52 
+L 383.716236 173.52 
+L 383.716236 173.52 
+L 378.305327 173.52 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_61">
+    <path d="M 383.716236 173.52 
+L 389.127145 173.52 
+L 389.127145 173.416267 
+L 383.716236 173.416267 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_62">
+    <path d="M 389.127145 173.52 
+L 394.538054 173.52 
+L 394.538054 172.690138 
+L 389.127145 172.690138 
+z
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: var(--accent)"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-matplotlib.axis_1">
+    <g id="lab-sentiment-lstm-vs-distilbert-c2-1-xtick_1">
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_1">
+      <path d="M 67.155319 173.52 
+L 67.155319 7.2 
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_2">
+      <defs>
+       <path id="lab-sentiment-lstm-vs-distilbert-c2-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#lab-sentiment-lstm-vs-distilbert-c2-1-mb1acc0306a" x="67.155319" y="173.52" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="67.155319" y="188.117656" transform="rotate(-0 67.155319 188.117656)">0</text>
+     </g>
+    </g>
+    <g id="lab-sentiment-lstm-vs-distilbert-c2-1-xtick_2">
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_3">
+      <path d="M 121.719108 173.52 
+L 121.719108 7.2 
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_4">
+      <g>
+       <use xlink:href="#lab-sentiment-lstm-vs-distilbert-c2-1-mb1acc0306a" x="121.719108" y="173.52" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="121.719108" y="188.117656" transform="rotate(-0 121.719108 188.117656)">200</text>
+     </g>
+    </g>
+    <g id="lab-sentiment-lstm-vs-distilbert-c2-1-xtick_3">
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_5">
+      <path d="M 176.282897 173.52 
+L 176.282897 7.2 
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_6">
+      <g>
+       <use xlink:href="#lab-sentiment-lstm-vs-distilbert-c2-1-mb1acc0306a" x="176.282897" y="173.52" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="176.282897" y="188.117656" transform="rotate(-0 176.282897 188.117656)">400</text>
+     </g>
+    </g>
+    <g id="lab-sentiment-lstm-vs-distilbert-c2-1-xtick_4">
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_7">
+      <path d="M 230.846687 173.52 
+L 230.846687 7.2 
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_8">
+      <g>
+       <use xlink:href="#lab-sentiment-lstm-vs-distilbert-c2-1-mb1acc0306a" x="230.846687" y="173.52" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="230.846687" y="188.117656" transform="rotate(-0 230.846687 188.117656)">600</text>
+     </g>
+    </g>
+    <g id="lab-sentiment-lstm-vs-distilbert-c2-1-xtick_5">
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_9">
+      <path d="M 285.410476 173.52 
+L 285.410476 7.2 
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_10">
+      <g>
+       <use xlink:href="#lab-sentiment-lstm-vs-distilbert-c2-1-mb1acc0306a" x="285.410476" y="173.52" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="285.410476" y="188.117656" transform="rotate(-0 285.410476 188.117656)">800</text>
+     </g>
+    </g>
+    <g id="lab-sentiment-lstm-vs-distilbert-c2-1-xtick_6">
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_11">
+      <path d="M 339.974265 173.52 
+L 339.974265 7.2 
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_12">
+      <g>
+       <use xlink:href="#lab-sentiment-lstm-vs-distilbert-c2-1-mb1acc0306a" x="339.974265" y="173.52" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="339.974265" y="188.117656" transform="rotate(-0 339.974265 188.117656)">1000</text>
+     </g>
+    </g>
+    <g id="lab-sentiment-lstm-vs-distilbert-c2-1-xtick_7">
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_13">
+      <path d="M 394.538054 173.52 
+L 394.538054 7.2 
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_14">
+      <g>
+       <use xlink:href="#lab-sentiment-lstm-vs-distilbert-c2-1-mb1acc0306a" x="394.538054" y="173.52" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="394.538054" y="188.117656" transform="rotate(-0 394.538054 188.117656)">1200</text>
+     </g>
+    </g>
+    <g id="lab-sentiment-lstm-vs-distilbert-c2-1-text_8">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="232.210781" y="202.118437" transform="rotate(-0 232.210781 202.118437)">words per review (clipped at 1,200)</text>
+    </g>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-matplotlib.axis_2">
+    <g id="lab-sentiment-lstm-vs-distilbert-c2-1-ytick_1">
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_15">
+      <path d="M 53.650781 173.52 
+L 410.770781 173.52 
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_16">
+      <defs>
+       <path id="lab-sentiment-lstm-vs-distilbert-c2-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#lab-sentiment-lstm-vs-distilbert-c2-1-m1d6ed24c6e" x="53.650781" y="173.52" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="46.650781" y="177.318828" transform="rotate(-0 46.650781 177.318828)">0</text>
+     </g>
+    </g>
+    <g id="lab-sentiment-lstm-vs-distilbert-c2-1-ytick_2">
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_17">
+      <path d="M 53.650781 147.586798 
+L 410.770781 147.586798 
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_18">
+      <g>
+       <use xlink:href="#lab-sentiment-lstm-vs-distilbert-c2-1-m1d6ed24c6e" x="53.650781" y="147.586798" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="46.650781" y="151.385626" transform="rotate(-0 46.650781 151.385626)">500</text>
+     </g>
+    </g>
+    <g id="lab-sentiment-lstm-vs-distilbert-c2-1-ytick_3">
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_19">
+      <path d="M 53.650781 121.653595 
+L 410.770781 121.653595 
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_20">
+      <g>
+       <use xlink:href="#lab-sentiment-lstm-vs-distilbert-c2-1-m1d6ed24c6e" x="53.650781" y="121.653595" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="46.650781" y="125.452423" transform="rotate(-0 46.650781 125.452423)">1000</text>
+     </g>
+    </g>
+    <g id="lab-sentiment-lstm-vs-distilbert-c2-1-ytick_4">
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_21">
+      <path d="M 53.650781 95.720393 
+L 410.770781 95.720393 
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_22">
+      <g>
+       <use xlink:href="#lab-sentiment-lstm-vs-distilbert-c2-1-m1d6ed24c6e" x="53.650781" y="95.720393" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="46.650781" y="99.519221" transform="rotate(-0 46.650781 99.519221)">1500</text>
+     </g>
+    </g>
+    <g id="lab-sentiment-lstm-vs-distilbert-c2-1-ytick_5">
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_23">
+      <path d="M 53.650781 69.787191 
+L 410.770781 69.787191 
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_24">
+      <g>
+       <use xlink:href="#lab-sentiment-lstm-vs-distilbert-c2-1-m1d6ed24c6e" x="53.650781" y="69.787191" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="46.650781" y="73.586019" transform="rotate(-0 46.650781 73.586019)">2000</text>
+     </g>
+    </g>
+    <g id="lab-sentiment-lstm-vs-distilbert-c2-1-ytick_6">
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_25">
+      <path d="M 53.650781 43.853988 
+L 410.770781 43.853988 
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_26">
+      <g>
+       <use xlink:href="#lab-sentiment-lstm-vs-distilbert-c2-1-m1d6ed24c6e" x="53.650781" y="43.853988" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="46.650781" y="47.652816" transform="rotate(-0 46.650781 47.652816)">2500</text>
+     </g>
+    </g>
+    <g id="lab-sentiment-lstm-vs-distilbert-c2-1-ytick_7">
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_27">
+      <path d="M 53.650781 17.920786 
+L 410.770781 17.920786 
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_28">
+      <g>
+       <use xlink:href="#lab-sentiment-lstm-vs-distilbert-c2-1-m1d6ed24c6e" x="53.650781" y="17.920786" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-sentiment-lstm-vs-distilbert-c2-1-text_15">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="46.650781" y="21.719614" transform="rotate(-0 46.650781 21.719614)">3000</text>
+     </g>
+    </g>
+    <g id="lab-sentiment-lstm-vs-distilbert-c2-1-text_16">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.798438" y="90.36" transform="rotate(-90 14.798438 90.36)">reviews</text>
+    </g>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_29">
+    <path d="M 114.352997 173.52 
+L 114.352997 7.2 
+" clip-path="url(#lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: var(--medium); stroke-width: 1.5"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_63">
+    <path d="M 53.650781 173.52 
+L 53.650781 7.2 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_64">
+    <path d="M 410.770781 173.52 
+L 410.770781 7.2 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_65">
+    <path d="M 53.650781 173.52 
+L 410.770781 173.52 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-patch_66">
+    <path d="M 53.650781 7.2 
+L 410.770781 7.2 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-sentiment-lstm-vs-distilbert-c2-1-legend_1">
+    <g id="lab-sentiment-lstm-vs-distilbert-c2-1-line2d_30">
+     <path d="M 336.284844 20.298438 
+L 346.284844 20.298438 
+L 356.284844 20.298438 
+" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: var(--medium); stroke-width: 1.5"/>
+    </g>
+    <g id="lab-sentiment-lstm-vs-distilbert-c2-1-text_17">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="364.284844" y="23.798438" transform="rotate(-0 364.284844 23.798438)">median</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="lab-sentiment-lstm-vs-distilbert-c2-1-p9c8045985c">
+   <rect x="53.650781" y="7.2" width="357.12" height="166.32"/>
+  </clipPath>
+ </defs>
+</svg>

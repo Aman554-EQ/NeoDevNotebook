@@ -1,0 +1,410 @@
+{
+  "module": "ml",
+  "lesson": "lab-kaggle-tabular-pipeline",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "0a6d45f5411ca6ec",
+      "stdout": "scikit-learn 1.9.1 | xgboost 3.4.1 | lightgbm 4.7.0 | catboost 1.2.10\nGPU: NVIDIA GeForce RTX 5060 Ti\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.61,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "203b5526370c7ffe",
+      "stdout": "train (9000, 11), test (3000, 10) (no churn column)\n",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "customer_id",
+          "tenure_months",
+          "contract",
+          "internet",
+          "payment",
+          "monthly_charges",
+          "total_charges",
+          "support_calls",
+          "senior",
+          "region",
+          "churn"
+        ],
+        "index": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "107105",
+            "72.0",
+            "month-to-month",
+            "fiber",
+            "electronic check",
+            "86.25",
+            "5911.63",
+            "4",
+            "0",
+            "R26",
+            "1"
+          ],
+          [
+            "104855",
+            "1.0",
+            "month-to-month",
+            "dsl",
+            "electronic check",
+            "76.8",
+            "74.81",
+            "0",
+            "0",
+            "R13",
+            "1"
+          ],
+          [
+            "103329",
+            "11.0",
+            "two year",
+            "fiber",
+            "electronic check",
+            "81.03",
+            "902.51",
+            "1",
+            "0",
+            "R01",
+            "0"
+          ],
+          [
+            "110709",
+            "19.0",
+            "month-to-month",
+            "dsl",
+            "electronic check",
+            "65.06",
+            "1202.69",
+            "2",
+            "0",
+            "R33",
+            "0"
+          ],
+          [
+            "100188",
+            "47.0",
+            "one year",
+            "dsl",
+            "bank transfer",
+            "53.94",
+            "2520.57",
+            "2",
+            "0",
+            "R27",
+            "0"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 0.07,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "495fa91a5e15e20b",
+      "stdout": "churn rate 35.8%\nmissing values: {'total_charges': 345}\ndistinct regions: 60\n",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "customer_id",
+          "tenure_months",
+          "monthly_charges",
+          "total_charges",
+          "support_calls",
+          "senior",
+          "churn"
+        ],
+        "index": [
+          "mean",
+          "min",
+          "max"
+        ],
+        "rows": [
+          [
+            "105967.897",
+            "22.908",
+            "66",
+            "1464.735",
+            "1.685",
+            "0.162",
+            "0.358"
+          ],
+          [
+            "100000.0",
+            "1.0",
+            "18.0",
+            "16.39",
+            "0.0",
+            "0.0",
+            "0.0"
+          ],
+          [
+            "111998.0",
+            "72.0",
+            "120.0",
+            "8322.74",
+            "10.0",
+            "1.0",
+            "1.0"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "1172fb66c71c0226",
+      "stdout": "tenure_months\n(0, 6]      0.469\n(6, 12]     0.425\n(12, 24]    0.372\n(24, 48]    0.288\n(48, 72]    0.171\n",
+      "result": null,
+      "images": [
+        "cell-04-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.03,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "9b36da03d9bbadfd",
+      "stdout": "numeric: ['tenure_months', 'monthly_charges', 'total_charges', 'support_calls', 'senior', 'avg_charge', 'new_customer', 'many_calls']\ncategorical: ['contract', 'internet', 'payment', 'region']\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "99b91a721791ddb1",
+      "stdout": "fold sizes: [1800, 1800, 1800, 1800, 1800] | churn rate per fold: [0.358, 0.358, 0.358, 0.358, 0.358]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "74d22099b16cdc0e",
+      "stdout": "",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "model",
+          "CV ROC AUC",
+          "± fold std"
+        ],
+        "index": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "logistic regression",
+            "0.828",
+            "0.011"
+          ],
+          [
+            "CatBoost",
+            "0.823",
+            "0.012"
+          ],
+          [
+            "XGBoost",
+            "0.814",
+            "0.013"
+          ],
+          [
+            "LightGBM",
+            "0.814",
+            "0.009"
+          ],
+          [
+            "SVM (RBF, Platt)",
+            "0.806",
+            "0.011"
+          ],
+          [
+            "random forest",
+            "0.797",
+            "0.014"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 125.44,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "02788dc5e036cde9",
+      "stdout": "blending: ['logistic regression', 'CatBoost', 'XGBoost']\nbest single            OOF ROC AUC 0.8281\nmean of probabilities  OOF ROC AUC 0.8254\nmean of ranks          OOF ROC AUC 0.8254\ncorrelation of the best model's OOF predictions with the other two: [0.975 0.949]\nsubmit: logistic regression alone\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "f6fbe273aecc4782",
+      "stdout": "default 0.5       t = 0.500: call 29.9% | precision 0.709 | recall 0.592 | F1 0.646\nbest F1 (on OOF)  t = 0.330: call 46.6% | precision 0.604 | recall 0.786 | F1 0.683\ntop-25% quota     t = 0.560: call 25.0% | precision 0.744 | recall 0.520 | F1 0.612\n\nLightGBM with class_weight='balanced': OOF AUC 0.8087 (vs 0.8136) | mean predicted 0.426 vs actual 0.358\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.96,
+      "device": "cpu"
+    },
+    {
+      "index": 10,
+      "hash": "fd457d054d281da2",
+      "stdout": "{'logistic regression': 'Pipeline', 'CatBoost': 'CatBoostClassifier', 'XGBoost': 'Pipeline'} | XGBoost trained on cuda\nthe submission uses: ['logistic regression']\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 17.94,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 11,
+      "hash": "6d5cf057004e338f",
+      "stdout": "submission.csv: 3000 rows, probabilities 0.002–0.981\n",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "customer_id",
+          "churn_probability"
+        ],
+        "index": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "100008",
+            "0.056"
+          ],
+          [
+            "100015",
+            "0.048"
+          ],
+          [
+            "100020",
+            "0.063"
+          ],
+          [
+            "100024",
+            "0.745"
+          ],
+          [
+            "100026",
+            "0.077"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 0.03,
+      "device": "cpu"
+    },
+    {
+      "index": 12,
+      "hash": "4012235af13ee83b",
+      "stdout": "",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "AUC drop when shuffled"
+        ],
+        "index": [
+          "contract",
+          "tenure_months",
+          "support_calls",
+          "region",
+          "monthly_charges",
+          "internet",
+          "payment",
+          "senior"
+        ],
+        "rows": [
+          [
+            "0.117"
+          ],
+          [
+            "0.046"
+          ],
+          [
+            "0.032"
+          ],
+          [
+            "0.032"
+          ],
+          [
+            "0.016"
+          ],
+          [
+            "0.009"
+          ],
+          [
+            "0.008"
+          ],
+          [
+            "0.006"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 1.93,
+      "device": "cpu"
+    },
+    {
+      "index": 13,
+      "hash": "51503304d3c52be4",
+      "stdout": "test ROC AUC 0.8189 | CV estimate 0.8281\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "module": "ml",
+  "lesson": "regularisation-for-deep-nets",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "274d51faac2cea5c",
+      "stdout": "one draw by hand: [4.0, 0.0, 12.0, 0.0]\nnn.Dropout, one draw: [0.0, 0.0, 12.0, 0.0] | values are 0 or doubled: [0.0, 4.0, 8.0, 12.0, 16.0]\naverage over 10,000 draws: [1.99 3.99 5.84 8.03] | sum on average: 19.86\neval mode: [2.0, 4.0, 6.0, 8.0]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.16,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "1d8aed42eda7f9a6",
+      "stdout": "",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "train acc",
+          "val acc (last epoch)",
+          "val loss (last)",
+          "best epoch (val loss)",
+          "val acc at best epoch"
+        ],
+        "index": [
+          "no regularisation",
+          "dropout 0.5",
+          "weight decay 0.1",
+          "label smoothing 0.1",
+          "augmentation (±2 px shifts)",
+          "all of the above"
+        ],
+        "rows": [
+          [
+            "1.0",
+            "0.895",
+            "0.676",
+            "6.0",
+            "0.886"
+          ],
+          [
+            "1.0",
+            "0.901",
+            "0.634",
+            "9.0",
+            "0.894"
+          ],
+          [
+            "1.0",
+            "0.897",
+            "0.568",
+            "6.0",
+            "0.887"
+          ],
+          [
+            "1.0",
+            "0.915",
+            "0.436",
+            "7.0",
+            "0.903"
+          ],
+          [
+            "0.988",
+            "0.934",
+            "0.32",
+            "27.0",
+            "0.945"
+          ],
+          [
+            "0.995",
+            "0.951",
+            "0.254",
+            "84.0",
+            "0.952"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 71.14,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "97841f90a83b6eaf",
+      "stdout": "",
+      "result": null,
+      "images": [
+        "cell-03-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "e2d52b62e972d98d",
+      "stdout": "smoothed target 0.91 / 0.01 | loss by hand 0.5009 | CrossEntropyLoss(label_smoothing=0.1) 0.5009\nmixup label: [0.  0.  0.  0.7 0.  0.  0.  0.  0.3 0. ]\nmiddle-row pixels: the 3 [0.   0.   0.   0.62 0.99 0.99 1.   0.38] | the 8 [0.75 1.   1.   1.   1.   1.   1.   1.  ] | mixed [0.22 0.3  0.3  0.73 0.99 0.99 1.   0.57]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "248283b57bc78a6e",
+      "stdout": "validation accuracy, dropout still on (3 runs): [0.882 0.884 0.883] | after model.eval(): 0.89\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 2.37,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "0bbd42b9dfcca84f",
+      "stdout": "mean activation: train with plain mask 0.199 | test (no dropout) 0.398 | train with inverted dropout 0.398\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "c7a396e30b821b2e",
+      "stdout": "validation accuracy: no augmentation 0.895 | ±2 px shifts 0.934 | random horizontal mirroring 0.872\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 10.99,
+      "device": "cpu"
+    }
+  ]
+}

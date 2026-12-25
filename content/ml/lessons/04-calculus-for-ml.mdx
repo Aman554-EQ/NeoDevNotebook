@@ -1,0 +1,360 @@
+---
+title: Calculus for ML
+summary: Just enough calculus to train models. Derivatives as slopes, partial derivatives, the gradient (the direction of steepest ascent), the chain rule that backpropagation is built on, and checking gradients numerically and with PyTorch autograd.
+estimatedMinutes: 30
+difficulty: easy
+section: Foundations
+hardware: cpu
+objectives:
+  - Interpret a derivative as the slope of a function and estimate it numerically
+  - Compute partial derivatives and assemble them into a gradient vector
+  - Explain why stepping against the gradient lowers a function, and what the learning rate does
+  - Apply the chain rule to a composed function such as a loss of a model
+  - Check an analytic gradient against a numerical one and against PyTorch autograd
+prerequisites:
+  - Linear algebra for ML
+tags: [calculus, derivative, gradient, chain-rule, autograd, gradient-check]
+---
+
+## Analogy
+
+You're on a foggy hillside and want to reach the valley. You can't see the valley, but you can feel
+the ground under your feet: which way it tilts, and how steeply. Take a small step in the steepest
+downhill direction, feel again, step again. That is **gradient descent**, and the "feel of the
+ground" is the **gradient**.
+
+Training a model is the same walk, except the "hillside" is the loss as a function of millions of
+parameters, and calculus tells us the tilt in every one of those directions at once.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Derivative** $f'(x)$ or $\frac{df}{dx}$: the slope of $f$ at $x$, how much $f$ changes per tiny change in $x$.
+- **Partial derivative** $\frac{\partial f}{\partial x}$: the slope along one input while all the others are held fixed.
+- **Gradient** $\nabla f$: the vector of all partial derivatives. It points in the direction of **steepest ascent**; its length is how steep that is.
+- **Chain rule**: the derivative of a composition is the product of the derivatives along the chain. Backpropagation (lesson 35) is the chain rule applied systematically.
+- **Numerical derivative**: estimate a slope by evaluating $f$ at two nearby points. Slow, but a great way to check code.
+- **Autograd**: a library (PyTorch, JAX) records the operations and applies the chain rule for you.
+
+</Callout>
+
+Rules you'll use constantly: $\frac{d}{dx}x^n = n x^{n-1}$; $\frac{d}{dx}e^x = e^x$;
+$\frac{d}{dx}\ln x = \frac{1}{x}$; the derivative of a sum is the sum of derivatives; constants factor out.
+
+## See it
+
+<SurfaceGradientViz />
+
+## The formulas
+
+<Formula title="Derivative and its numerical estimate">
+
+$$
+f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}
+\;\approx\;
+\frac{f(x + h) - f(x - h)}{2h}
+$$
+
+<InPlainWords>
+
+- The slope is "rise over run" between two points, as the points get infinitely close.
+- The right-hand version (the **central difference**), with a small $h$, is what we compute in code, say $h = 10^{-5}$. It's accurate to about $h^2$, much better than the one-sided version.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="The gradient and one step of gradient descent">
+
+$$
+\nabla f(x, y) = \begin{bmatrix} \dfrac{\partial f}{\partial x} \\[6pt] \dfrac{\partial f}{\partial y} \end{bmatrix},
+\qquad
+\begin{bmatrix} x \\ y \end{bmatrix} \leftarrow \begin{bmatrix} x \\ y \end{bmatrix} - \alpha \, \nabla f(x, y)
+$$
+
+<InPlainWords>
+
+- Each entry of the gradient is the slope in one direction.
+- The update moves the point a small amount **against** the gradient, i.e. downhill. $\alpha$ (alpha) is the **learning rate**: the size of the step.
+- For a small enough $\alpha$, this always lowers $f$. Too large and it overshoots.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="The chain rule">
+
+$$
+L = g(h(w)) \quad\Rightarrow\quad \frac{dL}{dw} = \frac{dL}{dh} \cdot \frac{dh}{dw}
+$$
+
+<InPlainWords>
+
+- If $w$ affects $h$, and $h$ affects $L$, then $w$'s effect on $L$ is ($h$'s effect on $L$) × ($w$'s effect on $h$).
+- For longer chains, keep multiplying. A neural network's loss is a long chain of simple functions; this rule gives the gradient for every weight.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="the gradient of a one-sample squared-error loss">
+
+A model predicts $\hat{y} = w x + b$; the loss is $L = (\hat{y} - y)^2$. Take $w = 2$, $b = 1$, $x = 3$, $y = 5$.
+
+- Forward: $\hat{y} = 2 \cdot 3 + 1 = 7$, error $e = \hat{y} - y = 2$, $L = e^2 = 4$.
+- Chain rule: $\frac{\partial L}{\partial \hat{y}} = 2e = 4$; $\frac{\partial \hat{y}}{\partial w} = x = 3$; $\frac{\partial \hat{y}}{\partial b} = 1$.
+- So $\frac{\partial L}{\partial w} = 4 \cdot 3 = 12$ and $\frac{\partial L}{\partial b} = 4 \cdot 1 = 4$.
+- One gradient-descent step with $\alpha = 0.01$: $w \to 2 - 0.12 = 1.88$, $b \to 1 - 0.04 = 0.96$. New prediction $1.88 \cdot 3 + 0.96 = 6.6$, closer to 5.
+
+And for the bowl $f(x, y) = x^2 + 3y^2$ at $(1.6, 0.8)$: $\nabla f = (2 \cdot 1.6,\ 6 \cdot 0.8) = (3.2,\ 4.8)$.
+Cells 2 and 4 reproduce both.
+
+</WorkedExample>
+
+## Algorithm
+
+Gradient descent on any differentiable function $f(\theta)$:
+
+1. Start somewhere: $\theta_0$ (random or zeros).
+2. Compute the gradient $\nabla f(\theta_t)$ (by hand, or with autograd).
+3. Update $\theta_{t+1} = \theta_t - \alpha \nabla f(\theta_t)$.
+4. Repeat until the gradient is near zero, the loss stops improving, or a step budget runs out.
+
+**Gradient check** (whenever you write a gradient by hand):
+
+1. Compute the analytic gradient $g$.
+2. For each parameter, compute the central difference with $h \approx 10^{-5}$.
+3. Compare with the relative error $\frac{\lVert g - g_{\text{num}} \rVert}{\lVert g \rVert + \lVert g_{\text{num}} \rVert}$; below about $10^{-7}$ (in float64) means correct.
+
+## Code
+
+**Derivatives as slopes.** $f(x) = x^3 - 3x$ and its tangent lines.
+
+```python cell
+import numpy as np
+import matplotlib.pyplot as plt
+
+f = lambda x: x**3 - 3 * x
+df = lambda x: 3 * x**2 - 3                     # power rule
+
+def numerical(fn, x, h=1e-5):
+    return (fn(x + h) - fn(x - h)) / (2 * h)       # central difference
+
+for x0 in [-2.0, 0.0, 1.0]:
+    print(f"x = {x0:4}: analytic slope {df(x0):6.3f} | numerical {numerical(f, x0):6.3f}")
+
+xs = np.linspace(-2.3, 2.3, 200)
+fig, ax = plt.subplots()
+ax.plot(xs, f(xs), label="f(x) = x³ − 3x")
+for x0 in [-2.0, 0.0, 1.0]:
+    t = np.linspace(x0 - 0.6, x0 + 0.6, 2)
+    ax.plot(t, f(x0) + df(x0) * (t - x0), linewidth=2.5, label=f"tangent at x = {x0:g} (slope {df(x0):g})")
+ax.set_title("A derivative is the slope of the tangent line")
+ax.set_xlabel("x")
+ax.set_ylabel("f(x)")
+ax.legend()
+plt.show()
+```
+
+- At $x = 1$ the slope is 0: a flat point (here a local minimum). Gradient descent stops at points like this.
+- The numerical slope matches the power rule to 3 decimals, and in fact to about 10.
+
+**Partial derivatives and the gradient** of $f(x, y) = x^2 + 3y^2$, by hand and numerically:
+
+```python cell
+def bowl(p):
+    x, y = p
+    return x**2 + 3 * y**2
+
+def bowl_grad(p):
+    x, y = p
+    return np.array([2 * x, 6 * y])
+
+def numerical_grad(fn, p, h=1e-5):
+    g = np.zeros_like(p)
+    for i in range(len(p)):
+        step = np.zeros_like(p)
+        step[i] = h
+        g[i] = (fn(p + step) - fn(p - step)) / (2 * h)
+    return g
+
+P = np.array([1.6, 0.8])
+analytic, numeric = bowl_grad(P), numerical_grad(bowl, P)
+rel_error = np.linalg.norm(analytic - numeric) / (np.linalg.norm(analytic) + np.linalg.norm(numeric))
+print("f(P) =", round(bowl(P), 3))
+print("analytic gradient:", analytic, "| numerical:", numeric.round(6))
+print(f"relative error: {rel_error:.1e}")
+```
+
+- `numerical_grad` nudges one coordinate at a time: that is literally "hold the others fixed".
+- A relative error of about $5 \times 10^{-12}$, far below $10^{-7}$, means the hand-written gradient is right.
+
+**Gradient descent on the bowl**, with a good and a too-large learning rate (the same numbers as the visual):
+
+```python cell
+def descend(lr, steps=12):
+    p = np.array([1.6, 0.8])
+    for _ in range(steps):
+        p = p - lr * bowl_grad(p)
+    return p
+
+for lr in [0.1, 0.3, 0.35]:
+    p = descend(lr)
+    print(f"lr = {lr:4}: after 12 steps at ({p[0]: .4f}, {p[1]: .4f}), f = {bowl(p):.4f}")
+```
+
+- $\alpha = 0.1$: smooth progress to near the minimum $(0, 0)$.
+- $\alpha = 0.3$: the $y$-coordinate is multiplied by $1 - 0.3 \cdot 6 = -0.8$ each step, so it flips
+  sign (zig-zag) but shrinks.
+- $\alpha = 0.35$: that factor becomes $-1.1$; $|{-1.1}| > 1$, so $y$ grows every step and **diverges**.
+  The steepest direction sets the largest safe learning rate.
+
+**The chain rule, then PyTorch autograd.** The worked example, three ways:
+
+```python cell
+import torch
+
+w, b, x, y = 2.0, 1.0, 3.0, 5.0
+y_hat = w * x + b
+e = y_hat - y
+print("by hand:  dL/dw =", 2 * e * x, "| dL/db =", 2 * e * 1)
+
+loss = lambda w_, b_: ((w_ * x + b_) - y) ** 2
+print("numeric:  dL/dw =", round(numerical(lambda v: loss(v, b), w), 6), "| dL/db =", round(numerical(lambda v: loss(w, v), b), 6))
+
+wt = torch.tensor(2.0, requires_grad=True)       # track operations on this tensor
+bt = torch.tensor(1.0, requires_grad=True)
+L = ((wt * x + bt) - y) ** 2
+L.backward()                                      # chain rule, automatically
+print("autograd: dL/dw =", wt.grad.item(), "| dL/db =", bt.grad.item())
+
+with torch.no_grad():                             # update without recording it
+    wt -= 0.01 * wt.grad
+    bt -= 0.01 * bt.grad
+print("after one step: w =", round(wt.item(), 2), "b =", round(bt.item(), 2), "prediction =", round((wt * x + bt).item(), 2))
+```
+
+- `requires_grad=True` tells PyTorch to remember every operation on the tensor, building a graph.
+- `.backward()` walks that graph from the loss back to the inputs, multiplying local derivatives (the chain rule) and storing results in `.grad`.
+- The update happens inside `torch.no_grad()`, because the update itself is not part of the model.
+
+**A longer chain.** $L = \sigma(wx + b)$ with the sigmoid $\sigma(z) = 1/(1 + e^{-z})$, whose derivative is $\sigma(z)(1 - \sigma(z))$:
+
+```python cell
+sigmoid = lambda z: 1 / (1 + np.exp(-z))
+w, b, x = 0.5, -1.0, 4.0
+z = w * x + b                                       # step 1: z = 1.0
+s = sigmoid(z)                                      # step 2
+manual = s * (1 - s) * x                            # dL/dw = σ'(z) · dz/dw
+wt = torch.tensor(w, requires_grad=True)
+torch.sigmoid(wt * x + b).backward()
+print(f"z = {z}, σ(z) = {s:.4f}")
+print(f"dL/dw by chain rule = {manual:.4f} | autograd = {wt.grad.item():.4f}")
+```
+
+## Applications & trade-offs
+
+- **Every training algorithm in this course** computes a gradient of a loss and steps against it:
+  linear and logistic regression, neural networks, transformers.
+- **Backpropagation** (lesson 35) is the chain rule organised so that one backward pass gives the
+  gradient for all parameters at about the cost of one forward pass.
+- **Numerical gradients** cost one or two function evaluations _per parameter_: fine for checking,
+  hopeless for training a model with a million parameters.
+- **Non-differentiable points** (like $|x|$ at 0, or ReLU at 0) are handled with a sub-gradient:
+  frameworks just pick a value, and in practice it doesn't matter.
+- **Second derivatives** (curvature, the Hessian) explain why some directions need smaller steps
+  (the bowl above) and motivate optimisers like Adam (lesson 36).
+
+## Common mistakes
+
+<Callout type="warning" title="Stepping with the gradient instead of against it">
+
+`w = w + lr * grad` climbs the hill. The loss goes _up_ every step. Minimising means subtracting.
+
+</Callout>
+
+<Callout type="warning" title="Calling backward() on a non-scalar">
+
+Autograd computes gradients of one number. A vector of per-sample losses must be reduced first,
+usually with `.mean()`:
+
+</Callout>
+
+```python cell raises
+preds = torch.tensor([1.0, 2.0, 3.0], requires_grad=True)
+per_sample_loss = (preds - torch.tensor([1.5, 2.0, 2.0])) ** 2
+per_sample_loss.backward()
+```
+
+<Callout type="warning" title="Forgetting that gradients accumulate">
+
+PyTorch **adds** each `.backward()` result into `.grad`. Without resetting, the second gradient is
+the sum of both. That's why training loops call `optimizer.zero_grad()` every step (lesson 06):
+
+</Callout>
+
+```python cell
+v = torch.tensor(3.0, requires_grad=True)
+(v ** 2).backward()
+print("after one backward:", v.grad.item())         # d(v²)/dv = 2v = 6
+(v ** 2).backward()
+print("after a second one:", v.grad.item(), "(accumulated, not 6)")
+v.grad.zero_()
+print("after zero_():     ", v.grad.item())
+```
+
+<Callout type="warning" title="A too-small h in the numerical check">
+
+With $h = 10^{-12}$, $f(x + h) - f(x - h)$ loses almost all its significant digits to floating-point
+rounding and the "check" fails for a correct gradient. Use $h \approx 10^{-5}$ to $10^{-6}$ in float64.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: f(x, y) = 3x + y². What is the gradient at (1, 2)?">
+
+$\partial f/\partial x = 3$, $\partial f/\partial y = 2y = 4$, so $\nabla f(1, 2) = (3, 4)$.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: L = (wx − y)² with x = 2, y = 1, w = 1. What is dL/dw?">
+
+$e = wx - y = 1$, $\frac{dL}{dw} = 2e \cdot x = 4$.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why must the learning rate on the bowl x² + 3y² stay below 1/3?">
+
+Along $y$ each step multiplies $y$ by $1 - 6\alpha$. It shrinks only if $|1 - 6\alpha| < 1$, i.e.
+$0 < \alpha < 1/3$. The steepest direction limits the step size for all directions.
+
+</Reveal>
+
+## Say it in an interview
+
+> "The gradient is the vector of partial derivatives of the loss with respect to every parameter; it
+> points uphill, so training steps against it, scaled by the learning rate. The chain rule lets us
+> get that gradient through a composition of functions, which is all backprop is, and I verify
+> hand-written gradients with a central-difference check."
+
+<KeyTakeaways>
+
+- A derivative is a slope; a **partial** derivative is a slope along one input; the **gradient** stacks them.
+- The gradient points to **steepest ascent**: gradient descent steps against it, by the learning rate.
+- The **chain rule** multiplies local derivatives along a chain; backprop applies it to whole networks.
+- Check hand-written gradients with a **central difference** (relative error ≲ 1e-7).
+- In PyTorch: `requires_grad=True`, `.backward()` on a **scalar**, read `.grad`, and **zero** it between steps.
+
+</KeyTakeaways>
+
+<References>
+
+- Atılım Güneş Baydin et al., ["Automatic Differentiation in Machine Learning: a Survey"](https://arxiv.org/abs/1502.05767), JMLR (2018).
+- Grant Sanderson (3Blue1Brown), [Essence of calculus](https://www.3blue1brown.com/topics/calculus).
+- Marc Peter Deisenroth et al., [_Mathematics for Machine Learning_](https://mml-book.github.io/), chapter 5 (Vector Calculus).
+- Stanford CS231n, [Optimization: stochastic gradient descent](https://cs231n.github.io/optimization-1/): numerical vs analytic gradients and gradient checks.
+- PyTorch documentation, [A Gentle Introduction to torch.autograd](https://pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html).
+
+</References>

@@ -1,0 +1,1033 @@
+<svg role="img" aria-label="Figure: Percentage errors: the raw model is biased at both ends; raw target; log target" style="width:100%;height:auto;max-width:790px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 592.185469 245.848781" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="lab-house-prices-from-scratch-c10-1-figure_1">
+  <g id="lab-house-prices-from-scratch-c10-1-patch_1">
+   <path d="M 0 245.848781 
+L 592.185469 245.848781 
+L 592.185469 -0 
+L 0 -0 
+L 0 245.848781 
+z
+" style="fill: none"/>
+  </g>
+  <g id="lab-house-prices-from-scratch-c10-1-axes_1">
+   <g id="lab-house-prices-from-scratch-c10-1-patch_2">
+    <path d="M 49.305469 207.648 
+L 292.796378 207.648 
+L 292.796378 30.24 
+L 49.305469 30.24 
+L 49.305469 207.648 
+z
+" style="fill: none"/>
+   </g>
+   <g id="lab-house-prices-from-scratch-c10-1-PathCollection_1">
+    <defs>
+     <path id="lab-house-prices-from-scratch-c10-1-m7ac71290bf" d="M 0 1.118034 
+C 0.296506 1.118034 0.580908 1.000231 0.790569 0.790569 
+C 1.000231 0.580908 1.118034 0.296506 1.118034 0 
+C 1.118034 -0.296506 1.000231 -0.580908 0.790569 -0.790569 
+C 0.580908 -1.000231 0.296506 -1.118034 0 -1.118034 
+C -0.296506 -1.118034 -0.580908 -1.000231 -0.790569 -0.790569 
+C -1.000231 -0.580908 -1.118034 -0.296506 -1.118034 0 
+C -1.118034 0.296506 -1.000231 0.580908 -0.790569 0.790569 
+C -0.580908 1.000231 -0.296506 1.118034 0 1.118034 
+z
+" style="stroke: var(--accent)"/>
+    </defs>
+    <g clip-path="url(#lab-house-prices-from-scratch-c10-1-p5524521d01)">
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="191.714685" y="104.331192" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="111.383168" y="119.657361" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="133.220288" y="186.264213" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="165.19107" y="132.550088" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="98.70809" y="105.445017" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="147.373343" y="124.872906" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="103.74733" y="122.828568" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="108.772144" y="130.393242" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="129.424512" y="141.126351" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="179.971051" y="107.224891" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="173.238941" y="173.01122" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="164.152421" y="161.451324" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="114.394423" y="140.428316" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="98.67918" y="101.760174" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="206.488596" y="123.461415" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="97.122918" y="96.653598" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="105.802917" y="137.724093" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="91.976118" y="149.367114" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="127.356143" y="115.673869" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="281.728609" y="78.612521" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="138.543243" y="116.617206" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="140.304938" y="119.480646" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="94.664821" y="84.336181" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="88.177033" y="80.876913" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="129.260591" y="108.570427" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="135.469387" y="125.621264" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="152.499475" y="102.565527" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="113.134349" y="168.305625" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="119.044637" y="129.814767" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="168.309882" y="90.885899" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="136.388975" y="153.056397" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="114.074652" y="132.504047" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="155.24319" y="115.82139" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="165.489147" y="138.659606" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="165.76955" y="77.46328" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="162.23218" y="117.020388" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="121.086803" y="138.26014" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="149.209779" y="130.351578" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="112.828037" y="110.496842" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="122.150852" y="112.472814" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="147.632939" y="102.844709" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="159.938899" y="128.268909" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="161.947414" y="135.190586" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="107.094173" y="199.584" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="105.323513" y="117.43805" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="165.237028" y="82.49087" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="140.977091" y="148.56508" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="134.794855" y="176.010197" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="186.706063" y="103.999592" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="168.038912" y="110.029784" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="107.619358" y="155.632132" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="150.483143" y="124.713131" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="164.586949" y="125.684634" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="72.326992" y="67.965307" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="198.069968" y="108.550791" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="162.053911" y="102.410275" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="104.057936" y="92.547496" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="141.152689" y="146.56902" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="124.216653" y="108.152391" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="104.929659" y="141.993967" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="82.954723" y="72.645558" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="121.374499" y="91.46894" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="153.756781" y="125.597177" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="166.931614" y="139.89691" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="203.722436" y="105.871342" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="154.607322" y="135.30636" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="106.879808" y="128.318961" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="89.429179" y="87.57374" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="172.682349" y="138.153894" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="228.49505" y="120.942532" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="146.323972" y="110.26633" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="143.044218" y="147.830277" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="124.35531" y="90.812927" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="81.001383" y="88.281246" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="160.75875" y="92.337168" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="70.627051" y="80.618471" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="142.19338" y="159.648207" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="182.909147" y="119.642243" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="106.253867" y="96.351895" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="106.031033" y="131.997481" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="173.52949" y="118.343028" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="108.332814" y="141.559687" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="78.436046" y="96.084858" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="150.419265" y="133.1722" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="94.766145" y="126.306616" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="105.25636" y="124.022259" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="159.773905" y="101.340519" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="104.818119" y="141.663686" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="160.326807" y="143.284843" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="111.216995" y="129.57916" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="82.684436" y="98.690089" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="165.201416" y="94.837458" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="144.293017" y="119.240132" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="74.152717" y="83.939352" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="62.208872" y="58.043293" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="124.780382" y="113.691558" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="120.579483" y="117.289606" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="68.912818" y="76.232881" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="94.367253" y="115.190005" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="89.170028" y="116.36182" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="116.653367" y="106.480307" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="72.825702" y="107.955655" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="85.024759" y="114.142737" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="114.150599" y="184.540267" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="121.115876" y="126.006771" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="109.929848" y="102.280363" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="129.658171" y="76.611749" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="116.695669" y="125.774821" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="116.840912" y="142.116292" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="129.578406" y="102.045856" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="171.87872" y="147.8912" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="99.802839" y="144.636514" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="167.19702" y="140.278522" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="116.321707" y="133.840339" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="119.318216" y="135.527124" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="75.863423" y="92.702473" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="124.176451" y="132.49848" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="165.2276" y="122.980969" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="104.443739" y="115.208257" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="124.414039" y="133.002423" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="172.424776" y="132.46322" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="129.552692" y="125.630938" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="122.166411" y="120.496399" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="148.925081" y="137.24448" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="104.480395" y="189.68898" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="170.989139" y="171.604264" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="143.105778" y="99.790274" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="192.375616" y="93.470667" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="136.244401" y="141.763006" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="130.209543" y="142.768172" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="116.237539" y="143.583054" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="142.322849" y="130.893573" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="82.929447" y="106.309634" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="103.892316" y="116.382958" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="67.771729" y="63.198954" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="60.373237" y="62.264887" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="77.423549" y="82.77255" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="153.048056" y="106.310273" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="144.321239" y="88.350904" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="91.159592" y="128.864834" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="151.749696" y="133.493819" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="135.416748" y="121.785478" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="203.608802" y="92.110322" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="192.441855" y="93.152759" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="110.743802" y="113.510593" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="157.148236" y="185.223753" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="104.065862" y="141.184354" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="116.420907" y="95.609951" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="113.06538" y="126.111171" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="181.710464" y="80.748594" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="98.2825" y="114.872686" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="173.740813" y="147.924913" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="112.904464" y="90.705077" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="84.500354" y="124.146964" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="130.154496" y="161.974663" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="157.512097" y="102.490575" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="129.82718" y="122.140505" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="198.241848" y="94.058784" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="127.192864" y="99.636007" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="141.630424" y="107.643469" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="118.429933" y="152.246407" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="150.914749" y="101.117256" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="156.181905" y="124.440503" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="82.219095" y="84.218928" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="97.602877" y="121.855399" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="189.19751" y="85.394283" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="122.780714" y="161.683416" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="152.900931" y="153.283666" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="216.926363" y="104.319216" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="163.372839" y="92.856025" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="192.390522" y="101.914158" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="153.054756" y="122.989756" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="112.459904" y="146.303195" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="107.307418" y="118.552677" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="89.271609" y="91.849681" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="151.621986" y="134.188932" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="137.87449" y="106.290707" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="120.657379" y="123.904574" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="91.905717" y="123.934812" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="119.343391" y="152.971503" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="193.742356" y="116.414443" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="156.986272" y="116.816389" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="121.696773" y="169.346054" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="161.186891" y="99.792852" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="71.43067" y="67.16829" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="98.206904" y="110.529824" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="125.095216" y="144.662536" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="131.010725" y="124.339044" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="133.213901" y="138.131119" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="117.638468" y="136.96578" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="99.348195" y="149.22838" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="165.092755" y="130.859037" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="90.85902" y="97.694158" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="123.644639" y="112.492847" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="124.847503" y="137.602348" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="149.127462" y="119.510019" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="197.382451" y="132.754544" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="71.005383" y="66.844066" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="150.738725" y="167.27936" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="221.351218" y="92.611695" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="177.663039" y="146.578915" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="161.160628" y="133.220306" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="98.87621" y="101.097325" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="85.497386" y="94.761337" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="156.908619" y="158.030802" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="73.3115" y="82.102367" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="122.962611" y="132.302333" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="116.153589" y="113.371411" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="126.642075" y="102.51942" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="71.792383" y="82.331956" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="137.827883" y="126.921556" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="105.777332" y="113.540056" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="151.13891" y="109.526062" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="124.992919" y="130.696685" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="151.833212" y="96.611863" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="130.861504" y="124.061852" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="123.59924" y="104.49017" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="142.833603" y="112.350226" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="63.390074" y="46.583026" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="151.071388" y="120.082065" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="105.580449" y="135.463341" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="89.33256" y="99.825374" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="154.756176" y="110.469946" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="157.181253" y="109.821293" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="141.691595" y="125.225978" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="184.627278" y="115.341084" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="149.074458" y="103.535175" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="89.381234" y="126.384797" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="207.535017" y="139.442997" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="176.510733" y="114.705267" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="122.541033" y="130.204004" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="158.398603" y="125.310097" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="87.393361" y="111.947784" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="167.833925" y="109.787469" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="95.864779" y="133.550476" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="145.208537" y="107.973301" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="175.494482" y="108.599304" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="128.291993" y="123.229414" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="139.41698" y="155.355557" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="129.993177" y="150.098034" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="163.465945" y="120.659995" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="76.342209" y="86.244937" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="135.766464" y="118.807755" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="157.679183" y="89.862918" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="148.491376" y="143.479598" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="101.231716" y="164.725386" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="131.185998" y="120.784714" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="88.396529" y="133.064484" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="139.058274" y="122.606112" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="136.761456" y="129.888899" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="138.302373" y="118.738531" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="106.946477" y="120.232693" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="97.049371" y="152.066187" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="160.501446" y="135.583008" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="88.741919" y="91.546926" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="117.523522" y="113.121057" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="145.388624" y="102.936515" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="100.151244" y="99.748225" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="105.359984" y="112.516966" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="120.892374" y="115.877833" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="96.806119" y="92.596971" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="102.444107" y="110.14018" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="153.887095" y="91.792902" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="168.619555" y="121.240172" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="181.98493" y="104.892128" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="133.697689" y="147.505451" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="62.742003" y="41.398254" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="178.720304" y="94.858035" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="132.638659" y="117.845827" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="103.203425" y="91.615886" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="184.365192" y="133.330175" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="113.126082" y="124.98252" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="139.534564" y="151.798959" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="103.013936" y="114.118316" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="177.105248" y="114.241738" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="100.539301" y="125.801897" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="153.349767" y="123.422254" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="157.219287" y="129.905346" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="108.226343" y="113.444151" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="114.532593" y="132.254621" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="118.627319" y="170.333467" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="92.884122" y="139.16058" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="118.402062" y="109.943783" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="165.343047" y="142.751253" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="60.796206" y="38.304" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="99.003475" y="101.419879" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="134.023304" y="154.732727" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="122.441988" y="123.196218" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="122.177346" y="150.692756" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="166.591153" y="160.081375" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="183.02785" y="118.617812" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="119.184013" y="128.899854" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="94.323228" y="112.046902" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="131.142311" y="117.011153" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="134.151415" y="166.545084" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="132.329876" y="160.930817" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="124.810404" y="100.965144" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="141.427302" y="121.304924" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="175.736996" y="101.301443" style="fill: var(--accent); stroke: var(--accent)"/>
+    </g>
+   </g>
+   <g id="lab-house-prices-from-scratch-c10-1-matplotlib.axis_1">
+    <g id="lab-house-prices-from-scratch-c10-1-xtick_1">
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_1">
+      <path d="M 96.794722 207.648 
+L 96.794722 30.24 
+" clip-path="url(#lab-house-prices-from-scratch-c10-1-p5524521d01)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_2">
+      <defs>
+       <path id="lab-house-prices-from-scratch-c10-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c10-1-mb1acc0306a" x="96.794722" y="207.648" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="96.794722" y="222.245656" transform="rotate(-0 96.794722 222.245656)">100</text>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c10-1-xtick_2">
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_3">
+      <path d="M 148.561683 207.648 
+L 148.561683 30.24 
+" clip-path="url(#lab-house-prices-from-scratch-c10-1-p5524521d01)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_4">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c10-1-mb1acc0306a" x="148.561683" y="207.648" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="148.561683" y="222.245656" transform="rotate(-0 148.561683 222.245656)">200</text>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c10-1-xtick_3">
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_5">
+      <path d="M 200.328645 207.648 
+L 200.328645 30.24 
+" clip-path="url(#lab-house-prices-from-scratch-c10-1-p5524521d01)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_6">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c10-1-mb1acc0306a" x="200.328645" y="207.648" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="200.328645" y="222.245656" transform="rotate(-0 200.328645 222.245656)">300</text>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c10-1-xtick_4">
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_7">
+      <path d="M 252.095606 207.648 
+L 252.095606 30.24 
+" clip-path="url(#lab-house-prices-from-scratch-c10-1-p5524521d01)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_8">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c10-1-mb1acc0306a" x="252.095606" y="207.648" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="252.095606" y="222.245656" transform="rotate(-0 252.095606 222.245656)">400</text>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c10-1-text_5">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="171.050923" y="236.246437" transform="rotate(-0 171.050923 236.246437)">predicted price ($k)</text>
+    </g>
+   </g>
+   <g id="lab-house-prices-from-scratch-c10-1-matplotlib.axis_2">
+    <g id="lab-house-prices-from-scratch-c10-1-ytick_1">
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_9">
+      <path d="M 49.305469 181.366551 
+L 292.796378 181.366551 
+" clip-path="url(#lab-house-prices-from-scratch-c10-1-p5524521d01)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_10">
+      <defs>
+       <path id="lab-house-prices-from-scratch-c10-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c10-1-m1d6ed24c6e" x="49.305469" y="181.366551" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="42.305469" y="185.165379" transform="rotate(-0 42.305469 185.165379)">−40</text>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c10-1-ytick_2">
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_11">
+      <path d="M 49.305469 150.402494 
+L 292.796378 150.402494 
+" clip-path="url(#lab-house-prices-from-scratch-c10-1-p5524521d01)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_12">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c10-1-m1d6ed24c6e" x="49.305469" y="150.402494" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="42.305469" y="154.201322" transform="rotate(-0 42.305469 154.201322)">−20</text>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c10-1-ytick_3">
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_13">
+      <path d="M 49.305469 119.438436 
+L 292.796378 119.438436 
+" clip-path="url(#lab-house-prices-from-scratch-c10-1-p5524521d01)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_14">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c10-1-m1d6ed24c6e" x="49.305469" y="119.438436" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="42.305469" y="123.237264" transform="rotate(-0 42.305469 123.237264)">0</text>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c10-1-ytick_4">
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_15">
+      <path d="M 49.305469 88.474379 
+L 292.796378 88.474379 
+" clip-path="url(#lab-house-prices-from-scratch-c10-1-p5524521d01)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_16">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c10-1-m1d6ed24c6e" x="49.305469" y="88.474379" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="42.305469" y="92.273207" transform="rotate(-0 42.305469 92.273207)">20</text>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c10-1-ytick_5">
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_17">
+      <path d="M 49.305469 57.510321 
+L 292.796378 57.510321 
+" clip-path="url(#lab-house-prices-from-scratch-c10-1-p5524521d01)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_18">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c10-1-m1d6ed24c6e" x="49.305469" y="57.510321" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="42.305469" y="61.309149" transform="rotate(-0 42.305469 61.309149)">40</text>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c10-1-text_11">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.798438" y="118.944" transform="rotate(-90 14.798438 118.944)">error (% of the true price)</text>
+    </g>
+   </g>
+   <g id="lab-house-prices-from-scratch-c10-1-line2d_19">
+    <path d="M 49.305469 119.438436 
+L 292.796378 119.438436 
+" clip-path="url(#lab-house-prices-from-scratch-c10-1-p5524521d01)" style="fill: none; stroke: var(--hard); stroke-linecap: square"/>
+   </g>
+   <g id="lab-house-prices-from-scratch-c10-1-patch_3">
+    <path d="M 49.305469 207.648 
+L 49.305469 30.24 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-house-prices-from-scratch-c10-1-patch_4">
+    <path d="M 292.796378 207.648 
+L 292.796378 30.24 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-house-prices-from-scratch-c10-1-patch_5">
+    <path d="M 49.305469 207.648 
+L 292.796378 207.648 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-house-prices-from-scratch-c10-1-patch_6">
+    <path d="M 49.305469 30.24 
+L 292.796378 30.24 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-house-prices-from-scratch-c10-1-text_12">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="171.050923" y="24.24" transform="rotate(-0 171.050923 24.24)">raw target</text>
+   </g>
+  </g>
+  <g id="lab-house-prices-from-scratch-c10-1-axes_2">
+   <g id="lab-house-prices-from-scratch-c10-1-patch_7">
+    <path d="M 341.49456 207.648 
+L 584.985469 207.648 
+L 584.985469 30.24 
+L 341.49456 30.24 
+L 341.49456 207.648 
+z
+" style="fill: none"/>
+   </g>
+   <g id="lab-house-prices-from-scratch-c10-1-PathCollection_2">
+    <g clip-path="url(#lab-house-prices-from-scratch-c10-1-pb6b74f6966)">
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="454.054576" y="119.098229" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="379.005563" y="114.516394" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="384.953941" y="145.381657" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="422.884944" y="134.382404" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="372.884454" y="111.948072" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="403.478338" y="115.130586" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="376.265076" y="127.828379" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="378.756314" y="130.614672" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="391.502854" y="132.935311" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="440.224285" y="116.927679" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="416.363073" y="148.213905" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="419.903151" y="158.897922" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="382.676415" y="139.373108" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="372.837826" y="108.014686" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="469.640482" y="144.209492" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="371.885843" y="103.647633" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="374.869175" y="131.96093" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="369.386272" y="167.630771" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="390.994177" y="111.063711" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="573.9177" y="118.135485" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="397.226735" y="107.582992" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="400.381607" y="114.28152" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="369.82909" y="90.440385" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="367.018919" y="95.285659" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="389.707995" y="98.15042" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="397.314019" y="121.401663" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="409.62686" y="98.308918" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="381.553475" y="166.441956" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="384.758441" y="124.57696" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="426.644038" y="94.063815" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="394.505914" y="138.704867" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="381.455156" y="128.390264" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="413.723263" y="114.848934" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="416.150996" y="127.414118" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="424.354159" y="79.941699" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="419.538515" y="116.888517" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="384.258587" y="126.749448" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="409.008606" y="129.0246" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="380.970389" y="108.176304" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="386.691394" y="106.859411" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="407.670708" y="101.490804" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="414.377186" y="121.788541" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="420.55206" y="137.389619" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="370.00046" y="162.958748" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="370.516514" y="99.114053" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="422.863955" y="83.704544" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="402.042179" y="145.302793" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="388.229169" y="144.070173" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="445.855133" y="113.642583" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="425.582248" y="112.378306" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="377.046885" y="152.595384" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="410.250186" y="123.97585" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="411.644858" y="108.484503" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="356.604025" y="96.709991" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="459.474397" y="123.813538" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="418.614174" y="101.079045" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="376.029364" y="95.22865" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="398.135039" y="133.354746" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="385.168412" y="95.494791" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="376.706775" y="145.696333" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="363.807782" y="90.804653" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="384.885984" y="83.975419" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="409.91114" y="119.375626" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="419.133743" y="132.233775" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="461.54652" y="117.694518" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="413.142037" y="134.010029" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="375.199354" y="121.255182" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="367.652798" y="101.208281" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="425.521505" y="134.434463" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="460.083068" y="109.52392" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="403.346272" y="102.581038" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="401.729653" y="140.022576" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="388.867199" y="87.169583" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="363.300873" y="114.635921" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="418.33689" y="92.119033" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="357.235663" y="126.466947" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="397.944797" y="143.048081" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="440.210624" y="126.641682" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="377.153621" y="97.448854" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="377.39027" y="134.855954" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="425.31912" y="113.740237" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="372.854593" y="121.477453" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="362.259756" y="130.9972" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="403.439907" y="118.269816" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="366.513975" y="120.127115" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="374.494397" y="118.817934" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="412.956404" y="93.903881" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="375.429939" y="140.757444" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="416.957197" y="140.855084" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="376.386448" y="115.982756" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="364.528897" y="125.705108" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="424.430629" y="98.434855" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="397.560621" y="102.305503" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="359.292992" y="121.957431" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="353.507335" y="132.353718" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="388.658554" y="108.106631" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="382.922938" y="104.600551" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="356.674309" y="128.098052" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="367.970446" y="116.412346" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="366.154794" y="127.451504" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="382.795453" y="101.489608" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="359.619892" y="164.850547" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="361.5903" y="119.409004" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="370.285057" y="132.49147" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="385.06005" y="117.471423" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="379.807288" y="102.917363" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="390.453641" y="69.305992" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="383.271301" y="121.411324" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="379.617866" y="125.165147" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="393.165768" y="98.960609" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="416.816738" y="128.670585" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="367.662749" y="126.767839" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="425.005888" y="143.263103" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="383.463789" y="130.718883" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="384.049744" y="127.369001" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="360.7561" y="132.081584" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="387.913336" y="125.377151" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="423.406477" y="125.557798" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="376.801449" y="119.922243" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="388.256659" y="126.328409" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="425.145125" y="128.550073" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="391.992229" y="119.143885" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="387.253136" y="116.030957" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="406.923927" y="131.806932" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="362.628474" y="126.502413" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="426.442728" y="171.868081" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="400.09443" y="91.004634" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="450.531761" y="102.426539" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="395.565228" y="131.218291" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="393.437961" y="138.222008" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="383.05628" y="139.151669" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="401.612483" y="124.726335" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="364.285195" y="132.569352" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="373.472824" y="111.389466" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="357.814508" y="122.707437" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="353.608591" y="161.746119" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="359.531819" y="105.826334" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="411.272117" y="104.059859" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="403.116893" y="83.8126" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="368.292775" y="143.210497" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="405.654565" y="121.221711" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="396.585118" y="116.099934" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="466.314889" y="107.888424" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="457.357054" y="109.798734" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="380.00288" y="112.925739" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="410.583752" y="172.011457" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="376.357196" y="146.141394" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="383.480492" y="93.055068" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="379.372608" y="118.033789" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="439.601467" y="86.380301" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="371.032498" y="116.24172" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="416.502225" y="125.741873" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="381.359239" y="89.503226" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="365.633648" y="153.306027" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="392.038316" y="152.823929" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="416.442716" y="103.194926" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="392.256092" y="115.945013" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="455.625845" y="103.376908" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="390.067298" y="93.785831" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="400.254904" y="100.700133" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="381.269859" y="136.170105" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="411.043746" y="101.271128" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="415.242451" y="124.924975" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="364.070235" y="108.189295" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="368.47644" y="115.353256" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="445.869305" y="91.534017" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="378.939348" y="127.000412" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="410.244484" y="148.192648" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="456.219276" y="98.728038" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="420.554496" y="92.948232" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="447.474673" y="107.721395" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="408.482864" y="115.123141" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="381.331076" y="145.658647" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="374.731903" y="109.389749" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="367.672813" y="106.536935" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="405.498698" y="121.730807" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="398.53931" y="101.446319" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="385.250679" y="116.919456" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="369.08677" y="138.617598" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="385.1786" y="147.657357" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="456.584655" y="133.54369" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="411.430437" y="109.411611" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="385.415622" y="158.289801" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="418.253532" y="98.937891" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="361.08381" y="122.870037" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="366.947048" y="97.42563" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="387.315371" y="133.290399" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="393.326576" y="118.542598" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="393.871433" y="129.056954" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="384.787069" y="134.821839" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="371.859611" y="150.92759" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="419.696357" y="127.043378" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="368.15916" y="109.759484" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="389.257619" y="110.481022" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="388.730628" y="131.185646" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="407.900819" y="116.238189" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="461.002654" y="153.626212" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="356.190991" y="99.800956" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="409.392853" y="163.71128" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="493.806818" y="120.047641" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="436.756731" y="156.126911" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="414.012831" y="124.149402" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="373.152493" y="107.841263" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="366.198337" y="117.129042" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="412.302695" y="150.718328" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="359.02622" y="122.695181" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="387.60498" y="126.823561" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="382.973988" y="109.634509" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="390.16754" y="97.65589" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="360.260375" y="139.084326" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="398.53072" y="121.43081" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="371.671938" y="98.40431" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="409.415059" y="106.477528" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="389.405438" y="126.076109" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="407.746438" y="90.301271" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="391.921839" y="115.13393" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="388.524439" y="100.961968" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="401.969749" y="106.832834" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="352.851032" y="98.484643" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="407.087006" y="112.449972" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="373.841583" y="126.594918" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="363.879263" y="100.102933" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="411.801717" y="106.838643" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="413.205352" y="105.51848" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="401.760006" y="120.599073" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="443.540818" y="124.904369" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="408.895765" y="102.405331" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="368.253402" y="147.378825" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="445.842259" y="127.562029" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="433.360319" y="118.900658" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="385.351418" y="119.376306" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="415.079159" y="122.34339" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="365.893954" y="128.159989" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="426.088101" y="113.159428" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="369.242145" y="135.425401" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="405.674752" y="106.273458" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="430.8975" y="110.226472" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="391.331" y="117.498499" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="389.445419" y="121.817917" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="391.312914" y="139.765222" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="420.306084" y="120.221914" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="361.708279" y="126.038404" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="389.215162" y="96.297751" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="409.213677" y="79.817142" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="404.551748" y="133.214855" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="374.588241" y="172.490031" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="393.753065" y="115.820908" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="363.140181" y="133.303446" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="393.004256" y="103.13452" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="391.121869" y="108.717622" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="394.424042" y="103.90317" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="377.511734" y="120.949021" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="370.894627" y="157.608942" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="417.256097" y="133.581026" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="365.804249" y="100.827396" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="383.0535" y="106.867484" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="404.745984" y="99.379039" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="370.318493" y="94.070237" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="375.924577" y="112.022341" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="386.205711" y="111.284101" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="368.164557" y="88.185635" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="374.903289" y="113.637808" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="410.143156" y="87.085544" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="425.453422" y="122.808788" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="442.394146" y="115.136324" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="393.591347" y="136.24074" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="353.189515" y="96.520933" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="437.605889" y="101.688686" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="393.491567" y="109.918116" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="376.075329" y="96.313085" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="446.780625" y="149.496669" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="382.097569" y="125.208265" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="399.508886" y="144.731461" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="374.545456" y="115.001971" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="434.140048" y="118.885716" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="373.838536" y="131.301131" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="410.759002" y="119.482112" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="415.282822" y="128.951114" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="376.925716" y="109.298709" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="382.653634" y="130.845451" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="376.181392" y="133.624154" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="370.081867" y="156.09023" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="384.953039" y="107.071827" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="421.737065" y="142.247371" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="352.562328" y="102.997302" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="373.936986" y="110.438565" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="395.658641" y="148.138977" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="384.702879" y="111.280986" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="385.993913" y="141.369349" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="422.854485" y="159.874338" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="432.464673" y="114.140949" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="379.948541" y="109.472764" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="369.909168" y="120.950564" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="392.973684" y="110.440459" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="393.057197" y="151.562065" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="392.766675" y="149.30309" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="388.125255" y="94.617066" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="401.384184" y="116.410225" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-house-prices-from-scratch-c10-1-m7ac71290bf" x="428.279552" y="99.013565" style="fill: var(--accent); stroke: var(--accent)"/>
+    </g>
+   </g>
+   <g id="lab-house-prices-from-scratch-c10-1-matplotlib.axis_3">
+    <g id="lab-house-prices-from-scratch-c10-1-xtick_5">
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_20">
+      <path d="M 369.522112 207.648 
+L 369.522112 30.24 
+" clip-path="url(#lab-house-prices-from-scratch-c10-1-pb6b74f6966)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_21">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c10-1-mb1acc0306a" x="369.522112" y="207.648" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="369.522112" y="222.245656" transform="rotate(-0 369.522112 222.245656)">100</text>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c10-1-xtick_6">
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_22">
+      <path d="M 409.151038 207.648 
+L 409.151038 30.24 
+" clip-path="url(#lab-house-prices-from-scratch-c10-1-pb6b74f6966)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_23">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c10-1-mb1acc0306a" x="409.151038" y="207.648" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="409.151038" y="222.245656" transform="rotate(-0 409.151038 222.245656)">200</text>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c10-1-xtick_7">
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_24">
+      <path d="M 448.779964 207.648 
+L 448.779964 30.24 
+" clip-path="url(#lab-house-prices-from-scratch-c10-1-pb6b74f6966)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_25">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c10-1-mb1acc0306a" x="448.779964" y="207.648" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-text_15">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="448.779964" y="222.245656" transform="rotate(-0 448.779964 222.245656)">300</text>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c10-1-xtick_8">
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_26">
+      <path d="M 488.408889 207.648 
+L 488.408889 30.24 
+" clip-path="url(#lab-house-prices-from-scratch-c10-1-pb6b74f6966)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_27">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c10-1-mb1acc0306a" x="488.408889" y="207.648" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-text_16">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="488.408889" y="222.245656" transform="rotate(-0 488.408889 222.245656)">400</text>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c10-1-xtick_9">
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_28">
+      <path d="M 528.037815 207.648 
+L 528.037815 30.24 
+" clip-path="url(#lab-house-prices-from-scratch-c10-1-pb6b74f6966)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_29">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c10-1-mb1acc0306a" x="528.037815" y="207.648" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-text_17">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="528.037815" y="222.245656" transform="rotate(-0 528.037815 222.245656)">500</text>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c10-1-xtick_10">
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_30">
+      <path d="M 567.666741 207.648 
+L 567.666741 30.24 
+" clip-path="url(#lab-house-prices-from-scratch-c10-1-pb6b74f6966)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_31">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c10-1-mb1acc0306a" x="567.666741" y="207.648" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-text_18">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="567.666741" y="222.245656" transform="rotate(-0 567.666741 222.245656)">600</text>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c10-1-text_19">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="463.240014" y="236.246437" transform="rotate(-0 463.240014 236.246437)">predicted price ($k)</text>
+    </g>
+   </g>
+   <g id="lab-house-prices-from-scratch-c10-1-matplotlib.axis_4">
+    <g id="lab-house-prices-from-scratch-c10-1-ytick_6">
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_32">
+      <path d="M 341.49456 181.366551 
+L 584.985469 181.366551 
+" clip-path="url(#lab-house-prices-from-scratch-c10-1-pb6b74f6966)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_33">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c10-1-m1d6ed24c6e" x="341.49456" y="181.366551" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c10-1-ytick_7">
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_34">
+      <path d="M 341.49456 150.402494 
+L 584.985469 150.402494 
+" clip-path="url(#lab-house-prices-from-scratch-c10-1-pb6b74f6966)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_35">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c10-1-m1d6ed24c6e" x="341.49456" y="150.402494" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c10-1-ytick_8">
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_36">
+      <path d="M 341.49456 119.438436 
+L 584.985469 119.438436 
+" clip-path="url(#lab-house-prices-from-scratch-c10-1-pb6b74f6966)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_37">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c10-1-m1d6ed24c6e" x="341.49456" y="119.438436" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c10-1-ytick_9">
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_38">
+      <path d="M 341.49456 88.474379 
+L 584.985469 88.474379 
+" clip-path="url(#lab-house-prices-from-scratch-c10-1-pb6b74f6966)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_39">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c10-1-m1d6ed24c6e" x="341.49456" y="88.474379" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-house-prices-from-scratch-c10-1-ytick_10">
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_40">
+      <path d="M 341.49456 57.510321 
+L 584.985469 57.510321 
+" clip-path="url(#lab-house-prices-from-scratch-c10-1-pb6b74f6966)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-house-prices-from-scratch-c10-1-line2d_41">
+      <g>
+       <use xlink:href="#lab-house-prices-from-scratch-c10-1-m1d6ed24c6e" x="341.49456" y="57.510321" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="lab-house-prices-from-scratch-c10-1-line2d_42">
+    <path d="M 341.49456 119.438436 
+L 584.985469 119.438436 
+" clip-path="url(#lab-house-prices-from-scratch-c10-1-pb6b74f6966)" style="fill: none; stroke: var(--hard); stroke-linecap: square"/>
+   </g>
+   <g id="lab-house-prices-from-scratch-c10-1-patch_8">
+    <path d="M 341.49456 207.648 
+L 341.49456 30.24 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-house-prices-from-scratch-c10-1-patch_9">
+    <path d="M 584.985469 207.648 
+L 584.985469 30.24 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-house-prices-from-scratch-c10-1-patch_10">
+    <path d="M 341.49456 207.648 
+L 584.985469 207.648 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-house-prices-from-scratch-c10-1-patch_11">
+    <path d="M 341.49456 30.24 
+L 584.985469 30.24 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-house-prices-from-scratch-c10-1-text_20">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="463.240014" y="24.24" transform="rotate(-0 463.240014 24.24)">log target</text>
+   </g>
+  </g>
+  <g id="lab-house-prices-from-scratch-c10-1-text_21">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="308.505469" y="16.318125" transform="rotate(-0 308.505469 16.318125)">Percentage errors: the raw model is biased at both ends</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="lab-house-prices-from-scratch-c10-1-p5524521d01">
+   <rect x="49.305469" y="30.24" width="243.490909" height="177.408"/>
+  </clipPath>
+  <clipPath id="lab-house-prices-from-scratch-c10-1-pb6b74f6966">
+   <rect x="341.49456" y="30.24" width="243.490909" height="177.408"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,412 @@
+---
+title: Classification metrics
+summary: "How good is a classifier? It depends on which mistakes matter. The confusion matrix and everything read from it: accuracy and its 99% trap, precision, recall, F1 and F-beta, specificity, MCC, macro, micro and weighted averages, Cohen's kappa, log-loss and top-k accuracy, each computed by hand and checked against scikit-learn."
+estimatedMinutes: 30
+difficulty: simple
+section: Evaluation & model selection
+hardware: cpu
+objectives:
+  - Build a confusion matrix from predictions and read scikit-learn's layout correctly
+  - Compute accuracy, precision, recall, F1, F-beta, specificity and MCC by hand, and say which question each answers
+  - Explain why accuracy fails on imbalanced data and which metrics to report instead
+  - Average per-class metrics (macro, micro, weighted) and evaluate probabilities with log-loss and top-k accuracy
+prerequisites:
+  - Logistic regression
+tags: [metrics, confusion-matrix, precision, recall, f1, mcc, imbalanced-data, log-loss]
+---
+
+## Analogy
+
+An airport metal detector. It can make two kinds of mistake: beeping at someone with nothing on them
+(a **false alarm**) or staying silent for someone carrying a knife (a **miss**). "It's right 99.9% of
+the time" sounds great, until you learn that almost nobody carries a knife, so a detector that never
+beeps is also right 99.9% of the time.
+
+What you actually want to know: **of the people it beeps at, how many really carry something?**
+(precision) and **of the people carrying something, how many does it catch?** (recall). Tightening
+the detector trades one for the other.
+
+Where it breaks down: at the airport the cost of a miss is so high that recall is everything. Most
+real problems need a balance, and the right balance depends on the costs (lesson 15).
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Positive class**: the class you're looking for (spam, fraud, disease). The other one is negative.
+- **Confusion matrix**: a table of counts: **TP** (true positives: caught), **FN** (false negatives: missed), **FP** (false positives: false alarms), **TN** (true negatives: correctly passed).
+- **Accuracy**: the share of all predictions that are correct.
+- **Precision** (positive predictive value): of the predicted positives, the share that are real.
+- **Recall** (sensitivity, true positive rate, TPR): of the real positives, the share that are found.
+- **Specificity** (true negative rate): of the real negatives, the share correctly passed. $1 - \text{specificity}$ is the **false positive rate** (FPR).
+- **F1**: the harmonic mean of precision and recall. **F-beta**: a weighted version ($\beta > 1$ favours recall).
+- **MCC** (Matthews correlation coefficient): a correlation between prediction and truth that uses all four cells; robust to imbalance.
+- **Macro / micro / weighted average**: ways to combine per-class metrics in multi-class problems.
+
+</Callout>
+
+Every metric in this lesson starts from **hard predictions** made at a threshold (0.5 by default).
+Lesson 15 looks at all thresholds at once (ROC and PR curves); lesson 16 covers regression metrics.
+
+## See it
+
+<ConfusionMatrixViz />
+
+What to notice: precision reads down a **column** (what the model said), recall along a **row** (what
+was true). The last step is the trap: 99% accuracy from a model that never finds a single positive.
+
+## The formulas
+
+<Formula title="The basic rates">
+
+$$
+\text{accuracy} = \frac{TP + TN}{TP + FP + FN + TN},
+\qquad
+\text{precision} = \frac{TP}{TP + FP},
+\qquad
+\text{recall} = \frac{TP}{TP + FN},
+\qquad
+\text{specificity} = \frac{TN}{TN + FP}
+$$
+
+<InPlainWords>
+
+- Accuracy counts all correct answers equally. On a 99:1 dataset, predicting "negative" every time scores 99%.
+- Precision: "when the model says positive, how often is it right?" Low precision = many false alarms.
+- Recall: "of all the positives, how many did the model find?" Low recall = many misses.
+- Specificity is recall for the negative class. Medicine pairs sensitivity (recall) with specificity; information retrieval pairs precision with recall.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="F1 and F-beta">
+
+$$
+F_1 = \frac{2\,PR}{P + R} = \frac{2\,TP}{2\,TP + FP + FN},
+\qquad
+F_\beta = \frac{(1 + \beta^2)\,PR}{\beta^2 P + R}
+$$
+
+<InPlainWords>
+
+- The harmonic mean punishes imbalance between the two: precision 1.0 and recall 0.1 give $F_1 = 0.18$, not the arithmetic mean's 0.55. You can't get a good F1 by being good at only one of them.
+- $F_\beta$ treats recall as $\beta$ times as important as precision. $F_2$ for screening (misses are costly), $F_{0.5}$ when false alarms are costly (flagging customers for fraud review).
+- F1 ignores TN entirely: it says nothing about how well the negatives are handled.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Matthews correlation coefficient">
+
+$$
+\text{MCC} = \frac{TP \cdot TN - FP \cdot FN}{\sqrt{(TP + FP)(TP + FN)(TN + FP)(TN + FN)}}
+$$
+
+<InPlainWords>
+
+- It's the Pearson correlation between the true labels and the predictions (both coded 0/1). +1 is perfect, 0 is no better than random, −1 is always wrong.
+- It's high only if the model does well on **both** classes, which makes it one of the most honest single numbers for imbalanced binary problems. The never-positive model gets MCC = 0 (defined as 0 when a factor in the denominator is 0).
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Averaging over classes, and agreement beyond chance">
+
+$$
+\text{macro} = \frac{1}{K}\sum_{k} M_k,
+\quad
+\text{weighted} = \sum_{k}\frac{n_k}{n}M_k,
+\quad
+\text{micro: pool } TP, FP, FN \text{ over classes},
+\qquad
+\kappa = \frac{p_o - p_e}{1 - p_e}
+$$
+
+<InPlainWords>
+
+- With $K$ classes, compute the metric $M_k$ (precision, recall or F1) for each class as if it were the positive one.
+- **Macro**: plain average, every class counts the same; small classes matter as much as big ones. **Weighted**: average by class size $n_k$. **Micro**: add up the counts first; for single-label problems micro precision = micro recall = accuracy.
+- **Cohen's κ**: observed agreement $p_o$ (accuracy) corrected for the agreement $p_e$ you'd expect by chance from the class frequencies alone. Common for comparing human annotators.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="a fraud model on 1,000 transactions">
+
+60 transactions are fraud. The model flags 50, of which 40 are fraud: $TP = 40$, $FP = 10$, $FN = 20$, $TN = 930$.
+
+- Accuracy $= 970/1000 = 0.970$. (Flagging nothing would score 0.940.)
+- Precision $= 40/50 = 0.800$; recall $= 40/60 = 0.667$; specificity $= 930/940 = 0.989$.
+- $F_1 = 2 \cdot 0.8 \cdot 0.667 / (0.8 + 0.667) = 0.727$; $F_2 = 0.690$ (pulled towards recall); $F_{0.5} = 0.769$.
+- MCC $= (40 \cdot 930 - 10 \cdot 20)/\sqrt{50 \cdot 60 \cdot 940 \cdot 950} = 37000/51759 = 0.715$.
+
+Cell 3 checks every number with scikit-learn.
+
+</WorkedExample>
+
+## Algorithm
+
+Choosing what to report:
+
+1. Write down the positive class and the cost of a false positive vs a false negative.
+2. Always show the **confusion matrix**; every other number is derived from it.
+3. Balanced classes, similar costs → accuracy is fine, plus F1.
+4. Imbalanced, positives are what matter → precision, recall and F1 (or $F_\beta$ matched to the costs), plus MCC; never accuracy alone.
+5. Multi-class → per-class metrics plus macro F1 (if every class matters) or weighted F1 (if big classes matter more).
+6. If the model outputs probabilities that will be used as probabilities → also log-loss (and calibration, lesson 15).
+
+## Code
+
+**The 20 emails** from the visual, predicted at threshold 0.5, and the confusion matrix by hand and by scikit-learn:
+
+```python cell
+import numpy as np
+from sklearn.metrics import confusion_matrix
+
+spam_scores = [0.95, 0.88, 0.81, 0.74, 0.66, 0.58, 0.42, 0.30]
+ham_scores = [0.85, 0.62, 0.51, 0.45, 0.38, 0.33, 0.25, 0.21, 0.15, 0.12, 0.08, 0.04]
+scores = np.array(spam_scores + ham_scores)
+y_true = np.array([1] * 8 + [0] * 12)                  # 1 = spam
+y_pred = (scores >= 0.5).astype(int)
+
+tp = int(np.sum((y_pred == 1) & (y_true == 1)))
+fp = int(np.sum((y_pred == 1) & (y_true == 0)))
+fn = int(np.sum((y_pred == 0) & (y_true == 1)))
+tn = int(np.sum((y_pred == 0) & (y_true == 0)))
+print(f"by hand: TP {tp}, FP {fp}, FN {fn}, TN {tn}")
+print("scikit-learn confusion_matrix (rows = true 0, 1; columns = predicted 0, 1):")
+print(confusion_matrix(y_true, y_pred))
+```
+
+- scikit-learn sorts the labels, so for 0/1 the layout is `[[TN, FP], [FN, TP]]`: the **top-left** is TN, not TP. Many textbooks draw it the other way round.
+
+**Every metric by hand, and the library's version:**
+
+```python cell
+from sklearn.metrics import (accuracy_score, classification_report, f1_score, matthews_corrcoef,
+                             precision_score, recall_score)
+
+precision = tp / (tp + fp)
+recall = tp / (tp + fn)
+by_hand = {
+    "accuracy": (tp + tn) / len(y_true),
+    "precision": precision,
+    "recall": recall,
+    "specificity": tn / (tn + fp),
+    "F1": 2 * precision * recall / (precision + recall),
+    "MCC": (tp * tn - fp * fn) / np.sqrt((tp + fp) * (tp + fn) * (tn + fp) * (tn + fn)),
+}
+library = {
+    "accuracy": accuracy_score(y_true, y_pred),
+    "precision": precision_score(y_true, y_pred),
+    "recall": recall_score(y_true, y_pred),
+    "specificity": recall_score(y_true, y_pred, pos_label=0),     # recall of the negative class
+    "F1": f1_score(y_true, y_pred),
+    "MCC": matthews_corrcoef(y_true, y_pred),
+}
+for k in by_hand:
+    print(f"{k:12s} by hand {by_hand[k]:.3f} | scikit-learn {library[k]:.3f}")
+print(classification_report(y_true, y_pred, target_names=["not spam", "spam"], digits=3))
+```
+
+- `classification_report` prints precision, recall and F1 for **each** class plus the macro and weighted averages: the most useful single printout for a classifier.
+
+**The worked example** (fraud), including $F_\beta$:
+
+```python cell
+from sklearn.metrics import fbeta_score
+
+y_t = np.array([1] * 60 + [0] * 940)
+y_p = np.array([1] * 40 + [0] * 20 + [1] * 10 + [0] * 930)     # TP 40, FN 20, FP 10, TN 930
+print(f"accuracy {accuracy_score(y_t, y_p):.3f} | flag nothing: {accuracy_score(y_t, np.zeros(1000)):.3f}")
+print(f"precision {precision_score(y_t, y_p):.3f} | recall {recall_score(y_t, y_p):.3f} | specificity {recall_score(y_t, y_p, pos_label=0):.3f}")
+print(f"F1 {f1_score(y_t, y_p):.3f} | F2 {fbeta_score(y_t, y_p, beta=2):.3f} | F0.5 {fbeta_score(y_t, y_p, beta=0.5):.3f} | MCC {matthews_corrcoef(y_t, y_p):.3f}")
+```
+
+**The accuracy trap**, on a realistic imbalanced dataset: a "model" that always predicts the majority class.
+
+```python cell
+from sklearn.datasets import make_classification
+from sklearn.dummy import DummyClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import balanced_accuracy_score
+from sklearn.model_selection import train_test_split
+
+X, y = make_classification(n_samples=20_000, n_features=10, n_informative=4, weights=[0.99], flip_y=0, class_sep=2.0, random_state=0)
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, stratify=y, random_state=0)
+print(f"positives in the test set: {y_te.mean():.1%}")
+for name, model in [("always negative", DummyClassifier(strategy="most_frequent")),
+                    ("logistic regression", LogisticRegression(max_iter=1000))]:
+    p = model.fit(X_tr, y_tr).predict(X_te)
+    print(f"{name:20s} accuracy {accuracy_score(y_te, p):.3f} | balanced acc {balanced_accuracy_score(y_te, p):.3f} | "
+          f"precision {precision_score(y_te, p, zero_division=0):.3f} | recall {recall_score(y_te, p):.3f} | MCC {matthews_corrcoef(y_te, p):.3f}")
+```
+
+- The useless model has 99% accuracy. Recall 0 and MCC 0 expose it immediately; **balanced accuracy** (the mean of the per-class recalls) is 0.5, the score of a coin flip.
+- The real model's accuracy is only half a point higher (0.994), yet it finds 46% of the positives with 92% precision and an MCC of 0.65. On imbalanced problems, accuracy is close to useless for comparing models. (Recall 0.46 at the default threshold is low; lesson 15 moves the threshold.)
+- `zero_division=0` defines precision as 0 when nothing is predicted positive (0/0); without it scikit-learn warns (mistake 3 below).
+
+**Multi-class averaging.** Three classes of support ticket, one of them rare:
+
+```python cell
+import pandas as pd
+
+y_true3 = np.array(["billing"] * 50 + ["technical"] * 40 + ["legal"] * 10)
+y_pred3 = np.array(["billing"] * 45 + ["technical"] * 5 + ["technical"] * 36 + ["billing"] * 4 + ["legal"] * 3 + ["billing"] * 7)
+labels = ["billing", "technical", "legal"]
+per_class = pd.DataFrame({
+    "precision": precision_score(y_true3, y_pred3, labels=labels, average=None),
+    "recall": recall_score(y_true3, y_pred3, labels=labels, average=None),
+    "F1": f1_score(y_true3, y_pred3, labels=labels, average=None),
+}, index=labels)
+for avg in ["macro", "weighted", "micro"]:
+    print(f"{avg:8s} F1 = {f1_score(y_true3, y_pred3, average=avg):.3f}")
+print(f"accuracy    = {accuracy_score(y_true3, y_pred3):.3f}  (= micro F1)")
+per_class.round(3)
+```
+
+- The rare "legal" class has recall 0.3: most legal tickets are routed to billing. **Macro** F1 (every class counts equally) exposes it; **weighted** and **micro** F1 are dominated by the big classes and look fine.
+- Choose macro when every class matters (a legal ticket in the wrong queue is a real problem); weighted when performance on the common classes is what matters.
+
+**Cohen's κ**: two annotators labelling the same 100 reviews as positive or negative.
+
+```python cell
+from sklearn.metrics import cohen_kappa_score
+
+a = np.array([1] * 70 + [0] * 30)
+b = np.array([1] * 60 + [0] * 10 + [1] * 5 + [0] * 25)       # agree on 60 + 25 = 85
+p_o = np.mean(a == b)
+p_e = a.mean() * b.mean() + (1 - a.mean()) * (1 - b.mean())   # chance agreement from the label rates
+print(f"observed agreement {p_o:.2f}, chance agreement {p_e:.3f}, κ = {(p_o - p_e) / (1 - p_e):.3f} | scikit-learn {cohen_kappa_score(a, b):.3f}")
+```
+
+- 85% raw agreement sounds high, but with these label rates (70% and 65% positive) two annotators labelling at random would already agree 56% of the time. κ = 0.66 is "substantial", not near-perfect.
+
+**Metrics on probabilities: log-loss and top-k accuracy.**
+
+```python cell
+from sklearn.metrics import log_loss, top_k_accuracy_score
+
+y4 = np.array([1, 0, 1, 1, 0])
+confident = np.array([0.95, 0.05, 0.9, 0.85, 0.1])
+hesitant = np.array([0.6, 0.4, 0.55, 0.6, 0.45])
+for name, p in [("confident", confident), ("hesitant", hesitant)]:
+    print(f"{name:9s}: accuracy {accuracy_score(y4, p >= 0.5):.1f} | log-loss {log_loss(y4, p):.3f}")
+
+probs = np.array([[0.5, 0.3, 0.2], [0.1, 0.3, 0.6], [0.2, 0.5, 0.3], [0.35, 0.4, 0.25]])
+y_cls = np.array([0, 2, 1, 0])
+print(f"top-1 accuracy {top_k_accuracy_score(y_cls, probs, k=1):.2f} | top-2 accuracy {top_k_accuracy_score(y_cls, probs, k=2):.2f}")
+```
+
+- Same accuracy, very different log-loss: log-loss rewards probabilities that are confident **and** right (lesson 11), so it separates models accuracy can't.
+- Top-k counts a prediction as right if the true class is among the $k$ most probable. ImageNet results are reported as top-1 and top-5 (lesson 43).
+
+## Applications & trade-offs
+
+- **Spam, fraud, content moderation**: precision matters (false alarms annoy users or block legitimate payments), but recall must stay acceptable; report both plus F1 or $F_{0.5}$.
+- **Medical screening, safety**: recall (sensitivity) first, specificity second; $F_2$ or a recall target with the best precision at that recall.
+- **Search and recommendations**: precision at the top of the list (precision@k, lesson 30) matters more than overall recall.
+- **Imbalanced benchmarks**: MCC, balanced accuracy, PR-AUC (lesson 15); never accuracy alone.
+- **Multi-class**: per-class report + macro F1 to catch neglected small classes.
+
+## Common mistakes
+
+<Callout type="warning" title="String labels without pos_label">
+
+With labels like `"spam"` and `"ham"`, binary metrics don't know which one is positive:
+
+</Callout>
+
+```python cell raises
+words_true = np.where(y_true == 1, "spam", "ham")
+words_pred = np.where(y_pred == 1, "spam", "ham")
+precision_score(words_true, words_pred)
+```
+
+Fix: `precision_score(words_true, words_pred, pos_label="spam")`. Be explicit even with 0/1 labels,
+so nobody has to guess what "positive" meant.
+
+<Callout type="warning" title="A binary metric on a multi-class problem">
+
+`f1_score` defaults to `average="binary"`, which only exists for two classes:
+
+</Callout>
+
+```python cell raises
+f1_score(y_true3, y_pred3)
+```
+
+Fix: choose `average="macro"`, `"weighted"` or `"micro"` deliberately (or `average=None` for per-class
+scores). The choice changes the number a lot: on the tickets, macro F1 is 0.73 and micro F1 is 0.84.
+
+<Callout type="warning" title="Reading the confusion matrix the textbook way round">
+
+Treating scikit-learn's top-left cell as TP silently swaps the classes:
+
+</Callout>
+
+```python cell
+cm = confusion_matrix(y_true, y_pred)
+wrong_precision = cm[0, 0] / (cm[0, 0] + cm[1, 0])            # treats [0, 0] as TP
+tn_, fp_, fn_, tp_ = cm.ravel()                                 # the right way to unpack it
+print(f"'precision' from the wrong cells: {wrong_precision:.3f} | real precision: {tp_ / (tp_ + fp_):.3f}")
+print("predicting nothing:", precision_score(y_true, np.zeros_like(y_true)))
+```
+
+The wrong reading computes the precision of the **negative** class. Fix: unpack with
+`tn, fp, fn, tp = confusion_matrix(y_true, y_pred).ravel()`, or pass `labels=[1, 0]` to put the positive
+class first. The last line shows the related trap: with no positive predictions, precision is 0/0;
+scikit-learn returns 0.0 with an `UndefinedMetricWarning`. Set `zero_division` explicitly so the
+behaviour is a decision, not a surprise.
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: TP = 30, FP = 70, FN = 10, TN = 890. Precision, recall, accuracy?">
+
+Precision $30/100 = 0.30$, recall $30/40 = 0.75$, accuracy $920/1000 = 0.92$. High accuracy and decent recall, but 7 of every 10 alarms are false.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: precision 0.9, recall 0.3. What are F1 and the arithmetic mean?">
+
+$F_1 = 2 \cdot 0.9 \cdot 0.3/1.2 = 0.45$; the arithmetic mean is 0.6. The harmonic mean is pulled towards the weaker of the two.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: a cancer screening test. F2 or F0.5, and why?">
+
+$F_2$: it weights recall more, because missing a cancer (FN) is far worse than a follow-up test after a false alarm (FP).
+
+</Reveal>
+
+## Say it in an interview
+
+> "Everything starts from the confusion matrix. Precision is TP over predicted positives, recall is TP
+> over actual positives, and F1 is their harmonic mean; I choose between them, or F-beta, from the cost
+> of false positives vs false negatives. On imbalanced data accuracy is misleading (always-negative
+> scores 99%), so I report precision, recall, F1 and MCC, and for multi-class problems per-class scores
+> with a macro average."
+
+<KeyTakeaways>
+
+- The **confusion matrix** (TP, FP, FN, TN) is the source of every classification metric; scikit-learn lays it out `[[TN, FP], [FN, TP]]`.
+- **Precision** = how trustworthy the alarms are; **recall** = how many positives are found; **F1/Fβ** balance them by cost.
+- **Accuracy** misleads on imbalanced data; use recall, F1, **MCC** or balanced accuracy.
+- Multi-class: per-class metrics, then **macro** (classes equal) or **weighted** (by size); micro = accuracy.
+- Probabilities deserve probability metrics: **log-loss**, and top-k when several guesses are allowed.
+
+</KeyTakeaways>
+
+<References>
+
+- Tom Fawcett, ["An introduction to ROC analysis"](https://doi.org/10.1016/j.patrec.2005.10.010), Pattern Recognition Letters (2006): the confusion matrix and the rates derived from it.
+- Davide Chicco, Giuseppe Jurman, ["The advantages of the Matthews correlation coefficient (MCC) over F1 score and accuracy in binary classification evaluation"](https://doi.org/10.1186/s12864-019-6413-7), BMC Genomics (2020).
+- Jacob Cohen, ["A Coefficient of Agreement for Nominal Scales"](https://doi.org/10.1177/001316446002000104), Educational and Psychological Measurement (1960).
+- scikit-learn user guide, [Classification metrics](https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics).
+- Google, [Machine Learning Crash Course: Classification](https://developers.google.com/machine-learning/crash-course/classification) (accuracy, precision, recall, with interactive examples).
+
+</References>

@@ -1,0 +1,410 @@
+---
+title: Validation & hyperparameter tuning
+summary: "How to measure a model honestly and tune it without fooling yourself. Hold-out vs k-fold cross-validation, stratified, group and time-series splits, leakage inside cross-validation (and the Pipeline that prevents it), grid, random and Bayesian (Optuna) search, nested cross-validation, and early stopping as tuning."
+estimatedMinutes: 30
+difficulty: medium
+section: Evaluation & model selection
+hardware: cpu
+objectives:
+  - Estimate performance with k-fold cross-validation and report it with its uncertainty
+  - Choose stratified, group or time-series splits from the structure of the data
+  - Detect and prevent leakage inside cross-validation with scikit-learn Pipelines
+  - Tune hyperparameters with grid, random and Bayesian search, and get an unbiased estimate of the tuned model with nested cross-validation
+prerequisites:
+  - Data, features & splits
+  - Overfitting, bias–variance & regularisation
+  - Classification metrics
+tags:
+  [
+    cross-validation,
+    k-fold,
+    stratified,
+    group-k-fold,
+    time-series-split,
+    hyperparameter-tuning,
+    optuna,
+    nested-cv,
+    leakage,
+  ]
+---
+
+## Analogy
+
+A teacher preparing students for a final exam. A single practice test (hold-out) tells you something,
+but depends on which questions happened to be on it. Five different practice tests, each student
+taking all of them (k-fold), give a much steadier picture.
+
+Two ways to cheat, both by accident: letting students see the practice answers while studying
+(**leakage**), and picking the teaching method that scored best on the practice tests and then quoting
+that score as what to expect in the final (**selection bias**: the best of many tries is lucky as well
+as good). The final exam itself is taken once.
+
+Where it breaks down: students learn from each practice test. A model doesn't remember the earlier
+folds; it is retrained from scratch for each one.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Hyperparameter**: a setting chosen before training (λ, learning rate, tree depth), not learned by the optimizer (lesson 06).
+- **Hold-out validation**: one train/validation split. Fast; noisy for small data.
+- **k-fold cross-validation (CV)**: split into $k$ folds; train on $k - 1$, score on the remaining one, $k$ times; average.
+- **Stratified k-fold**: every fold keeps the class proportions. **Group k-fold**: all rows of one group (patient, user, store) stay in the same fold. **Time-series split**: train on the past, test on the future.
+- **Leakage inside CV**: any step fitted on all rows (scaling, imputation, feature selection) before splitting lets the test fold influence training.
+- **Grid search**: try every combination of listed values. **Random search**: sample combinations at random. **Bayesian optimisation** (e.g. Optuna's TPE): use past results to choose the next combination to try.
+- **Nested CV**: an outer CV loop for estimating performance, with the whole tuning procedure (an inner CV) repeated inside every outer training set.
+
+</Callout>
+
+Lesson 02 introduced train/validation/test splits and leakage; lesson 13 tuned λ on one validation
+set. This lesson makes both robust: many splits instead of one, the right kind of split for the
+data, and a tuning loop that doesn't leak into the estimate.
+
+## See it
+
+<KFoldViz />
+
+What to notice: the file is sorted by label, so plain k-fold puts all six positives in the last two
+folds; stratification spreads them. Group and time-series splits change _which_ rows may be tested
+together, which matters more than the number of folds.
+
+## The formulas
+
+<Formula title="The cross-validation estimate and its uncertainty">
+
+$$
+\widehat{\text{score}}_{\text{CV}} = \frac{1}{k}\sum_{f=1}^{k} s_f,
+\qquad
+\text{SE} \approx \frac{\text{sd}(s_1, \dots, s_k)}{\sqrt{k}}
+$$
+
+<InPlainWords>
+
+- $s_f$ is the score on fold $f$, from a model trained on the other $k - 1$ folds. The CV score averages them.
+- The standard error (SE) says how much the estimate would move with different data. Two models whose CV scores differ by less than about two SEs aren't reliably different. (The folds share training data, so this SE is a rough guide, usually too small.)
+- $k = 5$ or $10$ is standard: each model trains on 80–90% of the data, and the cost is $k$ fits.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Why random search beats grid search">
+
+$$
+P(\text{at least one of } n \text{ random trials is in the top } q) = 1 - (1 - q)^n,
+\qquad
+1 - 0.95^{60} \approx 0.95
+$$
+
+<InPlainWords>
+
+- Each random trial independently lands in the best 5% of the search space with probability 0.05. With 60 trials, the chance that at least one does is 95%, whatever the number of hyperparameters.
+- A grid with the same 60 trials spends them on a few values of each hyperparameter. When only one or two hyperparameters matter (the usual case), a grid tests just a handful of distinct values of the important one; random search tests 60 (Bergstra and Bengio, 2012).
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Bayesian optimisation with TPE (Optuna's default)">
+
+$$
+x_{\text{next}} = \arg\max_{x}\ \frac{\ell(x)}{g(x)},
+\qquad
+\ell(x) = p(x \mid \text{score in the best } \gamma),
+\quad
+g(x) = p(x \mid \text{the rest})
+$$
+
+<InPlainWords>
+
+- After some trials, split them into the best fraction $\gamma$ (e.g. 10%) and the rest. Fit one density $\ell$ to the hyperparameters of the good trials and another, $g$, to the bad ones.
+- Try next where good trials are much more likely than bad ones. The search concentrates on promising regions while still exploring, so it usually needs fewer trials than random search for the same result.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Nested cross-validation">
+
+$$
+\widehat{\text{score}}_{\text{nested}} = \frac{1}{K}\sum_{o=1}^{K} s\Big(\text{tune}\big(D_{\text{train}}^{(o)}\big),\ D_{\text{test}}^{(o)}\Big)
+$$
+
+<InPlainWords>
+
+- For each outer fold $o$, run the **entire** tuning procedure (inner CV + search) on the outer training data only, then score the tuned model on the outer test fold.
+- The best score found during tuning is the maximum of many noisy estimates, so it's biased upwards. Nested CV estimates how well _tuning-then-training_ works on new data, which is what you'll actually deploy.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="a CV score with its error bar, and the random-search odds">
+
+Five fold accuracies: $0.82, 0.85, 0.79, 0.88, 0.81$.
+
+- Mean $= 4.15/5 = 0.830$.
+- Deviations $-0.01, 0.02, -0.04, 0.05, -0.02$; squared sum $0.005$; sample sd $= \sqrt{0.005/4} = 0.0354$.
+- SE $= 0.0354/\sqrt{5} = 0.0158$: report "0.830 ± 0.016". Another model at 0.845 is **not** clearly better.
+
+Random search with 60 trials: $1 - 0.95^{60} = 1 - 0.046 = 0.954$.
+
+Cell 2 computes both.
+
+</WorkedExample>
+
+## Algorithm
+
+A leak-free tuning workflow:
+
+1. Split off a **test set** once (stratified, grouped or by time, as the data requires). Don't touch it until step 6.
+2. Put every data-dependent step (imputation, scaling, encoding, feature selection) and the model into one **Pipeline**.
+3. Choose the CV splitter that matches the data: stratified for classification, group k-fold if rows share an entity, time-series split for forecasting.
+4. Search hyperparameters with that CV on the training set: random search or Optuna for more than two hyperparameters, a small grid for one or two.
+5. (Optional, for an honest estimate of the whole procedure) wrap steps 2–4 in an outer CV: nested CV.
+6. Refit the best pipeline on all training data, score it on the test set once, and report that score with the CV estimate.
+
+## Code
+
+**Plain vs stratified k-fold** on a real dataset (breast cancer diagnosis, 569 patients, 37% malignant),
+stored sorted by label as exports often are:
+
+```python cell
+import numpy as np
+import pandas as pd
+import optuna
+from sklearn.datasets import load_breast_cancer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import (GridSearchCV, GroupKFold, KFold, RandomizedSearchCV, StratifiedKFold,
+                                     TimeSeriesSplit, cross_val_score)
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+data = load_breast_cancer()
+order = np.argsort(data.target, kind="stable")             # sorted by label
+X, y = data.data[order], data.target[order]
+print(f"{len(y)} patients, {np.mean(y == 0):.0%} malignant (label 0 in this dataset)")
+for name, cv in [("KFold, no shuffle", KFold(5)), ("StratifiedKFold", StratifiedKFold(5))]:
+    shares = [f"{np.mean(y[test] == 0):.0%}" for _, test in cv.split(X, y)]
+    print(f"{name:18s} malignant share per test fold: {shares}")
+```
+
+- Without shuffling, plain k-fold's first folds are nearly all malignant and the last ones have none: each fold tests a different problem. Stratification gives every fold the true 37%. (`KFold(shuffle=True)` would also mix them, but only stratification guarantees the proportions.)
+
+**Cross-validation with a Pipeline**, and the worked example's error bar:
+
+```python cell
+model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=5000))
+scores = cross_val_score(model, X, y, cv=StratifiedKFold(5, shuffle=True, random_state=0), scoring="accuracy")
+print("fold accuracies:", scores.round(3))
+print(f"CV accuracy {scores.mean():.3f} ± {scores.std(ddof=1) / np.sqrt(len(scores)):.3f} (standard error)")
+
+worked = np.array([0.82, 0.85, 0.79, 0.88, 0.81])
+print(f"worked example: {worked.mean():.3f} ± {worked.std(ddof=1) / np.sqrt(5):.4f} | random search, 60 trials: {1 - 0.95 ** 60:.3f}")
+```
+
+- `cross_val_score` clones the whole pipeline for each fold, so the scaler is fitted on the 4 training folds only. Passing a `Pipeline` is how you avoid leakage by construction.
+
+**Leakage inside CV, made dramatic**: 50 samples with **random** labels and 5,000 random features. No
+model can truly beat 50%.
+
+```python cell
+from sklearn.feature_selection import SelectKBest, f_classif
+
+rng = np.random.default_rng(0)
+X_noise = rng.normal(size=(50, 5000))
+y_noise = rng.integers(0, 2, 50)
+cv = StratifiedKFold(5, shuffle=True, random_state=0)
+
+top20 = SelectKBest(f_classif, k=20).fit(X_noise, y_noise)            # WRONG: selected using all 50 rows
+leaky = cross_val_score(LogisticRegression(), top20.transform(X_noise), y_noise, cv=cv).mean()
+honest = cross_val_score(make_pipeline(SelectKBest(f_classif, k=20), LogisticRegression()), X_noise, y_noise, cv=cv).mean()
+print(f"select features first, then CV: accuracy {leaky:.2f}")
+print(f"selection inside the Pipeline:   accuracy {honest:.2f}")
+```
+
+- Choosing the 20 features most correlated with the labels **on all rows** means the test folds helped pick them; on pure noise, CV then reports high accuracy. Inside the pipeline, selection is redone on each training fold and the score drops to chance, the truth. (This is the example in _The Elements of Statistical Learning_, section 7.10.2.)
+
+**Group k-fold**: 60 patients, 8 visits each. Each patient has a personal "fingerprint" in the
+measurements, and the label (disease or not) belongs to the patient.
+
+```python cell
+from sklearn.neighbors import KNeighborsClassifier
+
+n_pat, visits = 60, 8
+fingerprint = rng.normal(0, 3, size=(n_pat, 10))                 # strong, patient-specific
+sick = rng.integers(0, 2, n_pat)
+signal = np.outer(sick, np.r_[0.6, np.zeros(9)])                 # weak, real disease signal
+Xg = np.repeat(fingerprint + signal, visits, axis=0) + rng.normal(0, 1, (n_pat * visits, 10))
+yg = np.repeat(sick, visits)
+groups = np.repeat(np.arange(n_pat), visits)
+
+knn = KNeighborsClassifier(5)
+random_cv = cross_val_score(knn, Xg, yg, cv=StratifiedKFold(5, shuffle=True, random_state=0)).mean()
+group_cv = cross_val_score(knn, Xg, yg, cv=GroupKFold(5), groups=groups).mean()
+print(f"random folds (a patient in train and test): {random_cv:.2f}")
+print(f"group folds (new patients only):            {group_cv:.2f}")
+```
+
+- With random folds, a test visit's nearest neighbours are the **same patient's** other visits, which carry the right label: near-perfect accuracy that says nothing about new patients. Grouping by patient reveals the honest score, close to chance, because the disease signal is weak. The model will be used on new patients, so only the group score answers the real question.
+
+**Time-series split**: daily sales with a trend, predicted from the date alone by a nearest-neighbour model.
+
+```python cell
+from sklearn.neighbors import KNeighborsRegressor
+
+t = np.arange(400).reshape(-1, 1)
+sales = 100 + 0.5 * t.ravel() + 10 * np.sin(t.ravel() / 7) + rng.normal(0, 3, 400)
+knn_r = KNeighborsRegressor(5)
+for name, cv in [("shuffled KFold", KFold(5, shuffle=True, random_state=0)), ("TimeSeriesSplit", TimeSeriesSplit(5))]:
+    r2 = cross_val_score(knn_r, t, sales, cv=cv, scoring="r2")
+    print(f"{name:15s} R² per fold {r2.round(2)} → mean {r2.mean():.2f}")
+print("TimeSeriesSplit test windows:", [f"{te[0]}–{te[-1]}" for _, te in TimeSeriesSplit(5).split(t)])
+```
+
+- Shuffled folds let the model "predict" a day from its neighbours on both sides: it interpolates and looks excellent. Forecasting means extrapolating into the future, where a nearest-neighbour model just repeats the last days it saw: time-series CV shows the R² collapsing, often below 0. Shuffled CV would have shipped a useless forecaster.
+
+**Grid search vs random search**: tuning an RBF support-vector machine (lesson 20) with two
+hyperparameters, `C` and `gamma`, on the breast-cancer data.
+
+```python cell
+from scipy.stats import loguniform
+from sklearn.svm import SVC
+
+svm = make_pipeline(StandardScaler(), SVC())
+cv5 = StratifiedKFold(5, shuffle=True, random_state=0)
+grid = GridSearchCV(svm, {"svc__C": np.logspace(-2, 3, 6), "svc__gamma": np.logspace(-4, 1, 6)}, cv=cv5).fit(X, y)
+rand = RandomizedSearchCV(svm, {"svc__C": loguniform(1e-2, 1e3), "svc__gamma": loguniform(1e-4, 1e1)},
+                          n_iter=36, cv=cv5, random_state=0).fit(X, y)
+for name, s in [("grid (6 × 6 = 36)", grid), ("random (36)", rand)]:
+    print(f"{name:18s} best CV accuracy {s.best_score_:.4f} with C = {s.best_params_['svc__C']:.3g}, gamma = {s.best_params_['svc__gamma']:.3g}")
+print("distinct gamma values tried: grid", len(set(grid.cv_results_["param_svc__gamma"])), "| random", len(set(rand.cv_results_["param_svc__gamma"])))
+```
+
+- Same budget, comparable best scores; random search tried 36 different values of each hyperparameter instead of 6. Search on a **log scale** (`logspace`, `loguniform`): the difference between C = 0.1 and 1 matters as much as between 100 and 1,000.
+
+**Bayesian optimisation with Optuna**, same model, same budget:
+
+```python cell
+optuna.logging.set_verbosity(optuna.logging.WARNING)
+
+def objective(trial):
+    C = trial.suggest_float("C", 1e-2, 1e3, log=True)
+    gamma = trial.suggest_float("gamma", 1e-4, 1e1, log=True)
+    pipe = make_pipeline(StandardScaler(), SVC(C=C, gamma=gamma))
+    return cross_val_score(pipe, X, y, cv=cv5).mean()
+
+study = optuna.create_study(direction="maximize", sampler=optuna.samplers.TPESampler(seed=0))
+study.optimize(objective, n_trials=36)
+print(f"Optuna TPE: best CV accuracy {study.best_value:.4f} with C = {study.best_params['C']:.3g}, gamma = {study.best_params['gamma']:.3g}")
+best_so_far = np.maximum.accumulate([tr.value for tr in study.trials])
+print("best score after 5, 10, 20, 36 trials:", best_so_far[[4, 9, 19, 35]].round(4))
+```
+
+- TPE spends its later trials near the best region it has found. On a cheap, 2-dimensional problem all three methods tie; Bayesian search pays off when each trial is expensive (training a neural network for an hour) and there are many hyperparameters.
+
+**Nested CV: the honest estimate of the tuned model.**
+
+```python cell
+inner = StratifiedKFold(5, shuffle=True, random_state=1)
+outer = StratifiedKFold(5, shuffle=True, random_state=2)
+search = GridSearchCV(svm, {"svc__C": np.logspace(-2, 3, 6), "svc__gamma": np.logspace(-4, 1, 6)}, cv=inner)
+nested = cross_val_score(search, X, y, cv=outer)                 # tuning is repeated inside every outer fold
+print(f"best_score_ of one search (optimistic): {search.fit(X, y).best_score_:.4f}")
+print(f"nested CV estimate:                     {nested.mean():.4f} ± {nested.std(ddof=1) / np.sqrt(5):.4f}")
+```
+
+- The best of 36 CV scores is partly luck, so `best_score_` is optimistic; nested CV is lower. The gap is small here (a large, easy dataset and a 2-parameter search) and grows with smaller data and bigger searches.
+
+## Applications & trade-offs
+
+- **k-fold CV** is standard for tabular data up to millions of rows; for deep learning on big data, a single large validation set is usually enough and k-fold is too expensive.
+- **Stratified** for every classification problem; **group** for medical (patients), user-level (recommendations, churn), and store- or device-level data; **time-series split** for anything forecast into the future (demand, finance, sensors), often with a gap between train and test.
+- **Search strategy**: 1–2 hyperparameters → a small log-scale grid; more → random search; expensive trials → Optuna/TPE with pruning (stopping bad trials early). **Early stopping** (lesson 06) is tuning the number of epochs on validation loss for free.
+- **Nested CV** when the estimate itself is the deliverable (a research paper, a model-risk report); otherwise CV for tuning plus one untouched test set is the practical standard.
+
+## Common mistakes
+
+<Callout type="warning" title="GroupKFold without groups">
+
+Group splitters need to know the groups; forgetting them is an error, but `KFold` would run silently
+and leak:
+
+</Callout>
+
+```python cell raises
+list(GroupKFold(5).split(Xg, yg))
+```
+
+Fix: `GroupKFold(5).split(Xg, yg, groups=groups)` (and `cross_val_score(..., groups=groups)`). If rows
+share an entity, ask whether the deployed model will see that entity during training; if not, group.
+
+<Callout type="warning" title="Preprocessing before cross-validation">
+
+Feature selection on all rows turned random labels into a high "accuracy" above. Scaling, imputation
+and target encoding leak the same way, usually less dramatically. Fix: every step that calls `fit`
+goes inside the `Pipeline` that `cross_val_score` or the search receives.
+
+</Callout>
+
+<Callout type="warning" title="Shuffled k-fold on time-ordered data">
+
+Shuffled folds let the model interpolate between past and future rows: the nearest-neighbour forecaster
+looked excellent and was useless. Fix: `TimeSeriesSplit` (optionally with `gap=` to leave a buffer),
+and never shuffle when the order is time.
+
+</Callout>
+
+<Callout type="warning" title="Reporting the search's best_score_ as the expected performance">
+
+The best of many CV scores is optimistic (selection bias). Report a held-out test score of the refitted
+best model, or a nested-CV estimate, as the performance you expect on new data.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: 10-fold CV scores have mean 0.912 and sd 0.020. Model B scores 0.920. Clearly better?">
+
+SE $\approx 0.020/\sqrt{10} = 0.0063$; the difference 0.008 is about 1.3 SE. Not clearly better. Compare both on the **same** folds (paired), or with repeated CV.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: predicting next month's churn from customer histories with several rows per customer. Which splitter?">
+
+Customers must not appear in both train and test (group), and the test period must come after the training period (time). Split by time first, then make sure test customers' earlier rows aren't in training, or use `GroupKFold` inside each time window.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: how many model fits does 5-fold CV with a 4 × 5 grid cost, plus the final refit?">
+
+$4 \cdot 5 = 20$ combinations × 5 folds = 100 fits, plus 1 refit on all training data = 101.
+
+</Reveal>
+
+## Say it in an interview
+
+> "I estimate performance with k-fold cross-validation, stratified for classification, grouped when rows
+> share an entity like a patient, and time-ordered for forecasting, and I put all preprocessing in a
+> Pipeline so nothing is fitted on the test fold. For tuning I use random search or Optuna on a log
+> scale, and since the best CV score is optimistic I report a held-out test score or nested CV."
+
+<KeyTakeaways>
+
+- **k-fold CV** averages $k$ scores; report the mean with its standard error.
+- Match the splitter to the data: **stratified** (classes), **group** (shared entities), **time-series** (the future).
+- Every fitted preprocessing step belongs **inside the Pipeline**, or CV leaks (random labels can score far above chance).
+- **Random search** beats grids for the same budget; **Optuna/TPE** for expensive trials; always on a log scale.
+- The best tuning score is optimistic: use a held-out test set or **nested CV** for the final estimate.
+
+</KeyTakeaways>
+
+<References>
+
+- James Bergstra, Yoshua Bengio, ["Random Search for Hyper-Parameter Optimization"](https://jmlr.org/papers/v13/bergstra12a.html), JMLR (2012).
+- James Bergstra, Rémi Bardenet, Yoshua Bengio, Balázs Kégl, ["Algorithms for Hyper-Parameter Optimization"](https://papers.nips.cc/paper/2011/hash/86e8f7ab32cfd12577bc2619bc635690-Abstract.html), NeurIPS (2011): TPE.
+- Gavin C. Cawley, Nicola L. C. Talbot, ["On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation"](https://jmlr.org/papers/v11/cawley10a.html), JMLR (2010): why nested CV.
+- Trevor Hastie, Robert Tibshirani, Jerome Friedman, [_The Elements of Statistical Learning_](https://hastie.su.domains/ElemStatLearn/), section 7.10: cross-validation, including "the wrong and right way to do cross-validation".
+- scikit-learn user guide, [Cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html) and [Tuning the hyper-parameters of an estimator](https://scikit-learn.org/stable/modules/grid_search.html); [Optuna documentation](https://optuna.readthedocs.io/).
+
+</References>

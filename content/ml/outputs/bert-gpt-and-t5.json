@@ -1,0 +1,121 @@
+{
+  "module": "ml",
+  "lesson": "bert-gpt-and-t5",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "00b6442b7661ec14",
+      "stdout": "                      family layers  width  heads  vocabulary parameters\nDistilBERT      encoder-only      6    768     12       30522      67.0M\nDistilGPT-2     decoder-only      6    768     12       50257      81.9M\nT5-small     encoder–decoder  6 + 6    512      8       32128      60.5M\nbert: ['token', '##iser', '##s', 'split', 'un', '##bel', '##ie', '##va', '##bly', 'rare', 'words', 'into', 'pieces', '.']\n gpt: ['Token', 'isers', 'Ġsplit', 'Ġunbelievably', 'Ġrare', 'Ġwords', 'Ġinto', 'Ġpieces', '.']\n  t5: ['▁To', 'ken', 'iser', 's', '▁split', '▁unbe', 'lie', 'v', 'ably', '▁rare', '▁words', '▁into', '▁pieces', '.']\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 10.34,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "56120fffc7c8bcb5",
+      "stdout": "she went to the [MASK] to buy some bread.     → bakery 0.27, market 0.16, kitchen 0.13, shop 0.03, kitchens 0.03\nhe [MASK] the guitar every evening.           → plays 0.94, played 0.03, teaches 0.00, uses 0.00, takes 0.00\nthe capital of france is [MASK].              → marseille 0.14, nantes 0.09, toulouse 0.09, paris 0.09, lyon 0.08\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.11,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "1d2b90dc15eb1f4c",
+      "stdout": "input:  the [MASK] sat [MASK] [MASK] mat because it was tired and wanted to sleep.\nlabels: ['cat', 'on', 'the']\nMLM loss on the 3 chosen positions: model 2.2436 | by hand 2.2436\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "670c77d66aa2db4b",
+      "stdout": "DistilBERT (bidirectional) : change in the first word's vector 1.699 | in the last word's 4.575\nDistilGPT-2 (causal)       : change in the first word's vector 0.000 | in the last word's 13.929\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.12,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "d9d392c7eed8f080",
+      "stdout": "worked example: cross-entropy 1.386 nats → perplexity 4.0\n8 tokens | loss: library 5.8745, by hand 5.8745 | perplexity 355.8\ngreedy:  'The best way to learn machine learning is to learn from the experience of the machine learning community.\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n'\nsampled: 'The best way to learn machine learning is to study the whole thing and use the entire experience to learn the whole thing.\\n\\n\\n\\nSo what does this mean'\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.08,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "da28a16aa68994dc",
+      "stdout": "translate English to German: The house is wonder…  → Das Haus ist wunderbar.\ntranslate English to French: Machine learning is…  → L'apprentissage en machine est amusant.\nsummarize: The Eiffel Tower is 330 metres tall, …  → the Eiffel Tower is 330 metres tall, about the same height as an 81-storey building. it was built for the 1889 world's fair in Paris.\ncola sentence: The books is on the table.          → acceptable\nspan corruption input:  ['▁The', '▁cute', '▁dog', '<extra_id_0>', '▁in', '▁the', '<extra_id_1>', '▁park', '.']\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.83,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "12bfbfbfbf546f4c",
+      "stdout": "DistilBERT [CLS]       : test accuracy 78.8%\nDistilBERT mean        : test accuracy 79.0%\nDistilGPT-2 last token : test accuracy 67.8%\nDistilGPT-2 mean       : test accuracy 76.2%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 107.95,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "e539b15240fdc882",
+      "stdout": "pad token: None\n",
+      "result": null,
+      "images": [],
+      "error": "ValueError: Asking to pad but the tokenizer does not have a padding token. Please select a token to use as `pad_token` `(tokenizer.pad_token = tokenizer.eos_token e.g.)` or add a new pad token via `tokenizer.add_special_tokens({'pad_token': '[PAD]'})`.",
+      "seconds": 0.95,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "ac84dea79d141d6f",
+      "stdout": "GPT-2's own tokeniser : ids [37573, 4673, 4981, 2193, 7572, 422]… | loss 5.87 | perplexity 356\nBERT's tokeniser      : ids [101, 3698, 4083, 4275, 4553, 7060]… | loss 12.51 | perplexity 269,932\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.08,
+      "device": "cpu"
+    },
+    {
+      "index": 10,
+      "hash": "65b12e15e5a75e37",
+      "stdout": "short sentence padded from 5 to 15 tokens\n[CLS] vector vs the unpadded sentence: with the attention mask 0.0000 | without it 4.8487\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.05,
+      "device": "cpu"
+    }
+  ]
+}

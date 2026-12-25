@@ -1,0 +1,118 @@
+{
+  "module": "ml",
+  "lesson": "optimizers-and-learning-rate-schedules",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "a7ae4752f3939381",
+      "stdout": "     sgd (lr 0.19): f after 10 / 20 / 40 steps = 1.1530 / 0.4453 / 0.17352 | end at (-1.857, +0.015)\nmomentum (lr 0.05): f after 10 / 20 / 40 steps = 0.5530 / 0.6487 / 0.00364 | end at (-0.242, +0.012)\n rmsprop (lr 0.1): f after 10 / 20 / 40 steps = 0.2964 / 0.1201 / 0.00754 | end at (-0.388, +0.000)\n    adam (lr 0.3): f after 10 / 20 / 40 steps = 0.6960 / 0.2826 / 0.03487 | end at (-0.040, +0.083)\nSGD with lr 0.21 (above 2 / 10): f after 40 steps = 10242.1\ntorch.optim      sgd: max difference from ours 0.0e+00\ntorch.optim momentum: max difference from ours 0.0e+00\ntorch.optim  rmsprop: max difference from ours 1.1e-16\ntorch.optim     adam: max difference from ours 1.2e-16\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.19,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "107d662873795a4d",
+      "stdout": "m1 = 0.04999999999999999, v1 = 0.00025 | first step: corrected 0.00100, uncorrected 0.00316 (3.16× too big)\ntorch.optim.Adam first step: 0.00100\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "9d48e0713e42e64e",
+      "stdout": " Adam(weight_decay=0.1): mean pull towards 0 after 300 steps | large-gradient weights 0.030 | small-gradient weights 1.010\nAdamW(weight_decay=0.1): mean pull towards 0 after 300 steps | large-gradient weights 0.260 | small-gradient weights 0.261\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.13,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "fd51f3065cfc3d32",
+      "stdout": "  step (×0.5 every 30): lr at step 0, 5, 25, 50, 99 = [0.1, 0.1, 0.1, 0.05, 0.0125]\n   exponential (×0.97): lr at step 0, 5, 25, 50, 99 = [0.1, 0.0859, 0.0467, 0.0218, 0.0049]\n                cosine: lr at step 0, 5, 25, 50, 99 = [0.1, 0.0994, 0.0854, 0.05, 0.0]\n    warmup 10 + cosine: lr at step 0, 5, 25, 50, 99 = [0.01, 0.055, 0.0933, 0.0587, 0.0]\n             one-cycle: lr at step 0, 5, 25, 50, 99 = [0.004, 0.0109, 0.0956, 0.0794, 0.0]\n",
+      "result": null,
+      "images": [
+        "cell-04-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.03,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "20f5e41089a0a785",
+      "stdout": "                 SGD lr 0.05: train loss 0.5560 | validation accuracy 0.904\n SGD + Nesterov 0.9, lr 0.05: train loss 0.0685 | validation accuracy 0.972\n                Adam lr 1e-3: train loss 0.1955 | validation accuracy 0.948\n      AdamW lr 1e-3, wd 0.01: train loss 0.1961 | validation accuracy 0.948\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 2.36,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "911996b8e8290581",
+      "stdout": "lowest smoothed loss at lr ≈ 1.080; the loss blew up at lr ≈ 2.34 | suggested lr ≈ 0.108–0.360\n",
+      "result": null,
+      "images": [
+        "cell-06-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.06,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "1d5427ddc2fb78d8",
+      "stdout": "lr after the wrong order: 0.05\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "warnings": [
+        "UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate"
+      ],
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "bce925e6e9e92931",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "ValueError: Tried to step 11 times. The specified number of total steps is 10",
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "addbc15cac4352f3",
+      "stdout": "Adam lr 0.001: train loss 0.1955, validation accuracy 0.948\nAdam lr 0.1: train loss 0.0585, validation accuracy 0.956\nAdam lr 1.0: train loss 2.3377, validation accuracy 0.102\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.65,
+      "device": "cpu"
+    }
+  ]
+}

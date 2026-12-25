@@ -1,0 +1,111 @@
+{
+  "module": "ml",
+  "lesson": "deep-learning-metrics-language-and-generation",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "26a85beaa675cee8",
+      "stdout": "worked example: 30 nats over 12 tokens → 12.18 | over 15 tokens → 7.39 | over 10 words → 20.09\n                text  tokens per-token PPL per-word PPL bits per byte\n             English      19          73.1          121          1.14\nsame words, shuffled      18      10,518.5       18,136          2.40\n      random letters      38         397.5   39,628,894          4.97\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 7.22,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "6004bdcb0e6084ad",
+      "stdout": "ours:      BLEU 50.02 | precisions [82.1, 62.5, 45.0, 31.2] | BP 0.965\nsacreBLEU: BLEU = 50.02 82.1/62.5/45.0/31.2 (BP = 0.965 ratio = 0.966 hyp_len = 28 ref_len = 29)\nfirst sentence alone: precisions ['0.833', '0.600', '0.250', '0.000'], BP 0.8465 → BLEU 0.0\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.07,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "363973012636fa75",
+      "stdout": "each cell: ours / library\n                              hypothesis         ROUGE-1         ROUGE-2         ROUGE-L            chrF\n                  the cat sat on the mat 0.7692 / 0.7692 0.5455 / 0.5455 0.7692 / 0.7692   46.95 / 46.95\n               there is a cat on the mat 1.0000 / 1.0000 1.0000 / 1.0000 1.0000 / 1.0000 100.00 / 100.00\n            a dog runs in the park today 0.7143 / 0.7143 0.5000 / 0.5000 0.7143 / 0.7143   46.22 / 46.22\nthe model was trained on a large dataset 0.7500 / 0.7500 0.4286 / 0.4286 0.7500 / 0.7500   53.82 / 53.82\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.27,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "b7bbb2138edef14e",
+      "stdout": "    candidate sentence BLEU ROUGE-L BERTScore-style F1\n   paraphrase          20.2   0.556              0.910\n    scrambled           8.3   0.556              0.744\nwrong meaning          55.6   0.778              0.945\n    unrelated           4.9   0.125              0.538\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.5,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "120134dd8e1779e9",
+      "stdout": "prediction 'The Eiffel Tower'          truth 'Eiffel Tower'    → EM 1 | token F1 1.000\nprediction 'in 1889'                   truth '1889'            → EM 0 | token F1 0.667\nprediction \"Gustave Eiffel's company\"  truth 'Gustave Eiffel'  → EM 0 | token F1 0.400\nprediction 'Paris, France'             truth 'Lyon'            → EM 0 | token F1 0.000\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "57a366983fc79811",
+      "stdout": "n = 10, c = 3: pass@1 0.3000 | pass@5 0.9167 = 1 − 21/252 | naive pass@5 0.8319\ntrue pass@10 = 0.6513 | mean estimate from n = 20 samples: unbiased 0.6538, naive 0.5704\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.15,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "e9668e5385b102f5",
+      "stdout": "DistilGPT-2: 19 predicted tokens | per-token PPL 73.1 | bits per character 1.12\nsame total log-likelihood, one prediction per character: per-token PPL 2.17 | bits per character 1.12\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.03,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "ad59a5c00bfa673e",
+      "stdout": "per-sentence BLEU (unsmoothed): [0.0, 100.0, 0.0, 38.3] → mean 34.57\nper-sentence BLEU (sacreBLEU, smoothed): mean 50.29\ncorpus BLEU: 50.02\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "5d3fcdb25cc8dd32",
+      "stdout": "exact match without normalisation 33% | with it 100%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

@@ -1,0 +1,403 @@
+---
+title: Classic architectures & ImageNet
+summary: "Why ImageNet and its yearly challenge changed computer vision, and the architectures that won it, each with the one idea it added: LeNet-5, AlexNet (ReLU, dropout, GPUs, augmentation), VGG (stacks of 3×3), GoogLeNet/Inception (parallel branches, 1×1 bottlenecks), ResNet (skip connections, bottleneck blocks), MobileNet (depthwise separable convolutions) and EfficientNet (compound scaling), with parameter and compute counts measured on the real models."
+estimatedMinutes: 35
+difficulty: medium
+section: Convolutional networks & vision
+hardware: cpu
+objectives:
+  - Explain why ImageNet and ILSVRC mattered and read the timeline of error rates
+  - State the key idea of LeNet, AlexNet, VGG, Inception, ResNet, MobileNet and EfficientNet
+  - Compute the parameter savings of 3×3 stacks, bottleneck blocks and depthwise separable convolutions
+  - Implement a residual block with a projection shortcut and use a pretrained ResNet for inference
+prerequisites:
+  - Building & training a CNN
+  - Initialisation, vanishing & exploding gradients
+tags:
+  [imagenet, ilsvrc, lenet, alexnet, vgg, inception, resnet, mobilenet, efficientnet, architectures]
+---
+
+## Analogy
+
+Architecture history reads like the history of bridges. Each famous design kept what worked and added
+**one structural idea** that let engineers span further with the same materials: the arch, the truss,
+the suspension cable. CNNs went the same way: LeNet showed the basic conv-pool design works; AlexNet
+proved it scales with GPUs; VGG showed that small, repeated parts beat big custom ones; Inception and
+ResNet found ways to go much deeper without the structure collapsing; MobileNet and EfficientNet
+learned to do the same with far less material.
+
+Where it breaks down: bridges are judged by physics; architectures were mostly judged by one
+benchmark, and some of their "ideas" mattered less than the training tricks that came with them.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **ImageNet**: about 14 million labelled photos in 22,000 categories (2009). **ILSVRC** (2010–2017): the yearly challenge on a 1,000-class subset with 1.28 million training images; the headline metric was **top-5 error** (the true label isn't among the model's 5 best guesses).
+- **LeNet-5** (1998): conv–pool–conv–pool–dense for digits; the template of every CNN.
+- **AlexNet** (2012): a much bigger CNN trained on two GPUs with **ReLU**, **dropout**, **data augmentation** and local response normalisation; it cut the top-5 error from 26% to 15.3%.
+- **VGG** (2014): only 3×3 convolutions, stacked 2–3 at a time, 16–19 layers deep. Simple, accurate, very heavy.
+- **GoogLeNet / Inception** (2014): **Inception modules** run 1×1, 3×3, 5×5 convs and pooling in parallel and concatenate them; **1×1 bottlenecks** keep it cheap.
+- **ResNet** (2015): **residual blocks** $\mathbf{x} + F(\mathbf{x})$ made 50–152 layers trainable; **bottleneck blocks** (1×1 → 3×3 → 1×1) keep deep versions affordable.
+- **MobileNet** (2017): **depthwise separable convolutions** (a per-channel 3×3 conv, then a 1×1 conv) for phones. **EfficientNet** (2019): **compound scaling** of depth, width and resolution together.
+- **FLOPs / MACs**: the compute of one forward pass (multiply-accumulates); a better guide to speed than the parameter count.
+
+</Callout>
+
+ILSVRC 2012 is the moment deep learning took over computer vision: AlexNet's margin over every
+hand-engineered system made the whole field switch within two years, and the same recipe (big data,
+GPUs, deep nets trained end to end) then spread to speech and language.
+
+## See it
+
+<ArchGalleryViz />
+
+What to notice: the error fell by an order of magnitude in five years, and every drop came with a new
+structural idea, not just a bigger network. The parameter counts (shown in the readout) go up and then
+down again: ResNet-50 beats VGG-16 with a fifth of the parameters.
+
+## The formulas
+
+<Formula title="Why VGG stacks 3×3 convolutions">
+
+$$
+\underbrace{3 \cdot (3^2 C^2)}_{\text{three } 3\times3 \text{ layers}} = 27C^2
+\quad\text{vs}\quad
+\underbrace{7^2 C^2}_{\text{one } 7\times7 \text{ layer}} = 49C^2,
+\qquad
+\text{same receptive field: } 1 + 3 \cdot 2 = 7
+$$
+
+<InPlainWords>
+
+- Three stacked 3×3 layers see the same 7×7 region as one 7×7 layer (lesson 41's receptive-field formula) with 45% fewer weights and three non-linearities instead of one. That's why almost every later CNN uses 3×3 kernels.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="ResNet's bottleneck block">
+
+$$
+\underbrace{1{\times}1:\ C \to \tfrac{C}{4}}_{C^2/4}\ \to\ \underbrace{3{\times}3:\ \tfrac{C}{4} \to \tfrac{C}{4}}_{9C^2/16}\ \to\ \underbrace{1{\times}1:\ \tfrac{C}{4} \to C}_{C^2/4}
+\quad\Rightarrow\quad \approx 1.06\,C^2
+\quad\text{vs}\quad
+\underbrace{2 \cdot 9C^2}_{\text{two } 3\times3}
+$$
+
+<InPlainWords>
+
+- Squeeze the channels with a 1×1 conv, do the expensive 3×3 conv on a quarter of the channels, expand back with another 1×1. For $C = 256$: about 70,000 weights against 1.18 million for two full 3×3 layers. ResNet-50/101/152 are built from these blocks, with the identity skip around each one.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Depthwise separable convolution (MobileNet)">
+
+$$
+\underbrace{k^2 C_{\text{in}} C_{\text{out}}}_{\text{standard}}
+\quad\text{vs}\quad
+\underbrace{k^2 C_{\text{in}}}_{\text{depthwise}} + \underbrace{C_{\text{in}} C_{\text{out}}}_{\text{pointwise }1\times1},
+\qquad
+\text{ratio} = \frac{1}{C_{\text{out}}} + \frac{1}{k^2}
+$$
+
+<InPlainWords>
+
+- Split the convolution's two jobs: a **depthwise** step filters each channel on its own (one $k \times k$ kernel per channel, `groups=C_in`), then a **pointwise** 1×1 step mixes channels. For a 3×3 conv the cost drops to about $1/9$ (plus a little), with a small loss of accuracy.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="EfficientNet's compound scaling">
+
+$$
+\text{depth} \propto \alpha^{\phi},\quad \text{width} \propto \beta^{\phi},\quad \text{resolution} \propto \gamma^{\phi},
+\qquad \alpha\,\beta^2\,\gamma^2 \approx 2
+$$
+
+<InPlainWords>
+
+- To use about twice the compute, don't just add layers or channels or pixels: grow all three by fixed ratios (EfficientNet found $\alpha = 1.2$, $\beta = 1.1$, $\gamma = 1.15$). Compute grows linearly with depth and quadratically with width and resolution, hence the squares. $\phi$ picks the model size (B0 to B7).
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="counting the savings">
+
+- **3×3 stack**, $C = 64$: three 3×3 layers $27 \cdot 64^2 = 110{,}592$ weights; one 7×7 layer $49 \cdot 64^2 = 200{,}704$.
+- **Bottleneck**, $C = 256$: $256 \cdot 64 + 9 \cdot 64 \cdot 64 + 64 \cdot 256 = 16{,}384 + 36{,}864 + 16{,}384 = 69{,}632$ against $2 \cdot 9 \cdot 256^2 = 1{,}179{,}648$ (17× fewer; biases ignored, ResNet uses BatchNorm instead).
+- **Depthwise separable**, $3 \times 3$, $256 \to 256$: $9 \cdot 256 + 256 \cdot 256 = 2{,}304 + 65{,}536 = 67{,}840$ against $9 \cdot 256^2 = 589{,}824$, a ratio of $1/256 + 1/9 = 0.115$ (8.7× fewer).
+- **LeNet-5**: $156 + 2{,}416 + 48{,}120 + 10{,}164 + 850 = 61{,}706$ parameters.
+
+Cells 1 and 3–5 compute each of these with real PyTorch layers.
+
+</WorkedExample>
+
+## Algorithm
+
+Choosing an architecture today:
+
+1. **Start from a pretrained ResNet-50 or EfficientNet/ConvNeXt** (or a ViT, lesson 52) for accuracy; MobileNet/EfficientNet-B0 for phones and real-time.
+2. Fine-tune it (lesson 40) rather than training from scratch, unless you have millions of images.
+3. Compare candidates by accuracy **and** latency/FLOPs on your hardware, not by parameter count alone.
+4. Designing your own: 3×3 convs, BatchNorm, residual connections, downsample by stride 2 while doubling channels, global average pooling, and scale depth/width/resolution together.
+
+## Code
+
+**LeNet-5**, the original template, with its parameter count:
+
+```python cell
+import numpy as np
+import pandas as pd
+import torch
+from torch import nn
+from torchvision import models
+
+lenet = nn.Sequential(
+    nn.Conv2d(1, 6, 5, padding=2), nn.Tanh(), nn.AvgPool2d(2),        # 28×28 → 28×28 → 14×14
+    nn.Conv2d(6, 16, 5), nn.Tanh(), nn.AvgPool2d(2),                   # → 10×10 → 5×5
+    nn.Flatten(), nn.Linear(16 * 5 * 5, 120), nn.Tanh(), nn.Linear(120, 84), nn.Tanh(), nn.Linear(84, 10),
+)
+print("LeNet-5 output:", tuple(lenet(torch.zeros(1, 1, 28, 28)).shape))
+print("parameters per layer:", [sum(p.numel() for p in m.parameters()) for m in lenet if sum(p.numel() for p in m.parameters())], "| total", sum(p.numel() for p in lenet.parameters()))
+```
+
+- Tanh and average pooling were the 1998 choices; replacing them with ReLU and max pooling is the first thing AlexNet changed.
+
+**The ImageNet winners**, measured: parameters and compute for one 224×224 image:
+
+```python cell
+def macs(model, size=224):
+    """Multiply-accumulates of all conv and linear layers in one forward pass."""
+    total = []
+    def hook(m, inp, out):
+        if isinstance(m, nn.Conv2d):
+            total.append(out.numel() * (m.in_channels // m.groups) * m.kernel_size[0] * m.kernel_size[1])
+        elif isinstance(m, nn.Linear):
+            total.append(m.in_features * m.out_features)
+    handles = [m.register_forward_hook(hook) for m in model.modules() if isinstance(m, (nn.Conv2d, nn.Linear))]
+    model.eval()
+    with torch.no_grad():
+        model(torch.zeros(1, 3, size, size))
+    for h in handles:
+        h.remove()
+    return sum(total)
+
+torch.manual_seed(0)
+zoo = {
+    "AlexNet (2012)": models.alexnet(),
+    "VGG-16 (2014)": models.vgg16(),
+    "GoogLeNet (2014)": models.googlenet(aux_logits=False, init_weights=False),
+    "ResNet-18 (2015)": models.resnet18(),
+    "ResNet-50 (2015)": models.resnet50(),
+    "MobileNetV2 (2018)": models.mobilenet_v2(),
+    "EfficientNet-B0 (2019)": models.efficientnet_b0(),
+}
+table = pd.DataFrame({name: {"parameters (M)": sum(p.numel() for p in m.parameters()) / 1e6, "GMACs at 224×224": macs(m) / 1e9} for name, m in zoo.items()}).T
+table.round(2)
+```
+
+- These are torchvision's implementations, built without downloading weights. Read the two columns separately: VGG-16 has the most parameters **and** by far the most compute; AlexNet has many parameters (mostly in its dense layers) but little compute; MobileNetV2 and EfficientNet-B0 need a tenth of ResNet-50's compute.
+
+**Stacks of 3×3** vs one big kernel:
+
+```python cell
+count = lambda m: sum(p.numel() for p in m.parameters() if p.dim() > 1)       # weights only, no biases
+three_3x3 = nn.Sequential(*[nn.Conv2d(64, 64, 3, padding=1) for _ in range(3)])
+one_7x7 = nn.Conv2d(64, 64, 7, padding=3)
+x = torch.randn(1, 64, 32, 32)
+print(f"three 3×3 layers: {count(three_3x3):,} weights | one 7×7: {count(one_7x7):,} | both keep the shape: {three_3x3(x).shape == one_7x7(x).shape}")
+```
+
+**Residual blocks**: a basic block with a projection shortcut, and the bottleneck's savings:
+
+```python cell
+class BasicBlock(nn.Module):
+    """ResNet-18/34 block: two 3×3 convs with BatchNorm; a 1×1 projection when the shape changes."""
+
+    def __init__(self, c_in, c_out, stride=1):
+        super().__init__()
+        self.conv1 = nn.Conv2d(c_in, c_out, 3, stride=stride, padding=1, bias=False)
+        self.bn1 = nn.BatchNorm2d(c_out)
+        self.conv2 = nn.Conv2d(c_out, c_out, 3, padding=1, bias=False)
+        self.bn2 = nn.BatchNorm2d(c_out)
+        self.shortcut = nn.Identity()
+        if stride != 1 or c_in != c_out:
+            self.shortcut = nn.Sequential(nn.Conv2d(c_in, c_out, 1, stride=stride, bias=False), nn.BatchNorm2d(c_out))
+
+    def forward(self, x):
+        out = torch.relu(self.bn1(self.conv1(x)))
+        out = self.bn2(self.conv2(out))
+        return torch.relu(out + self.shortcut(x))                 # the skip connection
+
+torch.manual_seed(0)
+block = BasicBlock(64, 128, stride=2).eval()
+x = torch.relu(torch.randn(2, 64, 32, 32))
+print("block output:", tuple(block(x).shape), "| shortcut used:", block.shortcut.__class__.__name__)
+
+same = BasicBlock(64, 64).eval()
+nn.init.zeros_(same.bn2.weight)                                    # "zero-init residual": F(x) starts at 0
+print("with the last BatchNorm's γ = 0 the block is the identity on a non-negative input:", torch.allclose(same(x), x))
+
+theirs = models.resnet18().layer2[0]
+print(f"our block {sum(p.numel() for p in block.parameters()):,} parameters | torchvision's layer2[0] {sum(p.numel() for p in theirs.parameters()):,}")
+
+bottleneck = nn.Sequential(nn.Conv2d(256, 64, 1, bias=False), nn.Conv2d(64, 64, 3, padding=1, bias=False), nn.Conv2d(64, 256, 1, bias=False))
+two_3x3 = nn.Sequential(nn.Conv2d(256, 256, 3, padding=1, bias=False), nn.Conv2d(256, 256, 3, padding=1, bias=False))
+print(f"256 channels: bottleneck {count(bottleneck):,} weights vs two 3×3 {count(two_3x3):,} ({count(two_3x3) / count(bottleneck):.0f}× more)")
+```
+
+- Our block has exactly the parameter count of the first block of ResNet-18's second stage, which it reimplements. When the stride or channel count changes, the identity can't be added directly, so a 1×1 strided convolution projects the input to the new shape.
+- Initialising the last BatchNorm's scale to zero makes every block start as the identity, so a very deep ResNet starts as a shallow one and grows into its depth: a standard trick (`zero_init_residual=True` in torchvision).
+
+**Depthwise separable convolutions** and an **Inception module**:
+
+```python cell
+standard = nn.Conv2d(256, 256, 3, padding=1, bias=False)
+separable = nn.Sequential(nn.Conv2d(256, 256, 3, padding=1, groups=256, bias=False), nn.Conv2d(256, 256, 1, bias=False))
+x = torch.randn(1, 256, 14, 14)
+print(f"3×3, 256 → 256: standard {count(standard):,} weights | depthwise + pointwise {count(separable):,} (ratio {count(separable) / count(standard):.3f} = 1/256 + 1/9 = {1 / 256 + 1 / 9:.3f}) | same output shape: {standard(x).shape == separable(x).shape}")
+
+class Inception(nn.Module):
+    def __init__(self, c_in):
+        super().__init__()
+        self.b1 = nn.Conv2d(c_in, 64, 1)
+        self.b3 = nn.Sequential(nn.Conv2d(c_in, 96, 1), nn.ReLU(), nn.Conv2d(96, 128, 3, padding=1))    # 1×1 bottleneck first
+        self.b5 = nn.Sequential(nn.Conv2d(c_in, 16, 1), nn.ReLU(), nn.Conv2d(16, 32, 5, padding=2))
+        self.bp = nn.Sequential(nn.MaxPool2d(3, stride=1, padding=1), nn.Conv2d(c_in, 32, 1))
+
+    def forward(self, x):
+        return torch.cat([self.b1(x), self.b3(x), self.b5(x), self.bp(x)], dim=1)   # stack along channels
+
+inc = Inception(192)
+print(f"Inception module (GoogLeNet's 3a): input (1, 192, 28, 28) → {tuple(inc(torch.randn(1, 192, 28, 28)).shape)} = 64 + 128 + 32 + 32 channels | {sum(p.numel() for p in inc.parameters()):,} parameters")
+```
+
+- Every branch keeps the spatial size, so their outputs can be concatenated along the channel axis. The 1×1 convolutions before the 3×3 and 5×5 branches cut their input from 192 channels to 96 and 16, which is what kept GoogLeNet at 6.6 million parameters.
+
+**A pretrained ResNet-18 at work**: classify a photo (a CIFAR-10 image, upscaled) into ImageNet's 1,000 classes:
+
+```python cell
+from torchvision import datasets
+from torchvision.models import ResNet18_Weights
+
+weights = ResNet18_Weights.IMAGENET1K_V1
+resnet = models.resnet18(weights=weights).eval()
+cifar = datasets.CIFAR10("data", train=False, download=True)
+for index in range(8):                                           # the first 8 test images, not hand-picked
+    image, label = cifar[index]
+    with torch.no_grad():
+        probs = resnet(weights.transforms()(image)[None]).softmax(1)[0]
+    top = probs.topk(3)
+    print(f"image {index} ({cifar.classes[label]:>10}):", ", ".join(f"{weights.meta['categories'][i]} {p:.2f}" for p, i in zip(top.values.tolist(), top.indices.tolist())))
+```
+
+- The model has never seen CIFAR-10, and these 32×32 thumbnails are blown up to 224×224, far blurrier than any ImageNet photo. About half the time its top guess is the right kind of thing in ImageNet's finer vocabulary (a ship → "speedboat", a frog → "tailed frog", a car → "moving van"); the rest are confident nonsense (a cat → "fox squirrel", an airplane → a duck).
+- That's the honest picture of using a pretrained classifier **as is** on a different dataset: its 1,000 output classes and its idea of what images look like don't match. Its **features** still transfer well: a linear classifier on them reached 66% with 100 labels in lesson 40, and Lab G fine-tunes the whole network on CIFAR-10.
+
+## Applications & trade-offs
+
+- **ResNet-50** is still the standard baseline backbone in papers and production; **ResNet-18/34** for smaller data and faster training.
+- **MobileNet / EfficientNet-Lite** on phones and edge devices, where latency and power matter more than the last point of accuracy.
+- **VGG** is rarely used as a classifier now, but its features remain popular for perceptual losses in image generation.
+- **Beyond the timeline**: ConvNeXt (2022) showed that a ResNet modernised with transformer-era training recipes matches vision transformers (lesson 52); for most new projects the choice is between a pretrained ConvNeXt/EfficientNet and a pretrained ViT.
+- **Benchmarks vs reality**: ImageNet accuracy correlates with transfer accuracy (lesson 40's reference), but latency, memory and the target domain matter as much.
+
+## Common mistakes
+
+<Callout type="warning" title="Adding a skip connection across a change of shape">
+
+When a block halves the resolution or changes the channel count, $\mathbf{x}$ and $F(\mathbf{x})$ no
+longer have the same shape, and the addition fails:
+
+</Callout>
+
+```python cell raises
+branch = nn.Conv2d(64, 128, 3, stride=2, padding=1)
+x = torch.randn(1, 64, 32, 32)
+x + branch(x)
+```
+
+Fix: a projection shortcut (a strided 1×1 convolution, as in `BasicBlock`) whenever the stride isn't 1 or the channels change.
+
+<Callout type="warning" title="Feeding a pretrained model differently preprocessed images">
+
+A pretrained network expects exactly its training preprocessing (resize, crop, ImageNet mean and
+standard deviation). Skipping the normalisation changes the predictions:
+
+</Callout>
+
+```python cell
+image, label = cifar[1]                                         # the ship
+from torchvision.transforms import functional as TF
+raw = TF.to_tensor(TF.center_crop(TF.resize(image, 256), 224))[None]       # resized and cropped, but not normalised
+with torch.no_grad():
+    for name, batch in [("with weights.transforms()", weights.transforms()(image)[None]), ("without normalisation", raw)]:
+        p = resnet(batch).softmax(1)[0]
+        print(f"{name:>26}: top-1 '{weights.meta['categories'][p.argmax()]}' with probability {p.max():.2f}")
+```
+
+Fix: always use the transforms that come with the weights (`weights.transforms()`), at training and inference time.
+
+<Callout type="warning" title="Comparing architectures by parameter count">
+
+Parameters say how big a model is on disk, not how slow it is. In the table above AlexNet has twice
+ResNet-50's parameters but a sixth of its compute, because most of AlexNet's parameters sit in dense
+layers applied once, while convolutions are applied at every position. Compare by measured latency
+or MACs on the target hardware.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: what did AlexNet add to LeNet's recipe that made it win ILSVRC 2012?">
+
+Scale (60M parameters, 1.2M images) made trainable by GPUs, ReLU instead of tanh (much faster training), dropout in the dense layers, and heavy data augmentation (crops, flips, colour changes).
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: how many weights does a depthwise separable 3×3 convolution from 128 to 128 channels have?">
+
+$9 \cdot 128 + 128 \cdot 128 = 1{,}152 + 16{,}384 = 17{,}536$, against $9 \cdot 128^2 = 147{,}456$ for a standard one.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why could ResNet go to 152 layers when plain 30-layer networks trained worse than 20-layer ones?">
+
+The skip connections give the gradient an identity path through every block (lesson 37), and a block only has to learn a residual correction; if extra layers aren't useful they can stay close to the identity, so adding depth can't make the network much worse.
+
+</Reveal>
+
+## Say it in an interview
+
+> "ImageNet's 1.28 million labelled images and the ILSVRC challenge drove the field: AlexNet in 2012 showed big
+> CNNs on GPUs with ReLU, dropout and augmentation crush hand-engineered features. VGG standardised stacks of 3×3
+> convolutions; Inception used parallel branches with 1×1 bottlenecks to stay cheap; ResNet's skip connections
+> made 100-plus layers trainable and its bottleneck blocks kept them affordable, taking top-5 error below human
+> level. MobileNet's depthwise separable convolutions cut compute about ninefold for mobile, and EfficientNet
+> scales depth, width and resolution together. In practice I start from a pretrained ResNet or EfficientNet and
+> compare candidates by accuracy and measured latency, not parameter count."
+
+<KeyTakeaways>
+
+- ILSVRC top-5 error fell from 26% (2011) to 3.6% (ResNet, 2015) and 2.3% (2017); each step added one idea.
+- VGG: stacks of 3×3 beat big kernels. Inception: parallel branches + 1×1 bottlenecks. ResNet: skip connections + bottlenecks.
+- MobileNet: depthwise separable convs (~9× cheaper). EfficientNet: scale depth, width and resolution together.
+- Parameters ≠ compute; compare by MACs or measured latency.
+- Use the weights' own preprocessing; start from a pretrained backbone.
+
+</KeyTakeaways>
+
+<References>
+
+- Olga Russakovsky et al., ["ImageNet Large Scale Visual Recognition Challenge"](https://arxiv.org/abs/1409.0575), IJCV (2015).
+- Alex Krizhevsky, Ilya Sutskever, Geoffrey Hinton, ["ImageNet Classification with Deep Convolutional Neural Networks"](https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html), NeurIPS (2012).
+- Karen Simonyan, Andrew Zisserman, ["Very Deep Convolutional Networks for Large-Scale Image Recognition"](https://arxiv.org/abs/1409.1556) (VGG), ICLR (2015); Christian Szegedy et al., ["Going Deeper with Convolutions"](https://arxiv.org/abs/1409.4842) (GoogLeNet), CVPR (2015).
+- Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun, ["Deep Residual Learning for Image Recognition"](https://arxiv.org/abs/1512.03385), CVPR (2016).
+- Andrew Howard et al., ["MobileNets"](https://arxiv.org/abs/1704.04861) (2017); Mingxing Tan, Quoc Le, ["EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks"](https://arxiv.org/abs/1905.11946), ICML (2019).
+
+</References>

@@ -1,0 +1,329 @@
+---
+title: "Lab E: Customer segmentation & fraud"
+summary: An unsupervised notebook in two parts. Segment 5,000 shop customers (transform skewed features, scale, PCA, choose k, k-means vs GMM vs DBSCAN, profile the segments in business terms), then hunt fraud among 20,000 card transactions with a density model and an Isolation Forest, and finish with self-training on 5% of the fraud labels.
+estimatedMinutes: 55
+difficulty: medium
+section: Unsupervised & semi-supervised
+kind: lab
+hardware: cpu
+objectives:
+  - Prepare skewed, mixed-scale behavioural data for distance-based methods
+  - Segment customers with PCA and clustering, choose k, and describe each segment in business terms
+  - Detect anomalous transactions without labels and judge the detectors with a few labels
+  - Compare self-training on 5% of the labels with a fully supervised model
+prerequisites:
+  - k-means clustering
+  - Dimensionality reduction
+  - Anomaly detection
+  - Semi- & self-supervised learning
+tags: [lab, clustering, segmentation, pca, isolation-forest, anomaly-detection, self-training]
+---
+
+## Goal
+
+An online shop wants two things from its data science team. **Marketing** wants customer segments it
+can act on ("who are our customers?"), with no predefined categories. **Risk** wants to find suspicious
+card transactions, but only a handful have ever been confirmed as fraud. Both are problems where labels
+are missing or scarce. You'll answer both in one notebook.
+
+The data is generated in the first cells (offline, reproducible). Behind it are four real customer
+types and two fraud patterns, which, unlike in real life, we can use at the end to check our answers.
+
+<KaggleSettings accelerator="None" internet="Off" runtime="about 30 seconds" />
+
+## Steps
+
+### Step 1: Setup
+
+```python cell
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import sklearn
+
+SEED = 5
+rng = np.random.default_rng(SEED)
+pd.set_option("display.precision", 2)
+print("scikit-learn", sklearn.__version__)
+```
+
+### Step 2: Customers
+
+```python cell
+segments = {                    # spend/yr, visits/mo, basket, recency days, online share
+    "bargain hunters": (600, 6.0, 25, 10, 0.3),
+    "loyal families": (3200, 8.0, 95, 6, 0.4),
+    "big occasional": (2400, 1.2, 380, 70, 0.6),
+    "online regulars": (1500, 4.0, 60, 12, 0.95),
+}
+sizes = [1700, 1400, 600, 1300]
+rows = []
+for (name, (spend, visits, basket, recency, online)), n in zip(segments.items(), sizes):
+    rows.append(pd.DataFrame({
+        "annual_spend": rng.lognormal(np.log(spend), 0.35, n),
+        "visits_per_month": rng.gamma(4, visits / 4, n),
+        "avg_basket": rng.lognormal(np.log(basket), 0.3, n),
+        "recency_days": rng.gamma(2, recency / 2, n),
+        "online_share": np.clip(rng.normal(online, 0.08, n), 0, 1),
+        "age": np.clip(rng.normal(42, 13, n), 18, 85).round(),
+        "true_segment": name,
+    }))
+customers = pd.concat(rows, ignore_index=True).sample(frac=1, random_state=SEED).reset_index(drop=True)
+truth = customers.pop("true_segment")                      # hidden: used only to check our answer in step 7
+customers.describe().loc[["mean", "50%", "min", "max"]]
+```
+
+- Means far above medians (spend, basket, recency): right-skewed money-and-time features, typical of customer data. Age is in years, online share between 0 and 1: wildly different scales.
+
+### Step 3: Transform and scale
+
+```python cell
+from sklearn.preprocessing import StandardScaler
+
+features = customers.copy()
+for col in ["annual_spend", "avg_basket", "recency_days", "visits_per_month"]:
+    features[col] = np.log1p(features[col])                 # tame the long right tails
+Z = StandardScaler().fit_transform(features)
+
+fig, axes = plt.subplots(1, 2, figsize=(9, 3))
+axes[0].hist(customers["avg_basket"], bins=60, color="C0")
+axes[0].set_title("basket size: raw")
+axes[1].hist(features["avg_basket"], bins=60, color="C1")
+axes[1].set_title("basket size: log1p")
+fig.suptitle("Log transform before distance-based clustering")
+plt.show()
+```
+
+- Without the log, a few huge baskets would dominate every distance; without scaling, spend (thousands) would drown online share (0–1). Lessons 26 and 18: distance-based methods need both.
+
+### Step 4: PCA, to look at the data
+
+```python cell
+from sklearn.decomposition import PCA
+
+pca = PCA().fit(Z)
+print("explained variance ratio:", pca.explained_variance_ratio_.round(3))
+P2 = pca.transform(Z)[:, :2]
+loadings = pd.DataFrame(pca.components_[:2].T, index=customers.columns, columns=["PC1", "PC2"])
+print(loadings.round(2).to_string())
+fig, ax = plt.subplots(figsize=(5.2, 4))
+ax.scatter(*P2.T, s=3, alpha=0.5, color="C0")
+ax.set_xlabel("PC1")
+ax.set_ylabel("PC2")
+ax.set_title("Customers on the first two principal components")
+plt.show()
+```
+
+- The first two components hold a large share of the variance, and the scatter already shows several blobs. The loadings say what the axes mean (which features weigh most on each), the first step towards naming segments.
+- Age loads on neither: it's noise as far as shopping behaviour goes, and the components ignore it.
+
+### Step 5: How many segments?
+
+```python cell
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+
+ks = list(range(2, 9))
+fits = {k: KMeans(k, n_init=10, random_state=SEED).fit(Z) for k in ks}
+sil = [silhouette_score(Z, fits[k].labels_, sample_size=2000, random_state=SEED) for k in ks]
+fig, axes = plt.subplots(1, 2, figsize=(9, 3))
+axes[0].plot(ks, [fits[k].inertia_ for k in ks], marker="o")
+axes[0].set_title("Elbow: inertia")
+axes[1].plot(ks, sil, marker="o", color="C1")
+axes[1].set_title("Silhouette")
+for ax in axes:
+    ax.set_xlabel("k")
+plt.show()
+best_k = ks[int(np.argmax(sil))]
+print("silhouette by k:", {k: round(float(v), 3) for k, v in zip(ks, sil)}, "→ k =", best_k)
+```
+
+- The silhouette peaks at the number of real segments and the inertia curve bends there. On real data you'd also ask marketing how many segments they can actually run campaigns for.
+
+### Step 6: Profile the segments
+
+```python cell
+km = fits[best_k]
+customers["segment"] = km.labels_
+profile = customers.groupby("segment").agg(
+    customers=("age", "size"), annual_spend=("annual_spend", "median"), visits_per_month=("visits_per_month", "median"),
+    avg_basket=("avg_basket", "median"), recency_days=("recency_days", "median"), online_share=("online_share", "median"),
+    age=("age", "median"))
+profile
+```
+
+- Medians in **original units** are what marketing can use: one segment visits weekly with small baskets (bargain hunters), one spends the most with frequent mid-size trips (families), one buys rarely but big, one shops almost entirely online. Naming them is a human step; the algorithm only found the groups.
+- Age is nearly identical across segments: it doesn't define them, which would be a useful finding in itself.
+
+### Step 7: k-means vs GMM vs DBSCAN
+
+```python cell
+from sklearn.cluster import DBSCAN
+from sklearn.metrics import adjusted_rand_score
+from sklearn.mixture import GaussianMixture
+
+gmm = GaussianMixture(best_k, covariance_type="full", n_init=3, random_state=SEED).fit(Z)
+results = {
+    f"k-means (k={best_k})": km.labels_,
+    f"GMM ({best_k} components)": gmm.predict(Z),
+    "DBSCAN (eps 0.9, 15)": DBSCAN(eps=0.9, min_samples=15).fit_predict(Z),
+}
+for name, labels in results.items():
+    extra = f" | {np.mean(labels == -1):.1%} noise, {len(set(labels) - {-1})} clusters" if "DBSCAN" in name else ""
+    print(f"{name:22s} ARI vs the hidden true segments {adjusted_rand_score(truth, labels):.3f}{extra}")
+uncertain = gmm.predict_proba(Z).max(axis=1) < 0.8
+print(f"GMM: {uncertain.mean():.1%} of customers have no segment above 80% probability")
+```
+
+- The hidden truth lets us score the clusterings, a luxury real projects don't have. The segments are blob-like after the log transform, so k-means and the GMM both recover them well; the GMM also tells marketing which customers sit between segments.
+- DBSCAN's single density threshold struggles when segments differ in density and size; it also labels part of the data as noise. Here that's a weakness; in step 8's fraud search it would be a feature.
+
+### Step 8: Transactions
+
+```python cell
+n_tx = 20_000
+tx = pd.DataFrame({
+    "amount": rng.lognormal(np.log(45), 0.8, n_tx),
+    "hour": rng.choice(np.arange(24), n_tx, p=np.r_[np.full(7, 0.01), np.full(17, 0.93 / 17)]),
+    "km_from_home": rng.exponential(8, n_tx),
+    "merchant_risk": rng.beta(2, 8, n_tx),
+    "tx_last_hour": rng.poisson(0.3, n_tx),
+})
+fraud = np.zeros(n_tx, dtype=int)
+trav = rng.choice(n_tx, 400, replace=False)                 # legitimate: customers travelling (unusual, not fraud)
+tx.loc[trav, "km_from_home"] = rng.uniform(100, 2000, 400)
+tx.loc[trav, "amount"] = rng.lognormal(np.log(150), 0.7, 400)
+rest = np.setdiff1d(np.arange(n_tx), trav)
+a = rng.choice(rest, 120, replace=False)                    # pattern A: larger, farther, riskier merchant
+tx.loc[a, "amount"] = rng.lognormal(np.log(250), 0.6, 120)
+tx.loc[a, "km_from_home"] = rng.uniform(40, 800, 120)
+tx.loc[a, "merchant_risk"] = rng.beta(4, 5, 120)
+fraud[a] = 1
+b = rng.choice(np.setdiff1d(rest, a), 80, replace=False)    # pattern B: bursts of small charges at night
+tx.loc[b, "tx_last_hour"] = rng.poisson(3, 80)
+tx.loc[b, "hour"] = rng.choice(np.arange(0, 7), 80)
+tx.loc[b, "amount"] = rng.uniform(1, 20, 80)
+fraud[b] = 1
+print(f"{n_tx} transactions, {fraud.mean():.1%} fraud (hidden from the detectors)")
+X_tx = tx.assign(amount=np.log1p(tx["amount"]), km_from_home=np.log1p(tx["km_from_home"]))
+X_tx_s = StandardScaler().fit_transform(X_tx)
+```
+
+### Step 9: Two unsupervised detectors
+
+```python cell
+from scipy.stats import multivariate_normal
+from sklearn.ensemble import IsolationForest
+from sklearn.metrics import average_precision_score
+
+iso = IsolationForest(n_estimators=300, random_state=SEED).fit(X_tx_s)
+score_iso = -iso.score_samples(X_tx_s)
+gauss = multivariate_normal(X_tx_s.mean(axis=0), np.cov(X_tx_s.T))
+score_gauss = -gauss.logpdf(X_tx_s)
+
+def caught_in_top(score, k=200):
+    return fraud[np.argsort(score)[::-1][:k]].sum()
+
+for name, s in [("Isolation Forest", score_iso), ("Gaussian density", score_gauss)]:
+    top = np.argsort(s)[::-1][:200]
+    print(f"{name:17s} average precision {average_precision_score(fraud, s):.3f} | top 200 flagged: {caught_in_top(s)} fraud "
+          f"(A {np.isin(top, a).sum()}, B {np.isin(top, b).sum()}), {np.isin(top, trav).sum()} legitimate travellers")
+```
+
+- Neither detector saw a fraud label, yet the top 200 flags (1% of transactions, the review team's daily capacity) contain dozens of frauds, against about 2 in a random 200. The labels are only used here to **measure** them.
+- Over a third of the Isolation Forest's flags (about half of the Gaussian's) are **legitimate travellers**: unusual, but not fraud. An anomaly detector finds the unusual; whether unusual means fraudulent is a separate question it can't answer. That's its fundamental limit, and why average precision is far from 1 here.
+- The Isolation Forest finds twice as much of pattern A as the Gaussian; both find the same 48 of pattern B's 80 (small night-time bursts are rare in normal data).
+
+### Step 10: Look at what's flagged
+
+```python cell
+flagged = tx.assign(score=score_iso, fraud=fraud).sort_values("score", ascending=False)
+flagged.head(8).round(2)
+```
+
+- An analyst reads the top of the list: fraud mixed with legitimate but unusual transactions (far from home: travellers). A new feature ("did the customer tell us they're travelling?", "is this their usual country?") or a few confirmed labels would separate them; the detector alone can't.
+
+### Step 11: Self-training with 5% of the labels
+
+The risk team has confirmed 5% of the transactions (about 10 frauds). Compare a supervised model on
+those, self-training with the rest as unlabelled, and the (unavailable in practice) fully labelled model:
+
+```python cell
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.semi_supervised import SelfTrainingClassifier
+
+idx_tr, idx_te = train_test_split(np.arange(n_tx), test_size=0.3, stratify=fraud, random_state=SEED)
+known = np.zeros(len(idx_tr), dtype=bool)
+known[rng.choice(len(idx_tr), int(0.05 * len(idx_tr)), replace=False)] = True
+Xtr, Xte, ytr, yte = X_tx_s[idx_tr], X_tx_s[idx_te], fraud[idx_tr], fraud[idx_te]
+print(f"labelled training transactions: {known.sum()} (frauds among them: {ytr[known].sum()})")
+
+def model():
+    return HistGradientBoostingClassifier(max_iter=200, learning_rate=0.1, random_state=SEED)
+
+few = model().fit(Xtr[known], ytr[known])
+self_t = SelfTrainingClassifier(model(), threshold=0.95).fit(Xtr, np.where(known, ytr, -1))
+full = model().fit(Xtr, ytr)
+iso_te = -IsolationForest(n_estimators=300, random_state=SEED).fit(Xtr).score_samples(Xte)
+for name, s in [("5% labels, supervised", few.predict_proba(Xte)[:, 1]),
+                ("5% labels + self-training", self_t.predict_proba(Xte)[:, 1]),
+                ("Isolation Forest (no labels)", iso_te),
+                ("100% labels (upper bound)", full.predict_proba(Xte)[:, 1])]:
+    print(f"{name:29s} test average precision {average_precision_score(yte, s):.3f}")
+```
+
+- Only a handful of frauds are among the confirmed 5%. A supervised model trained on so few positives is weak, and **self-training makes it worse** (0.458 → 0.335): it confidently pseudo-labels about 13,300 transactions, only 55 of them as fraud, and labels 91 of the 133 hidden frauds "not fraud". It then trains on those mistakes as if they were facts (confirmation bias, lesson 31). Self-training helps when the labelled examples already cover the classes reasonably well (lesson 31); with 1% positives and 5% labels, they don't.
+- The label-free Isolation Forest beats both (0.561), and the fully labelled model is far ahead (0.792): here the bottleneck is **labels**, not algorithms. The practical move is to spend the review team's time where it teaches most: label the top of the anomaly list (active learning), retrain, repeat. Each round adds confirmed frauds, and the supervised model improves quickly.
+
+## Try it yourself
+
+1. Skip the log transform in step 3. How do the silhouette curve and the ARI of k-means change?
+2. Cluster on the first 3 PCA components instead of all features. Same segments?
+3. Add a third fraud pattern (e.g. many mid-size purchases at a single high-risk merchant) and rerun step 9. Which detector catches it?
+4. Simulate active learning in step 11: add the labels of the 200 transactions the Isolation Forest ranks highest in the training set to the known labels, and retrain the supervised model. How much does its test average precision improve?
+
+## Checkpoint questions
+
+<Reveal kind="hint" label="Why log-transform spend and basket size before k-means?">
+
+They're right-skewed: a few huge values would dominate squared distances and pull centroids, so clusters would mostly separate big spenders from everyone else. The log makes differences relative (twice as much counts the same everywhere).
+
+</Reveal>
+
+<Reveal kind="hint" label="The silhouette peaked at k = 4. Is that enough to decide on 4 segments?">
+
+It's evidence, not a decision: check that the segments are stable across seeds, describable in business terms (step 6) and actionable (does marketing have four different campaigns?).
+
+</Reveal>
+
+<Reveal kind="hint" label="How can you evaluate an anomaly detector if fraud labels are so rare?">
+
+Use the few confirmed labels for evaluation only (average precision, fraud in the top-k flags), and have analysts review a sample of the top-ranked transactions to estimate precision.
+
+</Reveal>
+
+<Reveal kind="hint" label="Why use both an anomaly detector and a supervised model in production?">
+
+The supervised model is precise on fraud patterns that are already labelled; the anomaly detector, which only models normal behaviour, can flag patterns nobody has labelled yet.
+
+</Reveal>
+
+<KeyTakeaways>
+
+- Behavioural data needs transforms (log for skew) and scaling before any distance-based method.
+- Use PCA to look and to interpret; choose k with silhouette and elbow, then decide with the business.
+- Profile clusters in original units; the algorithm finds groups, people name them.
+- Unsupervised detectors rank anomalies without labels; a few labels are best spent on evaluation and on choosing thresholds.
+- Anomaly detectors find the unusual, not necessarily the fraudulent; with very few positive labels, spend effort on getting labels (active learning) before fancier semi-supervised methods.
+
+</KeyTakeaways>
+
+<References>
+
+- Kaggle, [Online Retail II](https://www.kaggle.com/datasets/mashlyn/online-retail-ii-uci) and [Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) datasets: the real problems this lab is modelled on.
+- Andrea Dal Pozzolo et al., ["Calibrating Probability with Undersampling for Unbalanced Classification"](https://doi.org/10.1109/SSCI.2015.33), IEEE SSCI (2015): from the team behind the credit-card fraud dataset.
+- scikit-learn user guide, [Clustering](https://scikit-learn.org/stable/modules/clustering.html), [Novelty and Outlier Detection](https://scikit-learn.org/stable/modules/outlier_detection.html) and [Self Training](https://scikit-learn.org/stable/modules/semi_supervised.html#self-training).
+- Peter Fader, Bruce Hardie, ["RFM and CLV: Using Iso-value Curves for Customer Base Analysis"](https://doi.org/10.1509/jmkr.2005.42.4.415), Journal of Marketing Research (2005): recency, frequency and monetary value in segmentation.
+
+</References>

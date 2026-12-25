@@ -1,0 +1,795 @@
+<svg role="img" aria-label="Figure: Small learning rates need more trees and reach lower error" style="width:100%;height:auto;max-width:569px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 427.120781 249.014906" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="boosting-adaboost-and-gradient-boosting-c4-1-figure_1">
+  <g id="boosting-adaboost-and-gradient-boosting-c4-1-patch_1">
+   <path d="M 0 249.014906 
+L 427.120781 249.014906 
+L 427.120781 0 
+L 0 0 
+L 0 249.014906 
+z
+" style="fill: none"/>
+  </g>
+  <g id="boosting-adaboost-and-gradient-boosting-c4-1-axes_1">
+   <g id="boosting-adaboost-and-gradient-boosting-c4-1-patch_2">
+    <path d="M 62.800781 210.814125 
+L 419.920781 210.814125 
+L 419.920781 22.318125 
+L 62.800781 22.318125 
+L 62.800781 210.814125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="boosting-adaboost-and-gradient-boosting-c4-1-matplotlib.axis_1">
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-xtick_1">
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_1">
+      <path d="M 78.491514 210.814125 
+L 78.491514 22.318125 
+" clip-path="url(#boosting-adaboost-and-gradient-boosting-c4-1-p50bbbe9d46)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_2">
+      <defs>
+       <path id="boosting-adaboost-and-gradient-boosting-c4-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#boosting-adaboost-and-gradient-boosting-c4-1-mb1acc0306a" x="78.491514" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="78.491514" y="225.411781" transform="rotate(-0 78.491514 225.411781)">0</text>
+     </g>
+    </g>
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-xtick_2">
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_3">
+      <path d="M 132.690938 210.814125 
+L 132.690938 22.318125 
+" clip-path="url(#boosting-adaboost-and-gradient-boosting-c4-1-p50bbbe9d46)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_4">
+      <g>
+       <use xlink:href="#boosting-adaboost-and-gradient-boosting-c4-1-mb1acc0306a" x="132.690938" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="132.690938" y="225.411781" transform="rotate(-0 132.690938 225.411781)">100</text>
+     </g>
+    </g>
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-xtick_3">
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_5">
+      <path d="M 186.890361 210.814125 
+L 186.890361 22.318125 
+" clip-path="url(#boosting-adaboost-and-gradient-boosting-c4-1-p50bbbe9d46)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_6">
+      <g>
+       <use xlink:href="#boosting-adaboost-and-gradient-boosting-c4-1-mb1acc0306a" x="186.890361" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="186.890361" y="225.411781" transform="rotate(-0 186.890361 225.411781)">200</text>
+     </g>
+    </g>
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-xtick_4">
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_7">
+      <path d="M 241.089784 210.814125 
+L 241.089784 22.318125 
+" clip-path="url(#boosting-adaboost-and-gradient-boosting-c4-1-p50bbbe9d46)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_8">
+      <g>
+       <use xlink:href="#boosting-adaboost-and-gradient-boosting-c4-1-mb1acc0306a" x="241.089784" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="241.089784" y="225.411781" transform="rotate(-0 241.089784 225.411781)">300</text>
+     </g>
+    </g>
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-xtick_5">
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_9">
+      <path d="M 295.289207 210.814125 
+L 295.289207 22.318125 
+" clip-path="url(#boosting-adaboost-and-gradient-boosting-c4-1-p50bbbe9d46)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_10">
+      <g>
+       <use xlink:href="#boosting-adaboost-and-gradient-boosting-c4-1-mb1acc0306a" x="295.289207" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="295.289207" y="225.411781" transform="rotate(-0 295.289207 225.411781)">400</text>
+     </g>
+    </g>
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-xtick_6">
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_11">
+      <path d="M 349.488631 210.814125 
+L 349.488631 22.318125 
+" clip-path="url(#boosting-adaboost-and-gradient-boosting-c4-1-p50bbbe9d46)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_12">
+      <g>
+       <use xlink:href="#boosting-adaboost-and-gradient-boosting-c4-1-mb1acc0306a" x="349.488631" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="349.488631" y="225.411781" transform="rotate(-0 349.488631 225.411781)">500</text>
+     </g>
+    </g>
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-xtick_7">
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_13">
+      <path d="M 403.688054 210.814125 
+L 403.688054 22.318125 
+" clip-path="url(#boosting-adaboost-and-gradient-boosting-c4-1-p50bbbe9d46)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_14">
+      <g>
+       <use xlink:href="#boosting-adaboost-and-gradient-boosting-c4-1-mb1acc0306a" x="403.688054" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="403.688054" y="225.411781" transform="rotate(-0 403.688054 225.411781)">600</text>
+     </g>
+    </g>
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-text_8">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="241.360781" y="239.412562" transform="rotate(-0 241.360781 239.412562)">number of trees</text>
+    </g>
+   </g>
+   <g id="boosting-adaboost-and-gradient-boosting-c4-1-matplotlib.axis_2">
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-ytick_1">
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_15">
+      <path d="M 62.800781 88.196378 
+L 419.920781 88.196378 
+" clip-path="url(#boosting-adaboost-and-gradient-boosting-c4-1-p50bbbe9d46)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_16">
+      <defs>
+       <path id="boosting-adaboost-and-gradient-boosting-c4-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#boosting-adaboost-and-gradient-boosting-c4-1-m1d6ed24c6e" x="62.800781" y="88.196378" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-text_9">
+      <!-- $\mathdefault{10^{1}}$ -->
+      <g style="fill: var(--ink)" transform="translate(38.200781 92.846378)">
+       <text>
+        <tspan x="0" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-ytick_2">
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_17">
+      <defs>
+       <path id="boosting-adaboost-and-gradient-boosting-c4-1-m9387bbe9c0" d="M 0 0 
+L -2 0 
+" style="stroke: var(--muted); stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#boosting-adaboost-and-gradient-boosting-c4-1-m9387bbe9c0" x="62.800781" y="196.613477" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-text_10">
+      <!-- $\mathdefault{2\times10^{0}}$ -->
+      <g style="fill: var(--ink)" transform="translate(21.200781 201.313477)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">2</tspan>
+        <tspan x="8.310547" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">×</tspan>
+        <tspan x="18.637695" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="25" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="31.458008" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-ytick_3">
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_18">
+      <g>
+       <use xlink:href="#boosting-adaboost-and-gradient-boosting-c4-1-m9387bbe9c0" x="62.800781" y="169.299997" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-text_11">
+      <!-- $\mathdefault{3\times10^{0}}$ -->
+      <g style="fill: var(--ink)" transform="translate(21.200781 173.999997)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">3</tspan>
+        <tspan x="8.310547" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">×</tspan>
+        <tspan x="18.637695" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="25" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="31.458008" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-ytick_4">
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_19">
+      <g>
+       <use xlink:href="#boosting-adaboost-and-gradient-boosting-c4-1-m9387bbe9c0" x="62.800781" y="149.920774" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-text_12">
+      <!-- $\mathdefault{4\times10^{0}}$ -->
+      <g style="fill: var(--ink)" transform="translate(21.200781 154.620774)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">4</tspan>
+        <tspan x="8.310547" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">×</tspan>
+        <tspan x="18.637695" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="25" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="31.458008" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-ytick_5">
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_20">
+      <g>
+       <use xlink:href="#boosting-adaboost-and-gradient-boosting-c4-1-m9387bbe9c0" x="62.800781" y="134.889081" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-ytick_6">
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_21">
+      <g>
+       <use xlink:href="#boosting-adaboost-and-gradient-boosting-c4-1-m9387bbe9c0" x="62.800781" y="122.607294" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-text_13">
+      <!-- $\mathdefault{6\times10^{0}}$ -->
+      <g style="fill: var(--ink)" transform="translate(21.200781 127.307294)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">6</tspan>
+        <tspan x="8.310547" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">×</tspan>
+        <tspan x="18.637695" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="25" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="31.458008" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-ytick_7">
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_22">
+      <g>
+       <use xlink:href="#boosting-adaboost-and-gradient-boosting-c4-1-m9387bbe9c0" x="62.800781" y="112.223191" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-ytick_8">
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_23">
+      <g>
+       <use xlink:href="#boosting-adaboost-and-gradient-boosting-c4-1-m9387bbe9c0" x="62.800781" y="103.228071" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-ytick_9">
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_24">
+      <g>
+       <use xlink:href="#boosting-adaboost-and-gradient-boosting-c4-1-m9387bbe9c0" x="62.800781" y="95.293814" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-ytick_10">
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_25">
+      <g>
+       <use xlink:href="#boosting-adaboost-and-gradient-boosting-c4-1-m9387bbe9c0" x="62.800781" y="41.503675" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="boosting-adaboost-and-gradient-boosting-c4-1-text_14">
+      <!-- $\mathdefault{2\times10^{1}}$ -->
+      <g style="fill: var(--ink)" transform="translate(21.200781 46.153675)">
+       <text>
+        <tspan x="0" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">2</tspan>
+        <tspan x="8.310547" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">×</tspan>
+        <tspan x="18.637695" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="25" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="31.458008" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-text_15">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.798438" y="116.566125" transform="rotate(-90 14.798438 116.566125)">validation MSE (log)</text>
+    </g>
+   </g>
+   <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_26">
+    <path d="M 79.033509 84.943213 
+L 80.659491 117.511543 
+L 81.201485 124.630245 
+L 81.74348 123.616035 
+L 82.285474 128.35378 
+L 82.827468 135.353861 
+L 83.369462 138.18765 
+L 83.911457 137.675139 
+L 84.453451 142.178514 
+L 84.995445 142.56317 
+L 85.537439 142.617835 
+L 86.079434 143.755555 
+L 86.621428 143.320867 
+L 87.163422 141.383454 
+L 87.705416 140.502125 
+L 88.24741 141.481195 
+L 89.873393 138.621501 
+L 90.415387 137.863531 
+L 90.957382 138.214131 
+L 91.499376 137.472768 
+L 92.04137 137.843929 
+L 92.583364 138.772142 
+L 93.125359 139.335318 
+L 93.667353 139.438199 
+L 94.209347 139.248299 
+L 94.751341 138.882166 
+L 95.293336 138.892519 
+L 95.83533 138.399439 
+L 96.377324 139.354575 
+L 96.919318 139.300837 
+L 98.003307 139.414159 
+L 98.545301 138.893987 
+L 99.087295 138.573394 
+L 99.629289 138.563416 
+L 100.171284 138.070959 
+L 100.713278 138.062326 
+L 101.255272 137.691145 
+L 101.797266 138.372096 
+L 102.339261 137.724773 
+L 102.881255 138.101343 
+L 103.423249 136.915517 
+L 103.965243 136.712759 
+L 105.049232 135.341295 
+L 105.591226 135.074107 
+L 106.13322 135.054806 
+L 106.675214 134.842788 
+L 107.759203 134.732657 
+L 108.843191 134.429956 
+L 109.385186 134.437341 
+L 109.92718 134.003295 
+L 110.469174 133.982514 
+L 111.011168 133.512711 
+L 111.553162 133.236546 
+L 112.095157 132.776543 
+L 112.637151 132.581209 
+L 113.179145 132.119146 
+L 113.721139 132.139476 
+L 114.263134 132.364953 
+L 115.347122 131.901385 
+L 115.889116 131.958372 
+L 116.431111 132.362375 
+L 118.057093 131.947092 
+L 118.599088 131.651561 
+L 120.22507 131.501365 
+L 120.767064 131.830083 
+L 121.309059 131.610716 
+L 122.393047 131.790738 
+L 122.935041 131.618552 
+L 123.477036 131.247957 
+L 124.01903 131.336642 
+L 125.645013 131.263522 
+L 126.187007 130.847679 
+L 126.729001 130.872491 
+L 127.270995 130.763812 
+L 127.812989 130.53771 
+L 128.354984 130.691486 
+L 128.896978 130.25374 
+L 129.438972 130.303335 
+L 131.064955 130.110539 
+L 132.690938 130.299804 
+L 134.31692 130.551242 
+L 134.858915 130.573944 
+L 135.400909 130.417627 
+L 135.942903 130.610639 
+L 136.484897 130.501458 
+L 137.568886 130.421959 
+L 138.11088 130.37878 
+L 138.652874 130.647839 
+L 139.194868 130.461843 
+L 140.278857 130.564202 
+L 140.820851 130.632878 
+L 143.530822 130.42238 
+L 144.072816 130.520792 
+L 144.614811 130.500945 
+L 145.698799 130.673699 
+L 147.324782 130.644475 
+L 147.866776 130.465515 
+L 150.576747 130.376727 
+L 151.118741 130.473042 
+L 152.744724 130.442421 
+L 153.286718 130.211605 
+L 154.912701 130.20072 
+L 157.622672 129.843474 
+L 158.706661 129.794548 
+L 159.790649 129.727235 
+L 161.416632 129.525956 
+L 163.042615 129.355962 
+L 171.172528 129.286624 
+L 173.340505 129.448805 
+L 174.424493 129.416473 
+L 175.508482 129.372453 
+L 178.218453 129.347329 
+L 180.928424 129.280001 
+L 185.264378 129.212082 
+L 187.974349 129.200576 
+L 196.646257 129.121653 
+L 267.105507 129.034836 
+L 403.688054 129.043071 
+L 403.688054 129.043071 
+" clip-path="url(#boosting-adaboost-and-gradient-boosting-c4-1-p50bbbe9d46)" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_27">
+    <path d="M 79.033509 52.202382 
+L 79.575503 72.432969 
+L 80.659491 99.678328 
+L 82.285474 127.578705 
+L 82.827468 131.881211 
+L 84.453451 150.758765 
+L 84.995445 154.708961 
+L 85.537439 157.442437 
+L 86.079434 162.714822 
+L 86.621428 164.798547 
+L 87.163422 168.207205 
+L 87.705416 173.231474 
+L 88.789405 176.008643 
+L 89.331399 177.163204 
+L 90.415387 180.24352 
+L 90.957382 180.230853 
+L 91.499376 180.829543 
+L 92.04137 185.81534 
+L 93.125359 185.461015 
+L 94.209347 185.941025 
+L 94.751341 188.121006 
+L 95.293336 188.420687 
+L 95.83533 188.908996 
+L 96.377324 189.051157 
+L 96.919318 189.076587 
+L 97.461312 189.224651 
+L 98.003307 188.977253 
+L 98.545301 189.179554 
+L 99.629289 188.85446 
+L 100.171284 188.963107 
+L 100.713278 189.247971 
+L 101.797266 188.748741 
+L 102.339261 188.798843 
+L 102.881255 189.018668 
+L 103.423249 190.589482 
+L 103.965243 190.60008 
+L 104.507237 190.486502 
+L 105.049232 190.16059 
+L 105.591226 190.256563 
+L 106.13322 189.886966 
+L 107.759203 189.742605 
+L 108.301197 189.507669 
+L 108.843191 189.572859 
+L 109.385186 190.228804 
+L 109.92718 190.688181 
+L 110.469174 190.846984 
+L 111.011168 190.591081 
+L 111.553162 190.472749 
+L 112.095157 190.524228 
+L 112.637151 190.935785 
+L 114.263134 191.050114 
+L 115.347122 191.048953 
+L 115.889116 190.829456 
+L 116.431111 190.467874 
+L 116.973105 190.599266 
+L 117.515099 191.072574 
+L 118.057093 190.718396 
+L 118.599088 190.516912 
+L 120.22507 190.608302 
+L 120.767064 190.756416 
+L 121.309059 190.575698 
+L 121.851053 190.62547 
+L 122.935041 190.920436 
+L 123.477036 191.017669 
+L 124.561024 190.943204 
+L 127.270995 190.969297 
+L 128.354984 190.996532 
+L 129.438972 190.79721 
+L 129.980966 191.105278 
+L 131.064955 191.080758 
+L 131.606949 191.167154 
+L 133.774926 191.117262 
+L 135.400909 191.561305 
+L 136.484897 191.641312 
+L 137.026891 191.675946 
+L 137.568886 191.582735 
+L 138.652874 191.592509 
+L 139.194868 191.551362 
+L 139.736863 191.754136 
+L 140.278857 191.543482 
+L 140.820851 191.617739 
+L 142.446834 191.345251 
+L 142.988828 191.526647 
+L 143.530822 191.555737 
+L 144.072816 191.735845 
+L 146.240793 191.752433 
+L 146.782788 191.818311 
+L 149.492759 191.52966 
+L 150.034753 191.572092 
+L 151.118741 191.335292 
+L 151.660736 191.30344 
+L 152.20273 191.138479 
+L 153.286718 191.13944 
+L 154.370707 191.033863 
+L 154.912701 190.937931 
+L 157.080678 191.069953 
+L 159.248655 190.956259 
+L 161.416632 190.998734 
+L 162.50062 190.848442 
+L 166.29458 190.819053 
+L 166.836574 190.380481 
+L 167.920563 190.200311 
+L 169.546545 190.266868 
+L 170.630534 190.051402 
+L 172.798511 189.92355 
+L 173.340505 189.874797 
+L 173.882499 190.125139 
+L 177.676459 189.97991 
+L 179.844436 189.912658 
+L 181.470419 189.767731 
+L 183.638395 189.752996 
+L 184.722384 189.56491 
+L 185.806372 189.33181 
+L 186.348367 189.439848 
+L 186.890361 189.377976 
+L 187.974349 189.433138 
+L 195.562269 188.991073 
+L 197.188251 189.034399 
+L 205.860159 188.912234 
+L 206.944147 188.864911 
+L 209.654119 188.719486 
+L 210.738107 188.760453 
+L 212.36409 188.713891 
+L 215.074061 188.701809 
+L 215.616055 188.529124 
+L 216.158049 188.586882 
+L 217.242038 188.447941 
+L 224.287963 188.740037 
+L 225.913946 188.559782 
+L 244.34175 188.306963 
+L 246.509726 188.268395 
+L 248.135709 188.194829 
+L 255.181634 188.101569 
+L 262.227559 188.12997 
+L 264.93753 188.104829 
+L 291.495248 187.920863 
+L 312.091029 187.879589 
+L 313.717011 187.845445 
+L 326.724873 187.713085 
+L 332.144815 187.638583 
+L 347.862648 187.694862 
+L 364.122475 187.729906 
+L 372.794383 187.739528 
+L 381.46629 187.674342 
+L 403.688054 187.655299 
+L 403.688054 187.655299 
+" clip-path="url(#boosting-adaboost-and-gradient-boosting-c4-1-p50bbbe9d46)" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_28">
+    <path d="M 79.033509 30.886125 
+L 80.659491 42.659282 
+L 82.285474 53.137355 
+L 83.369462 59.636456 
+L 84.995445 68.360766 
+L 87.705416 80.87845 
+L 88.789405 85.166923 
+L 90.415387 91.413151 
+L 95.293336 106.520194 
+L 96.377324 109.475133 
+L 96.919318 111.392067 
+L 100.713278 121.619611 
+L 101.255272 122.633579 
+L 102.339261 125.243212 
+L 106.675214 135.671841 
+L 107.217209 136.428758 
+L 107.759203 137.919863 
+L 108.301197 139.073234 
+L 108.843191 139.735235 
+L 112.637151 147.239688 
+L 113.179145 147.744825 
+L 114.805128 150.058995 
+L 115.347122 151.309687 
+L 116.973105 153.736295 
+L 117.515099 154.076737 
+L 119.683076 156.899951 
+L 120.22507 158.063681 
+L 121.309059 159.13728 
+L 121.851053 159.937192 
+L 122.393047 160.513721 
+L 122.935041 161.803247 
+L 124.01903 163.040591 
+L 124.561024 164.084867 
+L 125.645013 165.462072 
+L 126.187007 165.990089 
+L 127.270995 167.569507 
+L 127.812989 167.7678 
+L 128.896978 168.491373 
+L 129.980966 169.459144 
+L 130.522961 170.650333 
+L 131.064955 171.041558 
+L 131.606949 171.701667 
+L 132.148943 171.992299 
+L 132.690938 172.445702 
+L 133.774926 172.991856 
+L 134.858915 173.695691 
+L 135.400909 174.601558 
+L 135.942903 175.233942 
+L 136.484897 175.656251 
+L 138.11088 176.21312 
+L 138.652874 176.95107 
+L 139.194868 177.236865 
+L 140.278857 178.16532 
+L 141.362845 178.695833 
+L 143.530822 179.937126 
+L 145.698799 181.148673 
+L 146.240793 181.335441 
+L 147.324782 182.139055 
+L 148.40877 182.315024 
+L 150.034753 182.981126 
+L 151.660736 183.202839 
+L 152.20273 183.511875 
+L 152.744724 184.139186 
+L 153.828713 184.463754 
+L 155.99669 185.400677 
+L 157.080678 185.498861 
+L 157.622672 186.128516 
+L 158.164667 186.461585 
+L 158.706661 186.558744 
+L 160.874638 187.476745 
+L 161.416632 187.53735 
+L 163.042615 188.018306 
+L 164.668597 188.163019 
+L 165.210592 188.311437 
+L 165.752586 188.613301 
+L 166.29458 188.770197 
+L 167.378568 188.768172 
+L 167.920563 188.853857 
+L 168.462557 189.360866 
+L 169.004551 189.323199 
+L 170.630534 189.762923 
+L 171.172528 189.712044 
+L 172.256517 189.810221 
+L 172.798511 190.169853 
+L 173.340505 190.342473 
+L 173.882499 190.789645 
+L 174.966488 190.744452 
+L 175.508482 190.800087 
+L 176.050476 191.618434 
+L 178.218453 191.824951 
+L 178.760447 192.589176 
+L 179.302442 192.587581 
+L 179.844436 192.699858 
+L 180.38643 192.630079 
+L 180.928424 193.190283 
+L 182.554407 193.390047 
+L 183.096401 193.528235 
+L 185.806372 193.621429 
+L 186.348367 193.787877 
+L 189.058338 193.912511 
+L 189.600332 194.150131 
+L 199.898222 194.735139 
+L 201.524205 194.828023 
+L 203.692182 194.912739 
+L 204.234176 195.089022 
+L 207.486142 195.245594 
+L 208.028136 195.410058 
+L 210.196113 195.52729 
+L 210.738107 196.014527 
+L 213.990072 196.12489 
+L 215.616055 196.194799 
+L 216.158049 196.660161 
+L 220.494003 196.847521 
+L 223.203974 196.920915 
+L 223.745969 197.202346 
+L 225.913946 197.279068 
+L 226.997934 197.366855 
+L 231.333888 197.500059 
+L 231.875882 197.660679 
+L 236.211836 197.736057 
+L 237.295825 197.722326 
+L 237.837819 198.009041 
+L 238.379813 198.147623 
+L 239.463801 198.112551 
+L 242.715767 198.312036 
+L 243.799755 198.355768 
+L 244.883744 198.293565 
+L 245.425738 198.604958 
+L 250.303686 198.708121 
+L 250.84568 199.019587 
+L 252.471663 198.988553 
+L 262.769553 199.130623 
+L 263.853542 199.322447 
+L 266.021519 199.403048 
+L 268.73149 199.42998 
+L 269.815478 199.732591 
+L 278.487386 199.807258 
+L 279.02938 200.007852 
+L 293.663225 200.36325 
+L 296.373196 200.373959 
+L 296.91519 200.525272 
+L 299.625161 200.603754 
+L 300.70915 200.931368 
+L 303.961115 200.981982 
+L 318.594959 201.493443 
+L 319.678948 201.572616 
+L 332.686809 201.770435 
+L 338.106752 201.870777 
+L 338.648746 202.015962 
+L 343.526694 202.034711 
+L 346.236665 202.055406 
+L 347.320654 202.034186 
+L 347.862648 202.181939 
+L 351.656608 202.146652 
+L 361.412504 202.168688 
+L 363.038487 202.210747 
+L 365.206463 202.174488 
+L 379.840308 202.162294 
+L 389.596204 202.079059 
+L 390.680192 202.108339 
+L 399.3521 202.130965 
+L 400.436089 202.174348 
+L 402.604066 202.103772 
+L 403.688054 202.170074 
+L 403.688054 202.170074 
+" clip-path="url(#boosting-adaboost-and-gradient-boosting-c4-1-p50bbbe9d46)" style="fill: none; stroke: var(--simple); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="boosting-adaboost-and-gradient-boosting-c4-1-patch_3">
+    <path d="M 62.800781 210.814125 
+L 62.800781 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="boosting-adaboost-and-gradient-boosting-c4-1-patch_4">
+    <path d="M 419.920781 210.814125 
+L 419.920781 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="boosting-adaboost-and-gradient-boosting-c4-1-patch_5">
+    <path d="M 62.800781 210.814125 
+L 419.920781 210.814125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="boosting-adaboost-and-gradient-boosting-c4-1-patch_6">
+    <path d="M 62.800781 22.318125 
+L 419.920781 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="boosting-adaboost-and-gradient-boosting-c4-1-text_16">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="241.360781" y="16.318125" transform="rotate(-0 241.360781 16.318125)">Small learning rates need more trees and reach lower error</text>
+   </g>
+   <g id="boosting-adaboost-and-gradient-boosting-c4-1-legend_1">
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_29">
+     <path d="M 339.581719 35.416562 
+L 349.581719 35.416562 
+L 359.581719 35.416562 
+" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-text_17">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="367.581719" y="38.916562" transform="rotate(-0 367.581719 38.916562)">η = 1.0</text>
+    </g>
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_30">
+     <path d="M 339.581719 50.417344 
+L 349.581719 50.417344 
+L 359.581719 50.417344 
+" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-text_18">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="367.581719" y="53.917344" transform="rotate(-0 367.581719 53.917344)">η = 0.3</text>
+    </g>
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-line2d_31">
+     <path d="M 339.581719 65.418125 
+L 349.581719 65.418125 
+L 359.581719 65.418125 
+" style="fill: none; stroke: var(--simple); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="boosting-adaboost-and-gradient-boosting-c4-1-text_19">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="367.581719" y="68.918125" transform="rotate(-0 367.581719 68.918125)">η = 0.05</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="boosting-adaboost-and-gradient-boosting-c4-1-p50bbbe9d46">
+   <rect x="62.800781" y="22.318125" width="357.12" height="188.496"/>
+  </clipPath>
+ </defs>
+</svg>

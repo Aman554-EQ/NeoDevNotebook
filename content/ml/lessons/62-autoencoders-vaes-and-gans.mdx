@@ -1,0 +1,478 @@
+---
+title: Autoencoders, VAEs & GANs
+summary: "Learning to generate: autoencoders (a bottleneck and a reconstruction loss), denoising autoencoders, variational autoencoders (a latent distribution, the reparameterisation trick and the ELBO = reconstruction + KL), and GANs (a generator and a discriminator in a min-max game, and mode collapse). Each is trained on MNIST or a 2-D toy dataset on a CPU, with the classic failure of each shown in real output."
+estimatedMinutes: 30
+difficulty: hard
+section: Modern architectures & generative models
+hardware: cpu
+objectives:
+  - Build an autoencoder and a denoising autoencoder and measure their reconstruction error
+  - Derive the VAE loss (the ELBO), compute its KL term in closed form and use the reparameterisation trick
+  - Train a GAN with the non-saturating loss and explain the min-max objective
+  - Recognise posterior collapse and mode collapse and fix them
+prerequisites:
+  - Dimensionality reduction
+  - Backpropagation
+  - Training in practice
+tags:
+  [
+    autoencoder,
+    denoising-autoencoder,
+    vae,
+    elbo,
+    kl-divergence,
+    reparameterisation,
+    gan,
+    mode-collapse,
+    generative-models,
+  ]
+---
+
+## Analogy
+
+An **autoencoder** is a game of telephone with a very short message in the middle: one person must
+describe a picture in two words, the other must redraw it from those two words. To do well, the pair
+invents a compact code for pictures. A **VAE** adds a rule: the code words must come from a shared,
+well-organised dictionary, so that any word you pick at random redraws as a sensible picture. A **GAN**
+is a forger and an art inspector training each other: the forger improves until the inspector can no
+longer tell forgeries from real paintings.
+
+Where it breaks down: the forger can cheat by painting only the one kind of picture the inspector
+currently accepts (mode collapse), and a VAE's dictionary can become so strict that the code carries no
+information at all (posterior collapse). Both are shown below.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Autoencoder (AE)**: an **encoder** $z = f(x)$ to a low-dimensional **latent** code (the **bottleneck**) and a **decoder** $\hat{x} = g(z)$, trained to minimise a **reconstruction loss**. A linear AE with MSE learns the same subspace as PCA (lesson 28).
+- **Denoising AE**: the input is corrupted (noise, masked pixels), the target is the clean image; it learns features that are robust instead of copying pixels.
+- **Generative model**: a model you can **sample** new data from. A plain AE isn't one: its latent space has gaps where decoding gives nonsense.
+- **VAE**: the encoder outputs a distribution $q(z \mid x) = \mathcal{N}(\mu, \sigma^2)$ instead of a point; a **KL term** pulls each $q$ towards the **prior** $p(z) = \mathcal{N}(0, I)$, so the latent space is filled without gaps and $z \sim \mathcal{N}(0, I)$ decodes to plausible images.
+- **Reparameterisation trick**: sample $z = \mu + \sigma \cdot \varepsilon$ with $\varepsilon \sim \mathcal{N}(0, I)$, so the randomness sits in $\varepsilon$ and gradients flow to $\mu$ and $\sigma$.
+- **ELBO** (evidence lower bound): the VAE objective: reconstruction log-likelihood minus KL; a lower bound on $\log p(x)$.
+- **GAN**: a **generator** $G(z)$ maps noise to samples; a **discriminator** $D(x)$ outputs the probability that $x$ is real. They play a **min-max game**: $D$ learns to tell real from fake, $G$ learns to fool $D$.
+- **Mode collapse**: the generator produces only a few kinds of output (one digit, one mode) that currently fool the discriminator. **Posterior collapse**: the VAE's encoder ignores the input ($q(z \mid x) = p(z)$, KL = 0) and the decoder outputs an average image.
+
+</Callout>
+
+## See it
+
+<LatentSpaceWalkViz />
+
+What to notice: each image becomes a small cloud in latent space rather than a point. The KL term
+keeps the clouds near the origin and overlapping, which is what lets a straight walk between two digits
+decode to sensible images all the way.
+
+## The formulas
+
+<Formula title="The VAE objective (ELBO)">
+
+$$
+\log p(x) \;\ge\; \underbrace{\mathbb{E}_{q(z\mid x)}\big[\log p(x \mid z)\big]}_{\text{reconstruction}} \;-\; \underbrace{D_{\mathrm{KL}}\big(q(z \mid x)\,\big\|\,p(z)\big)}_{\text{stay close to the prior}} \;=\; \text{ELBO}
+$$
+
+<InPlainWords>
+
+- We'd like to maximise the likelihood of the data, $\log p(x)$, but it's intractable. The ELBO is a lower bound we can compute and maximise instead; the VAE minimises $-\text{ELBO}$.
+- The first term rewards decoding $z$ back to $x$. For pixels in $[0, 1]$, $-\log p(x \mid z)$ is the binary cross-entropy **summed** over the 784 pixels.
+- The second term penalises codes that stray from $\mathcal{N}(0, I)$. Without it, the encoder would shrink $\sigma$ to zero and become a plain autoencoder with gaps.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="KL to a standard normal, and the reparameterisation">
+
+$$
+D_{\mathrm{KL}}\big(\mathcal{N}(\mu, \sigma^2)\,\|\,\mathcal{N}(0, 1)\big) = \tfrac{1}{2}\big(\sigma^2 + \mu^2 - 1 - \ln \sigma^2\big),
+\qquad
+z = \mu + \sigma\,\varepsilon,\quad \varepsilon \sim \mathcal{N}(0, 1)
+$$
+
+<InPlainWords>
+
+- Per latent dimension, summed over dimensions. It's zero only when $\mu = 0$ and $\sigma = 1$; it grows with $\mu^2$ (codes far from the origin) and as $\sigma \to 0$ ($-\ln \sigma^2$ blows up: point-like codes are expensive).
+- The encoder outputs $\mu$ and $\log \sigma^2$ (any real number, so no constraint is needed). Then $\partial z / \partial \mu = 1$ and $\partial z / \partial \sigma = \varepsilon$: sampling has become an ordinary differentiable operation.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="The GAN game">
+
+$$
+\min_G \max_D\; \mathbb{E}_{x \sim p_{\text{data}}}\big[\log D(x)\big] + \mathbb{E}_{z \sim p(z)}\big[\log\big(1 - D(G(z))\big)\big]
+$$
+
+<InPlainWords>
+
+- $D$ maximises: it wants $D(x) \to 1$ on real data and $D(G(z)) \to 0$ on fakes; this is binary cross-entropy with labels 1 and 0. $G$ minimises: it wants $D(G(z)) \to 1$.
+- At the ideal equilibrium the generator's distribution equals the data's and $D = \tfrac12$ everywhere; the discriminator's loss is then $2 \ln 2 \approx 1.386$.
+- In practice $G$ maximises $\log D(G(z))$ instead (the **non-saturating** loss): it gives the same fixed point but strong gradients early on, when $D$ easily rejects the fakes.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="one KL term, one reparameterised sample, one equilibrium">
+
+- **KL**: $\mu = 1$, $\sigma = 0.5$: $\tfrac12(0.25 + 1 - 1 - \ln 0.25) = \tfrac12(0.25 + 1.386) = 0.818$ nats. A Monte Carlo estimate from a million samples agrees (cell 3).
+- **Reparameterisation**: with $\varepsilon = 0.8$: $z = 1 + 0.5 \cdot 0.8 = 1.4$; $\partial z/\partial \mu = 1$ and, since $\sigma = e^{\frac12 \log \sigma^2}$, $\partial z/\partial \log\sigma^2 = \tfrac12 \sigma \varepsilon = 0.2$.
+- **GAN equilibrium**: $D = \tfrac12$ on everything gives a discriminator loss of $-\ln\tfrac12 - \ln\tfrac12 = 1.386$ and a non-saturating generator loss of $-\ln \tfrac12 = 0.693$.
+
+</WorkedExample>
+
+## Algorithm
+
+Training a VAE:
+
+1. **Encode**: $x \to$ hidden layers $\to$ $\mu(x)$ and $\log\sigma^2(x)$, one pair per latent dimension.
+2. **Sample**: $z = \mu + e^{\frac12\log\sigma^2} \odot \varepsilon$ with fresh $\varepsilon \sim \mathcal{N}(0, I)$.
+3. **Decode**: $z \to$ logits for every pixel.
+4. **Loss**: binary cross-entropy summed over pixels + KL summed over latent dimensions, averaged over the batch; backpropagate, step.
+5. **Generate**: sample $z \sim \mathcal{N}(0, I)$ and decode.
+
+Training a GAN, each step:
+
+1. **Discriminator**: a batch of real data (label 1) and of $G(z)$ with $z$ fresh noise (label 0, generator detached); one BCE step on $D$.
+2. **Generator**: new fakes, BCE against label 1 (non-saturating loss) through the frozen $D$; one step on $G$.
+3. **Monitor samples**, not losses: the losses of a healthy GAN hover near the equilibrium values.
+
+## Code
+
+**An autoencoder** on MNIST, with a 2-number and a 16-number bottleneck:
+
+```python cell
+import time
+import numpy as np
+import matplotlib.pyplot as plt
+import torch
+import torch.nn.functional as F
+from torch import nn
+from torchvision import datasets
+
+mnist, mnist_test = datasets.MNIST("data", train=True, download=True), datasets.MNIST("data", train=False, download=True)
+X = mnist.data.float().div(255).reshape(-1, 784)                    # pixels in [0, 1], flattened
+X_te, y_te = mnist_test.data.float().div(255).reshape(-1, 784), mnist_test.targets
+
+def mlp(*sizes, last=None):
+    """Linear layers with ReLU between them (none after the last), plus an optional final activation."""
+    layers = []
+    for a, b in zip(sizes[:-1], sizes[1:]):
+        layers += [nn.Linear(a, b), nn.ReLU()]
+    return nn.Sequential(*layers[:-1], *([last] if last else []))
+
+def train_ae(latent, noise=0.0, epochs=5):
+    torch.manual_seed(0)
+    enc, dec = mlp(784, 256, latent), mlp(latent, 256, 784, last=nn.Sigmoid())
+    opt = torch.optim.Adam([*enc.parameters(), *dec.parameters()], lr=1e-3)
+    g = torch.Generator().manual_seed(0)
+    for _ in range(epochs):
+        for idx in torch.randperm(len(X), generator=g).split(128):
+            x = X[idx]
+            x_in = (x + noise * torch.randn(x.shape, generator=g)).clamp(0, 1) if noise else x   # corrupt the input only
+            loss = F.binary_cross_entropy(dec(enc(x_in)), x)                                     # target: the clean image
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+    return enc, dec
+
+for latent in [2, 16]:
+    enc, dec = train_ae(latent)
+    with torch.no_grad():
+        print(f"bottleneck of {latent:>2} numbers: test reconstruction MSE {F.mse_loss(dec(enc(X_te)), X_te):.4f}")
+```
+
+- 16 numbers reconstruct a digit far better than 2 (784 pixels compressed 49 times instead of 392 times). The bottleneck forces the network to keep what matters for redrawing digits and drop the rest.
+
+**A denoising autoencoder**: trained on noisy inputs with clean targets:
+
+```python cell
+g = torch.Generator().manual_seed(1)
+noisy = (X_te + 0.5 * torch.randn(X_te.shape, generator=g)).clamp(0, 1)
+den_enc, den_dec = train_ae(16, noise=0.5)
+with torch.no_grad():
+    print(f"noisy test images vs clean:     MSE {F.mse_loss(noisy, X_te):.4f}")
+    print(f"plain autoencoder on them:      MSE {F.mse_loss(dec(enc(noisy)), X_te):.4f}")
+    print(f"denoising autoencoder on them:  MSE {F.mse_loss(den_dec(den_enc(noisy)), X_te):.4f}")
+```
+
+- The plain autoencoder only ever saw clean digits and passes much of the noise through; the denoising one learned to remove it. Masking-based versions of this idea (BERT, masked autoencoders) are among the main self-supervised pre-training methods (lesson 31).
+
+**KL in closed form, and the reparameterisation trick**, the worked example:
+
+```python cell
+mu, sigma = torch.tensor(1.0), torch.tensor(0.5)
+q, p = torch.distributions.Normal(mu, sigma), torch.distributions.Normal(0.0, 1.0)
+torch.manual_seed(0)
+z = q.sample((1_000_000,))
+print(f"KL closed form {0.5 * (sigma**2 + mu**2 - 1 - torch.log(sigma**2)):.4f} | Monte Carlo {(q.log_prob(z) - p.log_prob(z)).mean():.4f} | torch {torch.distributions.kl_divergence(q, p):.4f}")
+
+mu = torch.tensor(1.0, requires_grad=True)
+log_var = torch.tensor(float(np.log(0.25)), requires_grad=True)       # log σ² with σ = 0.5
+eps = torch.tensor(0.8)                                                # the randomness, outside the graph
+z = mu + torch.exp(0.5 * log_var) * eps
+z.backward()
+print(f"z = {z.item():.2f} | dz/dμ = {mu.grad.item():.2f} | dz/d(log σ²) = {log_var.grad.item():.2f}")
+```
+
+**A VAE** with a 2-number latent space, so it can be drawn:
+
+```python cell
+class VAE(nn.Module):
+    def __init__(self, latent=2):
+        super().__init__()
+        self.enc = mlp(784, 512, 256)
+        self.mu, self.log_var = nn.Linear(256, latent), nn.Linear(256, latent)
+        self.dec = mlp(latent, 256, 512, 784)                          # outputs logits per pixel
+
+    def forward(self, x):
+        h = F.relu(self.enc(x))
+        mu, log_var = self.mu(h), self.log_var(h)
+        z = mu + torch.exp(0.5 * log_var) * torch.randn_like(mu)       # reparameterisation
+        return self.dec(z), mu, log_var
+
+def vae_loss(logits, x, mu, log_var):
+    reconstruction = F.binary_cross_entropy_with_logits(logits, x, reduction="sum") / len(x)   # summed over pixels
+    kl = 0.5 * (log_var.exp() + mu**2 - 1 - log_var).sum() / len(x)                           # summed over latent dims
+    return reconstruction, kl
+
+def train_vae(epochs, loss_fn=vae_loss):
+    torch.manual_seed(0)
+    model = VAE()
+    opt = torch.optim.Adam(model.parameters(), lr=1e-3)
+    g = torch.Generator().manual_seed(0)
+    for epoch in range(epochs):
+        for idx in torch.randperm(len(X), generator=g).split(128):
+            logits, mu, log_var = model(X[idx])
+            reconstruction, kl = loss_fn(logits, X[idx], mu, log_var)
+            opt.zero_grad()
+            (reconstruction + kl).backward()
+            opt.step()
+    return model.eval()
+
+vae = train_vae(epochs=10)
+with torch.no_grad():
+    logits, mu, log_var = vae(X_te)
+    reconstruction, kl = vae_loss(logits, X_te, mu, log_var)
+    sigma = torch.exp(0.5 * log_var)
+healthy_kl = kl.item()
+print(f"test: −ELBO {reconstruction + kl:.1f} nats per image = reconstruction {reconstruction:.1f} + KL {kl:.2f}")
+print(f"latent means over the test set: mean {mu.mean(0).numpy().round(2)}, std {mu.std(0).numpy().round(2)} (prior: 0 and 1)")
+for c in range(10):
+    m, s = mu[y_te == c].mean(0).numpy(), sigma[y_te == c].mean(0).numpy()
+    print(f"digit {c}: mean μ = ({m[0]:+.2f}, {m[1]:+.2f}) | mean σ = ({s[0]:.2f}, {s[1]:.2f})")
+```
+
+- The codes of all test images have mean about 0 and standard deviation about 1: the KL term has arranged them to fill the prior. Each digit occupies its own region, and each image is a small cloud (average σ between 0.03 and 0.09) rather than a point: digits 0, 1 and 7 sit furthest out, around 2 from the origin.
+
+**Generating**: decode a grid of latent points, and walk from one digit to another:
+
+```python cell
+grid = torch.linspace(-2.2, 2.2, 15)
+with torch.no_grad():
+    zs = torch.stack(torch.meshgrid(grid, grid.flip(0), indexing="xy"), -1).reshape(-1, 2)
+    tiles = torch.sigmoid(vae.dec(zs)).reshape(15, 15, 28, 28).permute(0, 2, 1, 3).reshape(15 * 28, 15 * 28)
+    a, b = mu[y_te == 1].mean(0), mu[y_te == 0].mean(0)
+    walk = torch.sigmoid(vae.dec(torch.stack([a + t * (b - a) for t in torch.linspace(0, 1, 8)]))).reshape(8, 28, 28)
+
+fig = plt.figure(figsize=(8, 5.6))
+ax = fig.add_axes([0.0, 0.18, 0.62, 0.8])
+ax.imshow(tiles.numpy(), cmap="gray_r")
+ax.set_title("decoded latent grid, z₁, z₂ ∈ [−2.2, 2.2]")
+ax.axis("off")
+for k in range(8):
+    axk = fig.add_axes([0.02 + k * 0.12, 0.0, 0.11, 0.15])
+    axk.imshow(walk[k].numpy(), cmap="gray_r")
+    axk.axis("off")
+fig.text(0.02, 0.16, "a straight walk in latent space from the mean code of '1' to the mean code of '0'")
+plt.show()
+```
+
+- Every point of the grid decodes to something digit-like, including points between the digit regions, which blend neighbouring digits. That's the payoff of the KL term: the prior's whole area is usable for sampling.
+
+**A GAN** on a 2-D ring of eight Gaussians, where the modes are easy to count:
+
+```python cell
+CENTRES = torch.stack([2 * torch.cos(torch.arange(8) * np.pi / 4), 2 * torch.sin(torch.arange(8) * np.pi / 4)], 1)
+
+def ring(n, g):
+    return CENTRES[torch.randint(0, 8, (n,), generator=g)] + 0.05 * torch.randn(n, 2, generator=g)
+
+def mode_report(samples):
+    """How many of the 8 modes get at least 1% of the samples, and the share of samples close to any mode."""
+    d = torch.cdist(samples, CENTRES)
+    near = d.min(1).values < 0.25
+    counts = torch.bincount(d.argmin(1)[near], minlength=8)
+    return int((counts >= 0.01 * len(samples)).sum()), near.float().mean().item()
+
+def train_gan(steps=3000, g_steps=1, verbose=True):
+    torch.manual_seed(0)
+    G = nn.Sequential(nn.Linear(2, 128), nn.ReLU(), nn.Linear(128, 128), nn.ReLU(), nn.Linear(128, 2))
+    D = nn.Sequential(nn.Linear(2, 128), nn.ReLU(), nn.Linear(128, 128), nn.ReLU(), nn.Linear(128, 1))   # logits
+    opt_g = torch.optim.Adam(G.parameters(), lr=1e-3, betas=(0.5, 0.999))
+    opt_d = torch.optim.Adam(D.parameters(), lr=1e-3, betas=(0.5, 0.999))
+    g = torch.Generator().manual_seed(0)
+    ones, zeros = torch.ones(256, 1), torch.zeros(256, 1)
+    for step in range(1, steps + 1):
+        real, fake = ring(256, g), G(torch.randn(256, 2, generator=g))
+        d_loss = F.binary_cross_entropy_with_logits(D(real), ones) + F.binary_cross_entropy_with_logits(D(fake.detach()), zeros)
+        opt_d.zero_grad()
+        d_loss.backward()
+        opt_d.step()
+        for _ in range(g_steps):                                        # usually one generator step per D step
+            g_loss = F.binary_cross_entropy_with_logits(D(G(torch.randn(256, 2, generator=g))), ones)   # non-saturating
+            opt_g.zero_grad()
+            g_loss.backward()
+            opt_g.step()
+        if verbose and step % 1000 == 0:
+            with torch.no_grad():
+                modes, near = mode_report(G(torch.randn(2000, 2, generator=torch.Generator().manual_seed(99))))
+            print(f"step {step}: D loss {d_loss.item():.3f} | G loss {g_loss.item():.3f} | modes covered {modes}/8 | samples near a mode {near:.2f}")
+    return G
+
+G = train_gan()
+with torch.no_grad():
+    samples = G(torch.randn(2000, 2, generator=torch.Generator().manual_seed(99)))
+data = ring(2000, torch.Generator().manual_seed(5))
+fig, ax = plt.subplots(figsize=(4.5, 4.5))
+ax.scatter(data[:, 0], data[:, 1], s=4, label="real data", alpha=0.5)
+ax.scatter(samples[:, 0], samples[:, 1], s=4, label="generated", alpha=0.5)
+ax.set_aspect("equal")
+ax.legend(loc="upper right")
+ax.set_title("GAN after 3,000 steps")
+plt.show()
+```
+
+- Read the losses along with the samples: the generator covers all eight modes, and the share of samples that land on a mode keeps climbing, while the discriminator's loss stays around 1.2 to 1.4 throughout, near the equilibrium value $2 \ln 2 = 1.386$. A GAN's losses don't go down as it improves; they describe a game, not a fit.
+
+## Applications & trade-offs
+
+- **Autoencoders**: compression and dimensionality reduction (a non-linear PCA), anomaly detection by reconstruction error (lesson 29), denoising, pre-training; **latent spaces** for other models: Stable Diffusion runs diffusion inside a VAE's latent space (lesson 55).
+- **VAEs**: stable to train, with a likelihood bound to compare models and a smooth, organised latent space; samples tend to be blurry, because the Gaussian likelihood averages over uncertainty. VQ-VAEs (discrete codes) power image and audio tokenisers.
+- **GANs**: sharp, realistic samples and fast one-step generation (StyleGAN faces, super-resolution, image-to-image translation like pix2pix and CycleGAN); but unstable training, mode collapse and no likelihood. Diffusion models (lesson 55) have taken over most image generation.
+- **Evaluating generators**: look at samples, measure coverage and quality (FID, precision and recall for generative models; lesson 60), not the training losses.
+
+## Common mistakes
+
+<Callout type="warning" title="Sampling z without the reparameterisation trick">
+
+`Normal(mu, sigma).sample()` draws from the right distribution, but it samples without tracking
+gradients: no reconstruction gradient reaches the encoder, and nothing complains. Gradient of the
+encoder's $\mu$ layer for one batch, three ways:
+
+</Callout>
+
+```python cell
+def encoder_gradient(draw, use_reconstruction=True):
+    torch.manual_seed(0)
+    model = VAE()
+    h = F.relu(model.enc(X[:128]))
+    mu_b, log_var_b = model.mu(h), model.log_var(h)
+    z = draw(torch.distributions.Normal(mu_b, torch.exp(0.5 * log_var_b)))
+    rec_b, kl_b = vae_loss(model.dec(z), X[:128], mu_b, log_var_b)
+    (rec_b + kl_b if use_reconstruction else kl_b).backward()
+    return z.requires_grad, model.mu.weight.grad.norm().item()
+
+print("sample():  z requires grad %s | encoder gradient norm %.4f" % encoder_gradient(lambda d: d.sample()))
+print("rsample(): z requires grad %s | encoder gradient norm %.4f" % encoder_gradient(lambda d: d.rsample()))
+print("KL term alone:                   encoder gradient norm %.4f" % encoder_gradient(lambda d: d.rsample(), use_reconstruction=False)[1])
+```
+
+With `sample()` the encoder's gradient is exactly the KL term's: it is only ever pulled towards the
+prior and never learns to encode the image. Fix: $z = \mu + \sigma \odot \varepsilon$ with
+`torch.randn_like(mu)`, as in the `VAE` class, or `.rsample()` (the "r" is for reparameterised).
+
+<Callout type="warning" title="Averaging the reconstruction loss over pixels (posterior collapse)">
+
+`F.binary_cross_entropy` averages over the 784 pixels by default. Next to a KL summed over the latent
+dimensions, that weights the KL 784 times too much, and the cheapest solution is to encode nothing:
+
+</Callout>
+
+```python cell
+def mean_reduced_loss(logits, x, mu, log_var):
+    reconstruction = F.binary_cross_entropy_with_logits(logits, x)                  # mean over pixels: the bug
+    kl = 0.5 * (log_var.exp() + mu**2 - 1 - log_var).sum() / len(x)
+    return reconstruction, kl
+
+collapsed = train_vae(epochs=2, loss_fn=mean_reduced_loss)
+with torch.no_grad():
+    logits, mu_c, log_var_c = collapsed(X_te)
+    _, kl_c = vae_loss(logits, X_te, mu_c, log_var_c)
+    print(f"KL {kl_c:.4f} nats (the healthy VAE: {healthy_kl:.2f}) | spread of the codes μ: {mu_c.std(0).numpy().round(3)}")
+    print(f"reconstruction MSE {F.mse_loss(torch.sigmoid(logits), X_te):.4f} | MSE of predicting the average digit {F.mse_loss(X.mean(0).expand_as(X_te), X_te):.4f}")
+```
+
+The KL is almost 0: every image gets the same code, and the decoder outputs roughly the average
+digit for all of them. Fix: sum the reconstruction loss over pixels (`reduction="sum"`) to get the
+real ELBO, or weight the KL deliberately (a β-VAE, KL warm-up) and watch that it stays above zero.
+
+<Callout type="warning" title="Letting the generator outpace the discriminator (mode collapse)">
+
+Five generator steps per discriminator step: the generator finds one spot the discriminator currently
+likes and moves all its samples there before the discriminator can react:
+
+</Callout>
+
+```python cell
+G_collapsed = train_gan(g_steps=5)
+```
+
+Coverage falls to at most one of the eight modes (none at all after 1,000 steps), against all eight
+with one step each: the generator chases the discriminator instead of covering the data. The same
+happens, more slowly, when the discriminator is too weak or the generator's learning rate too high.
+Fix: balance the two (one step each, or more discriminator steps), and use the stabilisers that
+modern GANs rely on: spectral normalisation, a gradient penalty (WGAN-GP), minibatch statistics,
+two time-scale learning rates.
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: why can't you generate new digits by decoding random codes from a plain autoencoder?">
+
+Nothing organises its latent space: codes of training images can sit anywhere, with large gaps between them. A random code usually lands in a gap the decoder never saw, and decodes to noise. The VAE's KL term fills a known region, $\mathcal{N}(0, I)$, which you can sample from.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: compute the KL term for μ = 0, σ = 1, and for μ = 2, σ = 1. What does each mean?">
+
+$\tfrac12(1 + 0 - 1 - 0) = 0$: the code is exactly the prior, it carries no information about the image. $\tfrac12(1 + 4 - 1 - 0) = 2$ nats: the price of moving the code two standard deviations from the origin.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: a GAN's discriminator loss sits at 1.38 for an hour. Is training stuck?">
+
+Not necessarily. $2\ln 2 \approx 1.386$ is the equilibrium value, where the discriminator can't tell real from fake. Look at samples and coverage metrics; in cell 6 it stayed between 1.27 and 1.37 while the share of samples on a mode rose from 0.79 to 0.93.
+
+</Reveal>
+
+## Say it in an interview
+
+> "An autoencoder compresses inputs through a bottleneck and reconstructs them; it's great for representations,
+> denoising and anomaly detection, but its latent space has gaps, so it isn't a generator. A VAE makes the encoder
+> output a Gaussian, samples with the reparameterisation trick, z equals mu plus sigma times epsilon, so gradients
+> flow, and maximises the ELBO: reconstruction log-likelihood minus the KL to a standard normal prior, which keeps
+> the latent space continuous so you can sample from the prior. A GAN trains a generator to fool a discriminator in
+> a min-max game, using the non-saturating generator loss; it gives sharp samples but training is unstable and prone
+> to mode collapse, and its losses don't measure progress, so I monitor samples and metrics like FID."
+
+<KeyTakeaways>
+
+- AE: encoder → bottleneck → decoder, trained on reconstruction; a denoising AE learns robust features.
+- VAE: Gaussian codes, $z = \mu + \sigma\varepsilon$, loss = summed reconstruction + KL $\tfrac12(\sigma^2 + \mu^2 - 1 - \ln\sigma^2)$.
+- Sum the reconstruction over pixels; a mean makes the KL dominate and the posterior collapse.
+- GAN: $D$ separates real from fake, $G$ fools $D$; the non-saturating loss; equilibrium at $D = \tfrac12$.
+- Judge generators by their samples and coverage, never by GAN losses; watch for mode collapse.
+
+</KeyTakeaways>
+
+<References>
+
+- Diederik Kingma, Max Welling, ["Auto-Encoding Variational Bayes"](https://arxiv.org/abs/1312.6114), ICLR (2014); and ["An Introduction to Variational Autoencoders"](https://arxiv.org/abs/1906.02691) (2019).
+- Ian Goodfellow et al., ["Generative Adversarial Networks"](https://arxiv.org/abs/1406.2661), NeurIPS (2014).
+- Pascal Vincent et al., ["Extracting and Composing Robust Features with Denoising Autoencoders"](https://www.cs.toronto.edu/~larocheh/publications/icml-2008-denoising-autoencoders.pdf), ICML (2008).
+- Luke Metz, Ben Poole, David Pfau, Jascha Sohl-Dickstein, ["Unrolled Generative Adversarial Networks"](https://arxiv.org/abs/1611.02163) (the 8-Gaussian ring benchmark), ICLR (2017).
+- Ian Goodfellow, Yoshua Bengio, Aaron Courville, [_Deep Learning_](https://www.deeplearningbook.org/), chapters 14 and 20 (2016).
+
+</References>

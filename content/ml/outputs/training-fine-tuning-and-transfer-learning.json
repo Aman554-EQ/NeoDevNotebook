@@ -1,0 +1,157 @@
+{
+  "module": "ml",
+  "lesson": "training-fine-tuning-and-transfer-learning",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "97111599ed97db4a",
+      "stdout": "source task (digits 0–4, 30,596 images): test accuracy 0.990\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 4.11,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 2,
+      "hash": "bab2994799865a71",
+      "stdout": "trainable parameters: frozen model 1,285 of 534,533\n",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "test accuracy on digits 5–9 (100 labels)"
+        ],
+        "index": [
+          "from scratch",
+          "feature extraction (frozen)",
+          "full fine-tuning, lr 1e-3",
+          "discriminative lr (1e-5 / 1e-4 / 1e-3)"
+        ],
+        "rows": [
+          [
+            "0.791"
+          ],
+          [
+            "0.679"
+          ],
+          [
+            "0.829"
+          ],
+          [
+            "0.782"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 0.85,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 3,
+      "hash": "dc503b06cbf31851",
+      "stdout": "   frozen backbone: source-task accuracy 0.990 (before transfer 0.990)\n  full fine-tuning: source-task accuracy 0.975 (before transfer 0.990)\n discriminative lr: source-task accuracy 0.990 (before transfer 0.990)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.02,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 4,
+      "hash": "abef77b3ffa2e110",
+      "stdout": "",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "test accuracy on 5 clothing classes (100 labels)"
+        ],
+        "index": [
+          "from scratch",
+          "digit features, frozen",
+          "digit features, fine-tuned"
+        ],
+        "rows": [
+          [
+            "0.795"
+          ],
+          [
+            "0.618"
+          ],
+          [
+            "0.798"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 0.81,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 5,
+      "hash": "9049db7d94131952",
+      "stdout": "pretrained ResNet-18: 11,689,512 parameters | head Linear(in_features=512, out_features=1000, bias=True)\n{'stem (conv1, bn1)': '9,536', 'layer1': '147,968', 'layer2': '525,568', 'layer3': '2,099,712', 'layer4': '8,393,728', 'fc (new head)': '5,130'} | total 11,181,642\ntrainable with a frozen backbone: 5,130 (0.046%) | with layer4 unfrozen too: 8,398,858 (75%)\nImageNet preprocessing it expects: ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.19,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "af5a7102c80a4495",
+      "stdout": "CIFAR-10, 100 labels, 2,000 test photos: raw pixels 0.215 | frozen ImageNet ResNet-18 features 0.660 | chance 0.100\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 7.5,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 7,
+      "hash": "210c16d5d36db8db",
+      "stdout": "train mode: running mean of bn1 changed by up to 0.015\neval mode: changed by 0.000\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.21,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "90318782aa9790b7",
+      "stdout": "new head has a gradient: True | changed by the step: False\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "4e4a7c528c7c75e6",
+      "stdout": "full fine-tuning with lr 0.001: digits 5–9 accuracy 0.829\nfull fine-tuning with lr 0.03: digits 5–9 accuracy 0.771\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.39,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    }
+  ]
+}

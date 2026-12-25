@@ -1,0 +1,368 @@
+---
+title: Support Vector Machines
+summary: "The classifier that maximises its safety margin. Maximum-margin separation, support vectors, hard and soft margins and the C parameter, the hinge-loss view (an SVM is regularised hinge regression), the dual form and why it matters for kernels, and support vector regression, checked numerically with scikit-learn."
+estimatedMinutes: 28
+difficulty: medium
+section: Classical supervised algorithms
+hardware: cpu
+objectives:
+  - Explain the maximum-margin principle and compute a margin width from the weights
+  - Identify support vectors and show that only they determine the solution
+  - Tune the soft-margin parameter C and relate it to hinge loss plus L2 regularisation
+  - Read the dual solution (w as a weighted sum of support vectors) and apply SVR to regression
+prerequisites:
+  - Logistic regression
+  - Loss functions, all in one place
+  - Overfitting, bias–variance & regularisation
+tags: [svm, maximum-margin, support-vectors, hinge-loss, soft-margin, dual, svr]
+---
+
+## Analogy
+
+Lay out a road between two villages so that it stays as far as possible from the nearest house on
+either side. The road's centre line is the decision boundary; its kerbs are the **margin**. Only the
+houses touching the kerbs decide where the road goes: move a house far back from the road and nothing
+changes. Those kerb-side houses are the **support vectors**.
+
+If one house was built in the wrong place, deep on the other side, a perfectly empty road may be
+impossible, or very narrow. A **soft margin** lets the planners accept a few houses on the road in
+exchange for a much wider one; the parameter $C$ is how much each such compromise costs.
+
+Where it breaks down: a road is straight. An SVM's road is straight too, in its feature space; curved
+roads come from the kernel trick (lesson 21).
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Separating hyperplane**: $\mathbf{w}^\top\mathbf{x} + b = 0$. Predict class $+1$ if $\mathbf{w}^\top\mathbf{x} + b > 0$, else $-1$ (SVMs label classes $\pm 1$).
+- **Functional margin** $y_i(\mathbf{w}^\top\mathbf{x}_i + b)$: positive when example $i$ is on the right side; the SVM wants it $\ge 1$.
+- **Geometric margin**: the actual distance to the hyperplane. The band between $\mathbf{w}^\top\mathbf{x} + b = \pm 1$ has width $2/\lVert\mathbf{w}\rVert$.
+- **Maximum-margin classifier**: the separating hyperplane with the widest band.
+- **Support vectors**: the training points on or inside the margin. The solution depends only on them.
+- **Hard margin**: no point may be inside the band (only possible for separable data). **Soft margin**: slack $\xi_i \ge 0$ allows violations, each costing $C\,\xi_i$.
+- **Dual form**: an equivalent problem in terms of one weight $\alpha_i$ per training point; only dot products $\mathbf{x}_i^\top\mathbf{x}_j$ appear, which is what makes kernels possible.
+- **SVR**: support vector regression, which ignores errors smaller than $\varepsilon$.
+
+</Callout>
+
+Logistic regression finds _a_ boundary that makes the training labels likely. The SVM asks a
+different question: of all boundaries that separate the data, which one leaves the most room for
+error on new points? It was the state of the art for classification through the 2000s.
+
+## See it
+
+<MarginExplorerViz />
+
+What to notice: the widest street is decided by a handful of points. Adding one outlier with a large
+$C$ drags the whole boundary; a smaller $C$ gives up on the outlier and keeps the street wide. (The
+visual solves the squared-hinge version, the default of scikit-learn's `LinearSVC`; the picture is the
+same.)
+
+## The formulas
+
+<Formula title="The hard-margin SVM">
+
+$$
+\min_{\mathbf{w}, b}\ \frac{1}{2}\lVert\mathbf{w}\rVert^2
+\quad\text{subject to}\quad
+y_i\big(\mathbf{w}^\top\mathbf{x}_i + b\big) \ge 1 \ \ \text{for all } i,
+\qquad
+\text{margin width} = \frac{2}{\lVert\mathbf{w}\rVert}
+$$
+
+<InPlainWords>
+
+- The constraints say every point is on its correct side, at least on the edge of the band. Scaling $\mathbf{w}$ and $b$ together doesn't move the boundary, so we fix the edges at $\pm 1$.
+- The distance from the boundary to the line $\mathbf{w}^\top\mathbf{x} + b = 1$ is $1/\lVert\mathbf{w}\rVert$. So a **small** $\lVert\mathbf{w}\rVert$ means a **wide** margin: minimising $\frac12\lVert\mathbf{w}\rVert^2$ maximises the margin.
+- It's a convex quadratic program: one global optimum.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="The soft margin, and the hinge-loss view">
+
+$$
+\min_{\mathbf{w}, b, \boldsymbol\xi}\ \frac{1}{2}\lVert\mathbf{w}\rVert^2 + C\sum_{i}\xi_i
+\ \ \text{s.t. } y_i(\mathbf{w}^\top\mathbf{x}_i + b) \ge 1 - \xi_i,\ \xi_i \ge 0
+\quad\Longleftrightarrow\quad
+\min\ \frac{1}{2}\lVert\mathbf{w}\rVert^2 + C\sum_i \max\big(0,\ 1 - y_i(\mathbf{w}^\top\mathbf{x}_i + b)\big)
+$$
+
+<InPlainWords>
+
+- Slack $\xi_i$ is how far point $i$ is inside the band (between 0 and 1) or on the wrong side (above 1). Each unit costs $C$.
+- At the optimum $\xi_i$ equals the **hinge loss** (lesson 12). So a linear SVM is "hinge loss + L2 penalty": the same recipe as ridge or regularised logistic regression with a different loss. $C$ plays the role of $1/\lambda$: large $C$ = little regularisation = tight fit to the training data.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="The dual: weights from support vectors">
+
+$$
+\max_{\boldsymbol\alpha}\ \sum_i \alpha_i - \frac{1}{2}\sum_{i,j}\alpha_i\alpha_j\,y_iy_j\,\mathbf{x}_i^\top\mathbf{x}_j
+\ \ \text{s.t. } 0 \le \alpha_i \le C,\ \sum_i\alpha_i y_i = 0,
+\qquad
+\mathbf{w} = \sum_i \alpha_i y_i \mathbf{x}_i
+$$
+
+<InPlainWords>
+
+- Every training point gets a weight $\alpha_i$. Points comfortably outside the margin end up with $\alpha_i = 0$: they don't appear in $\mathbf{w}$ at all. The ones with $\alpha_i > 0$ are the support vectors.
+- The data enters only through dot products $\mathbf{x}_i^\top\mathbf{x}_j$. Replace them with a kernel $K(\mathbf{x}_i, \mathbf{x}_j)$ and the same algorithm learns curved boundaries (lesson 21).
+- Predictions: $f(\mathbf{x}) = \sum_i \alpha_i y_i\,\mathbf{x}_i^\top\mathbf{x} + b$, a weighted vote of support vectors.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Support vector regression">
+
+$$
+\min\ \frac{1}{2}\lVert\mathbf{w}\rVert^2 + C\sum_i \max\big(0,\ |y_i - \mathbf{w}^\top\mathbf{x}_i - b| - \varepsilon\big)
+$$
+
+<InPlainWords>
+
+- The **ε-insensitive loss**: errors inside a tube of half-width $\varepsilon$ are free; beyond it, the cost grows linearly (robust like MAE, lesson 12).
+- Points inside the tube have $\alpha_i = 0$; the support vectors are the points on or outside the tube.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="the maximum margin between two points">
+
+Two training points: $\mathbf{x}_1 = (1, 1)$ with $y = -1$, and $\mathbf{x}_2 = (3, 3)$ with $y = +1$.
+
+- By symmetry the best boundary is perpendicular to the segment between them: $\mathbf{w} = (a, a)$.
+- Both are support vectors, on the margin edges: $\mathbf{w}^\top\mathbf{x}_1 + b = -1 \Rightarrow 2a + b = -1$; $\mathbf{w}^\top\mathbf{x}_2 + b = 1 \Rightarrow 6a + b = 1$.
+- Subtracting: $4a = 2$, $a = 0.5$, $b = -2$. So $\mathbf{w} = (0.5, 0.5)$, boundary $x_1 + x_2 = 4$.
+- Margin width $2/\lVert\mathbf{w}\rVert = 2/0.707 = 2.828$, exactly the distance between the two points, $\sqrt{8}$.
+
+Cell 2 gets the same from scikit-learn.
+
+</WorkedExample>
+
+## Algorithm
+
+Training a soft-margin SVM:
+
+1. Standardise the features (the margin is measured in feature units).
+2. Choose the kernel (linear here) and $C$ (and kernel parameters), by cross-validation on a log scale.
+3. Solve the convex problem: `LinearSVC` (liblinear, primal, fast for many samples), or `SVC` (libsvm, dual, any kernel, roughly $O(n^2)$–$O(n^3)$).
+4. Keep the support vectors and their $\alpha_i$ (or $\mathbf{w}$ for linear).
+
+Prediction: the sign of $f(\mathbf{x}) = \mathbf{w}^\top\mathbf{x} + b$; $|f(\mathbf{x})|$ is a confidence score, not a probability.
+
+## Code
+
+**The visual's data**, solved exactly with scikit-learn (a very large $C$ ≈ hard margin):
+
+```python cell
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.svm import SVC
+
+pts = np.array([[0.15, 0.3], [0.25, 0.15], [0.3, 0.42], [0.42, 0.25], [0.2, 0.55], [0.48, 0.1], [0.4, 0.45],
+                [0.62, 0.78], [0.75, 0.6], [0.8, 0.85], [0.55, 0.9], [0.9, 0.7], [0.7, 0.95], [0.65, 0.62]])
+lab = np.array([0] * 7 + [1] * 7)
+svm = SVC(kernel="linear", C=1e6).fit(pts, lab)
+w, b = svm.coef_[0], svm.intercept_[0]
+print(f"w = {w.round(3)}, b = {b:.3f}, margin width 2/‖w‖ = {2 / np.linalg.norm(w):.3f}")
+print("support vectors (indices):", svm.support_, "| margins y·f(x):", (np.where(lab == 1, 1, -1) * svm.decision_function(pts))[svm.support_].round(3))
+```
+
+- Two support vectors, one per class, each with $y \cdot f(\mathbf{x}) = 1$ exactly: they sit on the edges of the street (the visual's approximate solver finds the same two and a width of 0.306 against the exact 0.302). Every other point has $y \cdot f(\mathbf{x}) > 1$.
+
+**The worked example:**
+
+```python cell
+two = SVC(kernel="linear", C=1e6).fit(np.array([[1, 1], [3, 3]]), np.array([0, 1]))
+w2 = two.coef_[0]
+print(f"w = {w2.round(3)}, b = {two.intercept_[0]:.3f}, margin width = {2 / np.linalg.norm(w2):.3f}, distance between points = {np.sqrt(8):.3f}")
+```
+
+**Only the support vectors matter.** Refit on just those two points:
+
+```python cell
+sv_only = SVC(kernel="linear", C=1e6).fit(pts[svm.support_], lab[svm.support_])
+print("same w:", np.allclose(sv_only.coef_, svm.coef_, atol=1e-4), "| same b:", np.isclose(sv_only.intercept_[0], b, atol=1e-4))
+moved = pts.copy()
+moved[0] -= 0.1                                     # push a non-support point further away
+print("moving a non-support point changes nothing:", np.allclose(SVC(kernel="linear", C=1e6).fit(moved, lab).coef_, svm.coef_, atol=1e-4))
+```
+
+- Twelve of the fourteen points could be deleted or moved (without crossing the margin) and the classifier wouldn't change. Logistic regression, in contrast, is influenced by every point.
+
+**Soft margin: sweeping C** with one outlier added:
+
+```python cell
+pts_o = np.vstack([pts, [0.36, 0.6]])
+lab_o = np.r_[lab, 1]                               # a circle deep among the squares
+fig, axes = plt.subplots(1, 2, figsize=(9.0, 3.8), sharey=True)
+gx, gy = np.meshgrid(np.linspace(0, 1, 200), np.linspace(0, 1, 200))
+for C in [0.1, 1, 10, 100, 1e4]:
+    m = SVC(kernel="linear", C=C).fit(pts_o, lab_o)
+    print(f"C = {C:>7g}: margin width {2 / np.linalg.norm(m.coef_):.3f} | support vectors {len(m.support_):2d} | training accuracy {m.score(pts_o, lab_o):.3f}")
+for ax, C in zip(axes, [1e4, 1]):
+    m = SVC(kernel="linear", C=C).fit(pts_o, lab_o)
+    Z = m.decision_function(np.c_[gx.ravel(), gy.ravel()]).reshape(gx.shape)
+    ax.contour(gx, gy, Z, levels=[-1, 0, 1], colors=["C1", "C0", "C1"], linestyles=["--", "-", "--"])
+    ax.scatter(*pts_o[lab_o == 1].T, color="C0", marker="o")
+    ax.scatter(*pts_o[lab_o == 0].T, color="C3", marker="s")
+    ax.scatter(*m.support_vectors_.T, s=140, facecolors="none", edgecolors="C2")
+    ax.set_title(f"C = {C:g}")
+fig.suptitle("Large C bends to the outlier; small C keeps a wide margin")
+plt.show()
+```
+
+- Large $C$: every violation is expensive, so the boundary squeezes past the outlier and the margin is narrow (100% training accuracy, fragile). Moderate $C$ (1–10): the outlier is given up, the margin is several times wider, and more points become support vectors (they're inside the wider band).
+- Too small ($C = 0.1$): violations are almost free, the margin swallows everything and training accuracy collapses to 53%: underfitting. $C$ is tuned like $\lambda$, on a log scale.
+
+**The hinge-loss view**: the same model trained by stochastic gradient descent on hinge loss + L2:
+
+```python cell
+from sklearn.datasets import load_breast_cancer
+from sklearn.linear_model import SGDClassifier
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import LinearSVC
+
+Xc, yc = load_breast_cancer(return_X_y=True)
+cv = StratifiedKFold(5, shuffle=True, random_state=0)
+for name, model in [("LinearSVC (hinge², liblinear)", LinearSVC(C=0.1)),
+                    ("SVC linear (hinge, libsvm)", SVC(kernel="linear", C=0.1)),
+                    ("SGDClassifier(loss='hinge')", SGDClassifier(loss="hinge", alpha=1e-3, random_state=0))]:
+    acc = cross_val_score(make_pipeline(StandardScaler(), model), Xc, yc, cv=cv).mean()
+    print(f"{name:30s} CV accuracy {acc:.3f}")
+```
+
+- Three solvers, one idea: a linear classifier minimising hinge loss plus an L2 penalty. `SGDClassifier`'s `alpha` is the $\lambda$ of lesson 13 ($\approx 1/(nC)$). The accuracies agree within a point.
+
+**The dual solution**: $\mathbf{w}$ is a weighted sum of support vectors.
+
+```python cell
+alpha_y = svm.dual_coef_[0]                         # αᵢ·yᵢ for each support vector
+w_from_dual = alpha_y @ svm.support_vectors_
+print("α·y for the support vectors:", alpha_y.round(3))
+print("Σ αᵢ yᵢ xᵢ =", w_from_dual.round(3), "| coef_ =", w.round(3), "| Σ αᵢ yᵢ =", round(float(alpha_y.sum()), 6))
+```
+
+- The two constraints of the dual are visible: $\mathbf{w} = \sum\alpha_i y_i\mathbf{x}_i$, and $\sum \alpha_i y_i = 0$ (the support vectors' weights balance between the classes).
+
+**Support vector regression**: an ε-tube around a line.
+
+```python cell
+from sklearn.svm import SVR
+
+rng = np.random.default_rng(0)
+xr = np.sort(rng.uniform(0, 10, 60)).reshape(-1, 1)
+yr = 2 * xr.ravel() + 1 + rng.normal(0, 1.0, 60)
+for eps in [0.5, 1.5, 3.0]:
+    svr = SVR(kernel="linear", C=10, epsilon=eps).fit(xr, yr)
+    outside = np.abs(yr - svr.predict(xr)) > eps + 1e-6
+    print(f"ε = {eps}: slope {svr.coef_[0, 0]:.3f} | support vectors {len(svr.support_):2d} of 60 | points outside the tube {outside.sum():2d}")
+```
+
+- A wider tube ignores more small errors, so fewer points are support vectors (points strictly inside the tube have $\alpha_i = 0$). With ε = 1.5 (about the noise level) the slope is still close to the true 2.
+- With ε = 3, three times the noise, almost every point fits inside the tube, almost nothing constrains the line, and the slope drifts to 1.70. Choose ε around the size of errors you're willing to ignore, not larger.
+
+## Applications & trade-offs
+
+- **Where it's used**: text classification with linear SVMs (high-dimensional sparse features), bioinformatics, image classification before deep learning (HOG + linear SVM for pedestrian detection), small-to-medium tabular data with RBF kernels (lesson 21), and as the classifier on top of fixed embeddings.
+- **Strengths**: a convex problem with a unique solution; the margin gives good generalisation in high dimensions; kernels give flexible boundaries; robust to points far from the boundary.
+- **Weaknesses**: kernel SVMs scale badly ($O(n^2)$ memory, roughly $O(n^2)$–$O(n^3)$ time: impractical beyond ~100k samples); needs scaling and tuning of $C$ (and γ); no probabilities without extra calibration.
+- **SVM vs logistic regression**: similar accuracy for linear problems; logistic gives probabilities and is influenced by all points; the SVM ignores well-classified points.
+
+## Common mistakes
+
+<Callout type="warning" title="Asking an SVC for probabilities it wasn't set up to give">
+
+`SVC` only has `predict_proba` when trained with `probability=True` (which fits an extra Platt scaling
+with internal cross-validation, lesson 15):
+
+</Callout>
+
+```python cell raises
+SVC(kernel="linear").fit(pts, lab).predict_proba(pts[:2])
+```
+
+Fix: use `decision_function` for ranking (ROC AUC works on it), or `probability=True` /
+`CalibratedClassifierCV` when you need probabilities.
+
+<Callout type="warning" title="Unscaled features">
+
+The margin and the kernels (lesson 21) are built on distances, so a feature in large units dominates
+them. In the breast-cancer data, "worst area" runs into the thousands while others are below 1:
+
+</Callout>
+
+```python cell
+raw = cross_val_score(SVC(), Xc, yc, cv=cv).mean()
+scaled = cross_val_score(make_pipeline(StandardScaler(), SVC()), Xc, yc, cv=cv).mean()
+print(f"RBF SVC on raw features: {raw:.3f} | standardised: {scaled:.3f}")
+```
+
+Unscaled, the RBF distances are essentially "difference in area", and accuracy drops by more than five
+points. (A linear SVM suffers less here, but its solver converges more slowly.) Fix: put
+`StandardScaler` in the pipeline before any SVM.
+
+<Callout type="warning" title="Kernel SVC on a big dataset">
+
+`SVC` stores and solves a problem over all pairs of training points. At 100,000 rows that's hours and
+gigabytes. For large $n$ use `LinearSVC` / `SGDClassifier`, approximate kernels (`Nystroem`,
+`RBFSampler`, lesson 21) or gradient-boosted trees.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: w = (3, 4). How wide is the margin?">
+
+$2/\lVert\mathbf{w}\rVert = 2/5 = 0.4$.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: cross-validation shows training accuracy 100% and validation 80% with C = 1000. Raise or lower C?">
+
+Lower it: a large $C$ means weak regularisation and overfitting. Smaller $C$ widens the margin and tolerates some training errors.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: a point is correctly classified with y·f(x) = 0.4. Is it a support vector? What is its hinge loss?">
+
+Yes: it's inside the margin ($< 1$), so it has $\alpha > 0$. Hinge loss $= 1 - 0.4 = 0.6$.
+
+</Reveal>
+
+## Say it in an interview
+
+> "An SVM finds the separating hyperplane with the largest margin, 2 over the norm of w, so it minimises
+> the norm subject to every point being on the right side. The soft margin adds slack with cost C,
+> which is the same as hinge loss plus L2 regularisation. In the dual, w is a weighted sum of support
+> vectors, the points on or inside the margin, and the data only appears through dot products, which is
+> what lets us swap in kernels."
+
+<KeyTakeaways>
+
+- The SVM picks the separating hyperplane with the **widest margin**, $2/\lVert\mathbf{w}\rVert$.
+- Only the **support vectors** (on or inside the margin) determine the solution.
+- Soft margin: $C$ trades margin width against violations; linear SVM = **hinge loss + L2**, $C \approx 1/\lambda$.
+- The **dual** writes $\mathbf{w} = \sum\alpha_i y_i\mathbf{x}_i$ and needs only dot products: the door to kernels.
+- Scale features, tune $C$ on a log scale, and don't treat decision values as probabilities.
+
+</KeyTakeaways>
+
+<References>
+
+- Corinna Cortes, Vladimir Vapnik, ["Support-Vector Networks"](https://doi.org/10.1007/BF00994018), Machine Learning (1995): the soft-margin SVM.
+- Bernhard Boser, Isabelle Guyon, Vladimir Vapnik, ["A Training Algorithm for Optimal Margin Classifiers"](https://doi.org/10.1145/130385.130401), COLT (1992).
+- Andrew Ng, [CS229 lecture notes](https://cs229.stanford.edu/main_notes.pdf), chapter 6: support vector machines (margins, the dual, kernels, SMO).
+- Alex Smola, Bernhard Schölkopf, ["A Tutorial on Support Vector Regression"](https://doi.org/10.1023/B:STCO.0000035301.49549.88), Statistics and Computing (2004).
+- scikit-learn user guide, [Support Vector Machines](https://scikit-learn.org/stable/modules/svm.html).
+
+</References>

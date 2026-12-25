@@ -1,0 +1,212 @@
+{
+  "module": "ml",
+  "lesson": "lab-cifar10-small-cnn-to-fine-tuned-resnet",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "b97580b0bfd324de",
+      "stdout": "device cuda | SMALL = False | 45,000 training images, batch 128 → 352 steps per epoch\ntorch 2.11.0+cu128 | NVIDIA GeForce RTX 5060 Ti\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.71,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 2,
+      "hash": "7d7666df36a7a039",
+      "stdout": "train (45000, 3, 32, 32), validation (5000, 3, 32, 32), test (10000, 3, 32, 32) | uint8 on cuda:0\nper-channel mean (R, G, B): [0.491 0.482 0.446] | std: [0.247 0.244 0.262]\ntraining images per class: [4518, 4492, 4506, 4496, 4468, 4493, 4498, 4494, 4502, 4533]\n",
+      "result": null,
+      "images": [
+        "cell-02-1.svg"
+      ],
+      "error": null,
+      "seconds": 1.75,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 3,
+      "hash": "14cbf578395f9b3f",
+      "stdout": "augmented batch: (8, 3, 32, 32) | mean after normalising ≈ 0: 0.001\n",
+      "result": null,
+      "images": [
+        "cell-03-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.11,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 4,
+      "hash": "2c8cdcdc01579e47",
+      "stdout": "linear classifier on pixels, 3 epochs: validation accuracy 0.387 | chance 0.100\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 3.82,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 5,
+      "hash": "375c97ae34d3f788",
+      "stdout": "small CNN: 288,746 parameters\nepoch  1: train loss 1.725 | validation accuracy 0.411\nepoch  8: train loss 0.951 | validation accuracy 0.808\nepoch 15: train loss 0.793 | validation accuracy 0.876\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 45.58,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 6,
+      "hash": "8ece54358c017ab4",
+      "stdout": "trainable parameters: 5,130 of 11,181,642\nfrozen ImageNet features + new head, 2 epochs: validation accuracy 0.824\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 7.4,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 7,
+      "hash": "450f502d15defac4",
+      "stdout": "fine-tuning epoch 1: train loss 0.896 | validation accuracy 0.901\nfine-tuning epoch 2: train loss 0.720 | validation accuracy 0.918\nfine-tuning epoch 3: train loss 0.626 | validation accuracy 0.948\nfine-tuning epoch 4: train loss 0.574 | validation accuracy 0.956\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 40.24,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 8,
+      "hash": "020b08a24d4f2518",
+      "stdout": "",
+      "result": null,
+      "images": [
+        "cell-08-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.01,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 9,
+      "hash": "b5bbc9947292b797",
+      "stdout": "chosen on validation: ResNet-18 fine-tuned (0.956)\n",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "precision",
+          "recall",
+          "f1-score"
+        ],
+        "index": [
+          "airplane",
+          "automobile",
+          "bird",
+          "cat",
+          "deer",
+          "dog",
+          "frog",
+          "horse",
+          "ship",
+          "truck"
+        ],
+        "rows": [
+          [
+            "0.957",
+            "0.965",
+            "0.961"
+          ],
+          [
+            "0.965",
+            "0.976",
+            "0.971"
+          ],
+          [
+            "0.96",
+            "0.929",
+            "0.944"
+          ],
+          [
+            "0.913",
+            "0.901",
+            "0.907"
+          ],
+          [
+            "0.957",
+            "0.962",
+            "0.96"
+          ],
+          [
+            "0.929",
+            "0.925",
+            "0.927"
+          ],
+          [
+            "0.971",
+            "0.984",
+            "0.977"
+          ],
+          [
+            "0.968",
+            "0.97",
+            "0.969"
+          ],
+          [
+            "0.978",
+            "0.97",
+            "0.974"
+          ],
+          [
+            "0.958",
+            "0.974",
+            "0.966"
+          ]
+        ]
+      },
+      "images": [
+        "cell-09-1.svg"
+      ],
+      "error": null,
+      "seconds": 1.8,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 10,
+      "hash": "3dcbc864d56511b5",
+      "stdout": "most common confusions (true → predicted): ['cat → dog: 27', 'dog → cat: 21', 'truck → automobile: 10', 'bird → cat: 10', 'bird → airplane: 9']\nerrors between an animal and a vehicle: 34 of 222\n",
+      "result": null,
+      "images": [
+        "cell-10-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.08,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 11,
+      "hash": "b4ac7852403e2d86",
+      "stdout": "ResNet-18 fine-tuned: TEST accuracy 0.9539 (validation 0.9556)\nfor the record, the other model's test accuracy: small CNN 0.8811\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.67,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    }
+  ]
+}

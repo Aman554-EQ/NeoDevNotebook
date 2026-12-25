@@ -1,0 +1,598 @@
+<svg role="img" aria-label="Figure: plot" style="width:100%;height:auto;max-width:561px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 420.464531 233.896781" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="recurrent-neural-networks-c3-1-figure_1">
+  <g id="recurrent-neural-networks-c3-1-patch_1">
+   <path d="M 0 233.896781 
+L 420.464531 233.896781 
+L 420.464531 -0 
+L 0 -0 
+L 0 233.896781 
+z
+" style="fill: none"/>
+  </g>
+  <g id="recurrent-neural-networks-c3-1-axes_1">
+   <g id="recurrent-neural-networks-c3-1-patch_2">
+    <path d="M 56.144531 195.696 
+L 413.264531 195.696 
+L 413.264531 7.2 
+L 56.144531 7.2 
+L 56.144531 195.696 
+z
+" style="fill: none"/>
+   </g>
+   <g id="recurrent-neural-networks-c3-1-matplotlib.axis_1">
+    <g id="recurrent-neural-networks-c3-1-xtick_1">
+     <g id="recurrent-neural-networks-c3-1-line2d_1">
+      <path d="M 66.779766 195.696 
+L 66.779766 7.2 
+" clip-path="url(#recurrent-neural-networks-c3-1-pf40828effb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-line2d_2">
+      <defs>
+       <path id="recurrent-neural-networks-c3-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#recurrent-neural-networks-c3-1-mb1acc0306a" x="66.779766" y="195.696" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="66.779766" y="210.293656" transform="rotate(-0 66.779766 210.293656)">0</text>
+     </g>
+    </g>
+    <g id="recurrent-neural-networks-c3-1-xtick_2">
+     <g id="recurrent-neural-networks-c3-1-line2d_3">
+      <path d="M 122.754688 195.696 
+L 122.754688 7.2 
+" clip-path="url(#recurrent-neural-networks-c3-1-pf40828effb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-line2d_4">
+      <g>
+       <use xlink:href="#recurrent-neural-networks-c3-1-mb1acc0306a" x="122.754688" y="195.696" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="122.754688" y="210.293656" transform="rotate(-0 122.754688 210.293656)">10</text>
+     </g>
+    </g>
+    <g id="recurrent-neural-networks-c3-1-xtick_3">
+     <g id="recurrent-neural-networks-c3-1-line2d_5">
+      <path d="M 178.72961 195.696 
+L 178.72961 7.2 
+" clip-path="url(#recurrent-neural-networks-c3-1-pf40828effb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-line2d_6">
+      <g>
+       <use xlink:href="#recurrent-neural-networks-c3-1-mb1acc0306a" x="178.72961" y="195.696" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="178.72961" y="210.293656" transform="rotate(-0 178.72961 210.293656)">20</text>
+     </g>
+    </g>
+    <g id="recurrent-neural-networks-c3-1-xtick_4">
+     <g id="recurrent-neural-networks-c3-1-line2d_7">
+      <path d="M 234.704531 195.696 
+L 234.704531 7.2 
+" clip-path="url(#recurrent-neural-networks-c3-1-pf40828effb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-line2d_8">
+      <g>
+       <use xlink:href="#recurrent-neural-networks-c3-1-mb1acc0306a" x="234.704531" y="195.696" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="234.704531" y="210.293656" transform="rotate(-0 234.704531 210.293656)">30</text>
+     </g>
+    </g>
+    <g id="recurrent-neural-networks-c3-1-xtick_5">
+     <g id="recurrent-neural-networks-c3-1-line2d_9">
+      <path d="M 290.679453 195.696 
+L 290.679453 7.2 
+" clip-path="url(#recurrent-neural-networks-c3-1-pf40828effb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-line2d_10">
+      <g>
+       <use xlink:href="#recurrent-neural-networks-c3-1-mb1acc0306a" x="290.679453" y="195.696" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="290.679453" y="210.293656" transform="rotate(-0 290.679453 210.293656)">40</text>
+     </g>
+    </g>
+    <g id="recurrent-neural-networks-c3-1-xtick_6">
+     <g id="recurrent-neural-networks-c3-1-line2d_11">
+      <path d="M 346.654375 195.696 
+L 346.654375 7.2 
+" clip-path="url(#recurrent-neural-networks-c3-1-pf40828effb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-line2d_12">
+      <g>
+       <use xlink:href="#recurrent-neural-networks-c3-1-mb1acc0306a" x="346.654375" y="195.696" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="346.654375" y="210.293656" transform="rotate(-0 346.654375 210.293656)">50</text>
+     </g>
+    </g>
+    <g id="recurrent-neural-networks-c3-1-xtick_7">
+     <g id="recurrent-neural-networks-c3-1-line2d_13">
+      <path d="M 402.629296 195.696 
+L 402.629296 7.2 
+" clip-path="url(#recurrent-neural-networks-c3-1-pf40828effb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-line2d_14">
+      <g>
+       <use xlink:href="#recurrent-neural-networks-c3-1-mb1acc0306a" x="402.629296" y="195.696" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="402.629296" y="210.293656" transform="rotate(-0 402.629296 210.293656)">60</text>
+     </g>
+    </g>
+    <g id="recurrent-neural-networks-c3-1-text_8">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="234.704531" y="224.294437" transform="rotate(-0 234.704531 224.294437)">distance T − k (time steps back)</text>
+    </g>
+   </g>
+   <g id="recurrent-neural-networks-c3-1-matplotlib.axis_2">
+    <g id="recurrent-neural-networks-c3-1-ytick_1">
+     <g id="recurrent-neural-networks-c3-1-line2d_15">
+      <path d="M 56.144531 182.875801 
+L 413.264531 182.875801 
+" clip-path="url(#recurrent-neural-networks-c3-1-pf40828effb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-line2d_16">
+      <defs>
+       <path id="recurrent-neural-networks-c3-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#recurrent-neural-networks-c3-1-m1d6ed24c6e" x="56.144531" y="182.875801" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-text_9">
+      <!-- $\mathdefault{10^{-21}}$ -->
+      <g style="fill: var(--ink)" transform="translate(21.244531 187.575801)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">−</tspan>
+        <tspan x="18.685547" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">2</tspan>
+        <tspan x="23.13916" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="recurrent-neural-networks-c3-1-ytick_2">
+     <g id="recurrent-neural-networks-c3-1-line2d_17">
+      <path d="M 56.144531 161.9538 
+L 413.264531 161.9538 
+" clip-path="url(#recurrent-neural-networks-c3-1-pf40828effb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-line2d_18">
+      <g>
+       <use xlink:href="#recurrent-neural-networks-c3-1-m1d6ed24c6e" x="56.144531" y="161.9538" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-text_10">
+      <!-- $\mathdefault{10^{-18}}$ -->
+      <g style="fill: var(--ink)" transform="translate(21.244531 166.6538)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">−</tspan>
+        <tspan x="18.685547" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="23.13916" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">8</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="recurrent-neural-networks-c3-1-ytick_3">
+     <g id="recurrent-neural-networks-c3-1-line2d_19">
+      <path d="M 56.144531 141.031799 
+L 413.264531 141.031799 
+" clip-path="url(#recurrent-neural-networks-c3-1-pf40828effb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-line2d_20">
+      <g>
+       <use xlink:href="#recurrent-neural-networks-c3-1-m1d6ed24c6e" x="56.144531" y="141.031799" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-text_11">
+      <!-- $\mathdefault{10^{-15}}$ -->
+      <g style="fill: var(--ink)" transform="translate(21.244531 145.681799)">
+       <text>
+        <tspan x="0" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">−</tspan>
+        <tspan x="18.685547" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="23.13916" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">5</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="recurrent-neural-networks-c3-1-ytick_4">
+     <g id="recurrent-neural-networks-c3-1-line2d_21">
+      <path d="M 56.144531 120.109798 
+L 413.264531 120.109798 
+" clip-path="url(#recurrent-neural-networks-c3-1-pf40828effb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-line2d_22">
+      <g>
+       <use xlink:href="#recurrent-neural-networks-c3-1-m1d6ed24c6e" x="56.144531" y="120.109798" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-text_12">
+      <!-- $\mathdefault{10^{-12}}$ -->
+      <g style="fill: var(--ink)" transform="translate(21.244531 124.809798)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">−</tspan>
+        <tspan x="18.685547" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="23.13916" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">2</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="recurrent-neural-networks-c3-1-ytick_5">
+     <g id="recurrent-neural-networks-c3-1-line2d_23">
+      <path d="M 56.144531 99.187797 
+L 413.264531 99.187797 
+" clip-path="url(#recurrent-neural-networks-c3-1-pf40828effb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-line2d_24">
+      <g>
+       <use xlink:href="#recurrent-neural-networks-c3-1-m1d6ed24c6e" x="56.144531" y="99.187797" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-text_13">
+      <!-- $\mathdefault{10^{-9}}$ -->
+      <g style="fill: var(--ink)" transform="translate(25.644531 103.887797)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">−</tspan>
+        <tspan x="18.685547" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">9</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="recurrent-neural-networks-c3-1-ytick_6">
+     <g id="recurrent-neural-networks-c3-1-line2d_25">
+      <path d="M 56.144531 78.265796 
+L 413.264531 78.265796 
+" clip-path="url(#recurrent-neural-networks-c3-1-pf40828effb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-line2d_26">
+      <g>
+       <use xlink:href="#recurrent-neural-networks-c3-1-m1d6ed24c6e" x="56.144531" y="78.265796" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-text_14">
+      <!-- $\mathdefault{10^{-6}}$ -->
+      <g style="fill: var(--ink)" transform="translate(25.644531 82.965796)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">−</tspan>
+        <tspan x="18.685547" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">6</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="recurrent-neural-networks-c3-1-ytick_7">
+     <g id="recurrent-neural-networks-c3-1-line2d_27">
+      <path d="M 56.144531 57.343795 
+L 413.264531 57.343795 
+" clip-path="url(#recurrent-neural-networks-c3-1-pf40828effb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-line2d_28">
+      <g>
+       <use xlink:href="#recurrent-neural-networks-c3-1-m1d6ed24c6e" x="56.144531" y="57.343795" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-text_15">
+      <!-- $\mathdefault{10^{-3}}$ -->
+      <g style="fill: var(--ink)" transform="translate(25.644531 62.043795)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">−</tspan>
+        <tspan x="18.685547" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">3</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="recurrent-neural-networks-c3-1-ytick_8">
+     <g id="recurrent-neural-networks-c3-1-line2d_29">
+      <path d="M 56.144531 36.421794 
+L 413.264531 36.421794 
+" clip-path="url(#recurrent-neural-networks-c3-1-pf40828effb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-line2d_30">
+      <g>
+       <use xlink:href="#recurrent-neural-networks-c3-1-m1d6ed24c6e" x="56.144531" y="36.421794" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-text_16">
+      <!-- $\mathdefault{10^{0}}$ -->
+      <g style="fill: var(--ink)" transform="translate(31.544531 41.121794)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="recurrent-neural-networks-c3-1-ytick_9">
+     <g id="recurrent-neural-networks-c3-1-line2d_31">
+      <path d="M 56.144531 15.499792 
+L 413.264531 15.499792 
+" clip-path="url(#recurrent-neural-networks-c3-1-pf40828effb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-line2d_32">
+      <g>
+       <use xlink:href="#recurrent-neural-networks-c3-1-m1d6ed24c6e" x="56.144531" y="15.499792" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="recurrent-neural-networks-c3-1-text_17">
+      <!-- $\mathdefault{10^{3}}$ -->
+      <g style="fill: var(--ink)" transform="translate(31.544531 20.199792)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">3</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="recurrent-neural-networks-c3-1-text_18">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.842188" y="101.448" transform="rotate(-90 14.842188 101.448)">‖∂h_T / ∂h_k‖</text>
+    </g>
+   </g>
+   <g id="recurrent-neural-networks-c3-1-line2d_33">
+    <path d="M 72.377259 38.521285 
+L 77.974751 40.697664 
+L 83.572243 42.989947 
+L 89.169735 45.166472 
+L 94.767227 47.401263 
+L 100.364719 49.892825 
+L 105.962212 52.423083 
+L 111.559704 54.778216 
+L 117.157196 56.972928 
+L 122.754688 59.240293 
+L 128.35218 61.881342 
+L 133.949672 64.017761 
+L 139.547164 66.276877 
+L 145.144657 68.578253 
+L 150.742149 70.771177 
+L 156.339641 72.892367 
+L 161.937133 75.100537 
+L 167.534625 77.384133 
+L 173.132117 80.269725 
+L 178.72961 82.808039 
+L 184.327102 85.559838 
+L 189.924594 89.629162 
+L 195.522086 91.855539 
+L 201.119578 94.2439 
+L 206.71707 96.796442 
+L 212.314563 99.660351 
+L 217.912055 102.389886 
+L 223.509547 104.724225 
+L 229.107039 107.233523 
+L 234.704531 109.458818 
+L 240.302023 111.863473 
+L 245.899516 114.435972 
+L 251.497008 116.828427 
+L 257.0945 119.199226 
+L 262.691992 121.818917 
+L 268.289484 124.224318 
+L 273.886976 127.626218 
+L 279.484469 130.837388 
+L 285.081961 133.97757 
+L 290.679453 137.071437 
+L 296.276945 139.576607 
+L 301.874437 142.949888 
+L 307.471929 145.05896 
+L 313.069422 147.17421 
+L 318.666914 149.286198 
+L 324.264406 151.419099 
+L 329.861898 153.620511 
+L 335.45939 155.778022 
+L 341.056882 157.979852 
+L 346.654375 160.390972 
+L 352.251867 163.788611 
+L 357.849359 167.260323 
+L 363.446851 170.369125 
+L 369.044343 172.741551 
+L 374.641835 175.310076 
+L 380.239327 178.018652 
+L 385.83682 182.031266 
+L 391.434312 184.487536 
+L 397.031804 187.128 
+" clip-path="url(#recurrent-neural-networks-c3-1-pf40828effb)" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="recurrent-neural-networks-c3-1-line2d_34">
+    <path d="M 72.377259 36.421861 
+L 77.974751 36.654149 
+L 83.572243 37.181749 
+L 89.169735 37.460309 
+L 94.767227 37.671794 
+L 100.364719 38.184927 
+L 105.962212 38.794189 
+L 111.559704 39.325844 
+L 117.157196 39.515614 
+L 122.754688 39.918926 
+L 128.35218 40.712459 
+L 133.949672 41.217876 
+L 139.547164 42.037403 
+L 145.144657 42.681435 
+L 150.742149 43.043503 
+L 156.339641 43.35849 
+L 161.937133 43.785107 
+L 167.534625 44.288131 
+L 173.132117 45.454162 
+L 178.72961 46.074578 
+L 184.327102 47.214634 
+L 189.924594 48.581197 
+L 195.522086 49.060789 
+L 201.119578 49.43741 
+L 206.71707 50.579599 
+L 212.314563 51.866715 
+L 217.912055 52.513079 
+L 223.509547 53.10079 
+L 229.107039 53.778661 
+L 234.704531 54.088693 
+L 240.302023 54.752222 
+L 245.899516 56.086932 
+L 251.497008 56.679484 
+L 257.0945 57.127881 
+L 262.691992 57.784551 
+L 268.289484 58.942327 
+L 273.886976 59.933015 
+L 279.484469 60.865823 
+L 285.081961 62.048978 
+L 290.679453 62.955933 
+L 296.276945 64.091915 
+L 301.874437 65.611878 
+L 307.471929 65.892028 
+L 313.069422 66.404007 
+L 318.666914 66.738471 
+L 324.264406 66.99551 
+L 329.861898 67.450492 
+L 335.45939 67.901994 
+L 341.056882 68.484723 
+L 346.654375 69.094765 
+L 352.251867 70.166065 
+L 357.849359 71.627938 
+L 363.446851 72.814193 
+L 369.044343 73.35827 
+L 374.641835 73.788617 
+L 380.239327 74.615922 
+L 385.83682 77.067934 
+L 391.434312 77.671255 
+L 397.031804 78.304359 
+" clip-path="url(#recurrent-neural-networks-c3-1-pf40828effb)" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="recurrent-neural-networks-c3-1-line2d_35">
+    <path d="M 72.377259 34.333828 
+L 77.974751 33.268235 
+L 83.572243 32.746506 
+L 89.169735 32.842007 
+L 94.767227 32.834427 
+L 100.364719 32.548596 
+L 105.962212 31.932882 
+L 111.559704 30.955593 
+L 117.157196 30.544265 
+L 122.754688 30.756778 
+L 128.35218 31.093046 
+L 133.949672 30.714466 
+L 139.547164 30.788333 
+L 145.144657 30.525023 
+L 150.742149 29.280763 
+L 156.339641 29.071471 
+L 161.937133 28.998995 
+L 167.534625 28.480679 
+L 173.132117 27.477279 
+L 178.72961 27.564625 
+L 184.327102 27.244306 
+L 189.924594 26.252595 
+L 195.522086 25.904935 
+L 201.119578 25.79555 
+L 206.71707 24.987383 
+L 212.314563 25.311105 
+L 217.912055 24.846226 
+L 223.509547 24.64288 
+L 229.107039 24.050425 
+L 234.704531 23.809696 
+L 240.302023 23.158297 
+L 245.899516 22.102842 
+L 251.497008 22.096117 
+L 257.0945 22.119672 
+L 262.691992 21.364604 
+L 268.289484 21.957661 
+L 273.886976 21.474308 
+L 279.484469 21.293024 
+L 285.081961 21.511842 
+L 290.679453 21.652541 
+L 296.276945 21.133419 
+L 301.874437 21.208266 
+L 307.471929 20.651158 
+L 313.069422 20.400838 
+L 318.666914 20.604212 
+L 324.264406 20.219337 
+L 329.861898 19.774658 
+L 335.45939 19.163896 
+L 341.056882 19.2049 
+L 346.654375 19.022452 
+L 352.251867 19.060259 
+L 357.849359 19.378429 
+L 363.446851 19.234827 
+L 369.044343 18.195565 
+L 374.641835 18.313842 
+L 380.239327 18.151956 
+L 385.83682 17.929101 
+L 391.434312 16.74573 
+L 397.031804 15.768 
+" clip-path="url(#recurrent-neural-networks-c3-1-pf40828effb)" style="fill: none; stroke: var(--simple); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="recurrent-neural-networks-c3-1-patch_3">
+    <path d="M 56.144531 195.696 
+L 56.144531 7.2 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="recurrent-neural-networks-c3-1-patch_4">
+    <path d="M 413.264531 195.696 
+L 413.264531 7.2 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="recurrent-neural-networks-c3-1-patch_5">
+    <path d="M 56.144531 195.696 
+L 413.264531 195.696 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="recurrent-neural-networks-c3-1-patch_6">
+    <path d="M 56.144531 7.2 
+L 413.264531 7.2 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="recurrent-neural-networks-c3-1-legend_1">
+    <g id="recurrent-neural-networks-c3-1-line2d_36">
+     <path d="M 65.144531 150.792094 
+L 75.144531 150.792094 
+L 85.144531 150.792094 
+" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="recurrent-neural-networks-c3-1-text_19">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="93.144531" y="154.292094" transform="rotate(-0 93.144531 154.292094)">σ(W_hh) = 0.5</text>
+    </g>
+    <g id="recurrent-neural-networks-c3-1-line2d_37">
+     <path d="M 65.144531 165.792875 
+L 75.144531 165.792875 
+L 85.144531 165.792875 
+" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="recurrent-neural-networks-c3-1-text_20">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="93.144531" y="169.292875" transform="rotate(-0 93.144531 169.292875)">σ(W_hh) = 1.0</text>
+    </g>
+    <g id="recurrent-neural-networks-c3-1-line2d_38">
+     <path d="M 65.144531 180.793656 
+L 75.144531 180.793656 
+L 85.144531 180.793656 
+" style="fill: none; stroke: var(--simple); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="recurrent-neural-networks-c3-1-text_21">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="93.144531" y="184.293656" transform="rotate(-0 93.144531 184.293656)">σ(W_hh) = 2.0</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="recurrent-neural-networks-c3-1-pf40828effb">
+   <rect x="56.144531" y="7.2" width="357.12" height="188.496"/>
+  </clipPath>
+ </defs>
+</svg>

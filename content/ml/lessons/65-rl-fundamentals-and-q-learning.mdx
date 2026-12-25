@@ -1,0 +1,441 @@
+---
+title: RL fundamentals & Q-learning
+summary: "Learning from rewards instead of labels: agents, environments, states, actions, rewards, returns and the discount factor; Markov decision processes, policies, value and Q-functions and the Bellman equations; value iteration on a slippery gridworld, tabular Q-learning with ε-greedy exploration, and a deep Q-network (replay buffer, target network) that learns to balance a pole in gymnasium's CartPole."
+estimatedMinutes: 35
+difficulty: hard
+section: Reinforcement learning
+hardware: cpu
+objectives:
+  - Define an MDP and compute discounted returns for a reward sequence
+  - Write the Bellman equations for V and Q and solve a small MDP with value iteration
+  - Implement tabular Q-learning with ε-greedy exploration and explain why exploration is needed
+  - Explain the two tricks that make DQN stable (experience replay and a target network) and train one
+prerequisites:
+  - Training in practice
+  - Optimizers & learning-rate schedules
+  - Probability & information theory
+tags:
+  [
+    reinforcement-learning,
+    mdp,
+    bellman-equation,
+    value-iteration,
+    q-learning,
+    epsilon-greedy,
+    dqn,
+    replay-buffer,
+    gymnasium,
+  ]
+---
+
+## Analogy
+
+Training a dog: you can't show it the correct answer, you can only reward it when it does something
+good. The dog has to work out which of the many things it did earned the treat (the sit, not the tail
+wag before it), and it has to try new things now and then, or it will never find out that rolling over
+earns two treats. Reinforcement learning is exactly this: no labels, only a reward signal that may
+arrive long after the action that caused it.
+
+Where it breaks down: a dog brings years of instinct; an RL agent starts from nothing, which is why it
+often needs millions of tries where a dog needs ten.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Agent** and **environment**: at each step $t$ the agent sees a **state** $s_t$, takes an **action** $a_t$, and the environment returns a **reward** $r_{t+1}$ and the next state $s_{t+1}$. An **episode** runs until a **terminal** state (or a time limit).
+- **Return** $G_t = r_{t+1} + \gamma r_{t+2} + \gamma^2 r_{t+3} + \dots$: the total discounted future reward. The **discount factor** $\gamma \in [0, 1]$ makes near rewards count more than far ones (and keeps infinite sums finite).
+- **MDP** (Markov decision process): states, actions, transition probabilities $P(s' \mid s, a)$, rewards and $\gamma$. **Markov**: the next state depends only on the current state and action, not on the history.
+- **Policy** $\pi(a \mid s)$: how the agent chooses actions. **Value** $V^\pi(s)$: the expected return from $s$ following $\pi$. **Q-function** $Q^\pi(s, a)$: the expected return after taking $a$ in $s$, then following $\pi$. The optimal ones are $V^*$, $Q^*$, and $\pi^*(s) = \arg\max_a Q^*(s, a)$.
+- **Bellman equations**: a value equals the immediate reward plus the discounted value of where you land; they turn RL into a set of consistency conditions.
+- **Model-based vs model-free**: value iteration uses the known $P$ (planning); Q-learning learns from sampled experience only.
+- **Exploration vs exploitation**: try actions to learn about them, or use the best one found so far. **ε-greedy**: a random action with probability $\varepsilon$, the greedy one otherwise.
+- **DQN** (deep Q-network): Q-learning with a neural network for $Q$, stabilised by an **experience replay** buffer and a **target network**.
+
+</Callout>
+
+## See it
+
+<GridWorldViz />
+
+What to notice: value spreads backwards from the +1 exit, one sweep at a time, and the arrows follow
+it. Near the −1 pit the best action isn't the shortest route: on a slippery floor, the agent steers
+away from the pit even if that means a longer path.
+
+## The formulas
+
+<Formula title="The return">
+
+$$
+G_t = \sum_{k=0}^{\infty} \gamma^k\, r_{t+k+1} = r_{t+1} + \gamma\, G_{t+1}
+$$
+
+<InPlainWords>
+
+- Add up all future rewards, each discounted by $\gamma$ once per step of delay. With $\gamma = 0.9$, a reward 10 steps away is worth $0.9^{10} = 0.35$ of one received now; with $\gamma = 0.99$, 0.90.
+- The recursive form, "this reward plus the discounted return from the next step", is the seed of every Bellman equation.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="The Bellman optimality equations">
+
+$$
+V^*(s) = \max_a \sum_{s'} P(s' \mid s, a)\big[r(s, a, s') + \gamma V^*(s')\big],
+\qquad
+Q^*(s, a) = \sum_{s'} P(s' \mid s, a)\big[r(s, a, s') + \gamma \max_{a'} Q^*(s', a')\big]
+$$
+
+<InPlainWords>
+
+- The best value of a state is that of its best action, and an action's value is the average, over where it may land you, of the reward plus the discounted best value from there.
+- **Value iteration** turns the first equation into an update: start with $V = 0$ and apply the right-hand side to every state, sweep after sweep. For $\gamma < 1$ it converges to $V^*$ (each sweep shrinks the error by at least a factor $\gamma$).
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="The Q-learning update">
+
+$$
+Q(s, a) \leftarrow Q(s, a) + \alpha\Big[\underbrace{r + \gamma \max_{a'} Q(s', a')}_{\text{TD target}} - Q(s, a)\Big]
+$$
+
+<InPlainWords>
+
+- After one real step $(s, a, r, s')$, move $Q(s, a)$ a fraction $\alpha$ (the learning rate) towards the **temporal-difference (TD) target**: the observed reward plus the discounted best Q-value of the next state (just $r$ if $s'$ is terminal). The bracket is the **TD error**.
+- It needs no model of $P$: sampled transitions average out to the expectation in the Bellman equation. It's **off-policy**: it learns $Q^*$ (the greedy policy's values) while behaving ε-greedily.
+- **DQN** replaces the table with a network $Q_\theta$ and minimises $\big(r + \gamma \max_{a'} Q_{\bar\theta}(s', a') - Q_\theta(s, a)\big)^2$, where $\bar\theta$ is a periodically updated copy (the target network).
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="returns, one Bellman backup and one Q-learning step">
+
+- **Return**: rewards $-0.04, -0.04, +1$ (two steps, then the exit). With $\gamma = 1$: $G = 0.92$; with $\gamma = 0.9$: $-0.04 - 0.036 + 0.81 = 0.734$; with $\gamma = 0.5$: $0.19$.
+- **Bellman backup** next to the +1 exit (cell 3's world, $\gamma = 0.9$, step reward $-0.04$, the move succeeds with probability 0.8 and slips sideways with 0.1 each way). Moving right from the square left of the exit: $0.8 \cdot (-0.04 + 1) + 0.1 \cdot (-0.04 + 0.9 \cdot 0.890) + 0.1 \cdot (-0.04 + 0.9 \cdot 0.550) = 0.768 + 0.076 + 0.046 = 0.890$, its own value: the converged $V^*$ is consistent.
+- **Q-learning step**: $Q(s, a) = 0.5$, reward $-0.04$, $\max_{a'} Q(s', a') = 0.8$, $\gamma = 0.9$, $\alpha = 0.1$: TD target $-0.04 + 0.72 = 0.68$, TD error $0.18$, new $Q = 0.518$.
+
+</WorkedExample>
+
+## Algorithm
+
+Tabular Q-learning:
+
+1. Initialise $Q(s, a)$ (often to 0) for all states and actions.
+2. For each episode: start in $s$.
+3. Choose $a$ ε-greedily from $Q(s, \cdot)$; take it; observe $r$ and $s'$.
+4. Update $Q(s, a)$ towards $r + \gamma \max_{a'} Q(s', a')$ (towards $r$ if $s'$ is terminal).
+5. $s \leftarrow s'$; repeat until the episode ends. Decay $\varepsilon$ (and $\alpha$) over time.
+
+DQN adds: store every transition in a **replay buffer**; at each step, train $Q_\theta$ on a random minibatch from it (breaking the correlation between consecutive steps and reusing data); compute targets with the **target network** $Q_{\bar\theta}$ and copy $\theta$ into $\bar\theta$ every few hundred steps (so the target doesn't move with every update).
+
+## Code
+
+**Returns and the discount factor**, the worked example:
+
+```python cell
+import time
+import numpy as np
+import torch
+import torch.nn.functional as F
+from torch import nn
+
+rewards = [-0.04, -0.04, 1.0]
+for gamma in [1.0, 0.9, 0.5]:
+    G = sum(gamma**k * r for k, r in enumerate(rewards))
+    print(f"γ = {gamma}: G = {G:.4f}")
+print(f"a reward 10 steps away is worth {0.9**10:.3f} with γ = 0.9 and {0.99**10:.3f} with γ = 0.99")
+```
+
+**A slippery gridworld** as an MDP: a 4×3 grid with a wall, a +1 exit and a −1 pit. Each move goes
+where intended with probability 0.8 and slips to either side with 0.1; bumping into a wall or the edge
+means staying put.
+
+```python cell
+ROWS, COLS = 3, 4
+WALL, GOAL, PIT = (1, 1), (0, 3), (1, 3)                     # (row, column), row 0 at the top
+ACTIONS = {"↑": (-1, 0), "→": (0, 1), "↓": (1, 0), "←": (0, -1)}
+NAMES = list(ACTIONS)
+STATES = [(r, c) for r in range(ROWS) for c in range(COLS) if (r, c) != WALL]
+TERMINAL = {GOAL: 1.0, PIT: -1.0}
+START = (2, 0)
+
+def move(s, a):
+    r, c = s[0] + ACTIONS[a][0], s[1] + ACTIONS[a][1]
+    return s if not (0 <= r < ROWS and 0 <= c < COLS) or (r, c) == WALL else (r, c)
+
+def transitions(s, a, slip=0.2):
+    """{next state: probability}: the intended move with 1 − slip, each sideways move with slip / 2."""
+    i = NAMES.index(a)
+    out = {}
+    for b, p in [(a, 1 - slip), (NAMES[(i + 1) % 4], slip / 2), (NAMES[(i + 3) % 4], slip / 2)]:
+        out[move(s, b)] = out.get(move(s, b), 0.0) + p
+    return out
+
+def show(V, policy=None):
+    for r in range(ROWS):
+        cells = []
+        for c in range(COLS):
+            s = (r, c)
+            cells.append("  wall  " if s == WALL else f"  exit {TERMINAL[s]:+.0f}" if s in TERMINAL else f"{V[s]:+.3f} {policy[s] if policy else ' '}")
+        print(" | ".join(cells))
+
+print("moving → from the start (2, 0):", transitions(START, "→"))
+print("moving ↑ next to the pit (2, 3):", transitions((2, 3), "↑"))
+```
+
+**Value iteration**: apply the Bellman optimality equation to every state until nothing changes:
+
+```python cell
+def backup(V, s, a, gamma, step):
+    """Expected reward + discounted value of the landing square, for action a in state s."""
+    return sum(p * (step + TERMINAL.get(s2, 0.0) + (0.0 if s2 in TERMINAL else gamma * V[s2])) for s2, p in transitions(s, a).items())
+
+def value_iteration(gamma=0.9, step=-0.04, tol=1e-8):
+    V = {s: 0.0 for s in STATES}
+    history = []
+    for sweep in range(1, 10_000):
+        new = {s: 0.0 if s in TERMINAL else max(backup(V, s, a, gamma, step) for a in NAMES) for s in STATES}
+        history.append(new)
+        if max(abs(new[s] - V[s]) for s in STATES) < tol:
+            return new, history
+        V = new
+
+def greedy(V, gamma=0.9, step=-0.04):
+    return {s: max(NAMES, key=lambda a: backup(V, s, a, gamma, step)) for s in STATES if s not in TERMINAL}
+
+V_star, history = value_iteration()
+policy_star = greedy(V_star)
+print(f"converged after {len(history)} sweeps (γ = 0.9, step reward −0.04):")
+show(V_star, policy_star)
+print("value of the start square after sweeps 1–5:", [round(h[START], 4) for h in history[:5]])
+```
+
+- From the start, the agent goes up and around the top. In the bottom row, next to the pit, it moves **left**, away from the exit: moving up there risks slipping right into the pit, moving left risks nothing worse than a sideways bump.
+- The start square's value is negative for the first sweeps (only step costs have reached it) and then turns positive once the exit's reward has propagated back: value iteration spreads information one step per sweep.
+
+**What γ and the step reward do to the policy**:
+
+```python cell
+for gamma, step in [(1.0, -0.04), (0.9, -0.04), (0.9, -2.0)]:
+    V, _ = value_iteration(gamma if gamma < 1 else 0.9999999, step)
+    pol = greedy(V, gamma, step)
+    print(f"γ = {gamma}, step reward {step}:")
+    show(V, pol)
+```
+
+- **γ = 1**: no impatience, so in the bottom row the agent takes the long, safe way round (← ← ←) rather than risk the pit. **γ = 0.9**: future rewards shrink, so the shorter route past the pit pays off from the middle squares.
+- **Step reward −2**: living hurts more than the pit (−1). The agent heads for the nearest way out, including straight into the pit from the squares next to it. Reward design shapes behaviour as much as the algorithm does.
+
+**Q-learning**: no model, only sampled steps, ε-greedy behaviour:
+
+```python cell
+def q_learning(episodes=5000, alpha=0.1, eps=0.1, gamma=0.9, step=-0.04, seed=0):
+    rng = np.random.default_rng(seed)
+    Q = {s: dict.fromkeys(NAMES, 0.0) for s in STATES if s not in TERMINAL}
+    for _ in range(episodes):
+        s = START
+        while s not in TERMINAL:
+            a = NAMES[rng.integers(4)] if rng.random() < eps else max(Q[s], key=Q[s].get)    # ε-greedy
+            outcomes = transitions(s, a)
+            s2 = list(outcomes)[rng.choice(len(outcomes), p=list(outcomes.values()))]        # the environment samples
+            r = step + TERMINAL.get(s2, 0.0)
+            target = r if s2 in TERMINAL else r + gamma * max(Q[s2].values())
+            Q[s][a] += alpha * (target - Q[s][a])                                            # TD update
+            s = s2
+    return Q
+
+Q = q_learning()
+policy_q = {s: max(Q[s], key=Q[s].get) for s in Q}
+agree = [s for s in policy_star if policy_q[s] == policy_star[s]]
+print(f"after 5,000 episodes: greedy policy matches value iteration in {len(agree)} of {len(policy_star)} states")
+print(f"value of the start: Q-learning {max(Q[START].values()):.3f} | value iteration {V_star[START]:.3f}")
+for s in policy_star:
+    if policy_q[s] != policy_star[s]:
+        gap = backup(V_star, s, policy_star[s], 0.9, -0.04) - backup(V_star, s, policy_q[s], 0.9, -0.04)
+        print(f"  differs at {s}: chose {policy_q[s]} instead of {policy_star[s]}, which is worse by {gap:.4f} in Q*")
+```
+
+- Q-learning never saw the transition probabilities, only 5,000 episodes of sampled steps, and recovers the optimal policy in 7 of the 9 states. The two misses are bottom-row squares that a good policy rarely visits, where the best two actions differ by about 0.03 in $Q^*$: with a constant learning rate of 0.1, single noisy samples move the estimates by more than that. More episodes and a decaying $\alpha$ remove them, slowly.
+- The zero initialisation helps here: every step costs −0.04, so untried actions (still at 0) look better than tried ones, and the agent explores them even when it acts greedily: **optimism in the face of uncertainty**. The second mistake below shows what happens without it.
+
+**A deep Q-network for CartPole**: balance a pole on a cart; +1 reward per step, up to 500:
+
+```python cell
+import gymnasium as gym
+
+env = gym.make("CartPole-v1")
+obs, info = env.reset(seed=0)
+print(f"state: {obs.round(3)} (cart position, cart velocity, pole angle, pole angular velocity) | actions: {env.action_space}")
+
+def q_network():
+    return nn.Sequential(nn.Linear(4, 128), nn.ReLU(), nn.Linear(128, 128), nn.ReLU(), nn.Linear(128, 2))
+
+torch.manual_seed(0)
+q_net, target_net = q_network(), q_network()
+target_net.load_state_dict(q_net.state_dict())
+opt = torch.optim.Adam(q_net.parameters(), lr=1e-3)
+N, BATCH, GAMMA = 50_000, 64, 0.99
+buffer = {"s": np.zeros((N, 4), np.float32), "a": np.zeros(N, np.int64), "r": np.zeros(N, np.float32),
+          "s2": np.zeros((N, 4), np.float32), "done": np.zeros(N, np.float32)}
+rng = np.random.default_rng(0)
+stored, episode_return, returns = 0, 0.0, []
+for t in range(30_000):
+    eps = max(0.05, 1 - t / 10_000)                                       # explore a lot at first
+    if rng.random() < eps:
+        a = int(rng.integers(2))
+    else:
+        with torch.no_grad():
+            a = int(q_net(torch.as_tensor(obs)).argmax())
+    obs2, r, terminated, truncated, _ = env.step(a)
+    k = stored % N                                                         # a ring buffer
+    for key, value in zip(buffer, (obs, a, r, obs2, float(terminated))):
+        buffer[key][k] = value
+    stored += 1
+    obs, episode_return = obs2, episode_return + r
+    if terminated or truncated:
+        returns.append(episode_return)
+        obs, episode_return = env.reset()[0], 0.0
+    if stored >= 1_000:                                                    # learn from random past steps
+        b = rng.integers(0, min(stored, N), BATCH)
+        s, a_b, r_b, s2, done = (torch.as_tensor(buffer[key][b]) for key in buffer)
+        with torch.no_grad():
+            target = r_b + GAMMA * (1 - done) * target_net(s2).max(1).values   # no bootstrapping past a terminal state
+        loss = F.smooth_l1_loss(q_net(s).gather(1, a_b[:, None]).squeeze(1), target)
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+    if t % 500 == 0:
+        target_net.load_state_dict(q_net.state_dict())                     # refresh the target network
+    if (t + 1) % 5_000 == 0:
+        print(f"step {t + 1:>6,}: {len(returns):>3} episodes, mean return of the last 20 = {np.mean(returns[-20:]):.1f}")
+
+def evaluate(net, episodes=10):
+    test_env, scores = gym.make("CartPole-v1"), []
+    for i in range(episodes):
+        o, _ = test_env.reset(seed=100 + i)
+        done, total = False, 0.0
+        while not done:
+            with torch.no_grad():
+                o, rew, term, trunc, _ = test_env.step(int(net(torch.as_tensor(o)).argmax()))
+            total, done = total + rew, term or trunc
+        scores.append(total)
+    return scores
+
+scores = evaluate(q_net)
+print(f"greedy policy on 10 new episodes: mean {np.mean(scores):.1f}, min {min(scores):.0f}, max {max(scores):.0f} (a random policy averages about 22)")
+```
+
+- The mean return climbs as ε falls and the Q-network improves, but not smoothly: DQN's learning curves are notoriously jumpy, and the same code with another seed can end much higher or lower. Report RL results over several seeds.
+- `(1 - done)` stops bootstrapping at a real terminal state (the pole fell). A time-limit stop (`truncated`) is not stored as done: the episode was cut, not finished, and the state still has a future.
+
+## Applications & trade-offs
+
+- **Games**: DQN learned 49 Atari games from pixels (2015); AlphaGo and AlphaZero combine value networks, policy networks and tree search; MuZero learns its own model.
+- **Control and operations**: robotics (usually trained in simulation), data-centre cooling, chip floorplanning, recommendation and bidding systems, traffic signals.
+- **Language models**: RLHF fine-tunes LLMs with policy-gradient methods (lesson 57) against a learned reward model; the LLM module covers it.
+- **Value-based vs policy-based**: Q-learning and DQN suit small, discrete action sets (argmax over actions); continuous actions (a robot's joint torques) need policy-gradient or actor-critic methods (lesson 57).
+- **Costs**: RL is sample-hungry and sensitive to hyperparameters, reward design and random seeds; it needs a simulator or a lot of logged interaction. Prefer supervised learning whenever correct actions can be labelled.
+
+## Common mistakes
+
+<Callout type="warning" title="Treating env.reset() as if it returned only the observation">
+
+Since gym 0.26 (and in gymnasium), `reset()` returns `(observation, info)` and `step()` returns five
+values `(obs, reward, terminated, truncated, info)`. Old code that expects one observation fails:
+
+</Callout>
+
+```python cell raises
+state = torch.tensor(env.reset())
+```
+
+Fix: `obs, info = env.reset(seed=...)` and `obs, reward, terminated, truncated, info = env.step(action)`;
+end the episode on `terminated or truncated`, but stop bootstrapping only on `terminated`.
+
+<Callout type="warning" title="Acting greedily without exploration">
+
+In the gridworld above, zero initial values were optimistic (every step costs −0.04), so even a greedy
+agent tried everything. Make steps free (reward 0): now the true values are positive, zero is
+pessimistic, and an agent with $\varepsilon = 0$ never tries anything it hasn't tried:
+
+</Callout>
+
+```python cell
+V_free, _ = value_iteration(step=0.0)
+policy_free = greedy(V_free, step=0.0)
+for eps in [0.0, 0.1]:
+    Qe = q_learning(eps=eps, step=0.0)
+    matches = sum(max(Qe[s], key=Qe[s].get) == policy_free[s] for s in policy_free)
+    print(f"ε = {eps}: policy matches the optimum in {matches} of {len(policy_free)} states | start value {max(Qe[START].values()):.3f} (optimal {V_free[START]:.3f})")
+```
+
+With $\varepsilon = 0$ the agent locks onto the first actions that ever worked and stops learning:
+its estimate of the start's value is far below the true one. Fix: ε-greedy with ε decaying from 1
+(as in the DQN), optimistic initial values, or exploration bonuses.
+
+<Callout type="warning" title="Passing a tensor as the action">
+
+A policy network returns a tensor; the environment expects a plain Python (or NumPy) integer for a
+discrete action:
+
+</Callout>
+
+```python cell raises
+env.reset(seed=0)
+env.step(q_net(torch.as_tensor(obs)).argmax())
+```
+
+Fix: `int(action)` (or `.item()`) before `env.step`, as the training loop does.
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: rewards 0, 0, 0, 10 then the episode ends. What is the return from the first step with γ = 0.9, and with γ = 0?">
+
+$G_0 = 0.9^3 \cdot 10 = 7.29$. With $\gamma = 0$, only the immediate reward counts: $G_0 = 0$; the agent is completely short-sighted.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: Q(s, a) = 2.0, r = 1, γ = 0.9, max Q(s', ·) = 3.0, α = 0.5. What is the new Q(s, a)? And if s' is terminal?">
+
+Target $1 + 0.9 \cdot 3 = 3.7$; TD error $1.7$; new $Q = 2 + 0.5 \cdot 1.7 = 2.85$. If $s'$ is terminal the target is just $r = 1$: new $Q = 2 + 0.5 \cdot (1 - 2) = 1.5$.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: what goes wrong if DQN trains on consecutive steps without a replay buffer, using its own network for the targets?">
+
+Consecutive steps are highly correlated, so each update overfits to the current stretch of experience and forgets the rest; and the target moves with every update, so the network chases its own predictions and can diverge. Replay decorrelates the batches and reuses data; the target network holds the targets still for a few hundred steps.
+
+</Reveal>
+
+## Say it in an interview
+
+> "In reinforcement learning an agent interacts with an environment modelled as an MDP: it observes a state, takes an
+> action, receives a reward, and wants to maximise the expected discounted return. The value function V and the
+> Q-function Q measure expected return from a state or a state-action pair, and they satisfy the Bellman equations:
+> immediate reward plus the discounted value of the next state. With a known model, value iteration solves them
+> directly. Without one, Q-learning updates Q towards the TD target, reward plus gamma times the best next Q, from
+> sampled transitions, acting epsilon-greedily to keep exploring. DQN uses a neural network for Q, with experience
+> replay to decorrelate updates and a target network to stabilise the targets."
+
+<KeyTakeaways>
+
+- MDP: states, actions, $P(s' \mid s, a)$, rewards, $\gamma$; the goal is the expected discounted return.
+- Bellman: value = reward + $\gamma$ × value of the next state; value iteration applies it until convergence.
+- Q-learning: $Q \leftarrow Q + \alpha(r + \gamma \max Q' - Q)$ from samples, no model needed, off-policy.
+- Exploration matters: ε-greedy (decaying), or optimistic initial values.
+- DQN = Q-learning + a network + replay buffer + target network; evaluate over several seeds.
+
+</KeyTakeaways>
+
+<References>
+
+- Richard Sutton, Andrew Barto, [_Reinforcement Learning: An Introduction_](http://incompleteideas.net/book/the-book-2nd.html), 2nd edition, chapters 3, 4 and 6 (2018).
+- Volodymyr Mnih et al., ["Human-level control through deep reinforcement learning"](https://www.nature.com/articles/nature14236) (DQN), Nature (2015).
+- Stuart Russell, Peter Norvig, _Artificial Intelligence: A Modern Approach_, chapter 17 (the 4×3 world), 4th edition (2020); and Andrew Ng, [Unsupervised Learning, Recommenders, Reinforcement Learning](https://www.coursera.org/learn/unsupervised-learning-recommenders-reinforcement-learning), week 3.
+- Farama Foundation, [Gymnasium documentation](https://gymnasium.farama.org/) and [CartPole](https://gymnasium.farama.org/environments/classic_control/cart_pole/).
+
+</References>

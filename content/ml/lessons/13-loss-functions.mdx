@@ -1,0 +1,442 @@
+---
+title: Loss functions, all in one place
+summary: A loss is a decision about what "wrong" means. Regression losses (MSE, MAE, Huber, log-cosh, quantile) and the statistic each one estimates, classification losses (cross-entropy, hinge, focal), KL divergence and a first look at contrastive and triplet losses, each written in NumPy and checked against PyTorch, plus which to pick for which task.
+estimatedMinutes: 28
+difficulty: medium
+section: Regression & regularisation
+hardware: cpu
+objectives:
+  - Compute MSE, MAE, Huber, log-cosh and pinball losses and say which statistic of the target each one estimates
+  - Choose a regression loss for data with outliers or asymmetric costs, and fit quantile regression for prediction intervals
+  - Compute cross-entropy, hinge and focal losses from logits and explain how each treats easy and hard examples
+  - Use KL divergence and triplet loss correctly in PyTorch, including the input conventions that silently break them
+prerequisites:
+  - Probability & information theory
+  - Logistic regression
+tags:
+  [
+    loss-functions,
+    mse,
+    mae,
+    huber,
+    quantile-loss,
+    cross-entropy,
+    hinge,
+    focal-loss,
+    kl-divergence,
+    triplet-loss,
+  ]
+---
+
+## Analogy
+
+A delivery company decides how to fine its drivers for lateness. **Squared** fines (1 minute late:
+\$1; 10 minutes: \$100) make drivers obsess over the rare very late delivery. **Flat per-minute**
+fines (absolute error) treat every minute alike, so one disastrous day doesn't dominate. A **Huber**
+policy is per-minute-squared for small delays and flat beyond 5 minutes. Fining lateness three times
+more than earliness (a **quantile** loss) makes drivers leave early on purpose.
+
+The drivers (the model) will optimise whatever the fine schedule rewards. Choosing the loss is
+choosing what behaviour you'll get.
+
+Where it breaks down: drivers can game a rule in ways you didn't foresee; a model trained by gradient
+descent can only follow the loss's slope, so the loss also has to be differentiable (or close to it).
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Loss** $L(\hat{y}, y)$: the penalty for one prediction; the **cost** averages it (lesson 07). **Residual** $r = \hat{y} - y$.
+- **Robust loss**: one whose penalty grows at most linearly, so outliers can't dominate (MAE, Huber, log-cosh).
+- **Quantile (pinball) loss**: an asymmetric absolute loss; minimising it predicts a chosen **quantile** $\tau$ of $y$ (e.g. the 90th percentile).
+- **Margin** $y \cdot z$ for $y \in \{-1, +1\}$ and a score $z$: positive when the prediction is on the right side, larger when more confident.
+- **Hinge loss** $\max(0, 1 - yz)$: zero once the margin exceeds 1. The SVM's loss (lesson 20).
+- **Focal loss**: cross-entropy multiplied by $(1 - p_t)^\gamma$, so easy, confidently-correct examples contribute almost nothing. Used for heavy class imbalance (object detection, lesson 44).
+- **KL divergence**: how different a predicted distribution is from a target distribution (lesson 05). Used in distillation, VAEs and RLHF.
+- **Contrastive / triplet loss**: losses on **distances between embeddings**: pull similar items together, push different ones apart.
+
+</Callout>
+
+The most useful fact in this lesson: **if a model can only predict one constant, the loss decides
+which constant is best.** MSE → the mean, MAE → the median, pinball → a quantile. A flexible model
+does the same thing at every input $x$: it predicts the conditional mean, median or quantile of $y$.
+
+## See it
+
+<LossShapesViz />
+
+What to notice: the lower panel is the loss's derivative, how hard one example pushes on the model.
+MSE's push grows without limit, so a single far-off point can drag the whole fit; MAE's and Huber's
+are capped.
+
+## The formulas
+
+<Formula title="Regression losses">
+
+$$
+L_{\text{MSE}} = r^2,
+\quad
+L_{\text{MAE}} = |r|,
+\quad
+L_{\text{Huber}} = \begin{cases} \tfrac{1}{2}r^2 & |r| \le \delta \\ \delta\big(|r| - \tfrac{1}{2}\delta\big) & |r| > \delta \end{cases},
+\quad
+L_{\text{log-cosh}} = \ln\cosh r
+$$
+
+<InPlainWords>
+
+- MSE squares the residual: smooth, the strongest pull on big errors, and the right choice when the noise is Gaussian (lesson 05). Minimised by the **mean**.
+- MAE takes the size of the residual: every unit of error costs the same. Minimised by the **median**. Its derivative is ±1 with a jump at 0, which makes plain gradient descent jitter near the optimum.
+- Huber is MSE inside $\pm\delta$ and MAE outside; the two pieces join smoothly. $\delta$ is measured in the target's units: it's where "normal error" ends and "outlier" begins.
+- log-cosh is $\approx r^2/2$ near 0 and $\approx |r| - \ln 2$ far away, with derivative $\tanh r$: smooth everywhere.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Quantile (pinball) loss">
+
+$$
+L_\tau(y, \hat{y}) = \begin{cases} \tau\,(y - \hat{y}) & y \ge \hat{y} \\ (1 - \tau)\,(\hat{y} - y) & y < \hat{y} \end{cases}
+\qquad
+\arg\min_{c}\ \mathbb{E}\big[L_\tau(y, c)\big] = \text{the } \tau\text{-quantile of } y
+$$
+
+<InPlainWords>
+
+- Under-predicting costs $\tau$ per unit; over-predicting costs $1 - \tau$. With $\tau = 0.9$, being too low is 9 times worse than being too high, so the best prediction sits high: at the 90th percentile.
+- $\tau = 0.5$ is half the absolute error: the median.
+- Fit the 10% and 90% quantiles and you get an 80% **prediction interval**, without assuming any noise distribution.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Classification losses on a score z">
+
+$$
+L_{\text{CE}} = -\ln p_t,
+\qquad
+L_{\text{hinge}} = \max(0,\ 1 - y z),
+\qquad
+L_{\text{focal}} = -(1 - p_t)^{\gamma}\ln p_t
+$$
+
+<InPlainWords>
+
+- $p_t$ is the probability the model gives the **true** class ($p$ if $y = 1$, $1 - p$ if $y = 0$). Cross-entropy (lessons 05 and 11) charges $-\ln p_t$: never exactly 0, so it always pushes for more confidence.
+- Hinge (with $y \in \{-1, +1\}$) charges nothing once the example is on the right side with margin at least 1, and grows linearly otherwise. It produces scores, not probabilities.
+- Focal multiplies cross-entropy by $(1 - p_t)^\gamma$. For an easy example ($p_t = 0.9$) and $\gamma = 2$, that factor is 0.01, so the loss is 100 times smaller; hard examples keep almost their full loss. With 1,000 easy negatives per positive, that stops the easy ones from swamping the gradient.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="KL divergence and triplet loss">
+
+$$
+\mathrm{KL}(P \,\|\, Q) = \sum_k P_k \ln\frac{P_k}{Q_k},
+\qquad
+L_{\text{triplet}} = \max\big(0,\ \lVert \mathbf{a} - \mathbf{p}\rVert - \lVert \mathbf{a} - \mathbf{n}\rVert + \text{margin}\big)
+$$
+
+<InPlainWords>
+
+- KL is the extra cost of describing data from $P$ with a code built for $Q$ (lesson 05); it's 0 only when $Q = P$ and isn't symmetric. In **knowledge distillation**, $P$ is the teacher's softened probabilities and $Q$ the student's.
+- Triplet loss works on embeddings: an **anchor** $\mathbf{a}$, a **positive** $\mathbf{p}$ (same identity) and a **negative** $\mathbf{n}$ (different). It's zero once the negative is at least `margin` further from the anchor than the positive. Face recognition (FaceNet) and retrieval models (the RAG lessons) are trained this way; contrastive losses like CLIP's (lesson 53) generalise it to whole batches.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="three residuals, five losses">
+
+Residuals $r = \hat{y} - y = (0.5, -2, 4)$.
+
+- **MSE**: $(0.25 + 4 + 16)/3 = 6.75$. The residual of 4 contributes 79% of it.
+- **MAE**: $(0.5 + 2 + 4)/3 = 2.167$.
+- **Huber**, $\delta = 1$: $0.125$, $1 \cdot (2 - 0.5) = 1.5$, $1 \cdot (4 - 0.5) = 3.5$; mean $1.708$.
+- **Pinball**, $\tau = 0.9$, with $y - \hat{y} = (-0.5, 2, -4)$: $0.1 \cdot 0.5 = 0.05$, $0.9 \cdot 2 = 1.8$, $0.1 \cdot 4 = 0.4$; mean $0.75$. The one under-prediction dominates.
+- **Focal** vs **CE** for an easy example, $p_t = 0.9$, $\gamma = 2$: CE $= 0.1054$, focal $= 0.01 \cdot 0.1054 = 0.00105$.
+
+Cell 1 reproduces all of them with NumPy and PyTorch.
+
+</WorkedExample>
+
+## Algorithm
+
+Choosing a loss:
+
+1. **Start from the decision.** What will the prediction be used for, and what does each kind of error cost? Symmetric or asymmetric? Is one huge error worse than many small ones?
+2. **Regression**: Gaussian-like noise and big errors really are worse → MSE. Outliers or heavy tails you don't want to chase → Huber (pick $\delta$ near the size of a "normal" error) or MAE. Under- and over-prediction cost differently, or you need intervals → pinball at the matching quantile.
+3. **Classification**: probabilities needed → cross-entropy (from logits). Extreme imbalance with many easy negatives → focal or class weights. Max-margin, scores only → hinge.
+4. **Distributions or embeddings**: match a distribution → KL / cross-entropy; learn a similarity → triplet or contrastive.
+5. **Check the metric** you report (lessons 14–16) is aligned with the loss; if not, at least report both.
+
+## Code
+
+**Every loss by hand, checked against PyTorch** (the worked example):
+
+```python cell
+import numpy as np
+import torch
+from torch import nn
+import torch.nn.functional as F
+from torchvision.ops import sigmoid_focal_loss
+
+y_hat = np.array([1.5, 1.0, 7.0])
+y = np.array([1.0, 3.0, 3.0])
+r = y_hat - y                                         # residuals (0.5, −2, 4)
+
+def huber(r, delta=1.0):
+    return np.where(np.abs(r) <= delta, 0.5 * r ** 2, delta * (np.abs(r) - 0.5 * delta))
+
+def pinball(y, y_hat, tau):
+    u = y - y_hat
+    return np.where(u >= 0, tau * u, (tau - 1) * u)
+
+t_hat, t = torch.tensor(y_hat), torch.tensor(y)
+print(f"MSE      {np.mean(r ** 2):.4f} | torch {F.mse_loss(t_hat, t).item():.4f}")
+print(f"MAE      {np.mean(np.abs(r)):.4f} | torch {F.l1_loss(t_hat, t).item():.4f}")
+print(f"Huber    {np.mean(huber(r)):.4f} | torch {F.huber_loss(t_hat, t, delta=1.0).item():.4f}")
+print(f"log-cosh {np.mean(np.log(np.cosh(r))):.4f}")
+print(f"pinball(τ = 0.9) {np.mean(pinball(y, y_hat, 0.9)):.4f}")
+
+z = torch.tensor([2.1972])                            # logit with σ(z) = 0.9 for a true 1: an easy example
+target = torch.tensor([1.0])
+ce = F.binary_cross_entropy_with_logits(z, target).item()
+focal = sigmoid_focal_loss(z, target, alpha=-1, gamma=2, reduction="mean").item()   # alpha=-1: no class weighting
+print(f"easy example p_t = {torch.sigmoid(z).item():.3f}: CE {ce:.4f} | focal {focal:.5f} | ratio {ce / focal:.0f}×")
+```
+
+- Every hand-written loss matches PyTorch. (`log-cosh` and pinball have no built-in PyTorch function; they're one line each.)
+- torchvision's `sigmoid_focal_loss` also has a class weight `alpha` (0.25 by default, from the paper); `alpha=-1` turns it off so the comparison with cross-entropy is exact.
+
+**The loss decides the statistic.** The best single prediction for eight restaurant bills, under each loss:
+
+```python cell
+from scipy.optimize import minimize_scalar
+
+bills = np.array([12, 15, 14, 13, 16, 15, 14, 95], dtype=float)
+losses = {
+    "MSE": lambda c: np.mean((c - bills) ** 2),
+    "MAE": lambda c: np.mean(np.abs(c - bills)),
+    "Huber δ=1": lambda c: np.mean(huber(c - bills)),
+    "pinball τ=0.9": lambda c: np.mean(pinball(bills, c, 0.9)),
+}
+for name, loss in losses.items():
+    best = minimize_scalar(loss, bounds=(10, 100), method="bounded").x
+    print(f"{name:14s} best constant = {best:6.2f}")
+print(f"mean {bills.mean():.2f} | median {np.median(bills):.2f} | 90th percentile {np.quantile(bills, 0.9):.2f}")
+```
+
+- MSE picks the mean, 24.25: pulled far above every normal bill by the one \$95 bill. MAE picks 14.70: for an even count, every value between the middle two (14 and 15) is equally good, and the median 14.5 is just their midpoint. Huber lands at 14.50, with the median.
+- Pinball at 0.9 needs at least 90% of the bills at or below the prediction. Seven of eight is only 87.5%, so the optimum is the largest bill, 95. `np.quantile` reports 39.70 because it interpolates linearly between 16 and 95: a different definition of "percentile". With 8 points a 90th percentile says little; quantile losses need data.
+
+**Outliers: the same line fitted with three losses.**
+
+```python cell
+from sklearn.linear_model import HuberRegressor, LinearRegression, QuantileRegressor
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(0)
+x = rng.uniform(0, 10, 40)
+y = 3 * x + 5 + rng.normal(0, 1.5, 40)
+y[[3, 17, 28]] += [40, 55, 45]                        # three wildly wrong records
+Xc = x.reshape(-1, 1)
+
+models = {
+    "MSE (LinearRegression)": LinearRegression(),
+    "Huber (HuberRegressor)": HuberRegressor(),
+    "MAE (QuantileRegressor, τ=0.5)": QuantileRegressor(quantile=0.5, alpha=0),
+}
+grid = np.linspace(0, 10, 2).reshape(-1, 1)
+fig, ax = plt.subplots(figsize=(6.4, 3.6))
+ax.scatter(x, y, s=14, color="C0")
+for (name, model), colour in zip(models.items(), ["C3", "C2", "C1"]):
+    model.fit(Xc, y)
+    print(f"{name:31s} slope {model.coef_[0]:.3f}, intercept {model.intercept_:.3f}")
+    ax.plot(grid, model.predict(grid), color=colour, label=name.split(" (")[0])
+print("true line: slope 3.000, intercept 5.000")
+ax.set_xlabel("x")
+ax.set_ylabel("y")
+ax.set_title("Three outliers drag the MSE line; Huber and MAE ignore them")
+ax.legend()
+plt.show()
+```
+
+- Three bad records out of 40 shift the MSE line noticeably (its intercept goes up by several units). Huber and MAE stay near the true line: their pull from each outlier is capped.
+- `HuberRegressor` also estimates the noise scale and sets the switch point from it (its `epsilon=1.35` is in units of that scale), which avoids the "$\delta$ in the wrong units" mistake below.
+
+**Quantile regression for prediction intervals.** Delivery times whose spread grows with distance:
+
+```python cell
+rng = np.random.default_rng(1)
+km = rng.uniform(1, 20, 500)
+minutes = 10 + 2 * km + rng.normal(0, 0.4 * km)       # noise grows with distance
+K = km.reshape(-1, 1)
+lo = QuantileRegressor(quantile=0.1, alpha=0).fit(K, minutes)
+hi = QuantileRegressor(quantile=0.9, alpha=0).fit(K, minutes)
+inside = (minutes >= lo.predict(K)) & (minutes <= hi.predict(K))
+print(f"80% interval covers {inside.mean():.1%} of deliveries")
+for d in [2, 15]:
+    print(f"{d:2d} km: between {lo.predict([[d]])[0]:.1f} and {hi.predict([[d]])[0]:.1f} minutes")
+```
+
+- The interval is narrow for short trips and wide for long ones, because each quantile line has its own slope. An MSE model would give one prediction and no idea of the spread.
+
+**Classification losses side by side**, from logits, for a range of margins:
+
+```python cell
+margins = np.array([-2.0, -0.5, 0.0, 0.5, 1.0, 2.0, 4.0])
+zt = torch.tensor(margins)                           # score z for a true label y = +1, so margin = z
+ones = torch.ones_like(zt)
+table = {
+    "logistic (CE)": F.binary_cross_entropy_with_logits(zt, ones, reduction="none").numpy(),
+    "hinge": np.maximum(0, 1 - margins),
+    "focal γ=2": sigmoid_focal_loss(zt, ones, alpha=-1, gamma=2).numpy(),
+}
+print("margin y·z   " + "  ".join(f"{m:6.1f}" for m in margins))
+for name, values in table.items():
+    print(f"{name:13s}" + "  ".join(f"{v:6.3f}" for v in values))
+```
+
+- Wrong side (negative margin): all three charge a lot. Right side: hinge is exactly 0 from margin 1; cross-entropy keeps a small positive loss (it always wants more confidence); focal falls fastest of all, so confident correct examples barely contribute.
+
+**KL divergence in PyTorch** (knowledge distillation's loss): the input is the student's
+**log**-probabilities, the target is the teacher's probabilities.
+
+```python cell
+teacher = torch.tensor([[0.7, 0.2, 0.1]])
+student_logits = torch.tensor([[1.0, 0.5, 0.2]])
+student_log_probs = F.log_softmax(student_logits, dim=1)
+kl_torch = F.kl_div(student_log_probs, teacher, reduction="batchmean")
+kl_manual = torch.sum(teacher * (teacher.log() - student_log_probs))
+print(f"KL(teacher ‖ student): torch {kl_torch.item():.4f} | by hand {kl_manual.item():.4f}")
+print(f"cross-entropy = entropy + KL: {-(teacher * student_log_probs).sum().item():.4f} = {-(teacher * teacher.log()).sum().item():.4f} + {kl_manual.item():.4f}")
+```
+
+- Minimising KL to a fixed teacher is the same as minimising cross-entropy with soft targets: they differ by the teacher's entropy, a constant (lesson 05).
+
+**Triplet loss** on 2-D embeddings:
+
+```python cell
+anchor = torch.tensor([[0.0, 0.0]])
+positive = torch.tensor([[0.3, 0.4]])                 # distance 0.5
+for neg, label in [([0.6, 0.8], "negative at distance 1.0"), ([3.0, 4.0], "negative at distance 5.0")]:
+    loss = nn.TripletMarginLoss(margin=1.0)(anchor, positive, torch.tensor([neg]))
+    print(f"{label}: loss = max(0, 0.5 − d_neg + 1) = {loss.item():.3f}")
+```
+
+- The near negative violates the margin (it's only 0.5 further than the positive, not 1.0), so it's penalised; the far one already satisfies it and contributes 0. Training on such "hard negatives" is what makes retrieval embeddings sharp.
+
+## Applications & trade-offs
+
+- **MSE**: the default for regression with roughly Gaussian errors; also the denoising loss inside diffusion models (lesson 55). Sensitive to outliers and label errors.
+- **MAE / Huber / log-cosh**: robust regression (sensor data, prices with data-entry errors). Huber is PyTorch's `SmoothL1Loss` (with $\delta = 1$, up to a factor $1/\delta$) used for bounding-box regression in object detectors.
+- **Quantile**: inventory and staffing (under-stocking costs more than over-stocking), delivery-time promises, risk (value at risk), and prediction intervals for any regressor (`GradientBoostingRegressor(loss="quantile")`, LightGBM).
+- **Cross-entropy**: every probabilistic classifier and every LLM (next-token cross-entropy, LLM module). **Focal**: dense object detection, extreme imbalance. **Hinge**: SVMs (lesson 20).
+- **KL**: distillation (lesson 59), VAEs (lesson 54), the KL penalty that keeps an RLHF-tuned LLM close to its starting model. **Triplet / contrastive**: embeddings for search, face recognition, CLIP, RAG retrievers.
+
+## Common mistakes
+
+<Callout type="warning" title="Passing probabilities to KLDivLoss, or using reduction='mean'">
+
+`F.kl_div(input, target)` expects `input` to be **log**-probabilities. Pass probabilities and it
+computes something else, which can even be negative; `reduction="mean"` divides by the number of
+classes too, and PyTorch warns about it:
+
+</Callout>
+
+```python cell
+student_probs = F.softmax(student_logits, dim=1)
+print(f"probabilities as input: {F.kl_div(student_probs, teacher, reduction='batchmean').item():.4f}  (wrong: KL is never negative)")
+print(f"reduction='mean':       {F.kl_div(student_log_probs, teacher, reduction='mean').item():.4f}  (KL / 3)")
+print(f"correct:                {F.kl_div(student_log_probs, teacher, reduction='batchmean').item():.4f}")
+```
+
+Fix: `F.kl_div(F.log_softmax(student_logits, dim=1), teacher_probs, reduction="batchmean")`. Note
+also the argument order: PyTorch's `kl_div(input, target)` computes $\mathrm{KL}(\text{target} \,\|\, \text{input})$.
+
+<Callout type="warning" title="Huber's δ in the wrong units">
+
+`nn.HuberLoss(delta=1.0)` on a target measured in dollars (residuals in the hundreds) treats every
+residual as an outlier, so it is just MAE with an offset:
+
+</Callout>
+
+```python cell
+price_residuals = torch.tensor(rng.normal(0, 300, 1000))     # typical errors of a few hundred dollars
+in_quadratic = (price_residuals.abs() <= 1.0).float().mean().item()
+print(f"residuals inside δ = 1: {in_quadratic:.1%} → behaves like MAE")
+print(f"with δ = 300 (one typical error): {(price_residuals.abs() <= 300).float().mean().item():.1%} inside the quadratic zone")
+```
+
+Fix: set $\delta$ to the size of a normal error in the target's units (or standardise the target
+first), or use `HuberRegressor`, which estimates the scale itself.
+
+<Callout type="warning" title="Training with MAE when the business needs the mean">
+
+An MAE-trained model predicts the **median**. For skewed targets (sales, revenue, claim amounts) the
+median is well below the mean, so totals come out too low:
+
+</Callout>
+
+```python cell
+sales = rng.lognormal(mean=3, sigma=1, size=10_000)        # skewed, like real sales
+print(f"mean {sales.mean():.1f} | median {np.median(sales):.1f}")
+print(f"forecast total with the median: {np.median(sales) * len(sales):,.0f} vs actual {sales.sum():,.0f} ({np.median(sales) / sales.mean() - 1:+.0%})")
+```
+
+The median forecast is right for "a typical day" but underestimates the total by about 40%. If the
+plan sums predictions (stock to order, revenue), train on MSE (the mean), or on a quantile chosen from
+the cost of running out.
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: residuals (1, −1, 10). Which loss is most affected by the 10: MSE, MAE or Huber with δ = 2?">
+
+MSE: $(1 + 1 + 100)/3 = 34$, the 10 is 98% of it. MAE: $12/3 = 4$. Huber: $(0.5 + 0.5 + 2(10 - 1))/3 = 6.33$. MSE by far.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: running out of stock costs 4× more than overstocking by the same amount. Which quantile should the forecast target?">
+
+Under-predicting costs 4, over-predicting 1: $\tau = 4/(4 + 1) = 0.8$, the 80th percentile.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: with focal loss γ = 2, how much is an example with p_t = 0.5 down-weighted compared with cross-entropy?">
+
+By $(1 - 0.5)^2 = 0.25$, i.e. 4 times. One with $p_t = 0.99$ is down-weighted by $0.01^2 = 10^{-4}$.
+
+</Reveal>
+
+## Say it in an interview
+
+> "The loss defines what the model estimates: MSE gives the conditional mean and is outlier-sensitive,
+> MAE the median, pinball loss any quantile, which also gives prediction intervals. For classification,
+> cross-entropy from logits is the default, focal loss down-weights easy examples under heavy
+> imbalance, and hinge gives max-margin scores. I pick the loss from the cost of errors and check it
+> against the metric I report."
+
+<KeyTakeaways>
+
+- Choosing a loss is choosing what "wrong" means; the model optimises exactly that.
+- MSE → mean (outlier-sensitive), MAE → median (robust), Huber/log-cosh → robust and smooth, pinball → any quantile (prediction intervals).
+- Cross-entropy (from logits) for probabilities; focal for many easy negatives; hinge for margins.
+- KL and triplet/contrastive losses train distributions and embeddings; mind PyTorch's input conventions.
+- The loss's derivative is each example's push on the model: capped derivatives mean robustness.
+
+</KeyTakeaways>
+
+<References>
+
+- Peter J. Huber, ["Robust Estimation of a Location Parameter"](https://doi.org/10.1214/aoms/1177703732), The Annals of Mathematical Statistics (1964): the Huber loss.
+- Roger Koenker, Gilbert Bassett, ["Regression Quantiles"](https://doi.org/10.2307/1913643), Econometrica (1978): quantile (pinball) regression.
+- Tsung-Yi Lin et al., ["Focal Loss for Dense Object Detection"](https://arxiv.org/abs/1708.02002), ICCV (2017).
+- Florian Schroff, Dmitry Kalenichenko, James Philbin, ["FaceNet: A Unified Embedding for Face Recognition and Clustering"](https://arxiv.org/abs/1503.03832), CVPR (2015): the triplet loss.
+- Geoffrey Hinton, Oriol Vinyals, Jeff Dean, ["Distilling the Knowledge in a Neural Network"](https://arxiv.org/abs/1503.02531) (2015): KL / soft-target cross-entropy for distillation.
+- PyTorch documentation, [Loss functions](https://docs.pytorch.org/docs/stable/nn.html#loss-functions); scikit-learn, [Robustness regression: outliers and modeling errors](https://scikit-learn.org/stable/modules/linear_model.html#robustness-regression-outliers-and-modeling-errors).
+
+</References>

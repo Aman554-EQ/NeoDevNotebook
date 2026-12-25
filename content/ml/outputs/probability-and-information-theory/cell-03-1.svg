@@ -1,0 +1,370 @@
+<svg role="img" aria-label="Figure: Maximum likelihood: the peak of the log-likelihood" style="width:100%;height:auto;max-width:552px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 413.625469 271.190906" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="probability-and-information-theory-c3-1-figure_1">
+  <g id="probability-and-information-theory-c3-1-patch_1">
+   <path d="M 0 271.190906 
+L 413.625469 271.190906 
+L 413.625469 0 
+L 0 0 
+L 0 271.190906 
+z
+" style="fill: none"/>
+  </g>
+  <g id="probability-and-information-theory-c3-1-axes_1">
+   <g id="probability-and-information-theory-c3-1-patch_2">
+    <path d="M 49.305469 232.990125 
+L 406.425469 232.990125 
+L 406.425469 22.318125 
+L 49.305469 22.318125 
+L 49.305469 232.990125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="probability-and-information-theory-c3-1-matplotlib.axis_1">
+    <g id="probability-and-information-theory-c3-1-xtick_1">
+     <g id="probability-and-information-theory-c3-1-line2d_1">
+      <path d="M 62.225395 232.990125 
+L 62.225395 22.318125 
+" clip-path="url(#probability-and-information-theory-c3-1-p01b749b39e)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="probability-and-information-theory-c3-1-line2d_2">
+      <defs>
+       <path id="probability-and-information-theory-c3-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#probability-and-information-theory-c3-1-mb1acc0306a" x="62.225395" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="probability-and-information-theory-c3-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="62.225395" y="247.587781" transform="rotate(-0 62.225395 247.587781)">0.0</text>
+     </g>
+    </g>
+    <g id="probability-and-information-theory-c3-1-xtick_2">
+     <g id="probability-and-information-theory-c3-1-line2d_3">
+      <path d="M 128.481424 232.990125 
+L 128.481424 22.318125 
+" clip-path="url(#probability-and-information-theory-c3-1-p01b749b39e)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="probability-and-information-theory-c3-1-line2d_4">
+      <g>
+       <use xlink:href="#probability-and-information-theory-c3-1-mb1acc0306a" x="128.481424" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="probability-and-information-theory-c3-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="128.481424" y="247.587781" transform="rotate(-0 128.481424 247.587781)">0.2</text>
+     </g>
+    </g>
+    <g id="probability-and-information-theory-c3-1-xtick_3">
+     <g id="probability-and-information-theory-c3-1-line2d_5">
+      <path d="M 194.737454 232.990125 
+L 194.737454 22.318125 
+" clip-path="url(#probability-and-information-theory-c3-1-p01b749b39e)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="probability-and-information-theory-c3-1-line2d_6">
+      <g>
+       <use xlink:href="#probability-and-information-theory-c3-1-mb1acc0306a" x="194.737454" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="probability-and-information-theory-c3-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="194.737454" y="247.587781" transform="rotate(-0 194.737454 247.587781)">0.4</text>
+     </g>
+    </g>
+    <g id="probability-and-information-theory-c3-1-xtick_4">
+     <g id="probability-and-information-theory-c3-1-line2d_7">
+      <path d="M 260.993484 232.990125 
+L 260.993484 22.318125 
+" clip-path="url(#probability-and-information-theory-c3-1-p01b749b39e)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="probability-and-information-theory-c3-1-line2d_8">
+      <g>
+       <use xlink:href="#probability-and-information-theory-c3-1-mb1acc0306a" x="260.993484" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="probability-and-information-theory-c3-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="260.993484" y="247.587781" transform="rotate(-0 260.993484 247.587781)">0.6</text>
+     </g>
+    </g>
+    <g id="probability-and-information-theory-c3-1-xtick_5">
+     <g id="probability-and-information-theory-c3-1-line2d_9">
+      <path d="M 327.249513 232.990125 
+L 327.249513 22.318125 
+" clip-path="url(#probability-and-information-theory-c3-1-p01b749b39e)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="probability-and-information-theory-c3-1-line2d_10">
+      <g>
+       <use xlink:href="#probability-and-information-theory-c3-1-mb1acc0306a" x="327.249513" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="probability-and-information-theory-c3-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="327.249513" y="247.587781" transform="rotate(-0 327.249513 247.587781)">0.8</text>
+     </g>
+    </g>
+    <g id="probability-and-information-theory-c3-1-xtick_6">
+     <g id="probability-and-information-theory-c3-1-line2d_11">
+      <path d="M 393.505543 232.990125 
+L 393.505543 22.318125 
+" clip-path="url(#probability-and-information-theory-c3-1-p01b749b39e)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="probability-and-information-theory-c3-1-line2d_12">
+      <g>
+       <use xlink:href="#probability-and-information-theory-c3-1-mb1acc0306a" x="393.505543" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="probability-and-information-theory-c3-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="393.505543" y="247.587781" transform="rotate(-0 393.505543 247.587781)">1.0</text>
+     </g>
+    </g>
+    <g id="probability-and-information-theory-c3-1-text_7">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="227.865469" y="261.588562" transform="rotate(-0 227.865469 261.588562)">p (probability of heads)</text>
+    </g>
+   </g>
+   <g id="probability-and-information-theory-c3-1-matplotlib.axis_2">
+    <g id="probability-and-information-theory-c3-1-ytick_1">
+     <g id="probability-and-information-theory-c3-1-line2d_13">
+      <path d="M 49.305469 206.820545 
+L 406.425469 206.820545 
+" clip-path="url(#probability-and-information-theory-c3-1-p01b749b39e)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="probability-and-information-theory-c3-1-line2d_14">
+      <defs>
+       <path id="probability-and-information-theory-c3-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#probability-and-information-theory-c3-1-m1d6ed24c6e" x="49.305469" y="206.820545" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="probability-and-information-theory-c3-1-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="42.305469" y="210.619373" transform="rotate(-0 42.305469 210.619373)">−30</text>
+     </g>
+    </g>
+    <g id="probability-and-information-theory-c3-1-ytick_2">
+     <g id="probability-and-information-theory-c3-1-line2d_15">
+      <path d="M 49.305469 170.211821 
+L 406.425469 170.211821 
+" clip-path="url(#probability-and-information-theory-c3-1-p01b749b39e)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="probability-and-information-theory-c3-1-line2d_16">
+      <g>
+       <use xlink:href="#probability-and-information-theory-c3-1-m1d6ed24c6e" x="49.305469" y="170.211821" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="probability-and-information-theory-c3-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="42.305469" y="174.010649" transform="rotate(-0 42.305469 174.010649)">−25</text>
+     </g>
+    </g>
+    <g id="probability-and-information-theory-c3-1-ytick_3">
+     <g id="probability-and-information-theory-c3-1-line2d_17">
+      <path d="M 49.305469 133.603096 
+L 406.425469 133.603096 
+" clip-path="url(#probability-and-information-theory-c3-1-p01b749b39e)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="probability-and-information-theory-c3-1-line2d_18">
+      <g>
+       <use xlink:href="#probability-and-information-theory-c3-1-m1d6ed24c6e" x="49.305469" y="133.603096" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="probability-and-information-theory-c3-1-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="42.305469" y="137.401925" transform="rotate(-0 42.305469 137.401925)">−20</text>
+     </g>
+    </g>
+    <g id="probability-and-information-theory-c3-1-ytick_4">
+     <g id="probability-and-information-theory-c3-1-line2d_19">
+      <path d="M 49.305469 96.994372 
+L 406.425469 96.994372 
+" clip-path="url(#probability-and-information-theory-c3-1-p01b749b39e)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="probability-and-information-theory-c3-1-line2d_20">
+      <g>
+       <use xlink:href="#probability-and-information-theory-c3-1-m1d6ed24c6e" x="49.305469" y="96.994372" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="probability-and-information-theory-c3-1-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="42.305469" y="100.7932" transform="rotate(-0 42.305469 100.7932)">−15</text>
+     </g>
+    </g>
+    <g id="probability-and-information-theory-c3-1-ytick_5">
+     <g id="probability-and-information-theory-c3-1-line2d_21">
+      <path d="M 49.305469 60.385648 
+L 406.425469 60.385648 
+" clip-path="url(#probability-and-information-theory-c3-1-p01b749b39e)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="probability-and-information-theory-c3-1-line2d_22">
+      <g>
+       <use xlink:href="#probability-and-information-theory-c3-1-m1d6ed24c6e" x="49.305469" y="60.385648" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="probability-and-information-theory-c3-1-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="42.305469" y="64.184476" transform="rotate(-0 42.305469 64.184476)">−10</text>
+     </g>
+    </g>
+    <g id="probability-and-information-theory-c3-1-ytick_6">
+     <g id="probability-and-information-theory-c3-1-line2d_23">
+      <path d="M 49.305469 23.776924 
+L 406.425469 23.776924 
+" clip-path="url(#probability-and-information-theory-c3-1-p01b749b39e)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="probability-and-information-theory-c3-1-line2d_24">
+      <g>
+       <use xlink:href="#probability-and-information-theory-c3-1-m1d6ed24c6e" x="49.305469" y="23.776924" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="probability-and-information-theory-c3-1-text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="42.305469" y="27.575752" transform="rotate(-0 42.305469 27.575752)">−5</text>
+     </g>
+    </g>
+    <g id="probability-and-information-theory-c3-1-text_14">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.798438" y="127.654125" transform="rotate(-90 14.798438 127.654125)">log-likelihood of 7 heads in 10</text>
+    </g>
+   </g>
+   <g id="probability-and-information-theory-c3-1-line2d_25">
+    <path d="M 65.538196 223.414125 
+L 68.850998 188.111797 
+L 72.163799 167.556099 
+L 75.4766 153.039377 
+L 78.789402 141.83278 
+L 82.102203 132.720835 
+L 85.415005 125.055196 
+L 88.727806 118.448881 
+L 92.040608 112.652299 
+L 95.353409 107.495052 
+L 98.666211 102.855618 
+L 101.979012 98.64429 
+L 105.291814 94.792958 
+L 108.604615 91.248696 
+L 111.917417 87.969565 
+L 115.230218 84.92177 
+L 118.54302 82.077683 
+L 121.855821 79.414437 
+L 125.168623 76.912887 
+L 128.481424 74.556856 
+L 131.794226 72.332548 
+L 135.107027 70.22811 
+L 138.419829 68.233285 
+L 141.73263 66.339142 
+L 145.045432 64.537859 
+L 148.358233 62.82255 
+L 151.671035 61.187126 
+L 154.983836 59.626177 
+L 158.296638 58.134881 
+L 161.609439 56.70892 
+L 164.922241 55.344421 
+L 168.235042 54.037896 
+L 171.547844 52.786197 
+L 174.860645 51.586477 
+L 178.173446 50.436155 
+L 181.486248 49.332889 
+L 184.799049 48.274547 
+L 188.111851 47.259191 
+L 191.424652 46.285056 
+L 194.737454 45.350533 
+L 198.050255 44.454154 
+L 201.363057 43.594584 
+L 204.675858 42.770608 
+L 207.98866 41.98112 
+L 211.301461 41.225117 
+L 214.614263 40.501692 
+L 217.927064 39.810029 
+L 221.239866 39.149393 
+L 224.552667 38.519132 
+L 227.865469 37.918667 
+L 231.17827 37.347496 
+L 234.491072 36.805184 
+L 237.803873 36.291365 
+L 241.116675 35.80574 
+L 244.429476 35.348078 
+L 247.742278 34.918211 
+L 251.055079 34.516039 
+L 254.367881 34.141527 
+L 257.680682 33.794707 
+L 260.993484 33.475684 
+L 264.306285 33.184633 
+L 267.619087 32.921803 
+L 270.931888 32.687524 
+L 274.24469 32.482211 
+L 277.557491 32.306367 
+L 280.870292 32.160593 
+L 284.183094 32.045596 
+L 287.495895 31.962197 
+L 290.808697 31.911344 
+L 294.121498 31.894125 
+L 297.4343 31.911787 
+L 300.747101 31.96575 
+L 304.059903 32.057635 
+L 307.372704 32.189291 
+L 310.685506 32.362823 
+L 313.998307 32.580641 
+L 317.311109 32.8455 
+L 320.62391 33.160565 
+L 323.936712 33.529485 
+L 327.249513 33.956482 
+L 330.562315 34.446469 
+L 333.875116 35.005199 
+L 337.187918 35.63945 
+L 340.500719 36.357278 
+L 343.813521 37.16834 
+L 347.126322 38.084336 
+L 350.439124 39.119618 
+L 353.751925 40.292029 
+L 357.064727 41.624127 
+L 360.377528 43.144981 
+L 363.69033 44.892921 
+L 367.003131 46.919914 
+L 370.315933 49.298879 
+L 373.628734 52.136677 
+L 376.941536 55.599056 
+L 380.254337 59.963779 
+L 383.567139 65.751668 
+L 386.87994 74.132136 
+L 390.192741 88.836945 
+" clip-path="url(#probability-and-information-theory-c3-1-p01b749b39e)" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="probability-and-information-theory-c3-1-line2d_26">
+    <path d="M 294.121498 232.990125 
+L 294.121498 22.318125 
+" clip-path="url(#probability-and-information-theory-c3-1-p01b749b39e)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: var(--medium); stroke-width: 1.5"/>
+   </g>
+   <g id="probability-and-information-theory-c3-1-patch_3">
+    <path d="M 49.305469 232.990125 
+L 49.305469 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="probability-and-information-theory-c3-1-patch_4">
+    <path d="M 406.425469 232.990125 
+L 406.425469 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="probability-and-information-theory-c3-1-patch_5">
+    <path d="M 49.305469 232.990125 
+L 406.425469 232.990125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="probability-and-information-theory-c3-1-patch_6">
+    <path d="M 49.305469 22.318125 
+L 406.425469 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="probability-and-information-theory-c3-1-text_15">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="227.865469" y="16.318125" transform="rotate(-0 227.865469 16.318125)">Maximum likelihood: the peak of the log-likelihood</text>
+   </g>
+   <g id="probability-and-information-theory-c3-1-legend_1">
+    <g id="probability-and-information-theory-c3-1-line2d_27">
+     <path d="M 259.286406 218.087781 
+L 269.286406 218.087781 
+L 279.286406 218.087781 
+" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: var(--medium); stroke-width: 1.5"/>
+    </g>
+    <g id="probability-and-information-theory-c3-1-text_16">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="287.286406" y="221.587781" transform="rotate(-0 287.286406 221.587781)">maximum at p = 0.70</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="probability-and-information-theory-c3-1-p01b749b39e">
+   <rect x="49.305469" y="22.318125" width="357.12" height="210.672"/>
+  </clipPath>
+ </defs>
+</svg>

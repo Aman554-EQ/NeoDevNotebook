@@ -1,0 +1,385 @@
+---
+title: Semi- & self-supervised learning
+summary: "Learning from a few labels and a lot of unlabelled data. Self-training with confident pseudo-labels, label propagation, consistency regularisation (the FixMatch idea), and self-supervised contrastive learning with the InfoNCE loss, the engine behind SimCLR and CLIP, demonstrated on handwritten digits with 5% of the labels."
+estimatedMinutes: 25
+difficulty: medium
+section: Unsupervised & semi-supervised
+hardware: cpu-gpu
+objectives:
+  - Explain the assumptions that let unlabelled data help (cluster and smoothness assumptions)
+  - Apply self-training with a confidence threshold and label propagation, and measure their gain over the labelled-only baseline
+  - Describe consistency regularisation and pseudo-labelling as in FixMatch
+  - Compute the InfoNCE contrastive loss and train a small contrastive encoder evaluated with a linear probe
+prerequisites:
+  - Logistic regression
+  - Loss functions, all in one place
+  - k-means clustering
+tags:
+  [
+    semi-supervised,
+    self-training,
+    pseudo-labelling,
+    label-propagation,
+    self-supervised,
+    contrastive-learning,
+    infonce,
+    simclr,
+  ]
+---
+
+## Analogy
+
+A new employee is shown 10 labelled examples of "urgent" and "routine" support tickets, then handed
+5,000 unlabelled ones. A smart employee doesn't stop at the 10: they sort the obvious tickets first,
+learn from their own confident calls, notice that the pile naturally falls into groups, and work
+outwards from the clear cases to the ambiguous ones. That's **semi-supervised** learning.
+
+**Self-supervised** learning is the employee who, before seeing any labels, spends a week reading
+tickets and learning to tell when two tickets describe the same problem in different words. When the
+10 labels finally arrive, they already understand the tickets; a few examples are enough.
+
+Where it breaks down: if the employee's first confident calls are wrong, they learn their own
+mistakes and get more confident in them (confirmation bias).
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Semi-supervised learning**: few labelled examples plus many unlabelled ones, for the same task.
+- **Cluster assumption**: points in the same dense cluster tend to share a label, so the decision boundary should pass through low-density regions. **Smoothness assumption**: close points have close labels.
+- **Self-training / pseudo-labelling**: train on the labelled set, predict the unlabelled set, add the most confident predictions as **pseudo-labels**, retrain, repeat.
+- **Label propagation / spreading**: build a similarity graph over all points and let labels flow along its edges.
+- **Consistency regularisation**: a model should give the same prediction for two perturbed (augmented) versions of the same unlabelled input. **FixMatch**: pseudo-label a weakly augmented view (if confident) and train the model to predict that label on a strongly augmented view.
+- **Self-supervised learning**: create a training signal from the data itself (a **pretext task**: predict a hidden word, a rotation, which views come from the same image) to learn representations, then fine-tune or probe with few labels.
+- **Contrastive learning**: pull together embeddings of two views of the same example (**positive pair**), push apart other examples (**negatives**). **InfoNCE** is its loss; SimCLR and CLIP use it.
+- **Linear probe**: evaluate a frozen representation by training only a linear classifier on top.
+
+</Callout>
+
+Labels are expensive (a doctor's time, a human review); raw data is cheap. Every large modern model
+starts with self-supervised pre-training on unlabelled data: next-token prediction for LLMs (the LLM
+module), masked words for BERT (lesson 51), image–text contrast for CLIP (lesson 53).
+
+## See it
+
+<PseudoLabelRoundsViz />
+
+What to notice: four labels alone can't reveal that the classes are curved arcs. The unlabelled points
+can: labels spread along each arc because each step only trusts points close to something already
+labelled. That's the cluster assumption doing the work.
+
+## The formulas
+
+<Formula title="Self-training with a confidence threshold">
+
+$$
+\tilde{y}_i = \arg\max_c\,p_\theta(c \mid \mathbf{x}_i)
+\quad\text{added if}\quad
+\max_c\,p_\theta(c \mid \mathbf{x}_i) \ge \tau,
+\qquad
+\mathcal{L} = \mathcal{L}_{\text{labelled}} + \lambda\,\mathcal{L}_{\text{pseudo}}
+$$
+
+<InPlainWords>
+
+- Predict every unlabelled point; keep only predictions at least $\tau$ confident (e.g. 0.95) as pseudo-labels; retrain on labelled + pseudo-labelled data; repeat until nothing new passes the threshold.
+- A high $\tau$ adds few but mostly correct labels; a low one adds many, including mistakes the model will then learn from. $\lambda$ can down-weight pseudo-labels relative to real ones.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Consistency regularisation (FixMatch)">
+
+$$
+\mathcal{L}_u = \frac{1}{|B_u|}\sum_{\mathbf{x} \in B_u}\mathbb{1}\big[\max p(\alpha(\mathbf{x})) \ge \tau\big]\ \mathrm{CE}\big(\arg\max p(\alpha(\mathbf{x})),\ p(\mathcal{A}(\mathbf{x}))\big)
+$$
+
+<InPlainWords>
+
+- $\alpha$ is a weak augmentation (a small shift or flip), $\mathcal{A}$ a strong one (heavy colour changes, cut-outs). If the model is confident on the weak view, that prediction becomes the target for the strong view.
+- The model learns that the label shouldn't change under the perturbations a human would ignore, using unlabelled images only. With a few dozen labels per class, FixMatch reached accuracies that previously needed thousands.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="The InfoNCE contrastive loss">
+
+$$
+\ell_i = -\log\frac{\exp\big(\operatorname{sim}(\mathbf{z}_i, \mathbf{z}_i^+)/\tau\big)}{\sum_{j}\exp\big(\operatorname{sim}(\mathbf{z}_i, \mathbf{z}_j)/\tau\big)}
+$$
+
+<InPlainWords>
+
+- $\mathbf{z}_i$ and $\mathbf{z}_i^+$ are embeddings of two augmented views of the same example; the sum in the denominator runs over the positive and all the other examples in the batch (the negatives). $\operatorname{sim}$ is cosine similarity.
+- It's a softmax cross-entropy (lesson 11) where the "correct class" is the matching view. The model learns features that identify an example despite augmentations: what stays the same under cropping, shifting or recolouring.
+- $\tau$ (the temperature) sharpens the softmax: small $\tau$ focuses on the hardest negatives.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="pseudo-labels and one InfoNCE term">
+
+**Pseudo-labels.** Three unlabelled points with top-class probabilities $0.97$, $0.60$ and $0.92$; threshold $\tau = 0.9$: the first and third are added, the second waits for a later round.
+
+**InfoNCE.** Cosine similarities: positive $0.9$, two negatives $0.2$ and $0.1$.
+
+- With $\tau = 1$: $\frac{e^{0.9}}{e^{0.9} + e^{0.2} + e^{0.1}} = \frac{2.460}{2.460 + 1.221 + 1.105} = 0.514$, loss $= -\ln 0.514 = 0.666$.
+- With $\tau = 0.1$: $\frac{e^{9}}{e^{9} + e^{2} + e^{1}} = \frac{8103}{8103 + 7.39 + 2.72} = 0.99875$, loss $= 0.00125$. The same similarities count as an easy win at low temperature.
+
+Cell 5 computes both and checks them against PyTorch's cross-entropy.
+
+</WorkedExample>
+
+## Algorithm
+
+Self-training (as in scikit-learn's `SelfTrainingClassifier`):
+
+1. Fit the base model on the labelled examples.
+2. Predict probabilities for the unlabelled pool.
+3. Move every prediction with confidence $\ge \tau$ into the labelled set with its predicted label.
+4. Refit; repeat from 2 until no prediction passes $\tau$ or a round limit is reached.
+5. Evaluate on a **labelled test set** that was never used for pseudo-labels.
+
+Contrastive pre-training (SimCLR):
+
+1. For each example in a batch, make two random augmentations.
+2. Encode both with the same network, project, and normalise.
+3. Minimise InfoNCE: each view's positive is its twin; the other $2B - 2$ views are negatives.
+4. Discard the projection head; use the encoder's features with a linear probe or fine-tuning on the few labels.
+
+## Code
+
+**The setup**: handwritten digits, 5% of the training labels kept.
+
+```python cell
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_digits
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+X, y = load_digits(return_X_y=True)
+X = X / 16.0
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, stratify=y, random_state=0)
+rng = np.random.default_rng(0)
+labelled = np.zeros(len(y_tr), dtype=bool)
+for c in range(10):                                         # 5% of the labels, stratified (≈6 per digit)
+    idx = np.where(y_tr == c)[0]
+    labelled[rng.choice(idx, max(1, int(0.05 * len(idx))), replace=False)] = True
+y_semi = np.where(labelled, y_tr, -1)                       # −1 = unlabelled (scikit-learn's convention)
+
+def clf():
+    return LogisticRegression(C=10, max_iter=3000)          # pixels are already in [0, 1]
+
+only_labelled = clf().fit(X_tr[labelled], y_tr[labelled]).score(X_te, y_te)
+all_labels = clf().fit(X_tr, y_tr).score(X_te, y_te)
+print(f"{labelled.sum()} labelled, {(~labelled).sum()} unlabelled training images")
+print(f"test accuracy: labelled only {only_labelled:.3f} | all {len(y_tr)} labels (upper bound) {all_labels:.3f}")
+```
+
+- The gap between the two numbers is what unlabelled data could recover at most. Everything below is judged on the same untouched test set.
+
+**Self-training from scratch**, then scikit-learn's:
+
+```python cell
+from sklearn.semi_supervised import SelfTrainingClassifier
+
+def self_train(threshold, rounds=10):
+    lab, ys = labelled.copy(), y_tr.copy()
+    history = []
+    for _ in range(rounds):
+        model = clf().fit(X_tr[lab], ys[lab])
+        history.append((int(lab.sum()), model.score(X_te, y_te)))
+        proba = model.predict_proba(X_tr[~lab])
+        confident = proba.max(axis=1) >= threshold
+        if not confident.any():
+            break
+        new = np.where(~lab)[0][confident]
+        ys[new] = model.classes_[proba[confident].argmax(axis=1)]
+        lab[new] = True
+    pseudo = lab & ~labelled
+    return history, np.mean(ys[pseudo] == y_tr[pseudo]) if pseudo.any() else float("nan")
+
+history, pseudo_acc = self_train(threshold=0.9)
+print("(labelled + pseudo-labelled, test accuracy) per round:", [(n, round(a, 3)) for n, a in history])
+print(f"pseudo-labels that are correct: {pseudo_acc:.1%}")
+sk = SelfTrainingClassifier(clf(), threshold=0.9).fit(X_tr, y_semi)
+print(f"scikit-learn SelfTrainingClassifier: test accuracy {sk.score(X_te, y_te):.3f}, {int((sk.transduction_ != -1).sum())} points labelled in the end")
+```
+
+- Each round labels the points the model is sure about, retrains, and becomes sure about more. Test accuracy climbs from 0.870 to a peak of 0.906 in round 3 (94% of pseudo-labels are correct), recovering about a third of the gap to the all-labels bound.
+- Later rounds add the remaining, harder points and accuracy drifts slightly down: the errors that slip in are learned as if they were true. Stop when a validation score stops improving.
+
+**Label spreading** over a nearest-neighbour graph:
+
+```python cell
+from sklearn.semi_supervised import LabelSpreading
+
+spread = LabelSpreading(kernel="knn", n_neighbors=10, alpha=0.2).fit(X_tr, y_semi)
+print(f"label spreading: accuracy of the inferred training labels {np.mean(spread.transduction_[~labelled] == y_tr[~labelled]):.3f} | test accuracy {spread.score(X_te, y_te):.3f}")
+```
+
+- Labels flow along edges between near neighbours, so whole clusters inherit the label of the few labelled points inside them: the cluster assumption, used directly.
+
+**The worked example**, pseudo-label threshold and InfoNCE, checked against PyTorch:
+
+```python cell
+import torch
+import torch.nn.functional as F
+
+probs = np.array([0.97, 0.60, 0.92])
+print("pseudo-labelled at τ = 0.9:", probs >= 0.9)
+sims = torch.tensor([[0.9, 0.2, 0.1]])                     # positive first, then two negatives
+for tau in [1.0, 0.1]:
+    by_hand = -torch.log(torch.exp(sims[0, 0] / tau) / torch.exp(sims[0] / tau).sum()).item()
+    as_ce = F.cross_entropy(sims / tau, torch.tensor([0])).item()
+    print(f"τ = {tau}: InfoNCE by hand {by_hand:.5f} | as cross-entropy {as_ce:.5f}")
+```
+
+- InfoNCE is literally cross-entropy over similarity scores with the positive as the "correct class", which is how every implementation computes it.
+
+**A small contrastive encoder** (SimCLR-style) trained on the digit images **without labels**, then a
+linear probe on the 5% labels:
+
+```python gpu cell
+torch.manual_seed(0)
+device = "cuda" if torch.cuda.is_available() else "cpu"
+images = torch.tensor(X_tr, dtype=torch.float32, device=device).view(-1, 1, 8, 8)
+
+def augment(x):
+    shift = torch.randint(-1, 2, (2,)).tolist()
+    x = torch.roll(x, shifts=shift, dims=(2, 3))                       # move the digit by up to 1 pixel
+    x = x * (0.8 + 0.4 * torch.rand(x.shape[0], 1, 1, 1, device=x.device))   # brightness
+    return (x + 0.1 * torch.randn_like(x)).clamp(0, 1)                # pixel noise
+
+encoder = torch.nn.Sequential(torch.nn.Flatten(), torch.nn.Linear(64, 256), torch.nn.ReLU(), torch.nn.Linear(256, 64)).to(device)
+head = torch.nn.Sequential(torch.nn.ReLU(), torch.nn.Linear(64, 32)).to(device)
+opt = torch.optim.Adam(list(encoder.parameters()) + list(head.parameters()), lr=1e-3)
+tau, losses = 0.2, []
+for epoch in range(150):
+    perm = torch.randperm(len(images), device=device)
+    for start in range(0, len(images), 256):
+        batch = images[perm[start:start + 256]]
+        z = F.normalize(head(encoder(torch.cat([augment(batch), augment(batch)]))), dim=1)   # 2B views
+        sim = z @ z.T / tau
+        sim.fill_diagonal_(-1e9)                                       # a view is not its own positive
+        n = len(batch)
+        targets = torch.cat([torch.arange(n, 2 * n), torch.arange(0, n)]).to(device)    # each view's twin
+        loss = F.cross_entropy(sim, targets)
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+    losses.append(loss.item())
+
+with torch.no_grad():
+    feats_tr = encoder(images).cpu().numpy()
+    feats_te = encoder(torch.tensor(X_te, dtype=torch.float32, device=device).view(-1, 1, 8, 8)).cpu().numpy()
+probe = clf().fit(feats_tr[labelled], y_tr[labelled]).score(feats_te, y_te)
+print(f"InfoNCE loss: first epoch {losses[0]:.2f} → last {losses[-1]:.2f}")
+print(f"linear probe with {labelled.sum()} labels: raw pixels {only_labelled:.3f} | contrastive features {probe:.3f}")
+```
+
+- The encoder never saw a label: it only learned to recognise two jittered, noisy copies of the same digit image among 500 others. The loss falls steadily, so it learned _something_, but the linear probe ties with raw pixels (0.869 vs 0.870). That's an honest result: 8×8 digits are already clean, low-dimensional features for a linear model, and one-pixel shifts plus noise are weak augmentations, so there's little extra invariance to learn.
+- The payoff of contrastive pre-training comes with large unlabelled sets, deep encoders and strong augmentations (random crops, colour jitter, blur): there SimCLR-style features rival supervised ones with a fraction of the labels. The augmentations are the real design decision: they define what the representation learns to ignore.
+
+## Applications & trade-offs
+
+- **Where it's used**: medical imaging and document classification with scarce expert labels (self-training, FixMatch-style methods); speech recognition (wav2vec 2.0); every foundation model's pre-training (masked language modelling, next-token prediction, CLIP's image–text contrast); retrieval embeddings for RAG trained contrastively on (query, passage) pairs.
+- **When unlabelled data helps**: the cluster/smoothness assumptions hold and the labelled set is very small. When classes overlap heavily, or the unlabelled data comes from a different distribution, it can hurt.
+- **Self-training vs label propagation**: self-training works with any probabilistic model and scales; graph methods use the geometry directly but need a meaningful distance and an $n \times n$ graph.
+- **Self-supervised**: needs lots of data and compute for pre-training, then pays off across many downstream tasks with few labels each.
+
+## Common mistakes
+
+<Callout type="warning" title="Picking the pseudo-label threshold without validating it">
+
+The threshold trades **how many** pseudo-labels against **how many are wrong**, and the best value
+depends on how well calibrated the model's probabilities are:
+
+</Callout>
+
+```python cell
+for threshold in [0.5, 0.7, 0.9, 0.99]:
+    hist, acc_pseudo = self_train(threshold)
+    print(f"τ = {threshold}: final test accuracy {hist[-1][1]:.3f} | {hist[-1][0] - labelled.sum():4d} pseudo-labels, {acc_pseudo:.1%} correct")
+```
+
+Too low a threshold admits many wrong labels (confirmation bias: once in the training set they're never
+corrected); too high a threshold admits almost nothing, and what it admits are only the easiest,
+least informative examples. The best value here is in between, and with a different model it would be
+somewhere else. Choose $\tau$ (and when to stop) on a labelled validation set, and track pseudo-label
+accuracy on it.
+
+<Callout type="warning" title="Marking unlabelled points with NaN">
+
+scikit-learn's semi-supervised estimators expect **−1** for unlabelled examples:
+
+</Callout>
+
+```python cell raises
+SelfTrainingClassifier(clf()).fit(X_tr, np.where(labelled, y_tr, np.nan))
+```
+
+Fix: use integer labels with −1 for "unknown" (`np.where(labelled, y_tr, -1)`), as `y_semi` does.
+
+<Callout type="warning" title="Unlabelled data from a different distribution">
+
+If the unlabelled pool contains other kinds of examples (letters among the digits, a different
+hospital's scanner), confident pseudo-labels on them are wrong by construction. Check that labelled
+and unlabelled data come from the same source before mixing them.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: a model's test accuracy is 72% with 50 labels and 95% with 5,000. What does self-training aim for?">
+
+To move from 72% towards 95% using the 4,950 examples without labels: the gap is the most that unlabelled data could recover with this model.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: InfoNCE with a batch of 256 images and two views each. How many negatives does each view have?">
+
+$2 \cdot 256 - 2 = 510$: all other views except itself and its own twin.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why is next-token prediction for LLMs called self-supervised?">
+
+The labels (the next tokens) come from the text itself; no human annotates anything, yet the model is trained with an ordinary supervised loss.
+
+</Reveal>
+
+## Say it in an interview
+
+> "Semi-supervised learning exploits unlabelled data under the cluster or smoothness assumption: self-training
+> adds high-confidence pseudo-labels and retrains, label propagation spreads labels over a similarity graph,
+> and FixMatch combines pseudo-labels on weak augmentations with consistency on strong ones. Self-supervised
+> learning instead invents a pretext task; contrastive methods like SimCLR minimise InfoNCE, a cross-entropy
+> that identifies a positive view among negatives, and the representation is then probed or fine-tuned with
+> few labels. The main risk is confirmation bias, so thresholds must be high and checked on held-out labels."
+
+<KeyTakeaways>
+
+- Unlabelled data helps when the **cluster/smoothness assumptions** hold and labels are scarce.
+- **Self-training** adds confident pseudo-labels round by round; a high threshold avoids confirmation bias.
+- **Label propagation** spreads labels along a nearest-neighbour graph; **FixMatch** adds consistency under augmentation.
+- **Self-supervised** pretext tasks learn representations without labels; **InfoNCE** = cross-entropy over similarities (SimCLR, CLIP).
+- Evaluate with a linear probe or a held-out labelled test set never used for pseudo-labels.
+
+</KeyTakeaways>
+
+<References>
+
+- Dong-Hyun Lee, ["Pseudo-Label: The Simple and Efficient Semi-Supervised Learning Method for Deep Neural Networks"](https://www.researchgate.net/publication/280581078), ICML Workshop (2013).
+- Kihyuk Sohn et al., ["FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence"](https://arxiv.org/abs/2001.07685), NeurIPS (2020).
+- Ting Chen, Simon Kornblith, Mohammad Norouzi, Geoffrey Hinton, ["A Simple Framework for Contrastive Learning of Visual Representations"](https://arxiv.org/abs/2002.05709) (SimCLR), ICML (2020).
+- Aaron van den Oord, Yazhe Li, Oriol Vinyals, ["Representation Learning with Contrastive Predictive Coding"](https://arxiv.org/abs/1807.03748) (2018): the InfoNCE loss.
+- Dengyong Zhou et al., ["Learning with Local and Global Consistency"](https://papers.nips.cc/paper/2003/hash/87682805257e619d49b8e0dfdc14affa-Abstract.html), NeurIPS (2003): label spreading; scikit-learn, [Semi-supervised learning](https://scikit-learn.org/stable/modules/semi_supervised.html).
+
+</References>

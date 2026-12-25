@@ -1,0 +1,117 @@
+{
+  "module": "ml",
+  "lesson": "dimensionality-reduction",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "739ca230b49d34bd",
+      "stdout": "eigenvalues of the covariance: [1.2334 0.189  0.0059]\nfrom the SVD, s²/(m−1):        [1.2334 0.189  0.0059]\nscikit-learn explained_variance_: [1.2334 0.189  0.0059]\nexplained variance ratio: [0.8635 0.1323 0.0042]\nsame directions (up to sign): True\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.46,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "df0e4a2f15704694",
+      "stdout": "explained variance: [2.667] | ratio: [0.8 0.2]\nreduced: [ 2.  0. -2.  0.] | reconstructed: [[2.0, 0.0], [0.0, 0.0], [-2.0, 0.0], [0.0, 0.0]]\nmean squared reconstruction error 0.500\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "939a41fb3b71cf4c",
+      "stdout": "50% of the variance needs  5 of 64 components\n80% of the variance needs 13 of 64 components\n90% of the variance needs 21 of 64 components\n95% of the variance needs 29 of 64 components\n99% of the variance needs 41 of 64 components\n",
+      "result": null,
+      "images": [
+        "cell-03-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.08,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "e77558a00b028a9a",
+      "stdout": "",
+      "result": null,
+      "images": [
+        "cell-04-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.03,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "6a0f3d90482e2c19",
+      "stdout": "PCA 5            CV accuracy 0.771\nPCA 10           CV accuracy 0.840\nPCA 20           CV accuracy 0.899\nPCA 40           CV accuracy 0.914\nall 64 features  CV accuracy 0.920\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.74,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "0d15e2b11c98b495",
+      "stdout": "covariance after whitening:\n [[ 1.  0.  0.]\n [ 0.  1. -0.]\n [ 0. -0.  1.]]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "50196c4deceb8399",
+      "stdout": "",
+      "result": null,
+      "images": [
+        "cell-07-1.svg"
+      ],
+      "error": null,
+      "seconds": 2.94,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "30ef3bdd51e31cdb",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "ValueError: n_components=10 must be between 0 and min(n_samples, n_features)=3 with svd_solver='covariance_eigh'",
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "fdb8b20637ce8d0c",
+      "stdout": "raw:    PC1 explains 99.8%; its largest weight is on 'proline' (1.000)\nscaled: PC1 explains 36.2%; its largest weight is on 'flavanoids' (0.423)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+<svg role="img" aria-label="Figure: More trees: better, then flat; never worse" style="width:100%;height:auto;max-width:553px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 414.785625 239.72925" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="ensembles-bagging-and-random-forests-c6-1-figure_1">
+  <g id="ensembles-bagging-and-random-forests-c6-1-patch_1">
+   <path d="M 0 239.72925 
+L 414.785625 239.72925 
+L 414.785625 0 
+L 0 0 
+L 0 239.72925 
+z
+" style="fill: none"/>
+  </g>
+  <g id="ensembles-bagging-and-random-forests-c6-1-axes_1">
+   <g id="ensembles-bagging-and-random-forests-c6-1-patch_2">
+    <path d="M 50.465625 199.726125 
+L 407.585625 199.726125 
+L 407.585625 22.318125 
+L 50.465625 22.318125 
+L 50.465625 199.726125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="ensembles-bagging-and-random-forests-c6-1-matplotlib.axis_1">
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_1">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_1">
+      <path d="M 66.698352 199.726125 
+L 66.698352 22.318125 
+" clip-path="url(#ensembles-bagging-and-random-forests-c6-1-pc667a7d9ac)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_2">
+      <defs>
+       <path id="ensembles-bagging-and-random-forests-c6-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mb1acc0306a" x="66.698352" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ensembles-bagging-and-random-forests-c6-1-text_1">
+      <!-- $\mathdefault{10^{0}}$ -->
+      <g style="fill: var(--ink)" transform="translate(57.898352 216.126125)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_2">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_3">
+      <path d="M 191.466631 199.726125 
+L 191.466631 22.318125 
+" clip-path="url(#ensembles-bagging-and-random-forests-c6-1-pc667a7d9ac)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_4">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mb1acc0306a" x="191.466631" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ensembles-bagging-and-random-forests-c6-1-text_2">
+      <!-- $\mathdefault{10^{1}}$ -->
+      <g style="fill: var(--ink)" transform="translate(182.666631 216.026125)">
+       <text>
+        <tspan x="0" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_3">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_5">
+      <path d="M 316.234909 199.726125 
+L 316.234909 22.318125 
+" clip-path="url(#ensembles-bagging-and-random-forests-c6-1-pc667a7d9ac)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_6">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mb1acc0306a" x="316.234909" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ensembles-bagging-and-random-forests-c6-1-text_3">
+      <!-- $\mathdefault{10^{2}}$ -->
+      <g style="fill: var(--ink)" transform="translate(307.434909 216.126125)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">2</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_4">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_7">
+      <defs>
+       <path id="ensembles-bagging-and-random-forests-c6-1-mcbeabc0c5c" d="M 0 0 
+L 0 2 
+" style="stroke: var(--muted); stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mcbeabc0c5c" x="54.607057" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_5">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_8">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mcbeabc0c5c" x="60.989269" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_6">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_9">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mcbeabc0c5c" x="104.257347" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_7">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_10">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mcbeabc0c5c" x="126.22795" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_8">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_11">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mcbeabc0c5c" x="141.816341" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_9">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_12">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mcbeabc0c5c" x="153.907636" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_10">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_13">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mcbeabc0c5c" x="163.786944" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_11">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_14">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mcbeabc0c5c" x="172.13978" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_12">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_15">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mcbeabc0c5c" x="179.375335" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_13">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_16">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mcbeabc0c5c" x="185.757547" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_14">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_17">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mcbeabc0c5c" x="229.025625" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_15">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_18">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mcbeabc0c5c" x="250.996228" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_16">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_19">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mcbeabc0c5c" x="266.584619" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_17">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_20">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mcbeabc0c5c" x="278.675915" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_18">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_21">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mcbeabc0c5c" x="288.555223" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_19">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_22">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mcbeabc0c5c" x="296.908058" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_20">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_23">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mcbeabc0c5c" x="304.143614" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_21">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_24">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mcbeabc0c5c" x="310.525826" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_22">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_25">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mcbeabc0c5c" x="353.793903" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_23">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_26">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mcbeabc0c5c" x="375.764507" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_24">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_27">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mcbeabc0c5c" x="391.352898" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-xtick_25">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_28">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mcbeabc0c5c" x="403.444193" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-text_4">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="229.025625" y="230.126906" transform="rotate(-0 229.025625 230.126906)">number of trees</text>
+    </g>
+   </g>
+   <g id="ensembles-bagging-and-random-forests-c6-1-matplotlib.axis_2">
+    <g id="ensembles-bagging-and-random-forests-c6-1-ytick_1">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_29">
+      <path d="M 50.465625 185.011001 
+L 407.585625 185.011001 
+" clip-path="url(#ensembles-bagging-and-random-forests-c6-1-pc667a7d9ac)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_30">
+      <defs>
+       <path id="ensembles-bagging-and-random-forests-c6-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-m1d6ed24c6e" x="50.465625" y="185.011001" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ensembles-bagging-and-random-forests-c6-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.465625" y="188.809829" transform="rotate(-0 43.465625 188.809829)">0.91</text>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-ytick_2">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_31">
+      <path d="M 50.465625 153.418163 
+L 407.585625 153.418163 
+" clip-path="url(#ensembles-bagging-and-random-forests-c6-1-pc667a7d9ac)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_32">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-m1d6ed24c6e" x="50.465625" y="153.418163" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ensembles-bagging-and-random-forests-c6-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.465625" y="157.216991" transform="rotate(-0 43.465625 157.216991)">0.92</text>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-ytick_3">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_33">
+      <path d="M 50.465625 121.825325 
+L 407.585625 121.825325 
+" clip-path="url(#ensembles-bagging-and-random-forests-c6-1-pc667a7d9ac)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_34">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-m1d6ed24c6e" x="50.465625" y="121.825325" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ensembles-bagging-and-random-forests-c6-1-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.465625" y="125.624153" transform="rotate(-0 43.465625 125.624153)">0.93</text>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-ytick_4">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_35">
+      <path d="M 50.465625 90.232487 
+L 407.585625 90.232487 
+" clip-path="url(#ensembles-bagging-and-random-forests-c6-1-pc667a7d9ac)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_36">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-m1d6ed24c6e" x="50.465625" y="90.232487" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ensembles-bagging-and-random-forests-c6-1-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.465625" y="94.031315" transform="rotate(-0 43.465625 94.031315)">0.94</text>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-ytick_5">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_37">
+      <path d="M 50.465625 58.639649 
+L 407.585625 58.639649 
+" clip-path="url(#ensembles-bagging-and-random-forests-c6-1-pc667a7d9ac)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_38">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-m1d6ed24c6e" x="50.465625" y="58.639649" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ensembles-bagging-and-random-forests-c6-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.465625" y="62.438477" transform="rotate(-0 43.465625 62.438477)">0.95</text>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-ytick_6">
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_39">
+      <path d="M 50.465625 27.046811 
+L 407.585625 27.046811 
+" clip-path="url(#ensembles-bagging-and-random-forests-c6-1-pc667a7d9ac)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="ensembles-bagging-and-random-forests-c6-1-line2d_40">
+      <g>
+       <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-m1d6ed24c6e" x="50.465625" y="27.046811" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ensembles-bagging-and-random-forests-c6-1-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.465625" y="30.845639" transform="rotate(-0 43.465625 30.845639)">0.96</text>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-text_11">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.797656" y="111.022125" transform="rotate(-90 14.797656 111.022125)">accuracy</text>
+    </g>
+   </g>
+   <g id="ensembles-bagging-and-random-forests-c6-1-line2d_41">
+    <path d="M 66.698352 191.662125 
+L 153.907636 108.523077 
+L 191.466631 66.953554 
+L 241.11692 80.810062 
+L 278.675915 94.666569 
+L 316.234909 80.810062 
+L 353.793903 66.953554 
+L 391.352898 80.810062 
+" clip-path="url(#ensembles-bagging-and-random-forests-c6-1-pc667a7d9ac)" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="ensembles-bagging-and-random-forests-c6-1-mee49a13921" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: var(--accent)"/>
+    </defs>
+    <g clip-path="url(#ensembles-bagging-and-random-forests-c6-1-pc667a7d9ac)">
+     <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mee49a13921" x="66.698352" y="191.662125" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mee49a13921" x="153.907636" y="108.523077" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mee49a13921" x="191.466631" y="66.953554" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mee49a13921" x="241.11692" y="80.810062" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mee49a13921" x="278.675915" y="94.666569" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mee49a13921" x="316.234909" y="80.810062" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mee49a13921" x="353.793903" y="66.953554" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mee49a13921" x="391.352898" y="80.810062" style="fill: var(--accent); stroke: var(--accent)"/>
+    </g>
+   </g>
+   <g id="ensembles-bagging-and-random-forests-c6-1-line2d_42">
+    <path d="M 241.11692 58.176411 
+L 278.675915 39.646887 
+L 316.234909 30.382125 
+L 353.793903 30.382125 
+L 391.352898 30.382125 
+" clip-path="url(#ensembles-bagging-and-random-forests-c6-1-pc667a7d9ac)" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="ensembles-bagging-and-random-forests-c6-1-m2a93596140" d="M -3 3 
+L 3 3 
+L 3 -3 
+L -3 -3 
+z
+" style="stroke: var(--medium); stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#ensembles-bagging-and-random-forests-c6-1-pc667a7d9ac)">
+     <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-m2a93596140" x="241.11692" y="58.176411" style="fill: var(--medium); stroke: var(--medium); stroke-linejoin: miter"/>
+     <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-m2a93596140" x="278.675915" y="39.646887" style="fill: var(--medium); stroke: var(--medium); stroke-linejoin: miter"/>
+     <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-m2a93596140" x="316.234909" y="30.382125" style="fill: var(--medium); stroke: var(--medium); stroke-linejoin: miter"/>
+     <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-m2a93596140" x="353.793903" y="30.382125" style="fill: var(--medium); stroke: var(--medium); stroke-linejoin: miter"/>
+     <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-m2a93596140" x="391.352898" y="30.382125" style="fill: var(--medium); stroke: var(--medium); stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="ensembles-bagging-and-random-forests-c6-1-patch_3">
+    <path d="M 50.465625 199.726125 
+L 50.465625 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="ensembles-bagging-and-random-forests-c6-1-patch_4">
+    <path d="M 407.585625 199.726125 
+L 407.585625 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="ensembles-bagging-and-random-forests-c6-1-patch_5">
+    <path d="M 50.465625 199.726125 
+L 407.585625 199.726125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="ensembles-bagging-and-random-forests-c6-1-patch_6">
+    <path d="M 50.465625 22.318125 
+L 407.585625 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="ensembles-bagging-and-random-forests-c6-1-text_12">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="229.025625" y="16.318125" transform="rotate(-0 229.025625 16.318125)">More trees: better, then flat; never worse</text>
+   </g>
+   <g id="ensembles-bagging-and-random-forests-c6-1-legend_1">
+    <g id="ensembles-bagging-and-random-forests-c6-1-line2d_43">
+     <path d="M 59.465625 35.416563 
+L 69.465625 35.416563 
+L 79.465625 35.416563 
+" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-mee49a13921" x="69.465625" y="35.416563" style="fill: var(--accent); stroke: var(--accent)"/>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-text_13">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="87.465625" y="38.916563" transform="rotate(-0 87.465625 38.916563)">test</text>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-line2d_44">
+     <path d="M 59.465625 50.417344 
+L 69.465625 50.417344 
+L 79.465625 50.417344 
+" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#ensembles-bagging-and-random-forests-c6-1-m2a93596140" x="69.465625" y="50.417344" style="fill: var(--medium); stroke: var(--medium); stroke-linejoin: miter"/>
+     </g>
+    </g>
+    <g id="ensembles-bagging-and-random-forests-c6-1-text_14">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="87.465625" y="53.917344" transform="rotate(-0 87.465625 53.917344)">out-of-bag</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="ensembles-bagging-and-random-forests-c6-1-pc667a7d9ac">
+   <rect x="50.465625" y="22.318125" width="357.12" height="177.408"/>
+  </clipPath>
+ </defs>
+</svg>

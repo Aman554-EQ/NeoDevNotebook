@@ -1,0 +1,457 @@
+---
+title: Encoder–decoder & attention
+summary: "Sequence-to-sequence models: an encoder RNN that reads the input, a decoder RNN that writes the output, the fixed-size context vector as a bottleneck, and attention (Bahdanau and Luong) as the fix: at every output step the decoder looks back at all encoder states. Teacher forcing, greedy and beam-search decoding, and alignment heatmaps, on a task where you can see the bottleneck break."
+estimatedMinutes: 28
+difficulty: hard
+section: Sequence models & attention
+hardware: cpu
+objectives:
+  - Build an encoder–decoder RNN and train it with teacher forcing
+  - Explain the context-vector bottleneck and measure it as a function of sequence length
+  - Compute attention scores, weights and context vectors by hand and in a model
+  - Decode with greedy and beam search, and read an alignment heatmap
+prerequisites:
+  - LSTM & GRU
+  - Word embeddings
+tags:
+  [
+    seq2seq,
+    encoder-decoder,
+    attention,
+    bahdanau-attention,
+    luong-attention,
+    teacher-forcing,
+    beam-search,
+    alignment,
+  ]
+---
+
+## Analogy
+
+A simultaneous interpreter who must listen to a whole speech, then deliver it in another language
+from memory, has a hard job: everything has to fit in their head at once. That's a plain
+encoder–decoder: the encoder reads the input into one fixed-size vector, and the decoder writes the
+output from that vector alone. Give the interpreter a transcript to glance at while speaking, and the
+job becomes easy: at each sentence they look back at the part they're translating. That glance is
+**attention**.
+
+Where it breaks down: the interpreter knows where to look. The model has to learn it, from nothing
+but the training pairs, and it learns to look wherever helps the loss: usually a sensible alignment,
+sometimes not.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Sequence-to-sequence (seq2seq)**: map an input sequence to an output sequence of a different length (translation, summarisation, speech to text, dates to a standard format).
+- **Encoder**: an RNN that reads the input $x_1, \dots, x_S$ into states $h_1, \dots, h_S$. **Decoder**: an RNN that generates $y_1, y_2, \dots$ one token at a time, each conditioned on the previous ones, until it emits an end token (EOS).
+- **Context vector**: in the plain model, the encoder's last state $h_S$, the decoder's only view of the input. Its fixed size is the **bottleneck**: long inputs must be squeezed into the same few numbers.
+- **Attention**: at each decoder step $t$, score every encoder state against the decoder state, turn the scores into weights $\alpha_{t,j}$ with a softmax, and take the weighted average $c_t = \sum_j \alpha_{t,j} h_j$ as a fresh context.
+- **Bahdanau (additive) attention**: score $= v^\top \tanh(W s + U h_j)$, a small MLP. **Luong (multiplicative) attention**: score $= s^\top h_j$ (dot) or $s^\top W h_j$ (general).
+- **Alignment**: the matrix of weights $\alpha_{t,j}$, which shows which input positions each output step looked at.
+- **Teacher forcing**: during training, feed the decoder the _true_ previous token rather than its own prediction. **Exposure bias**: at test time it must consume its own (possibly wrong) predictions, which it never practised.
+- **Greedy decoding** takes the most likely token at each step; **beam search** keeps the $B$ most likely partial sequences and returns the best complete one.
+
+</Callout>
+
+## See it
+
+<AlignmentHeatmapViz />
+
+What to notice: the model reverses a sequence of digits. Each row is one output step, each column one
+input position, and the brightest cell of each row is where the decoder looked. The bright cells run
+along the anti-diagonal: the decoder walks back through the input, one position per output digit.
+Nobody told it about positions; it learned to align from the loss alone, and (step through to the
+end) not quite in the way a person would.
+
+## The formulas
+
+<Formula title="The plain encoder–decoder">
+
+$$
+h_j = \mathrm{RNN}_{\text{enc}}(x_j, h_{j-1}), \qquad s_0 = h_S, \qquad
+s_t = \mathrm{RNN}_{\text{dec}}(y_{t-1}, s_{t-1}), \qquad p(y_t \mid y_{<t}, x) = \mathrm{softmax}(W s_t)
+$$
+
+<InPlainWords>
+
+- The encoder reads the whole input; its last state $h_S$ initialises the decoder. From then on, the decoder sees the input only through what $h_S$ carried and what its own state retained.
+- The decoder is a language model over the output, conditioned on the input: at each step, a distribution over the next token given the tokens so far.
+- Training maximises $\sum_t \log p(y_t \mid y_{<t}, x)$ with the true $y_{<t}$ fed in (teacher forcing).
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Attention">
+
+$$
+e_{t,j} = \mathrm{score}(s_{t-1}, h_j), \qquad
+\alpha_{t,j} = \frac{\exp(e_{t,j})}{\sum_{k=1}^{S} \exp(e_{t,k})}, \qquad
+c_t = \sum_{j=1}^{S} \alpha_{t,j}\, h_j
+$$
+
+<InPlainWords>
+
+- For each output step, score every input position, normalise the scores into weights that sum to 1, and average the encoder states with those weights.
+- The decoder then uses $c_t$ along with its own state: here, $s_t = \mathrm{RNN}_{\text{dec}}([y_{t-1}; c_t], s_{t-1})$ and the output reads $[s_t; c_t]$.
+- Every output step gets its own context, and the path from any input position to any output step is one weighted sum long: no bottleneck, and a short path for the gradient. Padding positions get a score of $-\infty$ so their weight is exactly 0.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Beam search">
+
+$$
+\text{keep the } B \text{ partial outputs with the highest } \log p(y_{1:t} \mid x) = \sum_{i=1}^{t} \log p(y_i \mid y_{<i}, x)
+$$
+
+<InPlainWords>
+
+- At every step, extend each of the $B$ kept sequences by every possible token, and keep the $B$ best of the $B \times V$ candidates by total log-probability. Finished sequences (ending in EOS) wait in a list.
+- $B = 1$ is greedy decoding. Larger beams find more probable outputs, at $B$ times the cost; translation systems typically use 4 to 10, often with a length penalty because summed log-probabilities favour short outputs.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="one attention step">
+
+- Encoder states $h_1 = (1, 0)$, $h_2 = (0, 1)$, $h_3 = (1, 1)$; decoder state $s = (2, 1)$; dot-product scores.
+- Scores: $e = (2, 1, 3)$. Softmax: $e^2, e^1, e^3 = 7.389, 2.718, 20.086$, summing to 30.193, so $\alpha = (0.2447, 0.0900, 0.6652)$.
+- Context: $c = 0.2447 \cdot (1, 0) + 0.0900 \cdot (0, 1) + 0.6652 \cdot (1, 1) = (0.9100, 0.7553)$: mostly $h_3$, the state most aligned with $s$.
+- Cell 2 computes it, and checks it against PyTorch's `scaled_dot_product_attention` (with the scaling turned off).
+
+</WorkedExample>
+
+## Algorithm
+
+Training (one batch):
+
+1. Encode the padded inputs; keep all encoder states and a mask of the real (non-padding) positions.
+2. Decoder state $s_0$ = the encoder state at each input's true last position. First decoder input: SOS.
+3. For $t = 1, \dots, T$: attention over the encoder states (masked) gives $c_t$; update $s_t$ from $[y_{t-1}; c_t]$; logits from $[s_t; c_t]$; the next input is the **true** token $y_t$ (teacher forcing).
+4. Cross-entropy over all real target positions (ignore padding); backprop, clip, step.
+
+Inference: the same loop, but the next input is the model's own prediction (greedy: the argmax;
+beam search: $B$ hypotheses), stopping at EOS or a maximum length.
+
+## Code
+
+**The task**: reverse a string of 4 to 24 digits. It is easy to state and to check, and the output's
+first token depends on the input's last one, the hardest case for a single context vector:
+
+```python cell
+import numpy as np
+import matplotlib.pyplot as plt
+import torch
+import torch.nn.functional as F
+from torch import nn
+
+PAD, SOS, EOS = 0, 1, 2
+VOCAB = 3 + 10                                                         # three specials + digits 0–9 (ids 3–12)
+MAX_LEN = 24
+
+def make_batch(n, g, lo=4, hi=MAX_LEN):
+    lengths = torch.randint(lo, hi + 1, (n,), generator=g)
+    src = torch.full((n, MAX_LEN), PAD)
+    tgt = torch.full((n, MAX_LEN + 1), PAD)
+    for i, L in enumerate(lengths.tolist()):
+        digits = torch.randint(3, VOCAB, (L,), generator=g)
+        src[i, :L] = digits
+        tgt[i, :L] = digits.flip(0)
+        tgt[i, L] = EOS
+    return src, lengths, tgt
+
+show = lambda ids: "".join(str(i - 3) for i in ids if i >= 3)
+src, lengths, tgt = make_batch(3, torch.Generator().manual_seed(0))
+for i in range(3):
+    print(f"input {show(src[i].tolist()):<24} → target {show(tgt[i].tolist())} + EOS")
+```
+
+**Attention by hand**, the worked example:
+
+```python cell
+H_enc = torch.tensor([[1.0, 0.0], [0.0, 1.0], [1.0, 1.0]])           # three encoder states
+s = torch.tensor([2.0, 1.0])                                           # the decoder state
+scores = H_enc @ s
+weights = scores.softmax(0)
+context = weights @ H_enc
+print(f"scores {scores.tolist()} → weights {weights.numpy().round(4)} → context {context.numpy().round(4)}")
+torch_context = F.scaled_dot_product_attention(s.view(1, 1, 2), H_enc.view(1, 3, 2), H_enc.view(1, 3, 2), scale=1.0)
+print("same as F.scaled_dot_product_attention (scale 1):", torch.allclose(context, torch_context.view(2)))
+```
+
+**The model**: a GRU encoder, a GRU decoder and, optionally, dot-product attention from the previous
+decoder state, with the context fed into the decoder and the output layer:
+
+```python cell
+class Seq2Seq(nn.Module):
+    def __init__(self, attention, hidden=64):
+        super().__init__()
+        self.attention = attention
+        self.emb = nn.Embedding(VOCAB, 32, padding_idx=PAD)
+        self.encoder = nn.GRU(32, hidden, batch_first=True)
+        self.decoder = nn.GRUCell(32 + (hidden if attention else 0), hidden)
+        self.out = nn.Linear(hidden * (2 if attention else 1), VOCAB)
+
+    def forward(self, src, lengths, tgt=None, steps=None, use_mask=True, shift=True):
+        enc, _ = self.encoder(self.emb(src))                           # (batch, S, hidden)
+        s = enc[torch.arange(len(src)), lengths - 1]                   # state at each input's true end
+        mask = torch.arange(src.shape[1]) < lengths.unsqueeze(1)       # real positions
+        y = torch.full((len(src),), SOS)
+        logits, alphas = [], []
+        for t in range(tgt.shape[1] if tgt is not None else steps):
+            if tgt is not None and not shift:
+                y = tgt[:, t]                                          # (the bug in the second mistake below)
+            e = self.emb(y)
+            if self.attention:
+                scores = (enc @ s.unsqueeze(2)).squeeze(2)             # dot product with every encoder state
+                if use_mask:
+                    scores = scores.masked_fill(~mask, float("-inf"))
+                alpha = scores.softmax(1)
+                context = (alpha.unsqueeze(2) * enc).sum(1)
+                s = self.decoder(torch.cat([e, context], 1), s)
+                logits.append(self.out(torch.cat([s, context], 1)))
+                alphas.append(alpha)
+            else:
+                s = self.decoder(e, s)
+                logits.append(self.out(s))
+            y = tgt[:, t] if tgt is not None else logits[-1].argmax(1) # teacher forcing / own prediction
+        return torch.stack(logits, 1), (torch.stack(alphas, 1) if alphas else None)
+
+def train(attention, steps=2500, shift=True):
+    torch.manual_seed(0)
+    model = Seq2Seq(attention)
+    opt = torch.optim.Adam(model.parameters(), lr=3e-3)
+    g = torch.Generator().manual_seed(0)
+    for step in range(steps):
+        src, lengths, tgt = make_batch(64, g)
+        logits, _ = model(src, lengths, tgt, shift=shift)
+        loss = F.cross_entropy(logits.reshape(-1, VOCAB), tgt.reshape(-1), ignore_index=PAD)
+        opt.zero_grad()
+        loss.backward()
+        nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        opt.step()
+    return model, loss.item()
+
+plain, plain_loss = train(attention=False)
+attn, attn_loss = train(attention=True)
+count = lambda m: sum(p.numel() for p in m.parameters())
+print(f"without attention: {count(plain):,} parameters, final training loss {plain_loss:.3f}")
+print(f"with attention:    {count(attn):,} parameters, final training loss {attn_loss:.3f}")
+```
+
+**The bottleneck, measured**: exact-match accuracy (every digit and the EOS right) on 2,000 fresh
+sequences, by input length, decoding greedily from the model's own predictions:
+
+```python cell
+test_src, test_len, test_tgt = make_batch(2000, torch.Generator().manual_seed(1))
+
+def exact_match(model, src=test_src, lengths=test_len, tgt=test_tgt, teacher_forcing=False, **kw):
+    with torch.no_grad():
+        logits, _ = model(src, lengths, tgt if teacher_forcing else None, steps=tgt.shape[1], **kw)
+    pred = logits.argmax(2)
+    return ((pred == tgt) | (tgt == PAD)).all(1)                       # positions after EOS don't count
+
+bins = [(4, 8), (9, 13), (14, 18), (19, 24)]
+for name, model in [("without attention", plain), ("with attention", attn)]:
+    ok = exact_match(model)
+    by_len = " | ".join(f"{lo}–{hi}: {ok[(test_len >= lo) & (test_len <= hi)].float().mean():6.1%}" for lo, hi in bins)
+    print(f"{name:>17}: all {ok.float().mean():.1%} | {by_len}")
+```
+
+- Without attention, accuracy collapses as the input grows: 64 numbers can hold a short sequence of digits, not a long one. With attention it degrades far more slowly, at the cost of a few thousand extra parameters. That was the result of Bahdanau et al. (2015) on translation, where plain seq2seq models fell apart on long sentences.
+
+**The alignment** for one test sequence: the attention weights of every output step:
+
+```python cell
+i = int(((test_len == 10)).nonzero()[0])
+with torch.no_grad():
+    logits, alpha = attn(test_src[i : i + 1], test_len[i : i + 1], steps=11)
+A = alpha[0, :, :10].numpy()
+print(f"input {show(test_src[i].tolist())} → output {show(logits[0].argmax(1).tolist())}")
+print("weights (rows: output steps 1–11, the last one writes EOS; columns: input positions 1–10):")
+for row in A:
+    print("  " + " ".join(f"{v:.2f}" for v in row))
+fig, ax = plt.subplots(figsize=(4.6, 4.2))
+ax.imshow(A, cmap="Blues")
+ax.set_xticks(range(10), list(show(test_src[i].tolist())))
+ax.set_yticks(range(11), list(show(test_tgt[i].tolist())) + ["EOS"])
+ax.set_xlabel("input digit")
+ax.set_ylabel("output digit")
+ax.set_title("attention weights")
+plt.show()
+```
+
+- The model reads the input backwards, almost all its weight on one position per step. But look closely: rows 1 and 2 both look at position 10, and from then on each row looks one position _to the right_ of the digit it writes (row 3 writes input digit 8 while looking at position 9). The attention is computed from the previous decoder state, and the forward encoder's state at position $j$ also carries digit $j - 1$, so looking one step ahead works. The EOS row spreads its weight over the start of the input.
+- An alignment is what the model found useful, not necessarily the one a person would draw.
+
+**Greedy vs beam search**, on the model without attention, where decoding mistakes are frequent:
+
+```python cell
+def beam_search(model, src, length, beam=4, max_steps=MAX_LEN + 1):
+    """One sequence. Hypotheses are (log-probability, tokens, decoder state)."""
+    with torch.no_grad():
+        enc, _ = model.encoder(model.emb(src.view(1, -1)))
+        beams, done = [(0.0, [SOS], enc[0, length - 1].view(1, -1))], []
+        for _ in range(max_steps):
+            candidates = []
+            for logp, tokens, s in beams:
+                s_new = model.decoder(model.emb(torch.tensor([tokens[-1]])), s)
+                log_probs = model.out(s_new).log_softmax(1)[0]
+                top = log_probs.topk(beam)
+                for lp, tok in zip(top.values.tolist(), top.indices.tolist()):
+                    candidates.append((logp + lp, tokens + [tok], s_new))
+            candidates.sort(key=lambda c: -c[0])
+            beams = []
+            for c in candidates[:beam]:
+                (done if c[1][-1] == EOS else beams).append(c)
+            if not beams:
+                break
+        return max(done + beams, key=lambda c: c[0])[1][1:]
+
+def beam_accuracy(model, beam, n=300):
+    hits = 0
+    for k in range(n):
+        out = beam_search(model, test_src[k], int(test_len[k]), beam=beam)
+        hits += out == test_tgt[k, : int(test_len[k]) + 1].tolist()
+    return hits / n
+
+for beam in [1, 4]:
+    print(f"without attention, first 300 test sequences, beam {beam}: exact match {beam_accuracy(plain, beam):.1%}")
+```
+
+- A beam of 4 raises exact match from 36.7% to 38.0% on these 300 sequences. Beam search finds outputs the model itself rates as more likely, which helps only when the right answer is among them: a search can't fix what the model doesn't know, and here the bottleneck is the model's problem, not the decoder's.
+
+## Applications & trade-offs
+
+- **Where encoder–decoders are used**: machine translation (Google's GNMT, 2016, was an attention LSTM seq2seq), speech recognition (Listen, Attend and Spell), summarisation, image captioning (a CNN encoder with attention over image regions), and today as transformer encoder–decoders (T5, Whisper, lesson 51).
+- **Attention's legacy**: it fixed the bottleneck and gave a short gradient path between any input and output. Dropping the recurrence and keeping only attention gave the Transformer (lesson 50).
+- **Costs**: attention over $S$ input positions for $T$ output steps is $O(ST)$; RNN decoding is sequential, and beam search multiplies the work by $B$.
+- **Trade-offs in decoding**: greedy is fast and often good enough; beam search helps translation and speech; for open-ended generation, beam search produces bland, repetitive text, and sampling (with temperature, top-k or nucleus) is preferred (lesson 46's loops; the LLM module).
+- **Alignments aren't explanations**: attention weights show where a model looked, which often matches intuition, but they need not reflect why it decided (Jain and Wallace, 2019).
+
+## Common mistakes
+
+<Callout type="warning" title="Evaluating with teacher forcing">
+
+With teacher forcing at test time, the decoder is handed the correct previous token at every step,
+so one error never leads to another. Per-token accuracy looks far better than what users will see:
+
+</Callout>
+
+```python cell
+def token_accuracy(model, teacher_forcing):
+    with torch.no_grad():
+        logits, _ = model(test_src, test_len, test_tgt if teacher_forcing else None, steps=test_tgt.shape[1])
+    real = test_tgt != PAD
+    return ((logits.argmax(2) == test_tgt) & real).sum().item() / real.sum().item()
+
+for name, model in [("without attention", plain), ("with attention", attn)]:
+    print(f"{name:>17}: token accuracy with teacher forcing {token_accuracy(model, True):.1%} | "
+          f"from its own predictions {token_accuracy(model, False):.1%}")
+```
+
+Without attention, teacher forcing reports 83% of the digits right; decoding for real gets 63%,
+because after the first wrong digit the decoder is in a state it never trained in, and later digits
+go wrong too. (Exact match is the same either way here: a fully correct sequence is decoded
+identically with or without forcing.) Always evaluate as you'll deploy, from the model's own
+predictions. The gap measures exposure bias; scheduled sampling (sometimes feeding the model its own
+predictions during training) narrows it.
+
+<Callout type="warning" title="Feeding the decoder the token it is supposed to predict">
+
+The decoder's input at step $t$ must be the target at $t - 1$ (shifted right, starting with SOS). Feed
+it the target at $t$ and it learns to copy its input: the training loss drops to almost zero, and
+the model is useless the moment it has to produce its own inputs:
+
+</Callout>
+
+```python cell
+leaky, leaky_loss = train(attention=True, steps=400, shift=False)
+print(f"training loss after 400 steps: {leaky_loss:.4f} (the correct model needed 2,500 steps to reach {attn_loss:.3f})")
+print(f"exact match with teacher forcing and the same leak: {exact_match(leaky, teacher_forcing=True, shift=False).float().mean():.1%}")
+print(f"exact match from its own predictions: {exact_match(leaky).float().mean():.1%}")
+```
+
+A training loss that is too good to be true is a warning. Check the shift by printing one example's
+decoder inputs next to its targets: inputs `SOS y1 y2 …`, targets `y1 y2 … EOS`.
+
+<Callout type="warning" title="Attending to padding">
+
+In a padded batch, the padding positions have encoder states too (the GRU keeps running over them).
+Without the mask they receive attention weight, and how much depends on how much padding the batch
+happens to have:
+
+</Callout>
+
+```python cell
+for extra in [0, 16, 40]:                                              # extra padding columns in the batch
+    padded = F.pad(test_src, (0, extra), value=PAD)
+    for use_mask in [True, False]:
+        with torch.no_grad():
+            logits, alpha = attn(padded, test_len, steps=MAX_LEN + 1, use_mask=use_mask)
+        on_padding = (alpha * (torch.arange(padded.shape[1]) >= test_len.view(-1, 1, 1))).sum(2).mean()
+        ok = ((logits.argmax(2) == test_tgt) | (test_tgt == PAD)).all(1).float().mean()
+        print(f"{MAX_LEN + extra} columns, mask {'on ' if use_mask else 'off'}: attention on padding {on_padding:6.1%} | exact match {ok:.1%}")
+```
+
+With the mask, padding gets exactly 0 weight and the results don't depend on the batch. Without it,
+the same sentences get different predictions depending on what they were batched with: here 31% of
+the attention goes to padding once a batch is padded to 64 columns. This model, trained with the
+mask, gives padding states low scores and loses only 0.6 points; a model trained without it
+learns to rely on them. Mask padding with $-\infty$ before the softmax
+(`masked_fill(~mask, float("-inf"))`), in training and at inference. The same applies to every
+attention layer, including the transformer's (lesson 50).
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: attention scores for three input positions are (0, 0, 0). What are the weights and the context?">
+
+Equal weights, $\tfrac13$ each: the context is the plain average of the three encoder states. Attention with uninformative scores is just mean pooling.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why does the plain encoder–decoder get worse with longer inputs, and why does attention help?">
+
+Its decoder sees the input only through one fixed-size vector, which must hold more information as the input grows. Attention gives every output step direct access to all encoder states, so capacity grows with the input length, and each output token has a short gradient path back to the input positions it depends on.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: a translation model scores 45 BLEU with teacher forcing on the test set and 22 when decoding normally. What's going on?">
+
+Exposure bias: with teacher forcing it never sees its own mistakes, so errors don't compound. The 22 is the real number. The gap suggests the model is brittle after an early error; scheduled sampling, more data, or beam search may help.
+
+</Reveal>
+
+## Say it in an interview
+
+> "A seq2seq model encodes the input with one network and generates the output token by token with another,
+> trained with teacher forcing. In the original version the decoder only sees the encoder's final state, a
+> fixed-size bottleneck, so quality drops on long inputs. Attention fixes that: at each decoder step it scores
+> every encoder state against the decoder state, softmaxes the scores into weights and uses the weighted sum as
+> context, with padding masked to minus infinity. That gives each output a direct path to the relevant inputs,
+> and an alignment you can inspect. At inference I decode from the model's own predictions, with greedy or beam
+> search, and I evaluate that way too, not with teacher forcing."
+
+<KeyTakeaways>
+
+- Encoder → states; decoder → tokens one at a time, trained with teacher forcing (inputs shifted right).
+- A single context vector is a bottleneck: accuracy falls with input length.
+- Attention: scores → softmax → weighted sum of encoder states, per output step; mask the padding.
+- Beam search finds higher-probability outputs; it can't fix a model that doesn't know the answer.
+- Evaluate with free-running decoding; teacher-forced scores are optimistic.
+
+</KeyTakeaways>
+
+<References>
+
+- Ilya Sutskever, Oriol Vinyals, Quoc Le, ["Sequence to Sequence Learning with Neural Networks"](https://arxiv.org/abs/1409.3215), NeurIPS (2014).
+- Dzmitry Bahdanau, Kyunghyun Cho, Yoshua Bengio, ["Neural Machine Translation by Jointly Learning to Align and Translate"](https://arxiv.org/abs/1409.0473), ICLR (2015).
+- Minh-Thang Luong, Hieu Pham, Christopher Manning, ["Effective Approaches to Attention-based Neural Machine Translation"](https://arxiv.org/abs/1508.04025), EMNLP (2015).
+- Samy Bengio et al., ["Scheduled Sampling for Sequence Prediction with Recurrent Neural Networks"](https://arxiv.org/abs/1506.03099), NeurIPS (2015); Sarthak Jain, Byron Wallace, ["Attention is not Explanation"](https://arxiv.org/abs/1902.10186), NAACL (2019).
+- Jay Alammar, ["Visualizing A Neural Machine Translation Model"](https://jalammar.github.io/visualizing-neural-machine-translation-mechanics-of-seq2seq-models-with-attention/) (2018).
+
+</References>

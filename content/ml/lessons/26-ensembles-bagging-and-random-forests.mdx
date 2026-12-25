@@ -1,0 +1,365 @@
+---
+title: Ensembles, bagging & random forests
+summary: "Many unstable models averaged into one stable one. Why averaging reduces variance (and why correlation limits it), hard and soft voting, the bootstrap and bagging from scratch, random forests and extra trees, out-of-bag error as free validation, and what forests can't do."
+estimatedMinutes: 25
+difficulty: medium
+section: Classical supervised algorithms
+hardware: cpu
+objectives:
+  - Explain with the variance formula why averaging helps and why decorrelating the models matters
+  - Build bagging from scratch and compare hard and soft voting
+  - Train and tune random forests and extra trees, and use the out-of-bag score
+  - Know the limits of forests (extrapolation, cost) and interpret them with permutation importance
+prerequisites:
+  - Decision trees
+tags: [ensembles, bagging, bootstrap, random-forest, extra-trees, out-of-bag, voting]
+---
+
+## Analogy
+
+Guess the weight of an ox at a county fair. Individual guesses are all over the place, but the
+**average** of 800 guesses was famously within 1% of the truth (Galton, 1907). Each guesser's errors
+are partly random, and random errors cancel when averaged.
+
+The catch: they cancel only if the guessers make **different** mistakes. If everyone copied the same
+expert, the average would be exactly as wrong as the expert. Bagging makes many trees guess from
+different data; random forests also make each tree look at different features, so their mistakes
+disagree more and cancel better.
+
+Where it breaks down: averaging cancels random errors, not shared ones. If every tree misses the same
+pattern (bias), the forest misses it too. Fixing bias is boosting's job (lesson 24).
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Ensemble**: a model made of several models whose predictions are combined.
+- **Voting**: **hard** (majority of predicted classes) or **soft** (average the predicted probabilities, then take the largest).
+- **Bootstrap sample**: $n$ rows drawn **with replacement** from $n$; contains about 63% of the distinct rows, some several times.
+- **Bagging** (bootstrap aggregating): train each model on its own bootstrap sample and average. Reduces variance.
+- **Random forest**: bagging of deep trees **plus** a random subset of features (`max_features`) considered at each split, to decorrelate the trees.
+- **Extra trees** (extremely randomised trees): like a random forest, but split thresholds are drawn at random too.
+- **Out-of-bag (OOB) error**: score each row using only the trees whose bootstrap sample didn't contain it; a free estimate of test error.
+- **Permutation importance**: the drop in a score when one feature is shuffled (lesson 22).
+
+</Callout>
+
+A single deep tree has low bias and high variance (lesson 22). Averaging many of them keeps the low
+bias and removes much of the variance. Random forests became the default "it just works" model for
+tabular data and still are a strong, low-tuning baseline.
+
+## See it
+
+<BaggingVotesViz />
+
+What to notice: each individual tree has its own odd boxes, different from the others because it saw a
+different sample. The vote keeps what they agree on. The out-of-bag estimate comes for free, without
+touching the test data.
+
+## The formulas
+
+<Formula title="The variance of an average">
+
+$$
+\operatorname{Var}\Big(\frac{1}{B}\sum_{b=1}^{B} f_b(\mathbf{x})\Big) = \rho\,\sigma^2 + \frac{1 - \rho}{B}\,\sigma^2
+$$
+
+<InPlainWords>
+
+- $B$ models, each with variance $\sigma^2$ and pairwise correlation $\rho$ between their predictions.
+- More models shrink only the second term. The first, $\rho\sigma^2$, stays however many trees you add: correlated models make correlated mistakes.
+- So two levers: add trees (cheap, diminishing returns) and **lower $\rho$** (random features per split, random thresholds). Bias is untouched: the average of unbiased models is unbiased, the average of biased ones equally biased.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="The bootstrap">
+
+$$
+P(\text{row } i \text{ is in a bootstrap sample}) = 1 - \Big(1 - \frac{1}{n}\Big)^n \;\longrightarrow\; 1 - \frac{1}{e} \approx 0.632
+$$
+
+<InPlainWords>
+
+- Each of the $n$ draws misses row $i$ with probability $1 - 1/n$; all $n$ miss it with probability $(1 - 1/n)^n \approx e^{-1} = 0.368$.
+- So each tree trains on about 63% of the distinct rows, and about 37% are "out of bag" for that tree: they can test it.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Voting and the random forest's split rule">
+
+$$
+\hat{p}(\mathbf{x}) = \frac{1}{B}\sum_{b=1}^{B}\hat{p}_b(\mathbf{x})\ \ (\text{soft vote}),
+\qquad
+\text{features tried per split} = m \ll d\ \ (\text{default } m = \lfloor\sqrt{d}\rfloor)
+$$
+
+<InPlainWords>
+
+- Soft voting averages probabilities, so a confident model counts more than an unsure one; it usually beats hard voting when the models' probabilities are sensible.
+- At every split, a random forest draws $m$ of the $d$ features and only considers those. A dominant feature can't be the root of every tree, so trees differ more ($\rho$ falls). For regression scikit-learn's default is all features; $d/3$ is the classic choice.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="how much does averaging help?">
+
+Each tree's prediction has variance $\sigma^2 = 1$; average $B = 25$ trees.
+
+- Independent trees, $\rho = 0$: $\operatorname{Var} = 0 + 1/25 = 0.04$, a 25× reduction.
+- Bagged trees, $\rho = 0.5$: $0.5 + 0.5/25 = 0.52$: barely half.
+- Random-forest trees, $\rho = 0.2$: $0.2 + 0.8/25 = 0.232$: more than twice as good as plain bagging, from decorrelation alone.
+- With $\rho = 0.2$, even infinitely many trees can't go below $0.2$.
+
+Bootstrap with $n = 10$: $1 - 0.9^{10} = 0.651$ of the rows on average; with $n = 1000$, $0.632$. Cells 1 and 4 check these.
+
+</WorkedExample>
+
+## Algorithm
+
+Random forest (classification):
+
+1. For $b = 1, \dots, B$: draw a bootstrap sample; grow a deep tree on it, where each split considers only a random subset of $m$ features. No pruning.
+2. Predict: average the trees' class probabilities (soft vote) and take the largest.
+3. OOB score: for each training row, average only the trees that didn't see it.
+
+Tune `max_features` (the main knob), `min_samples_leaf` (a little smoothing), and `n_estimators` (more is never worse, only slower: stop when the OOB score flattens).
+
+## Code
+
+**The variance formula, simulated:**
+
+```python cell
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(0)
+B, trials = 25, 200_000
+for rho in [0.0, 0.2, 0.5]:
+    shared = rng.normal(size=(trials, 1))                         # the part all models share
+    own = rng.normal(size=(trials, B))                            # each model's own noise
+    preds = np.sqrt(rho) * shared + np.sqrt(1 - rho) * own        # variance 1, pairwise correlation ρ
+    print(f"ρ = {rho}: variance of the average of {B} = {preds.mean(axis=1).var():.3f} | formula ρ + (1 − ρ)/B = {rho + (1 - rho) / B:.3f}")
+```
+
+**Voting**: three different models on noisy moons, hard and soft:
+
+```python cell
+from sklearn.datasets import make_moons
+from sklearn.ensemble import VotingClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.tree import DecisionTreeClassifier
+
+X, y = make_moons(n_samples=1000, noise=0.35, random_state=0)
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.5, random_state=0)
+members = [("logistic", LogisticRegression()), ("knn", KNeighborsClassifier(15)), ("tree", DecisionTreeClassifier(max_depth=5, random_state=0))]
+for name, m in members:
+    print(f"{name:9s} test accuracy {m.fit(X_tr, y_tr).score(X_te, y_te):.3f}")
+for voting in ["hard", "soft"]:
+    v = VotingClassifier(members, voting=voting).fit(X_tr, y_tr)
+    print(f"{voting} vote  test accuracy {v.score(X_te, y_te):.3f}")
+```
+
+- The vote beats two of the three members but not the best one (kNN, 0.878): the straight line of logistic regression is clearly worse here and drags the vote down. Voting helps most when the members are similarly good and make different kinds of mistakes; soft voting edges out hard voting because it weighs confidence.
+
+**Bagging from scratch**, then scikit-learn's version:
+
+```python cell
+from sklearn.ensemble import BaggingClassifier
+
+def bagging_predict(X_train, y_train, X_test, n_trees, seed=0):
+    r = np.random.default_rng(seed)
+    votes = np.zeros(len(X_test))
+    for _ in range(n_trees):
+        idx = r.integers(0, len(X_train), len(X_train))         # bootstrap: n draws with replacement
+        tree = DecisionTreeClassifier(random_state=0).fit(X_train[idx], y_train[idx])
+        votes += tree.predict(X_test)
+    return (votes / n_trees > 0.5).astype(int)
+
+single = DecisionTreeClassifier(random_state=0).fit(X_tr, y_tr).score(X_te, y_te)
+ours = np.mean(bagging_predict(X_tr, y_tr, X_te, 100) == y_te)
+sk = BaggingClassifier(DecisionTreeClassifier(), n_estimators=100, random_state=0).fit(X_tr, y_tr).score(X_te, y_te)
+print(f"one deep tree {single:.3f} | our bagging (100 trees) {ours:.3f} | scikit-learn BaggingClassifier {sk:.3f}")
+```
+
+- The same deep trees, averaged, are several points more accurate than one of them: variance removed, bias unchanged.
+
+**The bootstrap's 63%:**
+
+```python cell
+for n in [10, 100, 1000, 100_000]:
+    distinct = np.mean([len(np.unique(rng.integers(0, n, n))) / n for _ in range(200)])
+    print(f"n = {n:>6}: share of distinct rows in a bootstrap sample {distinct:.3f} | formula {1 - (1 - 1 / n) ** n:.3f}")
+print(f"limit 1 − 1/e = {1 - np.exp(-1):.3f}")
+```
+
+**Random forest vs bagging vs extra trees**, and how decorrelated their trees are:
+
+```python cell
+from sklearn.datasets import load_breast_cancer
+from sklearn.ensemble import ExtraTreesClassifier, RandomForestClassifier
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+
+Xb, yb = load_breast_cancer(return_X_y=True)
+Xb_tr, Xb_te, yb_tr, yb_te = train_test_split(Xb, yb, test_size=0.4, stratify=yb, random_state=0)
+cv = StratifiedKFold(5, shuffle=True, random_state=0)
+models = {
+    "one deep tree": DecisionTreeClassifier(random_state=0),
+    "bagging (all features)": RandomForestClassifier(300, max_features=None, random_state=0),
+    "random forest (√d features)": RandomForestClassifier(300, max_features="sqrt", random_state=0),
+    "extra trees": ExtraTreesClassifier(300, random_state=0),
+}
+for name, m in models.items():
+    acc = cross_val_score(m, Xb_tr, yb_tr, cv=cv).mean()
+    if hasattr(m, "estimators_") or name != "one deep tree":
+        m.fit(Xb_tr, yb_tr)
+        P = np.array([t.predict_proba(Xb_te)[:, 1] for t in m.estimators_[:50]])
+        corr = np.corrcoef(P)[np.triu_indices(50, 1)].mean()
+        print(f"{name:28s} CV accuracy {acc:.3f} | mean correlation between trees {corr:.2f}")
+    else:
+        print(f"{name:28s} CV accuracy {acc:.3f}")
+```
+
+- Restricting each split to $\sqrt{30} \approx 5$ features lowers the correlation between trees compared with plain bagging, and the extra randomness of extra trees lowers it further. Lower $\rho$, lower variance of the average (the formula above), usually higher accuracy.
+
+**More trees, and the free out-of-bag estimate:**
+
+```python cell
+sizes = [1, 5, 10, 25, 50, 100, 200, 400]
+oob, test = [], []
+for n in sizes:
+    rf = RandomForestClassifier(n_estimators=n, oob_score=n >= 25, random_state=0).fit(Xb_tr, yb_tr)
+    test.append(rf.score(Xb_te, yb_te))
+    oob.append(rf.oob_score_ if n >= 25 else np.nan)
+for n, o, t in zip(sizes, oob, test):
+    print(f"{n:4d} trees: OOB accuracy {o:.3f} | test accuracy {t:.3f}" if n >= 25 else f"{n:4d} trees: test accuracy {t:.3f}")
+
+fig, ax = plt.subplots(figsize=(6.4, 3.2))
+ax.plot(sizes, test, marker="o", label="test")
+ax.plot(sizes, oob, marker="s", label="out-of-bag")
+ax.set_xscale("log")
+ax.set_xlabel("number of trees")
+ax.set_ylabel("accuracy")
+ax.set_title("More trees: better, then flat; never worse")
+ax.legend()
+plt.show()
+```
+
+- Accuracy rises quickly and plateaus; the small wiggles after that (0.939–0.947) are one or two patients out of 228 test cases, noise rather than a trend. Adding trees doesn't overfit; it only costs time. The OOB estimate tracks the test score without using any extra data (with very few trees it's unreliable, since many rows are in every bag).
+
+**Permutation importance with a forest:**
+
+```python cell
+import pandas as pd
+from sklearn.inspection import permutation_importance
+
+rf = RandomForestClassifier(300, random_state=0).fit(Xb_tr, yb_tr)
+names = load_breast_cancer().feature_names
+perm = permutation_importance(rf, Xb_te, yb_te, n_repeats=20, random_state=0)
+pd.DataFrame({"permutation (test)": perm.importances_mean, "impurity (train)": rf.feature_importances_},
+             index=names).sort_values("permutation (test)", ascending=False).head(6).round(3)
+```
+
+- Even the top feature costs under one point of accuracy when shuffled. Correlated features share credit: when one is shuffled, its correlated twins still carry the signal, so each looks less important than the group really is. Read importance as "what the model uses", not "what causes the outcome".
+
+## Applications & trade-offs
+
+- **Where it's used**: tabular baselines in every industry (credit, churn, medicine, ecology), feature-importance studies, `IsolationForest` for anomalies (lesson 29), quantile regression forests, and missing-value imputation (`IterativeImputer` with forests).
+- **Strengths**: strong accuracy with almost no tuning; no scaling; robust to outliers and irrelevant features; parallel training (`n_jobs=-1`); OOB validation built in.
+- **Weaknesses**: large models (hundreds of deep trees) and slower prediction; less accurate than well-tuned gradient boosting on most tabular benchmarks (lesson 25); can't extrapolate (mistake below); harder to interpret than one tree.
+- **Voting / stacking** of diverse models (lesson 25) helps most when the members are good and different.
+
+## Common mistakes
+
+<Callout type="warning" title="Asking for an OOB score without bootstrap">
+
+Out-of-bag rows only exist if each tree trains on a bootstrap sample:
+
+</Callout>
+
+```python cell raises
+RandomForestClassifier(oob_score=True, bootstrap=False).fit(Xb_tr, yb_tr)
+```
+
+Fix: keep `bootstrap=True` (the default) when you want OOB estimates, or use cross-validation.
+
+<Callout type="warning" title="Expecting a forest to extrapolate">
+
+Every tree predicts an average of training targets, so the forest's predictions are flat outside the
+training range:
+
+</Callout>
+
+```python cell
+from sklearn.ensemble import RandomForestRegressor
+
+x_train = np.linspace(0, 10, 200).reshape(-1, 1)
+y_train = 3 * x_train.ravel() + rng.normal(0, 1, 200)
+forest = RandomForestRegressor(200, random_state=0).fit(x_train, y_train)
+for x_new in [5, 10, 15, 20]:
+    print(f"x = {x_new:2d}: forest predicts {forest.predict([[x_new]])[0]:6.2f} | true trend {3 * x_new}")
+```
+
+Inside the range it's fine; at $x = 15$ and $20$ it predicts the same as at the edge, about 30. For
+trends (prices over time, growth), model the trend with a linear term or difference the target first.
+
+<Callout type="warning" title="Tuning n_estimators like a regularisation parameter">
+
+More trees never hurts accuracy (the plot above), so searching over `n_estimators` wastes compute. Set
+it large enough that the OOB score is flat; tune `max_features` and `min_samples_leaf` instead.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: trees with σ² = 4 and ρ = 0.25. Variance of the average of 100 of them, and the limit?">
+
+$0.25 \cdot 4 + 0.75 \cdot 4/100 = 1 + 0.03 = 1.03$. The limit with infinitely many trees is $\rho\sigma^2 = 1$.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why does bagging help deep trees a lot but logistic regression hardly at all?">
+
+Bagging reduces variance. Deep trees are high-variance (they change a lot with the sample); logistic regression is low-variance, so averaging bootstrapped copies gives almost the same model.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: d = 100 features. How many does a random forest classifier try at each split by default?">
+
+$\lfloor\sqrt{100}\rfloor = 10$.
+
+</Reveal>
+
+## Say it in an interview
+
+> "Bagging trains models on bootstrap samples and averages them, which reduces variance while leaving bias
+> unchanged; the variance of the average is ρσ² plus (1 − ρ)σ²/B, so correlation between the models is
+> the limit. A random forest bags deep trees and also samples features at each split to decorrelate them.
+> It needs little tuning, gives a free out-of-bag estimate, and more trees never overfit, but it can't
+> extrapolate and is usually beaten by tuned gradient boosting."
+
+<KeyTakeaways>
+
+- Averaging $B$ models with correlation $\rho$: variance $\rho\sigma^2 + (1 - \rho)\sigma^2/B$; decorrelation matters as much as count.
+- **Bagging** = bootstrap samples (≈63% distinct rows) + averaging; reduces variance, not bias.
+- **Random forests** add random feature subsets per split; **extra trees** add random thresholds.
+- **Out-of-bag** error is free validation; more trees never overfit.
+- Forests can't extrapolate; use permutation importance and remember correlated features share credit.
+
+</KeyTakeaways>
+
+<References>
+
+- Leo Breiman, ["Bagging Predictors"](https://doi.org/10.1007/BF00058655), Machine Learning (1996).
+- Leo Breiman, ["Random Forests"](https://doi.org/10.1023/A:1010933404324), Machine Learning (2001).
+- Pierre Geurts, Damien Ernst, Louis Wehenkel, ["Extremely randomized trees"](https://doi.org/10.1007/s10994-006-6226-1), Machine Learning (2006).
+- Trevor Hastie, Robert Tibshirani, Jerome Friedman, [_The Elements of Statistical Learning_](https://hastie.su.domains/ElemStatLearn/), chapter 15 (random forests, including the variance formula).
+- scikit-learn user guide, [Ensembles: bagging and random forests](https://scikit-learn.org/stable/modules/ensemble.html#forests-of-randomized-trees).
+
+</References>

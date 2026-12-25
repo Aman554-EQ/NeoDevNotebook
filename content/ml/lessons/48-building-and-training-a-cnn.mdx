@@ -1,0 +1,362 @@
+---
+title: Building & training a CNN
+summary: "Stack convolution, ReLU and pooling blocks into a working classifier: the shape of every layer, the feature hierarchy from edges to parts, flatten vs global average pooling, what the first layer's filters and feature maps look like after training, how backprop runs through a convolution, and a CNN against an MLP on the same digits, including shifted ones."
+estimatedMinutes: 25
+difficulty: medium
+section: Convolutional networks & vision
+hardware: cpu-gpu
+objectives:
+  - Build a conv → ReLU → pool CNN in PyTorch and state the shape after every layer
+  - Train it and compare it with an MLP on accuracy, parameters and robustness to shifts
+  - Visualise learned filters and feature maps and describe the feature hierarchy
+  - Choose between flatten and global average pooling, and explain backprop through a convolution
+prerequisites:
+  - Convolution fundamentals
+  - Training in practice
+tags: [cnn, feature-maps, filters, global-average-pooling, feature-hierarchy, pytorch]
+---
+
+## Analogy
+
+Reading a page of handwriting, your visual system works in stages. First, tiny strokes and their
+directions; then corners, loops and crossings made of strokes; then letters made of those; then
+words. Each stage only looks at a small region of the stage below, but because each stage's regions
+overlap and shrink, a late stage effectively sees a large part of the page. A CNN is built the same
+way: **conv → ReLU → pool** blocks, each turning small patterns into slightly bigger, more abstract
+ones, and a small classifier at the end.
+
+Where it breaks down: the brain also uses feedback and attention to resolve ambiguity; a plain CNN
+is a single feed-forward pass.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Conv block**: convolution (often 3×3, "same" padding) → activation (ReLU) → optional pooling (2×2, stride 2). Each block typically halves height and width and doubles the channels.
+- **Feature hierarchy**: early layers detect edges and colour blobs, middle layers textures and parts, late layers object-level patterns. Each layer's receptive field (lesson 41) is larger than the last.
+- **Flatten**: reshape the last feature maps $(C, H, W)$ into one vector of $C \cdot H \cdot W$ numbers for a dense classifier. Ties the model to one input size.
+- **Global average pooling (GAP)**: average each channel over all positions, giving $C$ numbers whatever the input size. Far fewer head parameters; used by almost every modern CNN.
+- **Feature map visualisation**: plotting a layer's output channels for an input; **filter visualisation**: plotting the first layer's kernels (later layers' kernels aren't directly interpretable).
+
+</Callout>
+
+## See it
+
+<FeatureMapViewerViz />
+
+What to notice: each filter turns the same input into a different map: one lights up on vertical
+strokes, one on horizontal ones. ReLU keeps only the positive responses; pooling keeps the strongest
+response in each 2×2 window, so the map shrinks but the pattern is still recognisable.
+
+## The formulas
+
+<Formula title="Shapes through a CNN">
+
+$$
+(N, 1, 28, 28) \xrightarrow{\text{conv }3\times3,\ 16,\ p=1} (N, 16, 28, 28) \xrightarrow{\text{pool }2} (N, 16, 14, 14) \xrightarrow{\text{conv }3\times3,\ 32,\ p=1} (N, 32, 14, 14) \xrightarrow{\text{pool }2} (N, 32, 7, 7)
+$$
+
+<InPlainWords>
+
+- "Same" padding keeps height and width; each 2×2 pooling halves them; each conv layer sets the channel count. After two blocks, a 28×28 digit is described by 32 maps of 7×7, each value summarising a 10×10 patch of the input (its receptive field).
+- Then either **flatten** to $32 \cdot 7 \cdot 7 = 1{,}568$ numbers or **GAP** to 32 numbers, and a linear layer to 10 logits.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Global average pooling and the head's size">
+
+$$
+g_c = \frac{1}{HW}\sum_{i=1}^{H}\sum_{j=1}^{W} A_{c,i,j},
+\qquad
+\#\text{head params: flatten } (CHW + 1)K \ \text{ vs. GAP } (C + 1)K
+$$
+
+<InPlainWords>
+
+- GAP replaces each feature map by its average: "how much of pattern $c$ is in the image", wherever it is. The head then has $C$ inputs instead of $C \cdot H \cdot W$.
+- For ResNet-style final maps $512 \times 7 \times 7$ and 1,000 classes: flatten needs 25 million head weights, GAP 513,000. And because the average works for any $H, W$, the same network accepts different image sizes.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Backprop through a convolution">
+
+$$
+\frac{\partial\mathcal{L}}{\partial W_{u,v}} = \sum_{i,j}\frac{\partial\mathcal{L}}{\partial Y_{i,j}}\,X_{i+u,\ j+v},
+\qquad
+\frac{\partial\mathcal{L}}{\partial X} = \text{full convolution of } \frac{\partial\mathcal{L}}{\partial Y} \text{ with the flipped kernel}
+$$
+
+<InPlainWords>
+
+- A shared weight is used at every position, so its gradient is the **sum** over positions of (upstream gradient there) × (the input value it multiplied): itself a cross-correlation of the input with the output gradient (the fan-out rule of lesson 35).
+- The gradient for the input sends each output's gradient back to the pixels its window covered, weighted by the kernel. No new machinery: backprop through a convolution is a convolution.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="the shapes and parameters of a small digit CNN">
+
+`Conv(1→16, 3×3, p=1)` → ReLU → `MaxPool(2)` → `Conv(16→32, 3×3, p=1)` → ReLU → `MaxPool(2)` → flatten → `Linear(1568 → 10)`:
+
+- Conv 1: $(3 \cdot 3 \cdot 1 + 1) \cdot 16 = 160$. Conv 2: $(3 \cdot 3 \cdot 16 + 1) \cdot 32 = 4{,}640$. Head: $(1{,}568 + 1) \cdot 10 = 15{,}690$. Total **20,490**.
+- An MLP 784 → 128 → 10 has $(784 + 1) \cdot 128 + (128 + 1) \cdot 10 = 101{,}770$: five times more, and three quarters of the CNN's parameters are in its dense head.
+- With GAP instead of flatten the head is $(32 + 1) \cdot 10 = 330$ and the whole CNN has 5,130 parameters.
+- **Kernel gradient**, the 5×5 input from lesson 41 with an upstream gradient of all ones on its 3×3 output: $\partial\mathcal{L}/\partial W_{0,0} = $ sum of the top-left 3×3 window $= 3 + 3 + 2 + 0 + 0 + 1 + 3 + 1 + 2 = 15$.
+
+Cells 1 and 6 check these.
+
+</WorkedExample>
+
+## Algorithm
+
+Designing and training a CNN classifier:
+
+1. **Stem**: a conv block on the raw image (3×3 convs; large inputs use a 7×7 stride-2 conv + pool).
+2. **Stages**: repeat conv blocks; after each downsampling (pool or stride 2), double the channels. Add BatchNorm after each conv and residual connections when deep (lessons 37, 43).
+3. **Head**: global average pooling → (dropout) → linear layer to $K$ logits.
+4. **Train** with cross-entropy, AdamW or SGD + momentum, data augmentation (random crops, flips where label-preserving), a schedule.
+5. **Inspect**: first-layer filters, feature maps, misclassified examples.
+
+## Code
+
+**The network and its shapes**:
+
+```python gpu cell
+import numpy as np
+import torch
+import torch.nn.functional as F
+from torch import nn
+from torchvision import datasets
+
+torch.manual_seed(0)
+device = "cuda" if torch.cuda.is_available() else "cpu"
+torch.backends.cudnn.deterministic = True
+torch.backends.cudnn.benchmark = False
+train_set, test_set = datasets.MNIST("data", train=True, download=True), datasets.MNIST("data", train=False, download=True)
+MEAN, STD = 0.1307, 0.3081                                      # MNIST's pixel mean and std
+prep = lambda d: ((d.data.float() / 255 - MEAN) / STD)[:, None].to(device)   # (N, 1, 28, 28), standardised
+X_tr, y_tr, X_te, y_te = prep(train_set), train_set.targets.to(device), prep(test_set), test_set.targets.to(device)
+
+def make_cnn():
+    torch.manual_seed(0)
+    return nn.Sequential(
+        nn.Conv2d(1, 16, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+        nn.Conv2d(16, 32, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+        nn.Flatten(), nn.Linear(32 * 7 * 7, 10),
+    ).to(device)
+
+def make_mlp():
+    torch.manual_seed(0)
+    return nn.Sequential(nn.Flatten(), nn.Linear(784, 128), nn.ReLU(), nn.Linear(128, 10)).to(device)
+
+cnn = make_cnn()
+x = X_tr[:64]
+for layer in cnn:
+    x = layer(x)
+    n = sum(p.numel() for p in layer.parameters())
+    print(f"{layer.__class__.__name__:>9} → {tuple(x.shape)}" + (f" | {n:,} parameters" if n else ""))
+count = lambda m: sum(p.numel() for p in m.parameters())
+print(f"CNN total {count(cnn):,} parameters | MLP 784-128-10: {count(make_mlp()):,}")
+```
+
+**Train both** with the same optimizer, budget and data order:
+
+```python gpu cell
+def train(model, epochs=3, batch=128, X=X_tr, y=y_tr):
+    opt = torch.optim.AdamW(model.parameters(), lr=1e-3)
+    gen = torch.Generator(device=device).manual_seed(0)
+    for _ in range(epochs):
+        model.train()
+        for idx in torch.randperm(len(X), device=device, generator=gen).split(batch):
+            loss = F.cross_entropy(model(X[idx]), y[idx])
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+    return model
+
+def accuracy(model, X, y):
+    model.eval()
+    with torch.no_grad():
+        return torch.cat([model(X[i:i + 2000]).argmax(1) for i in range(0, len(X), 2000)]).eq(y).float().mean().item()
+
+cnn, mlp = train(make_cnn()), train(make_mlp())
+print(f"test accuracy after 3 epochs: CNN {accuracy(cnn, X_te, y_te):.4f} ({count(cnn):,} params) | MLP {accuracy(mlp, X_te, y_te):.4f} ({count(mlp):,} params)")
+```
+
+- With a fifth of the parameters the CNN makes 62% fewer mistakes (98.7% vs 96.7% accuracy, 126 errors against 333): it doesn't have to learn "a stroke" separately at every position.
+
+**Shifted digits**: how each model copes with images moved a few pixels:
+
+```python gpu cell
+background = (0 - MEAN) / STD                                    # the value of a blank pixel after standardising
+def shift(X, dx):
+    out = torch.full_like(X, background)
+    out[..., :, dx:] = X[..., :, :-dx]                           # move right by dx pixels, fill with blank
+    return out
+
+for dx in [2, 4, 6]:
+    Xs = shift(X_te, dx)
+    print(f"shifted {dx} px right: CNN {accuracy(cnn, Xs, y_te):.3f} | MLP {accuracy(mlp, Xs, y_te):.3f}")
+```
+
+- At 2 pixels the CNN barely notices (95.8%) while the MLP falls to 71.9%; at 4 pixels the CNN keeps 70.7%, the MLP 29.5%. Convolutions are equivariant to shifts and pooling adds some invariance, so the CNN degrades far more slowly. It isn't immune: MNIST digits are always centred, so a 6-pixel shift moves strokes into border regions it has never seen used (30.1%). The MLP has a separate weight for every pixel position, so a digit in a new place is, to it, a new pattern. Neither was trained on shifted digits; augmentation with shifts (lesson 38) would help both, the MLP much more.
+
+**What the first layer learned**, and the feature maps for one digit:
+
+```python gpu cell
+import matplotlib.pyplot as plt
+
+filters = cnn[0].weight.detach().cpu()[:, 0]                      # (16, 3, 3)
+with torch.no_grad():
+    maps = cnn[1](cnn[0](X_te[:1]))[0].cpu()                      # after conv 1 + ReLU: (16, 28, 28)
+fig, axes = plt.subplots(2, 8, figsize=(8, 2.3))
+for i, ax in enumerate(axes[0]):
+    ax.imshow(filters[i], cmap="RdBu")
+    ax.set_title(f"filter {i}", fontsize=7)
+    ax.axis("off")
+for i, ax in enumerate(axes[1]):
+    ax.imshow(maps[i], cmap="gray_r")
+    ax.axis("off")
+plt.suptitle("Top: 8 of the 16 learned 3×3 filters. Bottom: their ReLU feature maps for the first test digit", fontsize=8)
+plt.tight_layout()
+plt.show()
+print("fraction of zeros after ReLU in layer 1:", round((maps == 0).float().mean().item(), 3))
+```
+
+- Many learned filters look like small edge or stroke detectors (one side positive, the other negative), similar to the hand-made Sobel kernels of lesson 41. Their maps light up on different parts of the same digit: strokes of one orientation, edges on one side.
+- Later layers' filters have 16 or 32 input channels and aren't interpretable as pictures; we study them through their feature maps or the images that excite them most.
+
+**Flatten vs global average pooling**, and inputs of a different size:
+
+```python cell
+backbone = nn.Sequential(nn.Conv2d(1, 16, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2), nn.Conv2d(16, 32, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2))
+gap_head = nn.Sequential(nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Linear(32, 10))
+flat_head = nn.Sequential(nn.Flatten(), nn.Linear(32 * 7 * 7, 10))
+print(f"head parameters: flatten {sum(p.numel() for p in flat_head.parameters()):,} | GAP {sum(p.numel() for p in gap_head.parameters()):,}")
+for size in [28, 56]:
+    feats = backbone(torch.zeros(1, 1, size, size))
+    print(f"input {size}×{size}: features {tuple(feats.shape)} → GAP head output {tuple(gap_head(feats).shape)}")
+print(f"ResNet-sized head, 512×7×7 → 1,000 classes: flatten {(512 * 7 * 7 + 1) * 1000:,} vs GAP {(512 + 1) * 1000:,} parameters")
+```
+
+**Backprop through a convolution**: the kernel gradient is a cross-correlation of input and output gradient:
+
+```python cell
+X5 = torch.tensor([[3, 3, 2, 1, 0], [0, 0, 1, 3, 1], [3, 1, 2, 2, 3], [2, 0, 0, 2, 2], [2, 0, 0, 0, 1]], dtype=torch.float64)
+K = torch.tensor([[0, 1, 2], [2, 2, 0], [0, 1, 2]], dtype=torch.float64, requires_grad=True)
+upstream = torch.tensor([[1.0, 0.0, 2.0], [0.0, 1.0, 0.0], [-1.0, 0.0, 1.0]], dtype=torch.float64)    # some ∂L/∂Y
+Y = F.conv2d(X5[None, None], K[None, None])[0, 0]
+(Y * upstream).sum().backward()                                   # L = Σ upstream ⊙ Y, so ∂L/∂Y = upstream
+by_hand = F.conv2d(X5[None, None], upstream[None, None])[0, 0]   # correlate the input with ∂L/∂Y
+print("autograd ∂L/∂K:\n", K.grad.numpy(), "\nby hand (input ⋆ upstream):\n", by_hand.numpy(), "\nequal:", torch.equal(K.grad, by_hand))
+K.grad = None
+F.conv2d(X5[None, None], K[None, None]).sum().backward()
+print("with an all-ones upstream gradient, ∂L/∂K[0,0] = sum of the top-left window =", K.grad[0, 0].item())
+```
+
+- The gradient of each kernel weight sums its contribution over every position it was used at, which is the same sliding-window operation as the forward pass with the roles of kernel and output gradient swapped.
+
+## Applications & trade-offs
+
+- **Image classification** in production (quality inspection, medical triage, document type detection): small CNNs like this one, or pretrained ResNet/EfficientNet backbones fine-tuned (lesson 40, Lab G).
+- **Backbones for other tasks**: the same conv stages feed detection heads (lesson 44) and segmentation decoders (lesson 45).
+- **Depth vs width vs resolution**: more layers grow the receptive field and abstraction; more channels per layer add capacity; higher resolution keeps small details but costs compute quadratically. EfficientNet (lesson 43) scales the three together.
+- **GPU**: convolutions are where GPUs shine (cuDNN). This lesson's training takes a few seconds on the RTX 5060 Ti and about a minute on a laptop CPU.
+
+## Common mistakes
+
+<Callout type="warning" title="The flatten size doesn't match the linear layer">
+
+`nn.Linear(32 * 7 * 7, 10)` is only right for 28×28 inputs. Feed a different size and the first dense
+layer fails:
+
+</Callout>
+
+```python cell raises
+flat_model = nn.Sequential(backbone, flat_head)
+flat_model(torch.zeros(1, 1, 32, 32))
+```
+
+The message says the layer received $32 \cdot 8 \cdot 8 = 2{,}048$ features instead of 1,568. Fix: print the shape after the last conv block once (cell 1), use `nn.LazyLinear`, or use global average pooling, which works for any input size.
+
+<Callout type="warning" title="A grayscale batch without its channel axis">
+
+A batch of grayscale images loaded as $(N, 28, 28)$ is read by `nn.Conv2d` as one **unbatched** image
+with $N$ channels:
+
+</Callout>
+
+```python cell raises
+nn.Conv2d(1, 16, 3)(torch.zeros(64, 28, 28))
+```
+
+Fix: add the channel axis, `x[:, None]` or `x.unsqueeze(1)`, giving $(N, 1, 28, 28)$, as `prep` does in cell 1.
+
+<Callout type="warning" title="Training on raw 0–255 pixels">
+
+Unscaled inputs make the first layer's outputs hundreds of times larger than its initialisation
+expects. Training still runs, but worse:
+
+</Callout>
+
+```python gpu cell
+raw_tr = train_set.data.float()[:, None].to(device)
+raw_te = test_set.data.float()[:, None].to(device)
+print(f"1 epoch, raw 0–255 pixels: test accuracy {accuracy(train(make_cnn(), epochs=1, X=raw_tr), raw_te, y_te):.4f} | standardised pixels: {accuracy(train(make_cnn(), epochs=1), X_te, y_te):.4f}")
+```
+
+Here AdamW's per-parameter step sizes hide most of the damage (97.3% vs 97.9% after one epoch, still 27% more errors); with plain SGD, or deeper networks, unscaled inputs can stop training altogether. Fix: scale to $[0, 1]$ and standardise with the training set's mean and standard deviation (per channel for colour images), and apply exactly the same transform at test time.
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: a 64×64 RGB image goes through Conv(3→32, 3×3, p=1) → MaxPool(2) → Conv(32→64, 3×3, p=1) → MaxPool(2). What shape comes out?">
+
+$(N, 64, 16, 16)$: the convs keep 64×64 and 32×32, each pool halves, the last conv sets 64 channels.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why can a network with global average pooling accept 224×224 and 320×320 images, but one with flatten can't?">
+
+GAP always produces $C$ numbers (one average per channel), so the linear head's input size doesn't depend on $H, W$. Flatten produces $C \cdot H \cdot W$ numbers, which changes with the image size.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: a kernel weight is used at 784 positions. How is its gradient computed?">
+
+Sum over all 784 positions of (upstream gradient at that output) × (the input value that weight multiplied there): shared weights add up their gradients.
+
+</Reveal>
+
+## Say it in an interview
+
+> "A CNN stacks conv–ReLU–pool blocks: 3×3 same-padded convolutions extract local patterns, pooling or strided
+> convs halve the resolution while the channel count doubles, so the receptive field grows and features go from
+> edges to textures to parts. The head is usually global average pooling plus a linear layer, which needs far
+> fewer parameters than flattening and works at any resolution. Weight sharing makes CNNs much more
+> parameter-efficient than MLPs on images and robust to small shifts, and backprop through a conv is itself a
+> convolution, which is why GPUs train them so efficiently."
+
+<KeyTakeaways>
+
+- Conv → ReLU → pool blocks: height and width halve, channels double, the receptive field grows.
+- A small CNN beats an MLP with 5× the parameters and handles shifted inputs far better.
+- First-layer filters are edge and stroke detectors; deeper layers are read through their feature maps.
+- Global average pooling: tiny head, any input size. Flatten: big head, fixed size.
+- Backprop through a convolution is a convolution; shared weights sum their gradients.
+
+</KeyTakeaways>
+
+<References>
+
+- Yann LeCun, Léon Bottou, Yoshua Bengio, Patrick Haffner, ["Gradient-Based Learning Applied to Document Recognition"](https://doi.org/10.1109/5.726791), Proceedings of the IEEE (1998).
+- Matthew Zeiler, Rob Fergus, ["Visualizing and Understanding Convolutional Networks"](https://arxiv.org/abs/1311.2901), ECCV (2014).
+- Min Lin, Qiang Chen, Shuicheng Yan, ["Network In Network"](https://arxiv.org/abs/1312.4400) (global average pooling and 1×1 convolutions), ICLR (2014).
+- Chris Olah, Alexander Mordvintsev, Ludwig Schubert, ["Feature Visualization"](https://distill.pub/2017/feature-visualization/), Distill (2017).
+- PyTorch, [Training a classifier](https://pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html).
+
+</References>

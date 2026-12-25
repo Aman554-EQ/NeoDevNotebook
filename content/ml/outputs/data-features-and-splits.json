@@ -1,0 +1,156 @@
+{
+  "module": "ml",
+  "lesson": "data-features-and-splits",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "ec08c79972fd5d69",
+      "stdout": "shape (rows, columns): (200, 7)\nmissing values per column: {'area': 12, 'floor': 8}\n",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "listed",
+          "district",
+          "area",
+          "rooms",
+          "floor",
+          "balcony",
+          "price_k"
+        ],
+        "index": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "2025-01-01",
+            "Suburbs",
+            "89.0",
+            "4",
+            "11.0",
+            "True",
+            "277.7"
+          ],
+          [
+            "2025-01-01",
+            "Harbour",
+            "66.0",
+            "3",
+            "5.0",
+            "True",
+            "292.0"
+          ],
+          [
+            "2025-01-01",
+            "Suburbs",
+            "75.0",
+            "3",
+            "10.0",
+            "False",
+            "244.3"
+          ],
+          [
+            "2025-01-03",
+            "Old Town",
+            "71.0",
+            "2",
+            "11.0",
+            "True",
+            "376.2"
+          ],
+          [
+            "2025-01-04",
+            "Centre",
+            "82.0",
+            "3",
+            "10.0",
+            "True",
+            "494.0"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 0.34,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "c8349018e3dc8ff2",
+      "stdout": "mu = 70.00, sigma = 16.33\nz(110)       = 2.449\nmin-max(110) = 1.500\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "9379c86c30dc79df",
+      "stdout": "train / val / test sizes: 120 40 40\nshare expensive: all 0.1 | train 0.1 | test 0.1\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.13,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "b4cde759aa1ecfcd",
+      "stdout": "categories: ['Centre', 'Harbour', 'Old Town', 'Suburbs']\ntrain matrix: (120, 8) | val matrix: (40, 8)\ntrain column means (≈0 for scaled columns): [0. 0. 0.]\nval column means (not exactly 0, and that's correct): [ 0.302  0.277 -0.098]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "3f47b7d21078ee0f",
+      "stdout": "output columns: ['num__area', 'num__rooms', 'num__floor', 'cat__district_Centre', 'cat__district_Harbour', 'cat__district_Old Town', 'cat__district_Suburbs', 'bool__balcony']\nsame numbers as the manual version: True True\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.1,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "97d5dae57851e644",
+      "stdout": "area mean from train only: 73.35 | from all rows: 75.55\nhonest model, validation R²: 0.856\nleaky model,  validation R²: 0.94\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "0cc040d4c6e18555",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "ValueError: Found unknown categories ['Riverside'] in column 0 during transform",
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

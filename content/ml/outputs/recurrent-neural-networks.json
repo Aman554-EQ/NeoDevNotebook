@@ -1,0 +1,103 @@
+{
+  "module": "ml",
+  "lesson": "recurrent-neural-networks",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "9b673d80187bfe4b",
+      "stdout": "output (2, 6, 4) = (batch, time, hidden) | final state h_n (1, 2, 4) = (layers, batch, hidden)\nNumPy = nn.RNN (to 1e-6): True | h_n equals the last output: True\nparameters: 36 = H·D + H·H + 2H = 12 + 16 + 8, for any sequence length\nworked example, h_1..h_3: [0.4621 0.3537 0.2757]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "6c4d604bb34d336c",
+      "stdout": "W_xh: from scratch = autograd (to 1e-12): True\nW_hh: from scratch = autograd (to 1e-12): True\nb: from scratch = autograd (to 1e-12): True\nworked example: dh3/dh2 = 0.7392 | dh2/dh1 = 0.6999 | dh3/dh1 = 0.5174\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "f2212ca715341a4c",
+      "stdout": "σ(W_hh) = 0.5: ‖∂h_T/∂h_k‖ at distance 1: 0.500 | 5: 2.66e-02 | 20: 2.23e-07 | 59: 2.46e-22\nσ(W_hh) = 1.0: ‖∂h_T/∂h_k‖ at distance 1: 1.000 | 5: 6.62e-01 | 20: 4.13e-02 | 59: 9.87e-07\nσ(W_hh) = 2.0: ‖∂h_T/∂h_k‖ at distance 1: 1.992 | 5: 3.27e+00 | 20: 1.86e+01 | 59: 9.15e+02\n",
+      "result": null,
+      "images": [
+        "cell-03-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.04,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "31df84fa19eaa45b",
+      "stdout": "T =  5: test accuracy 100.0% | at the start, |∂L/∂x_1| / |∂L/∂x_T| = 1.3e+00\nT = 20: test accuracy 100.0% | at the start, |∂L/∂x_1| / |∂L/∂x_T| = 9.3e-04\nT = 50: test accuracy 50.0% | at the start, |∂L/∂x_1| / |∂L/∂x_T| = 3.0e-10\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 8.82,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "2fe000a332a43278",
+      "stdout": "27 symbols: ' abcdefghijklmnopqrstuvwxyz' | first 60 characters: ' anarchism originated as a term of abuse first used against '\nloss per character: start 3.303 (ln 27 = 3.296, a uniform guess) | last 100 steps 1.470\ngreedy:           'the history of the province the and the province the and the province the and the province the and the province the and the province th'\nsampled, T = 0.7: 'the history of the terring and demonses who deriopies which the largest of the alber macher contribes of the rese projective agas ameri'\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 30.41,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "f9a30cdabae7bca4",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "RuntimeError: Trying to backward through the graph a second time (or directly access saved tensors after they have already been freed). Saved intermediate values of the graph are freed when you call .backward() or autograd.grad(). Specify retain_graph=True if you need to backward through the graph a second time or if you need to access saved tensors after calling backward.",
+      "seconds": 0.05,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "edcee4497721a79a",
+      "stdout": "without clipping:\n  step  1: loss 46.1 | gradient norm before clipping 8.19e+03\n  step  2: loss nan | gradient norm before clipping nan\n  step  3: loss nan | gradient norm before clipping nan\n  step 60: loss nan | gradient norm before clipping nan\nwith clip_grad_norm_(…, 1.0):\n  step  1: loss 46.1 | gradient norm before clipping 8.19e+03\n  step  2: loss 8.05 | gradient norm before clipping 609\n  step  3: loss 31.6 | gradient norm before clipping 5.86e+03\n  step 60: loss 9.28 | gradient norm before clipping 685\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.03,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "270e48aaff7ae42c",
+      "stdout": "out (32, 10, 8), h_n (1, 10, 8): the RNN saw 10 sequences of 32 steps\n",
+      "result": null,
+      "images": [],
+      "error": "ValueError: Expected input batch_size (10) to match target batch_size (32).",
+      "seconds": 0.01,
+      "device": "cpu"
+    }
+  ]
+}

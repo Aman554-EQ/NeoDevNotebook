@@ -1,0 +1,377 @@
+---
+title: Regression metrics
+summary: 'How far off is a numeric prediction, and what does "off" cost? MAE, MSE and RMSE (and why one big miss can dominate), R² and adjusted R² (including negative R²), MAPE and sMAPE and where they explode, RMSLE for targets spanning orders of magnitude, and the pinball loss for quantile forecasts, with a guide to matching the metric to the business cost.'
+estimatedMinutes: 20
+difficulty: simple
+section: Evaluation & model selection
+hardware: cpu
+objectives:
+  - Compute MAE, MSE, RMSE, R², adjusted R², MAPE, sMAPE and RMSLE by hand and with scikit-learn
+  - Explain how outliers affect MAE and RMSE differently, and what a negative R² means
+  - Recognise when percentage metrics mislead (values near zero, asymmetry) and when RMSLE fits better
+  - Choose the metric that matches how errors cost money in a given problem
+prerequisites:
+  - Loss functions, all in one place
+tags: [metrics, mae, rmse, r-squared, mape, rmsle, regression]
+---
+
+## Analogy
+
+A weather forecaster is judged on temperature forecasts. One judge counts the **average number of
+degrees off** (MAE). Another squares each error first (RMSE), so being 10 degrees off once counts as
+much as being 1 degree off a hundred times. A third asks whether the forecaster beats the lazy
+strategy of "always forecast the seasonal average" (R²). A fourth judges in **percentages** (MAPE),
+and suddenly a 2-degree miss on a 1-degree morning is a 200% error.
+
+All four are honest. They reward different things, so a forecaster tuned for one judge can disappoint
+another. Pick the judge who matches what the forecast is used for.
+
+Where it breaks down: a real judge can read context. A metric can't; it scores exactly the formula.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Residual** $e_i = \hat{y}_i - y_i$ (lesson 08). All regression metrics summarise the residuals.
+- **MAE** (mean absolute error): the average size of the errors, in the target's units.
+- **MSE** (mean squared error) and **RMSE** (its square root, back in the target's units): penalise large errors much more.
+- **R²** (coefficient of determination): the fraction of the target's variance the model explains, compared with always predicting the mean. 1 is perfect, 0 is "as good as the mean", negative is worse.
+- **Adjusted R²**: R² penalised for the number of features; doesn't rise just because a useless feature was added.
+- **MAPE** (mean absolute percentage error) and **sMAPE** (symmetric MAPE): errors relative to the actual value.
+- **RMSLE** (root mean squared log error): RMSE on $\log(1 + y)$; measures relative errors, for targets that span orders of magnitude.
+- **Pinball loss**: the metric for quantile forecasts (lesson 12).
+
+</Callout>
+
+The loss you train on (lesson 12) and the metric you report are often the same function, but they
+play different roles: the loss must be differentiable and is what the optimizer sees; the metric is
+what people decide with. Lesson 14 covered classification metrics.
+
+## See it
+
+<ResidualViz />
+
+What to notice: one bad forecast barely moves the MAE but dominates the RMSE and pushes R² below 0.
+Which of those is "right" depends on whether a 40-minute miss really is 16 times worse than a
+10-minute one.
+
+## The formulas
+
+<Formula title="MAE, MSE and RMSE">
+
+$$
+\text{MAE} = \frac{1}{n}\sum_{i}|e_i|,
+\qquad
+\text{MSE} = \frac{1}{n}\sum_{i}e_i^2,
+\qquad
+\text{RMSE} = \sqrt{\text{MSE}}
+$$
+
+<InPlainWords>
+
+- MAE is the typical size of a miss: "off by 6 minutes on average". The best constant forecast under MAE is the median (lesson 12).
+- MSE squares the misses, so one error of 40 counts as much as 64 errors of 5. RMSE takes the square root to get back to minutes. RMSE ≥ MAE always; a large ratio between them means a few big misses dominate.
+- RMSE matches training with MSE and is minimised by the mean. Use it when large errors really are disproportionately costly.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="R² and adjusted R²">
+
+$$
+R^2 = 1 - \frac{\sum_i (y_i - \hat{y}_i)^2}{\sum_i (y_i - \bar{y})^2} = 1 - \frac{\text{SSE}}{\text{SST}},
+\qquad
+R^2_{\text{adj}} = 1 - (1 - R^2)\,\frac{n - 1}{n - p - 1}
+$$
+
+<InPlainWords>
+
+- SST is the squared error of the baseline "always predict the mean $\bar{y}$"; SSE is the model's. R² is the fraction of that baseline error the model removes.
+- On the training data, a linear model with an intercept has $0 \le R^2 \le 1$. On new data, R² can be **negative**: the model is worse than predicting the mean.
+- R² depends on the spread of $y$: the same RMSE gives a higher R² on a more varied test set. It's a relative score, not an error size; report it with MAE or RMSE.
+- Adjusted R² (with $p$ features and $n$ examples) only rises when a new feature improves the fit more than chance would. It's for comparing linear models on training data; with a validation set, just use validation error.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Percentage and log errors">
+
+$$
+\text{MAPE} = \frac{1}{n}\sum_i\left|\frac{\hat{y}_i - y_i}{y_i}\right|,
+\quad
+\text{sMAPE} = \frac{1}{n}\sum_i\frac{2\,|\hat{y}_i - y_i|}{|y_i| + |\hat{y}_i|},
+\quad
+\text{RMSLE} = \sqrt{\frac{1}{n}\sum_i\big(\ln(1 + \hat{y}_i) - \ln(1 + y_i)\big)^2}
+$$
+
+<InPlainWords>
+
+- MAPE divides each error by the actual value: scale-free and easy to explain ("8% off"), but undefined at $y = 0$ and huge near it. It's also asymmetric: an under-forecast can be at most 100% wrong, an over-forecast has no limit, so a model trained to minimise MAPE learns to forecast low.
+- sMAPE divides by the average of actual and forecast, which bounds it at 200% but doesn't remove the problems near zero.
+- RMSLE compares logs, so it measures **ratios**: predicting 110 for 100 costs about the same as 1,100 for 1,000. Good for prices, counts and populations that span orders of magnitude; it penalises under-forecasts slightly more than over-forecasts of the same size.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="three forecasts by hand">
+
+Actual $y = (100, 200, 300)$, forecast $\hat{y} = (110, 190, 330)$, residuals $(10, -10, 30)$.
+
+- MAE $= (10 + 10 + 30)/3 = 16.67$.
+- MSE $= (100 + 100 + 900)/3 = 366.67$, RMSE $= 19.15$.
+- R²: $\bar{y} = 200$, SST $= 10000 + 0 + 10000 = 20000$, SSE $= 1100$, $R^2 = 1 - 1100/20000 = 0.945$.
+- MAPE $= (10/100 + 10/200 + 30/300)/3 = (0.10 + 0.05 + 0.10)/3 = 8.33\%$.
+
+Cell 1 checks them with scikit-learn.
+
+</WorkedExample>
+
+## Algorithm
+
+Choosing a regression metric:
+
+1. Ask how an error costs money (or time, or harm). Linear in the size of the miss → MAE. Big misses disproportionately bad → RMSE. Relative to the size of the thing → MAPE (if values stay well away from 0) or RMSLE. Under- and over-forecasts cost differently → pinball loss at the matching quantile.
+2. Always report one **error in the target's units** (MAE or RMSE), so people know how far off a typical prediction is.
+3. Add R² for "how much better than the mean", never on its own.
+4. Compare with a baseline (the mean, the last value, a seasonal naive forecast); compute every metric on validation/test data, never only on training data.
+
+## Code
+
+**The worked example, by hand and by scikit-learn:**
+
+```python cell
+import numpy as np
+from sklearn.metrics import (mean_absolute_error, mean_absolute_percentage_error, mean_pinball_loss,
+                             mean_squared_error, mean_squared_log_error, r2_score, root_mean_squared_error)
+
+y = np.array([100.0, 200.0, 300.0])
+y_hat = np.array([110.0, 190.0, 330.0])
+e = y_hat - y
+by_hand = {
+    "MAE": np.mean(np.abs(e)),
+    "MSE": np.mean(e ** 2),
+    "RMSE": np.sqrt(np.mean(e ** 2)),
+    "R²": 1 - np.sum(e ** 2) / np.sum((y - y.mean()) ** 2),
+    "MAPE": np.mean(np.abs(e / y)),
+}
+library = {
+    "MAE": mean_absolute_error(y, y_hat),
+    "MSE": mean_squared_error(y, y_hat),
+    "RMSE": root_mean_squared_error(y, y_hat),
+    "R²": r2_score(y, y_hat),
+    "MAPE": mean_absolute_percentage_error(y, y_hat),
+}
+for k in by_hand:
+    print(f"{k:5s} by hand {by_hand[k]:9.4f} | scikit-learn {library[k]:9.4f}")
+```
+
+- scikit-learn's MAPE is a **fraction** (0.0833), not a percentage. Multiply by 100 before you put it in a report.
+
+**The deliveries from the visual: one big miss.**
+
+```python cell
+actual = np.array([32, 45, 28, 60, 38, 52, 25, 41, 35, 30], dtype=float)
+predicted = np.array([30, 48, 27, 55, 41, 50, 26, 44, 33, 70], dtype=float)
+
+def report(a, p):
+    return (f"MAE {mean_absolute_error(a, p):5.2f} | RMSE {root_mean_squared_error(a, p):5.2f} | "
+            f"R² {r2_score(a, p):6.2f} | MAPE {mean_absolute_percentage_error(a, p):.1%}")
+
+print("all 10 forecasts:   ", report(actual, predicted))
+print("without the big miss:", report(actual[:-1], predicted[:-1]))
+print(f"share of the squared error from the one miss: {40 ** 2 / np.sum((predicted - actual) ** 2):.0%}")
+```
+
+- One forecast out of ten carries 96% of the squared error. RMSE grows by a factor of almost 5 because of it, MAE by about 2.5.
+- R² goes from 0.94 to −0.50: with that one miss, "always predict the average delivery time" would have been better overall.
+
+**R² is relative to the spread of the data.** The same model and the same errors, scored on a narrow
+and a wide test set:
+
+```python cell
+rng = np.random.default_rng(0)
+true_fn = lambda x: 3 * x + 10
+for name, lo, hi in [("narrow range", 4.5, 5.5), ("wide range", 0, 10)]:
+    x = rng.uniform(lo, hi, 500)
+    y_t = true_fn(x) + rng.normal(0, 2, 500)
+    y_p = true_fn(x)                                 # the perfect model, apart from the noise
+    print(f"{name:12s}: RMSE {root_mean_squared_error(y_t, y_p):.2f} | R² {r2_score(y_t, y_p):.2f}")
+```
+
+- The same model and about the same RMSE (about 2, the noise level), yet R² is 0.18 on the narrow range and 0.95 on the wide one. "R² = 0.4" doesn't mean the model is bad; it means the remaining noise is large compared with the spread of $y$ in that test set. Always pair R² with an error in units.
+
+**Adjusted R²**: add 30 pure-noise features to a linear model.
+
+```python cell
+from sklearn.linear_model import LinearRegression
+
+n = 60
+X_real = rng.normal(size=(n, 2))
+y_lin = X_real @ np.array([2.0, -1.0]) + rng.normal(0, 1.5, n)
+X_noise = np.column_stack([X_real, rng.normal(size=(n, 30))])
+X_new = rng.normal(size=(2000, 32))
+y_new = X_new[:, :2] @ np.array([2.0, -1.0]) + rng.normal(0, 1.5, 2000)
+
+def adjusted(r2, n, p):
+    return 1 - (1 - r2) * (n - 1) / (n - p - 1)
+
+for name, X_fit, p in [("2 real features", X_real, 2), ("+ 30 noise features", X_noise, 32)]:
+    model = LinearRegression().fit(X_fit, y_lin)
+    r2_train = model.score(X_fit, y_lin)
+    r2_new = r2_score(y_new, model.predict(X_new[:, :p]))
+    print(f"{name:20s} train R² {r2_train:.3f} | adjusted {adjusted(r2_train, n, p):.3f} | R² on new data {r2_new:.3f}")
+```
+
+- Training R² **always** rises when features are added, even pure noise: 0.737 → 0.878 here. Adjusted R² removes most of that illusion (0.728 → 0.734, almost flat), but not all of it.
+- Only new data shows the truth: R² drops from 0.674 to 0.477, because the model fitted the noise. Adjusted R² is a rough correction; a held-out set is the real test.
+
+**Percentages: MAPE near zero, its asymmetry, and sMAPE.**
+
+```python cell
+def smape(a, p):
+    return np.mean(2 * np.abs(p - a) / (np.abs(a) + np.abs(p)))
+
+small = np.array([100.0, 80.0, 0.5])                 # one actual value close to zero
+fc = np.array([95.0, 84.0, 2.0])
+print(f"errors {np.abs(fc - small)} → MAPE {mean_absolute_percentage_error(small, fc):.0%} | sMAPE {smape(small, fc):.0%} | MAE {mean_absolute_error(small, fc):.2f}")
+print(f"under-forecast 100 → 50:  MAPE {mean_absolute_percentage_error([100], [50]):.0%}")
+print(f"over-forecast  100 → 150: MAPE {mean_absolute_percentage_error([100], [150]):.0%} | 50 → 100: {mean_absolute_percentage_error([50], [100]):.0%}")
+```
+
+- An error of 1.5 units on an actual of 0.5 is a 300% error and dominates the average (MAPE 103%), although the forecasts are excellent in absolute terms (MAE 3.5). Avoid MAPE for intermittent demand or anything that can be near 0.
+- Missing by 50 is 50% when you're low (100 → 50) but 100% when you're high (50 → 100). Optimising MAPE pushes forecasts down.
+
+**RMSLE for targets that span orders of magnitude:**
+
+```python cell
+y_wide = np.array([10.0, 100.0, 1_000.0, 10_000.0])
+over_10pct = y_wide * 1.1
+big_house_off = y_wide.copy()
+big_house_off[-1] = 12_000                           # only the largest is off, by 20%
+for name, p in [("every forecast 10% high", over_10pct), ("largest one 20% high", big_house_off)]:
+    print(f"{name:24s} RMSE {root_mean_squared_error(y_wide, p):7.1f} | RMSLE {np.sqrt(mean_squared_log_error(y_wide, p)):.4f}")
+print("RMSLE equals RMSE on log1p:", np.isclose(np.sqrt(mean_squared_log_error(y_wide, over_10pct)),
+                                              root_mean_squared_error(np.log1p(y_wide), np.log1p(over_10pct))))
+```
+
+- RMSE is dominated by the largest values: one 20% miss on 10,000 outweighs 10% misses on everything. RMSLE treats a 10% miss as roughly the same at every scale. Kaggle's house-price and sales competitions use RMSLE for exactly this reason.
+
+**Which model is better? Depends on the metric.** Model A is usually excellent with rare disasters;
+model B is never great and never terrible:
+
+```python cell
+y_ab = rng.normal(50, 10, 1000)
+pred_a = y_ab + rng.normal(0, 1, 1000)
+pred_a[rng.choice(1000, 20, replace=False)] += 60      # 2% disasters
+pred_b = y_ab + rng.normal(0, 6, 1000)
+for name, p in [("A (rare disasters)", pred_a), ("B (steady)", pred_b)]:
+    print(f"{name:19s} MAE {mean_absolute_error(y_ab, p):5.2f} | RMSE {root_mean_squared_error(y_ab, p):5.2f} | "
+          f"90% pinball {mean_pinball_loss(y_ab, p, alpha=0.9):.2f}")
+```
+
+- MAE prefers A, RMSE prefers B. If a 60-unit miss means a lost customer (big misses are disproportionately costly), RMSE is the right judge and B is the better model. If cost is linear in the error, A wins. This is the decision the metric encodes.
+
+## Applications & trade-offs
+
+- **MAE**: delivery times, wait times, demand forecasts where each unit of error costs the same; easy to communicate.
+- **RMSE**: physical measurements, energy load, anything where large errors are disproportionately harmful; the default in many benchmarks.
+- **R²**: explaining variance in scientific and business analyses; comparing models on the **same** test set. Never on its own.
+- **MAPE / sMAPE**: retail and finance reporting, only for series far from 0. Weighted MAPE ($\sum|e| / \sum y$) is a more stable alternative.
+- **RMSLE**: prices, counts and sales spanning orders of magnitude. **Pinball**: quantile and inventory forecasts (lesson 12).
+
+## Common mistakes
+
+<Callout type="warning" title="Using the removed squared=False argument">
+
+Older code computed RMSE with `mean_squared_error(..., squared=False)`. That argument was deprecated
+and has been removed:
+
+</Callout>
+
+```python cell raises
+mean_squared_error(actual, predicted, squared=False)
+```
+
+Fix: `root_mean_squared_error(actual, predicted)` (or `np.sqrt(mean_squared_error(...))`). Pin library
+versions in projects so this kind of change doesn't break silently-copied snippets.
+
+<Callout type="warning" title="Swapping y_true and y_pred">
+
+Symmetric metrics (MAE, RMSE) don't care about the order; R², MAPE and RMSLE do, and give a wrong
+number without any error:
+
+</Callout>
+
+```python cell
+print(f"r2_score(actual, predicted) = {r2_score(actual, predicted):.3f}")
+print(f"r2_score(predicted, actual) = {r2_score(predicted, actual):.3f}   (wrong order)")
+print(f"MAPE right / wrong order: {mean_absolute_percentage_error(actual, predicted):.3f} / {mean_absolute_percentage_error(predicted, actual):.3f}")
+```
+
+Fix: scikit-learn's metrics are always `metric(y_true, y_pred)`; pass them by keyword in shared code:
+`r2_score(y_true=actual, y_pred=predicted)`.
+
+<Callout type="warning" title="Averaging RMSE over folds or groups">
+
+The mean of five folds' RMSEs is not the RMSE of all predictions together (square roots don't
+average). Either average MSE and take the root once, or say clearly which one you report. The same
+applies when averaging per-store or per-region RMSEs: large and small stores get equal weight.
+
+</Callout>
+
+<Callout type="warning" title="Reporting only R² on training data">
+
+A training R² of 0.95 says nothing about new data (the noise features above raised training R² from 0.74
+to 0.88 and cut new-data R² from 0.67 to 0.48). Report MAE or RMSE and R² on held-out data.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: residuals (2, −2, 2, −2, 20). MAE and RMSE?">
+
+MAE $= 28/5 = 5.6$. MSE $= (4 \cdot 4 + 400)/5 = 83.2$, RMSE $= 9.12$. The one 20 makes RMSE 1.6 times MAE.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: a model's test R² is −0.2. What does that mean?">
+
+On this test set it does worse than always predicting the test set's mean value. Something is badly wrong: overfitting, a distribution shift, leakage in training, or a few huge errors.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: forecasting daily sales of a rarely sold spare part (often 0 or 1). MAPE?">
+
+No: MAPE is undefined at 0 and explodes near it. Use MAE (or weighted MAPE, $\sum|e|/\sum y$), or a quantile loss if stock-outs cost more than overstock.
+
+</Reveal>
+
+## Say it in an interview
+
+> "I pick the regression metric from the cost of errors: MAE when cost is linear and I want something
+> easy to explain, RMSE when large misses are disproportionately bad (it's dominated by the biggest
+> errors), RMSLE or MAPE for relative errors, avoiding MAPE near zero. R² says how much better than
+> predicting the mean the model is; it can be negative on test data and depends on the target's spread,
+> so I always report it alongside an error in the target's units."
+
+<KeyTakeaways>
+
+- **MAE** = typical miss in the target's units; **RMSE** weights big misses heavily (RMSE/MAE ≫ 1 signals rare large errors).
+- **R²** compares with predicting the mean; it can be negative on test data and depends on the spread of $y$.
+- Training R² always rises with more features; **adjusted R²** and held-out data don't.
+- **MAPE** explodes near zero and favours under-forecasts; **RMSLE** measures relative error across scales.
+- The metric encodes the business decision: different metrics can prefer different models.
+
+</KeyTakeaways>
+
+<References>
+
+- Rob J. Hyndman, Anne B. Koehler, ["Another look at measures of forecast accuracy"](https://doi.org/10.1016/j.ijforecast.2006.03.001), International Journal of Forecasting (2006): MAE, RMSE, MAPE, sMAPE and their pitfalls.
+- Cort J. Willmott, Kenji Matsuura, ["Advantages of the mean absolute error (MAE) over the root mean square error (RMSE)"](https://doi.org/10.3354/cr030079), Climate Research (2005); and Tianfeng Chai, Roland Draxler, ["Root mean square error (RMSE) or mean absolute error (MAE)?"](https://doi.org/10.5194/gmd-7-1247-2014), Geoscientific Model Development (2014): both sides of the debate.
+- Rob J. Hyndman, George Athanasopoulos, [_Forecasting: Principles and Practice_](https://otexts.com/fpp3/accuracy.html) (3rd ed.), section 5.8: evaluating point forecast accuracy.
+- scikit-learn user guide, [Regression metrics](https://scikit-learn.org/stable/modules/model_evaluation.html#regression-metrics).
+
+</References>

@@ -1,0 +1,439 @@
+<svg role="img" aria-label="Figure: plot" style="width:100%;height:auto;max-width:545px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 408.423125 222.808781" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="lora-and-parameter-efficient-fine-tuning-c6-1-figure_1">
+  <g id="lora-and-parameter-efficient-fine-tuning-c6-1-patch_1">
+   <path d="M 0 222.808781 
+L 408.423125 222.808781 
+L 408.423125 0 
+L 0 0 
+L 0 222.808781 
+z
+" style="fill: none"/>
+  </g>
+  <g id="lora-and-parameter-efficient-fine-tuning-c6-1-axes_1">
+   <g id="lora-and-parameter-efficient-fine-tuning-c6-1-patch_2">
+    <path d="M 44.103125 184.608 
+L 401.223125 184.608 
+L 401.223125 7.2 
+L 44.103125 7.2 
+L 44.103125 184.608 
+z
+" style="fill: none"/>
+   </g>
+   <g id="lora-and-parameter-efficient-fine-tuning-c6-1-matplotlib.axis_1">
+    <g id="lora-and-parameter-efficient-fine-tuning-c6-1-xtick_1">
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_1">
+      <path d="M 57.779517 184.608 
+L 57.779517 7.2 
+" clip-path="url(#lora-and-parameter-efficient-fine-tuning-c6-1-pab6b72721d)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_2">
+      <defs>
+       <path id="lora-and-parameter-efficient-fine-tuning-c6-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#lora-and-parameter-efficient-fine-tuning-c6-1-mb1acc0306a" x="57.779517" y="184.608" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="57.779517" y="199.205656" transform="rotate(-0 57.779517 199.205656)">0</text>
+     </g>
+    </g>
+    <g id="lora-and-parameter-efficient-fine-tuning-c6-1-xtick_2">
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_3">
+      <path d="M 108.906217 184.608 
+L 108.906217 7.2 
+" clip-path="url(#lora-and-parameter-efficient-fine-tuning-c6-1-pab6b72721d)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_4">
+      <g>
+       <use xlink:href="#lora-and-parameter-efficient-fine-tuning-c6-1-mb1acc0306a" x="108.906217" y="184.608" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="108.906217" y="199.205656" transform="rotate(-0 108.906217 199.205656)">20</text>
+     </g>
+    </g>
+    <g id="lora-and-parameter-efficient-fine-tuning-c6-1-xtick_3">
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_5">
+      <path d="M 160.032917 184.608 
+L 160.032917 7.2 
+" clip-path="url(#lora-and-parameter-efficient-fine-tuning-c6-1-pab6b72721d)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_6">
+      <g>
+       <use xlink:href="#lora-and-parameter-efficient-fine-tuning-c6-1-mb1acc0306a" x="160.032917" y="184.608" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="160.032917" y="199.205656" transform="rotate(-0 160.032917 199.205656)">40</text>
+     </g>
+    </g>
+    <g id="lora-and-parameter-efficient-fine-tuning-c6-1-xtick_4">
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_7">
+      <path d="M 211.159617 184.608 
+L 211.159617 7.2 
+" clip-path="url(#lora-and-parameter-efficient-fine-tuning-c6-1-pab6b72721d)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_8">
+      <g>
+       <use xlink:href="#lora-and-parameter-efficient-fine-tuning-c6-1-mb1acc0306a" x="211.159617" y="184.608" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="211.159617" y="199.205656" transform="rotate(-0 211.159617 199.205656)">60</text>
+     </g>
+    </g>
+    <g id="lora-and-parameter-efficient-fine-tuning-c6-1-xtick_5">
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_9">
+      <path d="M 262.286318 184.608 
+L 262.286318 7.2 
+" clip-path="url(#lora-and-parameter-efficient-fine-tuning-c6-1-pab6b72721d)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_10">
+      <g>
+       <use xlink:href="#lora-and-parameter-efficient-fine-tuning-c6-1-mb1acc0306a" x="262.286318" y="184.608" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="262.286318" y="199.205656" transform="rotate(-0 262.286318 199.205656)">80</text>
+     </g>
+    </g>
+    <g id="lora-and-parameter-efficient-fine-tuning-c6-1-xtick_6">
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_11">
+      <path d="M 313.413018 184.608 
+L 313.413018 7.2 
+" clip-path="url(#lora-and-parameter-efficient-fine-tuning-c6-1-pab6b72721d)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_12">
+      <g>
+       <use xlink:href="#lora-and-parameter-efficient-fine-tuning-c6-1-mb1acc0306a" x="313.413018" y="184.608" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="313.413018" y="199.205656" transform="rotate(-0 313.413018 199.205656)">100</text>
+     </g>
+    </g>
+    <g id="lora-and-parameter-efficient-fine-tuning-c6-1-xtick_7">
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_13">
+      <path d="M 364.539718 184.608 
+L 364.539718 7.2 
+" clip-path="url(#lora-and-parameter-efficient-fine-tuning-c6-1-pab6b72721d)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_14">
+      <g>
+       <use xlink:href="#lora-and-parameter-efficient-fine-tuning-c6-1-mb1acc0306a" x="364.539718" y="184.608" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="364.539718" y="199.205656" transform="rotate(-0 364.539718 199.205656)">120</text>
+     </g>
+    </g>
+    <g id="lora-and-parameter-efficient-fine-tuning-c6-1-text_8">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="222.663125" y="213.206437" transform="rotate(-0 222.663125 213.206437)">singular value index</text>
+    </g>
+   </g>
+   <g id="lora-and-parameter-efficient-fine-tuning-c6-1-matplotlib.axis_2">
+    <g id="lora-and-parameter-efficient-fine-tuning-c6-1-ytick_1">
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_15">
+      <path d="M 44.103125 152.520135 
+L 401.223125 152.520135 
+" clip-path="url(#lora-and-parameter-efficient-fine-tuning-c6-1-pab6b72721d)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_16">
+      <defs>
+       <path id="lora-and-parameter-efficient-fine-tuning-c6-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#lora-and-parameter-efficient-fine-tuning-c6-1-m1d6ed24c6e" x="44.103125" y="152.520135" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103125" y="156.318963" transform="rotate(-0 37.103125 156.318963)">0.2</text>
+     </g>
+    </g>
+    <g id="lora-and-parameter-efficient-fine-tuning-c6-1-ytick_2">
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_17">
+      <path d="M 44.103125 118.206101 
+L 401.223125 118.206101 
+" clip-path="url(#lora-and-parameter-efficient-fine-tuning-c6-1-pab6b72721d)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_18">
+      <g>
+       <use xlink:href="#lora-and-parameter-efficient-fine-tuning-c6-1-m1d6ed24c6e" x="44.103125" y="118.206101" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103125" y="122.004929" transform="rotate(-0 37.103125 122.004929)">0.4</text>
+     </g>
+    </g>
+    <g id="lora-and-parameter-efficient-fine-tuning-c6-1-ytick_3">
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_19">
+      <path d="M 44.103125 83.892067 
+L 401.223125 83.892067 
+" clip-path="url(#lora-and-parameter-efficient-fine-tuning-c6-1-pab6b72721d)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_20">
+      <g>
+       <use xlink:href="#lora-and-parameter-efficient-fine-tuning-c6-1-m1d6ed24c6e" x="44.103125" y="83.892067" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103125" y="87.690896" transform="rotate(-0 37.103125 87.690896)">0.6</text>
+     </g>
+    </g>
+    <g id="lora-and-parameter-efficient-fine-tuning-c6-1-ytick_4">
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_21">
+      <path d="M 44.103125 49.578034 
+L 401.223125 49.578034 
+" clip-path="url(#lora-and-parameter-efficient-fine-tuning-c6-1-pab6b72721d)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_22">
+      <g>
+       <use xlink:href="#lora-and-parameter-efficient-fine-tuning-c6-1-m1d6ed24c6e" x="44.103125" y="49.578034" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103125" y="53.376862" transform="rotate(-0 37.103125 53.376862)">0.8</text>
+     </g>
+    </g>
+    <g id="lora-and-parameter-efficient-fine-tuning-c6-1-ytick_5">
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_23">
+      <path d="M 44.103125 15.264 
+L 401.223125 15.264 
+" clip-path="url(#lora-and-parameter-efficient-fine-tuning-c6-1-pab6b72721d)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_24">
+      <g>
+       <use xlink:href="#lora-and-parameter-efficient-fine-tuning-c6-1-m1d6ed24c6e" x="44.103125" y="15.264" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lora-and-parameter-efficient-fine-tuning-c6-1-text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103125" y="19.062828" transform="rotate(-0 37.103125 19.062828)">1.0</text>
+     </g>
+    </g>
+    <g id="lora-and-parameter-efficient-fine-tuning-c6-1-text_14">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.797656" y="95.904" transform="rotate(-90 14.797656 95.904)">σᵢ / σ₁</text>
+    </g>
+   </g>
+   <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_25">
+    <path d="M 60.335852 15.264 
+L 62.892187 30.327436 
+L 65.448522 40.966439 
+L 68.004857 50.931115 
+L 70.561192 57.302537 
+L 73.117527 65.748176 
+L 75.673862 67.340004 
+L 78.230197 74.358808 
+L 80.786532 83.50974 
+L 83.342867 89.054033 
+L 85.899202 99.080026 
+L 88.455537 99.959034 
+L 91.011872 101.86248 
+L 93.568207 104.843976 
+L 96.124542 111.183564 
+L 98.680877 111.873819 
+L 106.349882 119.037413 
+L 108.906217 119.603673 
+L 114.018887 126.98469 
+L 116.575222 127.296231 
+L 119.131557 129.318687 
+L 121.687892 131.593437 
+L 124.244227 133.044622 
+L 126.800562 134.35524 
+L 129.356897 136.032959 
+L 131.913232 136.806595 
+L 134.469567 137.881888 
+L 137.025902 139.565396 
+L 139.582237 140.699425 
+L 147.251242 142.912014 
+L 149.807577 144.119857 
+L 152.363912 145.610178 
+L 154.920247 146.044643 
+L 157.476582 146.628799 
+L 160.032917 148.454072 
+L 162.589252 149.042994 
+L 167.701922 150.881311 
+L 170.258257 151.358111 
+L 172.814592 151.582813 
+L 175.370927 152.655071 
+L 177.927262 153.453036 
+L 180.483597 154.55895 
+L 185.596267 155.022123 
+L 188.152602 155.260592 
+L 190.708937 155.864641 
+L 193.265272 156.180393 
+L 195.821607 156.992475 
+L 198.377942 157.394451 
+L 200.934277 157.597066 
+L 203.490612 158.219697 
+L 206.046947 158.676808 
+L 208.603282 159.019727 
+L 213.715952 160.145063 
+L 218.828622 160.580213 
+L 221.384957 161.412163 
+L 229.053963 161.924995 
+L 231.610298 162.417303 
+L 234.166633 162.726549 
+L 236.722968 163.166736 
+L 239.279303 163.2338 
+L 241.835638 163.616515 
+L 244.391973 163.813437 
+L 246.948308 164.284024 
+L 252.060978 164.796618 
+L 254.617313 164.871516 
+L 257.173648 165.347012 
+L 264.842653 165.861661 
+L 272.511658 166.893424 
+L 282.736998 167.274179 
+L 285.293333 167.550609 
+L 287.849668 167.559203 
+L 290.406003 167.730774 
+L 292.962338 168.166852 
+L 305.744013 168.850248 
+L 308.300348 169.192183 
+L 315.969353 169.661986 
+L 331.307363 170.483821 
+L 333.863698 170.577552 
+L 338.976368 171.058849 
+L 341.532703 171.087974 
+L 346.645373 171.379693 
+L 349.201708 171.53158 
+L 351.758043 171.550853 
+L 354.314378 171.799469 
+L 364.539718 172.246869 
+L 382.434063 172.948208 
+L 384.990398 173.094816 
+L 384.990398 173.094816 
+" clip-path="url(#lora-and-parameter-efficient-fine-tuning-c6-1-pab6b72721d)" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_26">
+    <path d="M 60.335852 15.264 
+L 62.892187 58.609847 
+L 65.448522 70.636927 
+L 68.004857 78.748542 
+L 70.561192 82.593518 
+L 73.117527 83.340166 
+L 75.673862 92.822331 
+L 80.786532 105.041187 
+L 83.342867 122.260849 
+L 85.899202 130.425273 
+L 88.455537 132.831254 
+L 91.011872 136.44364 
+L 93.568207 137.392796 
+L 96.124542 139.653808 
+L 98.680877 144.64165 
+L 101.237212 145.572931 
+L 103.793547 146.111483 
+L 106.349882 146.765227 
+L 108.906217 147.931241 
+L 111.462552 149.978176 
+L 114.018887 150.504525 
+L 116.575222 153.083569 
+L 121.687892 153.720706 
+L 124.244227 154.931607 
+L 126.800562 155.426292 
+L 129.356897 156.096608 
+L 131.913232 157.115509 
+L 134.469567 157.491934 
+L 137.025902 158.245766 
+L 139.582237 158.799054 
+L 142.138572 159.189313 
+L 144.694907 159.733423 
+L 147.251242 160.724963 
+L 149.807577 160.913059 
+L 152.363912 162.295711 
+L 154.920247 162.396334 
+L 157.476582 162.660596 
+L 160.032917 162.743218 
+L 165.145587 163.531498 
+L 167.701922 164.068416 
+L 170.258257 164.1095 
+L 172.814592 164.651849 
+L 175.370927 165.003087 
+L 180.483597 165.554548 
+L 185.596267 166.215733 
+L 188.152602 166.280123 
+L 200.934277 167.513709 
+L 203.490612 167.604313 
+L 206.046947 167.920336 
+L 211.159617 168.193107 
+L 213.715952 168.676213 
+L 218.828622 168.932681 
+L 229.053963 169.688407 
+L 236.722968 170.13041 
+L 239.279303 170.163518 
+L 241.835638 170.594778 
+L 246.948308 170.763215 
+L 252.060978 171.208812 
+L 259.729983 171.479974 
+L 262.286318 171.705202 
+L 267.398988 171.949669 
+L 275.067993 172.352001 
+L 282.736998 172.625078 
+L 285.293333 172.65409 
+L 290.406003 173.08868 
+L 295.518673 173.261635 
+L 303.187678 173.563452 
+L 308.300348 173.743633 
+L 315.969353 174.225983 
+L 326.194693 174.508632 
+L 328.751028 174.734715 
+L 361.983383 175.757784 
+L 367.096053 176.003149 
+L 372.208723 176.115253 
+L 384.990398 176.544 
+L 384.990398 176.544 
+" clip-path="url(#lora-and-parameter-efficient-fine-tuning-c6-1-pab6b72721d)" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="lora-and-parameter-efficient-fine-tuning-c6-1-patch_3">
+    <path d="M 44.103125 184.608 
+L 44.103125 7.2 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lora-and-parameter-efficient-fine-tuning-c6-1-patch_4">
+    <path d="M 401.223125 184.608 
+L 401.223125 7.2 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lora-and-parameter-efficient-fine-tuning-c6-1-patch_5">
+    <path d="M 44.103125 184.608 
+L 401.223125 184.608 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lora-and-parameter-efficient-fine-tuning-c6-1-patch_6">
+    <path d="M 44.103125 7.2 
+L 401.223125 7.2 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lora-and-parameter-efficient-fine-tuning-c6-1-legend_1">
+    <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_27">
+     <path d="M 272.0575 20.298437 
+L 282.0575 20.298437 
+L 292.0575 20.298437 
+" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="lora-and-parameter-efficient-fine-tuning-c6-1-text_15">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="300.0575" y="23.798437" transform="rotate(-0 300.0575 23.798437)">layer 1 (784→512)</text>
+    </g>
+    <g id="lora-and-parameter-efficient-fine-tuning-c6-1-line2d_28">
+     <path d="M 272.0575 35.299219 
+L 282.0575 35.299219 
+L 292.0575 35.299219 
+" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="lora-and-parameter-efficient-fine-tuning-c6-1-text_16">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="300.0575" y="38.799219" transform="rotate(-0 300.0575 38.799219)">layer 2 (512→512)</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="lora-and-parameter-efficient-fine-tuning-c6-1-pab6b72721d">
+   <rect x="44.103125" y="7.2" width="357.12" height="177.408"/>
+  </clipPath>
+ </defs>
+</svg>

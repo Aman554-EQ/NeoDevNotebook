@@ -1,0 +1,342 @@
+---
+title: k-means clustering
+summary: "Finding groups without labels. The k-means objective (inertia), Lloyd's algorithm step by step and why it always stops, k-means++ seeding and restarts against bad local minima, choosing k with the elbow and silhouette, and the assumptions that make it fail, from scratch and with scikit-learn."
+estimatedMinutes: 25
+difficulty: simple
+section: Unsupervised & semi-supervised
+hardware: cpu
+objectives:
+  - Run Lloyd's algorithm by hand and explain why each step lowers the inertia
+  - Use k-means++ seeding and multiple restarts to avoid bad local minima
+  - Choose the number of clusters with the elbow method and the silhouette score
+  - Recognise when k-means fails (scale, shape, size) and compare clusterings with the adjusted Rand index
+prerequisites:
+  - Linear algebra for ML
+  - Multiple features & vectorisation
+tags: [clustering, k-means, k-means-plus-plus, inertia, silhouette, unsupervised]
+---
+
+## Analogy
+
+A city wants to open 3 delivery depots for its customers. Start by placing the depots anywhere. Then
+repeat two steps: every customer goes to the **nearest** depot; every depot moves to the **centre** of
+its customers. Customers switch depots, depots shift, and after a few rounds nothing moves any more.
+The depots now sit in the middle of natural customer groups.
+
+That's k-means. "Total travel" (the sum of squared distances from customers to their depot) only goes
+down at each step, so the process must stop.
+
+Where it breaks down: if the first depots were placed badly (two in the same neighbourhood), the process
+can settle into a poor arrangement it can't escape. And the method assumes customers come in round
+blobs: a long, thin suburb gets split between depots.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Unsupervised learning**: finding structure in data **without** labels (lesson 01).
+- **Clustering**: grouping examples so that members of a group are similar to each other and different from other groups.
+- **Centroid** $\boldsymbol\mu_c$: the mean of the points in cluster $c$.
+- **Inertia** (within-cluster sum of squares): the sum of squared distances from each point to its cluster's centroid; the k-means objective.
+- **Lloyd's algorithm**: alternate the **assign** step and the **update** step until assignments stop changing.
+- **k-means++**: a seeding method that spreads the initial centroids out; **n_init**: number of restarts, keeping the best.
+- **Elbow method**: plot inertia against $k$ and look for the bend. **Silhouette score**: how much closer each point is to its own cluster than to the next one, from −1 to 1.
+- **Adjusted Rand index (ARI)**: agreement between two clusterings (or a clustering and true labels), 1 = identical, 0 = chance.
+
+</Callout>
+
+k-means is Andrew Ng's first unsupervised algorithm (course 3) and still the default first try:
+fast, simple, and good when clusters are compact and similar in size. Lesson 27 covers what to use
+when they aren't.
+
+## See it
+
+<KMeansStepperViz />
+
+What to notice: the inertia readout only ever goes down. The bad start converges too, just to a worse
+answer. Inertia keeps falling as $k$ grows, so it can't choose $k$ on its own; the silhouette peaks at
+the true 3.
+
+## The formulas
+
+<Formula title="The k-means objective">
+
+$$
+J(c, \boldsymbol\mu) = \sum_{i=1}^{m}\big\lVert\mathbf{x}^{(i)} - \boldsymbol\mu_{c^{(i)}}\big\rVert^2
+$$
+
+<InPlainWords>
+
+- $c^{(i)}$ is the cluster point $i$ is assigned to; $\boldsymbol\mu_k$ is centroid $k$. $J$ is the inertia: total squared distance from points to their own centroid.
+- Small $J$ = tight clusters. But $J$ always falls as $k$ grows ($k = m$ gives $J = 0$, one cluster per point), so it can compare clusterings with the **same** $k$, not choose $k$.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Lloyd's two steps">
+
+$$
+\text{assign: } c^{(i)} = \arg\min_k \big\lVert\mathbf{x}^{(i)} - \boldsymbol\mu_k\big\rVert^2,
+\qquad
+\text{update: } \boldsymbol\mu_k = \frac{1}{|C_k|}\sum_{i \in C_k}\mathbf{x}^{(i)}
+$$
+
+<InPlainWords>
+
+- The assign step minimises $J$ over the assignments with the centroids fixed: each point picks the closest centroid.
+- The update step minimises $J$ over the centroids with the assignments fixed: the mean is the point that minimises the sum of squared distances to a set (lesson 12: squared error → mean).
+- Each step can only lower $J$ (or leave it), and there are finitely many assignments, so the algorithm always stops, at a **local** minimum.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="k-means++ seeding and the silhouette">
+
+$$
+P(\mathbf{x} \text{ chosen as next centre}) = \frac{D(\mathbf{x})^2}{\sum_{\mathbf{x}'} D(\mathbf{x}')^2},
+\qquad
+s(i) = \frac{b(i) - a(i)}{\max\big(a(i), b(i)\big)}
+$$
+
+<InPlainWords>
+
+- $D(\mathbf{x})$ is the distance from $\mathbf{x}$ to the nearest centre chosen so far. Far-away points are much more likely to become the next centre, so the initial centres spread out over the data. This provably gives an expected inertia within $O(\log k)$ of the optimum, before Lloyd even starts.
+- $a(i)$ = mean distance from point $i$ to the other points in its cluster; $b(i)$ = mean distance to the points of the nearest other cluster. $s(i)$ near 1: well inside its cluster; near 0: on a border; negative: probably in the wrong cluster. The silhouette score is the mean of $s(i)$.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="k = 2 on six numbers">
+
+Points $1, 2, 3, 8, 9, 10$; starting centroids $1$ and $2$.
+
+- Assign: $1 \to$ centroid 1; $2, 3, 8, 9, 10 \to$ centroid 2 (8 is 6 from 2 but 7 from 1).
+- Update: centroid 1 $= 1$, centroid 2 $= (2 + 3 + 8 + 9 + 10)/5 = 6.4$.
+- Assign: $2$ and $3$ are now closer to 1 (distances 1 and 2) than to 6.4 → clusters $\{1, 2, 3\}$ and $\{8, 9, 10\}$.
+- Update: centroids $2$ and $9$. Assign again: nothing changes, stop.
+- Inertia: $(1 + 0 + 1) + (1 + 0 + 1) = 4$.
+
+Cell 2 runs exactly these steps.
+
+</WorkedExample>
+
+## Algorithm
+
+k-means with restarts:
+
+1. Standardise the features (k-means uses Euclidean distance).
+2. For each of `n_init` restarts: seed $k$ centroids with k-means++; repeat assign and update until the assignments stop changing (or `max_iter`).
+3. Keep the run with the lowest inertia.
+4. Choose $k$ by looking at the elbow, the silhouette, and whether the clusters are useful for the task.
+
+Cost per iteration: $O(mkd)$, which is why k-means scales to millions of points (and `MiniBatchKMeans` further).
+
+## Code
+
+**Lloyd's algorithm from scratch**, against scikit-learn from the same start:
+
+```python cell
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+from sklearn.datasets import make_blobs
+
+X, y_true = make_blobs(n_samples=300, centers=4, cluster_std=0.9, random_state=3)
+
+def lloyd(X, centroids, max_iter=100):
+    history = []
+    for it in range(max_iter):
+        d2 = ((X[:, None, :] - centroids[None, :, :]) ** 2).sum(axis=2)   # (m, k) squared distances
+        assign = d2.argmin(axis=1)                                           # assign step
+        history.append(d2[np.arange(len(X)), assign].sum())                  # inertia
+        new = np.array([X[assign == k].mean(axis=0) for k in range(len(centroids))])   # update step
+        if np.allclose(new, centroids):
+            break
+        centroids = new
+    return centroids, assign, history
+
+init = X[np.random.default_rng(0).choice(len(X), 4, replace=False)]
+centroids, assign, history = lloyd(X, init.copy())
+sk = KMeans(n_clusters=4, init=init, n_init=1).fit(X)
+print("inertia per iteration:", np.round(history, 1))
+print(f"ours {history[-1]:.2f} | scikit-learn {sk.inertia_:.2f} | same centroids: {np.allclose(np.sort(centroids, 0), np.sort(sk.cluster_centers_, 0))}")
+```
+
+- The inertia never increases from one iteration to the next. scikit-learn, started from the same centroids, reaches the same solution.
+
+**The worked example:**
+
+```python cell
+x6 = np.array([[1.0], [2.0], [3.0], [8.0], [9.0], [10.0]])
+c, a, h = lloyd(x6, np.array([[1.0], [2.0]]))
+print("final centroids:", c.ravel(), "| assignments:", a, "| inertia per step:", np.round(h, 2))
+```
+
+**Bad local minima, and the fix:** 50 runs from random starts vs k-means++ with restarts.
+
+```python cell
+X9, y9 = make_blobs(n_samples=900, centers=9, cluster_std=0.6, center_box=(-12, 12), random_state=5)
+random_starts = [KMeans(9, init="random", n_init=1, random_state=s).fit(X9).inertia_ for s in range(50)]
+pp = [KMeans(9, init="k-means++", n_init=1, random_state=s).fit(X9).inertia_ for s in range(50)]
+best = KMeans(9, n_init=10, random_state=0).fit(X9).inertia_
+print(f"random init, 1 run:  best {min(random_starts):.0f} | median {np.median(random_starts):.0f} | worst {max(random_starts):.0f}")
+print(f"k-means++, 1 run:    best {min(pp):.0f} | median {np.median(pp):.0f} | worst {max(pp):.0f}")
+print(f"k-means++, n_init=10: {best:.0f}")
+print(f"share of single random runs stuck above the best by >5%: {np.mean(np.array(random_starts) > 1.05 * best):.0%}")
+```
+
+- With 9 clusters, a random start often puts two centroids in one blob and none in another; Lloyd can't fix that. k-means++ is better on average, and keeping the best of 10 restarts (scikit-learn's habit) gets the good answer reliably.
+
+**Choosing k**: elbow and silhouette on the 4-blob data.
+
+```python cell
+from sklearn.metrics import silhouette_score
+
+ks = range(2, 9)
+inertias, sils = [], []
+for k in ks:
+    km = KMeans(k, n_init=10, random_state=0).fit(X)
+    inertias.append(km.inertia_)
+    sils.append(silhouette_score(X, km.labels_))
+print("k:          ", list(ks))
+print("inertia:    ", np.round(inertias, 0))
+print("silhouette: ", np.round(sils, 3))
+fig, axes = plt.subplots(1, 2, figsize=(9, 3.2))
+axes[0].plot(list(ks), inertias, marker="o")
+axes[0].set_title("Elbow: inertia vs k")
+axes[1].plot(list(ks), sils, marker="o", color="C1")
+axes[1].set_title("Silhouette vs k")
+for ax in axes:
+    ax.set_xlabel("k")
+plt.show()
+```
+
+- Inertia drops steeply until $k = 4$ and slowly afterwards: the elbow. The silhouette peaks at 4 too. On real data the elbow is often vague; then choose $k$ by what's useful (how many customer segments can marketing act on?).
+
+**Where k-means fails**: unscaled features, and clusters that aren't round blobs.
+
+```python cell
+from sklearn.datasets import make_moons
+from sklearn.metrics import adjusted_rand_score
+from sklearn.preprocessing import StandardScaler
+
+Xs = X.copy()
+Xs[:, 1] *= 100                                                # second feature in different units
+for name, data in [("original", X), ("feature 2 × 100", Xs), ("feature 2 × 100, standardised", StandardScaler().fit_transform(Xs))]:
+    labels = KMeans(4, n_init=10, random_state=0).fit_predict(data)
+    print(f"{name:31s} ARI vs true blobs {adjusted_rand_score(y_true, labels):.3f}")
+
+Xm, ym = make_moons(400, noise=0.05, random_state=0)
+print(f"{'two moons':31s} ARI {adjusted_rand_score(ym, KMeans(2, n_init=10, random_state=0).fit_predict(Xm)):.3f}")
+stretched = X @ np.array([[0.6, -0.64], [-0.41, 0.85]])        # blobs sheared into long ellipses
+print(f"{'stretched blobs':31s} ARI {adjusted_rand_score(y_true, KMeans(4, n_init=10, random_state=0).fit_predict(stretched)):.3f}")
+```
+
+- With one feature 100 times larger, distance is essentially that feature alone. These blobs happen to be fairly well separated along it, so the damage is partial (ARI 0.93, some blobs split wrongly); on most data it is worse. Standardising restores a perfect match. Moons and stretched ellipses violate k-means' hidden assumption of round, equal-sized clusters: lesson 27's DBSCAN and Gaussian mixtures handle those.
+
+**MiniBatchKMeans for large data:**
+
+```python cell
+from sklearn.cluster import MiniBatchKMeans
+
+X_big, _ = make_blobs(n_samples=200_000, centers=8, random_state=1)
+full = KMeans(8, n_init=3, random_state=0).fit(X_big)
+mini = MiniBatchKMeans(8, batch_size=2048, n_init=3, random_state=0).fit(X_big)
+print(f"KMeans inertia {full.inertia_:,.0f} | MiniBatchKMeans {mini.inertia_:,.0f} ({mini.inertia_ / full.inertia_ - 1:+.2%})")
+```
+
+- Mini-batch k-means updates the centroids from small random batches (like mini-batch gradient descent, lesson 09): much faster on big data, at a small cost in inertia.
+
+## Applications & trade-offs
+
+- **Where it's used**: customer and market segmentation, document and image grouping, colour quantisation, vector quantisation (compressing embeddings into codebooks, inside product quantisation for vector search), initialising Gaussian mixtures, and as a feature (distance to each centroid).
+- **Strengths**: simple, fast, scales to huge data, easy to explain ("each segment is described by its centre").
+- **Weaknesses**: you must choose $k$; sensitive to initialisation (use k-means++ and restarts), feature scale and outliers (a mean is pulled by outliers; `KMedoids` isn't); assumes convex, similar-sized, roughly spherical clusters; every point is forced into a cluster (no "noise").
+
+## Common mistakes
+
+<Callout type="warning" title="Asking for more clusters than points">
+
+A $k$ that worked on the full data can fail on a small subset:
+
+</Callout>
+
+```python cell raises
+KMeans(n_clusters=10, n_init=1).fit(x6)
+```
+
+Fix: $k$ must be at most the number of samples, and in practice far smaller; check it when clustering small subgroups.
+
+<Callout type="warning" title="Comparing cluster numbers across runs">
+
+Cluster IDs are arbitrary: two runs can find the same clusters with different numbers:
+
+</Callout>
+
+```python cell
+run_a = KMeans(4, n_init=1, random_state=1).fit_predict(X)
+run_b = KMeans(4, n_init=1, random_state=7).fit_predict(X)
+print(f"same label in both runs: {np.mean(run_a == run_b):.0%} of points | adjusted Rand index: {adjusted_rand_score(run_a, run_b):.3f}")
+```
+
+The two runs find exactly the same clusters (ARI 1.0) but not a single point has the same label number in both.
+Compare clusterings with ARI or NMI, never by matching IDs; and when tracking segments over time, match
+them by centroid, not by number.
+
+<Callout type="warning" title="Clustering unscaled features">
+
+The scaling cell: one large-unit feature decides everything. Standardise (or deliberately weight)
+features before k-means, exactly as for kNN (lesson 18).
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: centroids at 0 and 10. Where do the points 3, 4, 7 and 12 go, and where do the centroids move?">
+
+3, 4 → centroid 0; 7, 12 → centroid 10. New centroids: $3.5$ and $9.5$.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why can't the inertia choose k?">
+
+It always decreases as $k$ increases (more centroids are never farther away); with $k = m$ it's 0. Use the elbow, the silhouette, or a downstream purpose.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: a point has a = 2.0 (own cluster) and b = 1.5 (nearest other). Its silhouette, and what does it suggest?">
+
+$s = (1.5 - 2.0)/2.0 = -0.25$: it's closer on average to the other cluster, so it's probably assigned to the wrong one.
+
+</Reveal>
+
+## Say it in an interview
+
+> "k-means minimises the within-cluster sum of squared distances. Lloyd's algorithm alternates assigning
+> points to the nearest centroid and moving centroids to their cluster means; each step lowers the
+> objective, so it converges, but only to a local minimum, which is why we use k-means++ seeding and
+> several restarts. I scale features first, choose k with the elbow and silhouette plus business sense,
+> and switch to DBSCAN or a Gaussian mixture when clusters aren't round blobs."
+
+<KeyTakeaways>
+
+- k-means minimises **inertia**: the sum of squared distances to each point's centroid.
+- **Lloyd's algorithm** alternates assign and update; each step lowers inertia, so it converges, to a local minimum.
+- **k-means++** seeding plus restarts (`n_init`) avoid bad local minima.
+- Choose $k$ with the **elbow** and **silhouette** (and usefulness); inertia alone always prefers more clusters.
+- Scale features; expect failure on non-round, unequal or noisy clusters; compare clusterings with ARI.
+
+</KeyTakeaways>
+
+<References>
+
+- Stuart Lloyd, ["Least squares quantization in PCM"](https://doi.org/10.1109/TIT.1982.1056489), IEEE Transactions on Information Theory (1982, written 1957).
+- David Arthur, Sergei Vassilvitskii, ["k-means++: The Advantages of Careful Seeding"](https://dl.acm.org/doi/10.5555/1283383.1283494), SODA (2007).
+- Peter Rousseeuw, ["Silhouettes: a graphical aid to the interpretation and validation of cluster analysis"](<https://doi.org/10.1016/0377-0427(87)90125-7>), Journal of Computational and Applied Mathematics (1987).
+- Andrew Ng, [Machine Learning Specialization](https://www.coursera.org/specializations/machine-learning-introduction), course 3, week 1 (clustering, k-means).
+- scikit-learn user guide, [K-means](https://scikit-learn.org/stable/modules/clustering.html#k-means) and [Clustering performance evaluation](https://scikit-learn.org/stable/modules/clustering.html#clustering-performance-evaluation).
+
+</References>

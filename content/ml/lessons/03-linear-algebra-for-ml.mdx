@@ -1,0 +1,350 @@
+---
+title: Linear algebra for ML
+summary: The handful of linear-algebra ideas that ML runs on. Vectors as data points, the dot product as a similarity score, matrices as functions, matrix multiplication as many dot products at once, norms, broadcasting, and why shapes are the first thing to check when code breaks.
+estimatedMinutes: 30
+difficulty: easy
+section: Foundations
+hardware: cpu
+objectives:
+  - Represent samples, weights and datasets as vectors and matrices, and state their shapes
+  - Compute and interpret a dot product, cosine similarity and L1 / L2 norms
+  - Explain matrix-vector and matrix-matrix multiplication as many dot products, and predict the result's shape
+  - Use NumPy broadcasting correctly and read shape-mismatch errors
+  - Explain why vectorised code is faster than Python loops
+prerequisites:
+  - Data, features & splits
+tags: [linear-algebra, vectors, matrices, dot-product, numpy, broadcasting]
+---
+
+## Analogy
+
+A recipe score. Each dish has amounts of a few ingredients: $x = [\text{sugar}, \text{salt}, \text{chilli}]$.
+A taster has preferences, one weight per ingredient: $w = [0.5, -1, 2]$ (likes sweet, hates salty,
+loves spicy). Their score for a dish is "multiply each amount by its weight and add up": that is the
+**dot product** $w \cdot x$. Ten tasters scoring a dish at once is a **matrix** times a vector. Ten
+tasters scoring a hundred dishes is a matrix times a matrix.
+
+Almost every model in this course, from linear regression to the attention inside GPT, is built
+from exactly these weighted sums.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Scalar**: one number. **Vector**: an ordered list of numbers, $x \in \mathbb{R}^d$, a point or arrow in $d$-dimensional space.
+- **Matrix**: a 2D grid, $W \in \mathbb{R}^{m \times n}$ ($m$ rows, $n$ columns). **Tensor**: the same idea with any number of axes (images are 3D: channels × height × width).
+- **Dot product** $a \cdot b$: multiply matching entries and sum. Large and positive when vectors point the same way, 0 when perpendicular, negative when opposite.
+- **Norm**: a vector's length. **L2** (Euclidean) $\lVert x \rVert_2$; **L1** $\lVert x \rVert_1$ (sum of absolute values).
+- **Cosine similarity**: the dot product of the two vectors after scaling each to length 1; it measures only direction, from −1 to 1.
+- **Transpose** $A^\top$: rows become columns. **Identity** $I$: the matrix that changes nothing.
+- **Shape**: the size of each axis, e.g. `(n, d)`. Most ML bugs are shape bugs.
+
+</Callout>
+
+In ML, the dataset $X$ is an $(n, d)$ matrix (one row per sample), a linear model's weights $w$ are a
+$d$-vector, and **all $n$ predictions at once** are $Xw + b$: one matrix-vector product.
+
+## See it
+
+<VectorViz />
+
+## The formulas
+
+<Formula title="Dot product, norm and cosine similarity">
+
+$$
+a \cdot b = \sum_{j=1}^{d} a_j b_j = \lVert a \rVert \, \lVert b \rVert \cos\theta,
+\qquad
+\lVert a \rVert_2 = \sqrt{\sum_{j} a_j^2},
+\qquad
+\cos\theta = \frac{a \cdot b}{\lVert a \rVert\,\lVert b \rVert}
+$$
+
+<InPlainWords>
+
+- The dot product multiplies coordinate by coordinate and adds. Geometrically it is (length of $a$) × (length of $b$) × (how aligned they are).
+- $\lVert a \rVert_2$ is Pythagoras in $d$ dimensions: the straight-line length of the arrow.
+- $\cos\theta$ removes both lengths and keeps only the angle: 1 = same direction, 0 = unrelated, −1 = opposite. Search engines and LLM retrieval rank documents by it.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Matrix times vector, matrix times matrix">
+
+$$
+(Wx)_i = \sum_{j=1}^{n} W_{ij}\, x_j = (\text{row } i \text{ of } W) \cdot x,
+\qquad
+(AB)_{ik} = \sum_{j} A_{ij} B_{jk},
+\qquad
+(m \times n)(n \times p) \to (m \times p)
+$$
+
+<InPlainWords>
+
+- Each output entry of $Wx$ is one row of $W$ dotted with $x$. A matrix with $m$ rows turns an $n$-vector into an $m$-vector: it is a function.
+- In $AB$, entry $(i, k)$ is row $i$ of $A$ dotted with column $k$ of $B$.
+- The **inner** sizes must match ($n$ and $n$); the result has the **outer** sizes ($m$ and $p$). Check this before you run the code.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="two vectors, every quantity">
+
+$a = [2, 1, 1]$ and $b = [1, 2, 0]$.
+
+- $a \cdot b = 2\cdot1 + 1\cdot2 + 1\cdot0 = 4$.
+- $\lVert a \rVert = \sqrt{4 + 1 + 1} = \sqrt{6} \approx 2.449$; $\lVert b \rVert = \sqrt{5} \approx 2.236$.
+- $\cos\theta = 4 / (2.449 \times 2.236) \approx 0.730$, so $\theta \approx 43.1°$.
+- L1 norm of $a$: $|2| + |1| + |1| = 4$.
+- With the 90° rotation $W = \begin{bmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}$: $Wa = [0\cdot2 - 1\cdot1 + 0,\; 1\cdot2 + 0 + 0,\; 1] = [-1, 2, 1]$.
+
+The first code cell checks every number.
+
+</WorkedExample>
+
+## Algorithm
+
+Reading a matrix product before running it:
+
+1. Write the shape of each operand, e.g. `X: (n, d)`, `w: (d,)`.
+2. Check the inner dimensions match; if not, you probably need a transpose (`X.T`) or the other order.
+3. The result's shape is the outer dimensions: `(n, d) @ (d,) → (n,)`.
+4. For element-wise operations (`+`, `*`), apply the **broadcasting** rules instead: align shapes from
+   the right; sizes must be equal or 1; a size-1 axis is stretched.
+
+## Code
+
+```python cell
+import numpy as np
+
+a = np.array([2.0, 1.0, 1.0])
+b = np.array([1.0, 2.0, 0.0])
+dot = a @ b                                    # same as np.dot(a, b) or (a * b).sum()
+cos = dot / (np.linalg.norm(a) * np.linalg.norm(b))
+print("a·b =", dot)
+print("‖a‖₂ =", round(np.linalg.norm(a), 3), "| ‖b‖₂ =", round(np.linalg.norm(b), 3))
+print("‖a‖₁ =", np.linalg.norm(a, ord=1))
+print(f"cos θ = {cos:.3f}  →  θ = {np.degrees(np.arccos(cos)):.1f}°")
+
+W = np.array([[0, -1, 0], [1, 0, 0], [0, 0, 1]], dtype=float)   # rotate 90° about z
+print("W a =", W @ a, "| length unchanged:", round(np.linalg.norm(W @ a), 3))
+```
+
+- `@` is matrix multiplication in Python. For two 1-D arrays it is the dot product.
+- `np.linalg.norm` defaults to L2; `ord=1` gives L1.
+
+**A whole dataset at once.** Predictions of a linear model for every row: one matrix-vector product.
+
+```python cell
+rng = np.random.default_rng(0)
+X = rng.normal(size=(5, 3))          # 5 samples, 3 features
+w = np.array([0.5, -1.0, 2.0])       # one weight per feature
+bias = 0.1
+
+loop_preds = np.array([sum(X[i, j] * w[j] for j in range(3)) + bias for i in range(5)])
+vector_preds = X @ w + bias
+print("X:", X.shape, "| w:", w.shape, "| X @ w:", (X @ w).shape)
+print("predictions:", vector_preds.round(3))
+print("loop and vectorised agree:", np.allclose(loop_preds, vector_preds))
+```
+
+- `X @ w` computes all 5 dot products (row $i$ · $w$) in one call. The `+ b` is broadcasting: a scalar is added to every entry.
+- Same numbers as the double loop, written in one line, and much faster for real sizes.
+
+**Matrix × matrix.** Several weight vectors at once: a layer with 4 outputs is a $(3, 4)$ weight matrix.
+
+```python cell
+W_layer = rng.normal(size=(3, 4))     # 3 inputs → 4 outputs
+out = X @ W_layer                      # (5, 3) @ (3, 4) → (5, 4)
+print("(5, 3) @ (3, 4) ->", out.shape)
+print("entry [0, 2] equals row 0 of X · column 2 of W:", np.isclose(out[0, 2], X[0] @ W_layer[:, 2]))
+print("(AB)ᵀ == BᵀAᵀ:", np.allclose((X @ W_layer).T, W_layer.T @ X.T))
+```
+
+- This is exactly what a neural-network layer does (lesson 32): `X @ W + b`, one row per sample, one column per output unit.
+
+**Broadcasting.** Standardising every column at once: `(5, 3) - (3,)` stretches the means across all rows.
+
+```python cell
+means = X.mean(axis=0)                 # shape (3,): one mean per column
+stds = X.std(axis=0)
+Z = (X - means) / stds                 # (5, 3) - (3,) → (5, 3)
+print("shapes:", X.shape, means.shape, Z.shape)
+print("column means after:", Z.mean(axis=0).round(6) + 0.0)
+
+row_sums = X.sum(axis=1, keepdims=True)    # (5, 1): keep the axis so it broadcasts per row
+print("each row divided by its own sum, shape:", (X / row_sums).shape)
+```
+
+- `axis=0` reduces over rows (one result per column); `axis=1` over columns (one per row).
+- `keepdims=True` keeps a size-1 axis, so `(5, 3) / (5, 1)` divides each row by its own value.
+  Without it, `(5, 3) / (5,)` would line up the 5 with the 3 and fail.
+
+**Speed.** Vectorised operations run in compiled code over contiguous memory instead of the Python interpreter.
+
+```python cell
+import time
+
+big = rng.normal(size=(200_000, 16))
+weights = rng.normal(size=16)
+
+start = time.perf_counter()
+slow = [float(np.dot(row, weights)) for row in big]
+loop_time = time.perf_counter() - start
+
+start = time.perf_counter()
+fast = big @ weights
+vector_time = time.perf_counter() - start
+
+print("same result:", np.allclose(slow, fast))
+print("vectorised is at least 20× faster:", loop_time > 20 * vector_time)
+```
+
+- On a typical machine the matrix product is hundreds of times faster than the Python loop. On a
+  GPU (lesson 39) the gap grows further: thousands of multiply-adds run in parallel.
+
+**Cosine similarity in practice.** Which "document" is closest to a query? Each is a vector of word counts.
+
+```python cell
+vocab = ["ball", "goal", "team", "vote", "law"]
+docs = np.array([
+    [3, 2, 4, 0, 0],    # sports article
+    [0, 0, 1, 4, 3],    # politics article
+    [1, 1, 1, 1, 1],    # mixed
+], dtype=float)
+query = np.array([1, 1, 0, 0, 0], dtype=float)     # "ball goal"
+
+unit_docs = docs / np.linalg.norm(docs, axis=1, keepdims=True)
+scores = unit_docs @ (query / np.linalg.norm(query))
+for name, s in zip(["sports", "politics", "mixed"], scores):
+    print(f"{name:9s} cosine = {s:.3f}")
+```
+
+- Normalising rows to length 1 and then taking dot products gives cosine similarity for all documents at once.
+- Retrieval for LLMs (RAG) does the same with learned embedding vectors of 384–4096 dimensions.
+
+**Eigenvectors, a preview.** Directions a matrix only stretches. For a covariance matrix they are the
+directions of greatest spread, which PCA (lesson 28) uses to compress data.
+
+```python cell
+pts = rng.normal(size=(500, 2)) @ np.array([[3.0, 0.0], [1.2, 0.6]])   # a stretched, tilted cloud
+cov = np.cov(pts, rowvar=False)
+values, vectors = np.linalg.eigh(cov)          # eigh: for symmetric matrices, ascending order
+print("covariance:\n", cov.round(2))
+print("eigenvalues (spread along each direction):", values.round(2))
+print("main direction:", vectors[:, -1].round(3))
+v = vectors[:, -1]
+print("C v == λ v:", np.allclose(cov @ v, values[-1] * v))
+```
+
+- The large eigenvalue (≈ 10.8) belongs to the long axis of the cloud; the small one (≈ 0.32) to the short axis.
+- An eigenvector's sign is arbitrary: $-v$ is just as valid, which is why the main direction prints with minus signs.
+
+**PyTorch tensors** behave the same way (and can live on a GPU):
+
+```python cell
+import torch
+
+ta, tb = torch.tensor(a), torch.tensor(b)
+print("torch dot:", torch.dot(ta, tb).item(), "| matmul shape:", (torch.tensor(X) @ torch.tensor(W_layer)).shape)
+```
+
+## Applications & trade-offs
+
+- **Linear and logistic regression** (lessons 8–11): predictions are $Xw + b$.
+- **Neural networks** (lesson 32+): every layer is a matrix product followed by a non-linearity.
+- **Attention in transformers** (lesson 50): scores are dot products between query and key vectors, $QK^\top$.
+- **Similarity search, recommenders, RAG**: cosine similarity between embedding vectors.
+- **PCA, SVD** (lesson 28): eigenvectors and singular vectors of data matrices.
+- **L1 vs L2**: L2 measures straight-line distance and is smooth; L1 is robust to single large
+  coordinates and, as a penalty, pushes weights to exactly zero (lasso, lesson 13).
+
+## Common mistakes
+
+<Callout type="warning" title="Inner dimensions don't match">
+
+`(5, 3) @ (4, 3)` fails: the inner sizes are 3 and 4. Usually one operand needs a transpose. Read the
+shapes in the message:
+
+</Callout>
+
+```python cell raises
+W_wrong = rng.normal(size=(4, 3))      # someone stored the layer as (outputs, inputs)
+X @ W_wrong
+```
+
+Fix: `X @ W_wrong.T` gives `(5, 3) @ (3, 4) → (5, 4)`. PyTorch's `nn.Linear` stores weights as
+(outputs, inputs) for exactly this reason and computes `x @ W.T`.
+
+<Callout type="warning" title="Silent broadcasting">
+
+`(5,) - (5, 1)` doesn't fail: it broadcasts to `(5, 5)`. A loss computed as `y_pred - y` with one
+shape `(n,)` and the other `(n, 1)` gives an $n \times n$ matrix and a wrong number, without an error.
+
+</Callout>
+
+```python cell
+y_true = np.array([1.0, 2.0, 3.0])            # shape (3,)
+y_pred = np.array([[1.1], [1.9], [3.2]])      # shape (3, 1): e.g. a model's output column
+wrong = np.mean((y_pred - y_true) ** 2)        # broadcasts to (3, 3)!
+right = np.mean((y_pred.ravel() - y_true) ** 2)
+print("difference shape:", (y_pred - y_true).shape)
+print(f"wrong MSE = {wrong:.3f} | right MSE = {right:.3f}")
+```
+
+<Callout type="warning" title="* is not matrix multiplication">
+
+In NumPy and PyTorch, `A * B` multiplies element by element (and broadcasts). Matrix multiplication is
+`A @ B`. Mixing them up gives either an error or, worse, a wrong answer of a plausible shape.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: X is (64, 784) (a batch of flattened 28×28 images) and W is (784, 10). What is the shape of X @ W, and what does each entry mean?">
+
+(64, 10): for each of the 64 images, one score per class (10 digits). Entry $(i, k)$ is image $i$ dotted with the weights of class $k$.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: two embedding vectors have cosine similarity 0.98 but very different lengths. Similar or not?">
+
+Similar in direction (meaning, for embeddings), different in magnitude. Cosine ignores length on
+purpose. If length matters for your task, use the raw dot product or Euclidean distance instead.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: will (32, 1) + (1, 10) work? What shape comes out?">
+
+Yes. Aligned from the right, each axis has a 1 on one side, so both stretch: the result is (32, 10).
+
+</Reveal>
+
+## Say it in an interview
+
+> "Most of ML is matrix multiplication: a batch of inputs is an $(n, d)$ matrix, a layer is a weight
+> matrix, and predictions are $XW + b$. A dot product measures alignment, cosine similarity is the
+> same thing after normalising lengths, and the first thing I check when something breaks is the
+> shapes, including silent broadcasting."
+
+<KeyTakeaways>
+
+- A sample is a vector, a dataset is an $(n, d)$ matrix, and a model's predictions are $Xw + b$.
+- The **dot product** sums element-wise products; it measures alignment. **Cosine** keeps only the angle.
+- $(m \times n)(n \times p) \to (m \times p)$: inner sizes must match. Each output entry is one row · one column.
+- **Broadcasting** stretches size-1 axes; it is powerful and can hide shape bugs. Print shapes.
+- Vectorised code is not just shorter, it is orders of magnitude faster than Python loops.
+
+</KeyTakeaways>
+
+<References>
+
+- Marc Peter Deisenroth, A. Aldo Faisal, Cheng Soon Ong, [_Mathematics for Machine Learning_](https://mml-book.github.io/) (free PDF), chapters 2–4.
+- Grant Sanderson (3Blue1Brown), [Essence of linear algebra](https://www.3blue1brown.com/topics/linear-algebra): matrices as transformations, visually.
+- NumPy documentation, [Broadcasting](https://numpy.org/doc/stable/user/basics.broadcasting.html).
+- Ian Goodfellow, Yoshua Bengio, Aaron Courville, [_Deep Learning_](https://www.deeplearningbook.org/), chapter 2 (Linear Algebra).
+- Gilbert Strang, [MIT 18.06 Linear Algebra](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) (OpenCourseWare).
+
+</References>

@@ -1,0 +1,478 @@
+<svg role="img" aria-label="Figure: k-distance plot: pick eps at the knee" style="width:100%;height:auto;max-width:515px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 386.103906 226.838906" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="beyond-k-means-c3-1-figure_1">
+  <g id="beyond-k-means-c3-1-patch_1">
+   <path d="M 0 226.838906 
+L 386.103906 226.838906 
+L 386.103906 0 
+L 0 0 
+L 0 226.838906 
+z
+" style="fill: none"/>
+  </g>
+  <g id="beyond-k-means-c3-1-axes_1">
+   <g id="beyond-k-means-c3-1-patch_2">
+    <path d="M 44.103906 188.638125 
+L 378.903906 188.638125 
+L 378.903906 22.318125 
+L 44.103906 22.318125 
+L 44.103906 188.638125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="beyond-k-means-c3-1-matplotlib.axis_1">
+    <g id="beyond-k-means-c3-1-xtick_1">
+     <g id="beyond-k-means-c3-1-line2d_1">
+      <path d="M 59.322088 188.638125 
+L 59.322088 22.318125 
+" clip-path="url(#beyond-k-means-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="beyond-k-means-c3-1-line2d_2">
+      <defs>
+       <path id="beyond-k-means-c3-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#beyond-k-means-c3-1-mb1acc0306a" x="59.322088" y="188.638125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="beyond-k-means-c3-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="59.322088" y="203.235781" transform="rotate(-0 59.322088 203.235781)">0</text>
+     </g>
+    </g>
+    <g id="beyond-k-means-c3-1-xtick_2">
+     <g id="beyond-k-means-c3-1-line2d_3">
+      <path d="M 97.462895 188.638125 
+L 97.462895 22.318125 
+" clip-path="url(#beyond-k-means-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="beyond-k-means-c3-1-line2d_4">
+      <g>
+       <use xlink:href="#beyond-k-means-c3-1-mb1acc0306a" x="97.462895" y="188.638125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="beyond-k-means-c3-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="97.462895" y="203.235781" transform="rotate(-0 97.462895 203.235781)">50</text>
+     </g>
+    </g>
+    <g id="beyond-k-means-c3-1-xtick_3">
+     <g id="beyond-k-means-c3-1-line2d_5">
+      <path d="M 135.603701 188.638125 
+L 135.603701 22.318125 
+" clip-path="url(#beyond-k-means-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="beyond-k-means-c3-1-line2d_6">
+      <g>
+       <use xlink:href="#beyond-k-means-c3-1-mb1acc0306a" x="135.603701" y="188.638125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="beyond-k-means-c3-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="135.603701" y="203.235781" transform="rotate(-0 135.603701 203.235781)">100</text>
+     </g>
+    </g>
+    <g id="beyond-k-means-c3-1-xtick_4">
+     <g id="beyond-k-means-c3-1-line2d_7">
+      <path d="M 173.744508 188.638125 
+L 173.744508 22.318125 
+" clip-path="url(#beyond-k-means-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="beyond-k-means-c3-1-line2d_8">
+      <g>
+       <use xlink:href="#beyond-k-means-c3-1-mb1acc0306a" x="173.744508" y="188.638125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="beyond-k-means-c3-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="173.744508" y="203.235781" transform="rotate(-0 173.744508 203.235781)">150</text>
+     </g>
+    </g>
+    <g id="beyond-k-means-c3-1-xtick_5">
+     <g id="beyond-k-means-c3-1-line2d_9">
+      <path d="M 211.885314 188.638125 
+L 211.885314 22.318125 
+" clip-path="url(#beyond-k-means-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="beyond-k-means-c3-1-line2d_10">
+      <g>
+       <use xlink:href="#beyond-k-means-c3-1-mb1acc0306a" x="211.885314" y="188.638125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="beyond-k-means-c3-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="211.885314" y="203.235781" transform="rotate(-0 211.885314 203.235781)">200</text>
+     </g>
+    </g>
+    <g id="beyond-k-means-c3-1-xtick_6">
+     <g id="beyond-k-means-c3-1-line2d_11">
+      <path d="M 250.026121 188.638125 
+L 250.026121 22.318125 
+" clip-path="url(#beyond-k-means-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="beyond-k-means-c3-1-line2d_12">
+      <g>
+       <use xlink:href="#beyond-k-means-c3-1-mb1acc0306a" x="250.026121" y="188.638125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="beyond-k-means-c3-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="250.026121" y="203.235781" transform="rotate(-0 250.026121 203.235781)">250</text>
+     </g>
+    </g>
+    <g id="beyond-k-means-c3-1-xtick_7">
+     <g id="beyond-k-means-c3-1-line2d_13">
+      <path d="M 288.166927 188.638125 
+L 288.166927 22.318125 
+" clip-path="url(#beyond-k-means-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="beyond-k-means-c3-1-line2d_14">
+      <g>
+       <use xlink:href="#beyond-k-means-c3-1-mb1acc0306a" x="288.166927" y="188.638125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="beyond-k-means-c3-1-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="288.166927" y="203.235781" transform="rotate(-0 288.166927 203.235781)">300</text>
+     </g>
+    </g>
+    <g id="beyond-k-means-c3-1-xtick_8">
+     <g id="beyond-k-means-c3-1-line2d_15">
+      <path d="M 326.307734 188.638125 
+L 326.307734 22.318125 
+" clip-path="url(#beyond-k-means-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="beyond-k-means-c3-1-line2d_16">
+      <g>
+       <use xlink:href="#beyond-k-means-c3-1-mb1acc0306a" x="326.307734" y="188.638125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="beyond-k-means-c3-1-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="326.307734" y="203.235781" transform="rotate(-0 326.307734 203.235781)">350</text>
+     </g>
+    </g>
+    <g id="beyond-k-means-c3-1-xtick_9">
+     <g id="beyond-k-means-c3-1-line2d_17">
+      <path d="M 364.448541 188.638125 
+L 364.448541 22.318125 
+" clip-path="url(#beyond-k-means-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="beyond-k-means-c3-1-line2d_18">
+      <g>
+       <use xlink:href="#beyond-k-means-c3-1-mb1acc0306a" x="364.448541" y="188.638125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="beyond-k-means-c3-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="364.448541" y="203.235781" transform="rotate(-0 364.448541 203.235781)">400</text>
+     </g>
+    </g>
+    <g id="beyond-k-means-c3-1-text_10">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="211.503906" y="217.236563" transform="rotate(-0 211.503906 217.236563)">points sorted by distance</text>
+    </g>
+   </g>
+   <g id="beyond-k-means-c3-1-matplotlib.axis_2">
+    <g id="beyond-k-means-c3-1-ytick_1">
+     <g id="beyond-k-means-c3-1-line2d_19">
+      <path d="M 44.103906 171.537176 
+L 378.903906 171.537176 
+" clip-path="url(#beyond-k-means-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="beyond-k-means-c3-1-line2d_20">
+      <defs>
+       <path id="beyond-k-means-c3-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#beyond-k-means-c3-1-m1d6ed24c6e" x="44.103906" y="171.537176" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="beyond-k-means-c3-1-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="175.336004" transform="rotate(-0 37.103906 175.336004)">0.1</text>
+     </g>
+    </g>
+    <g id="beyond-k-means-c3-1-ytick_2">
+     <g id="beyond-k-means-c3-1-line2d_21">
+      <path d="M 44.103906 130.78604 
+L 378.903906 130.78604 
+" clip-path="url(#beyond-k-means-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="beyond-k-means-c3-1-line2d_22">
+      <g>
+       <use xlink:href="#beyond-k-means-c3-1-m1d6ed24c6e" x="44.103906" y="130.78604" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="beyond-k-means-c3-1-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="134.584868" transform="rotate(-0 37.103906 134.584868)">0.2</text>
+     </g>
+    </g>
+    <g id="beyond-k-means-c3-1-ytick_3">
+     <g id="beyond-k-means-c3-1-line2d_23">
+      <path d="M 44.103906 90.034904 
+L 378.903906 90.034904 
+" clip-path="url(#beyond-k-means-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="beyond-k-means-c3-1-line2d_24">
+      <g>
+       <use xlink:href="#beyond-k-means-c3-1-m1d6ed24c6e" x="44.103906" y="90.034904" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="beyond-k-means-c3-1-text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="93.833732" transform="rotate(-0 37.103906 93.833732)">0.3</text>
+     </g>
+    </g>
+    <g id="beyond-k-means-c3-1-ytick_4">
+     <g id="beyond-k-means-c3-1-line2d_25">
+      <path d="M 44.103906 49.283768 
+L 378.903906 49.283768 
+" clip-path="url(#beyond-k-means-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="beyond-k-means-c3-1-line2d_26">
+      <g>
+       <use xlink:href="#beyond-k-means-c3-1-m1d6ed24c6e" x="44.103906" y="49.283768" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="beyond-k-means-c3-1-text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="53.082597" transform="rotate(-0 37.103906 53.082597)">0.4</text>
+     </g>
+    </g>
+    <g id="beyond-k-means-c3-1-text_15">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.798438" y="105.478125" transform="rotate(-90 14.798438 105.478125)">distance to 8th neighbour</text>
+    </g>
+   </g>
+   <g id="beyond-k-means-c3-1-line2d_27">
+    <path d="M 59.322088 181.078125 
+L 60.084904 178.432058 
+L 60.84772 177.468101 
+L 63.136169 177.133307 
+L 64.661801 176.922423 
+L 66.950249 175.206395 
+L 69.238698 174.351082 
+L 70.001514 174.206162 
+L 71.527146 174.157016 
+L 72.289962 173.536101 
+L 74.578411 173.455945 
+L 75.341227 173.160429 
+L 76.104043 172.491988 
+L 77.629675 171.679007 
+L 78.392491 171.583643 
+L 79.155307 170.762563 
+L 79.918124 170.532215 
+L 80.68094 170.472496 
+L 81.443756 170.172775 
+L 86.783469 169.87549 
+L 87.546285 169.655687 
+L 88.309101 169.615236 
+L 89.071917 169.345155 
+L 92.123182 169.16385 
+L 92.885998 168.862026 
+L 94.41163 168.772044 
+L 95.174446 168.734501 
+L 95.937262 168.535322 
+L 96.700078 168.476507 
+L 97.462895 168.285771 
+L 99.751343 168.092741 
+L 100.514159 167.82015 
+L 102.039791 167.761904 
+L 102.802608 167.523377 
+L 105.091056 167.42159 
+L 111.193585 167.033554 
+L 111.956401 166.737102 
+L 113.482033 166.600374 
+L 114.24485 166.283212 
+L 115.007666 166.283212 
+L 115.770482 165.709382 
+L 119.584562 165.364616 
+L 120.347379 165.162803 
+L 122.635827 165.085028 
+L 124.924275 164.847181 
+L 126.449908 164.746135 
+L 128.738356 164.353156 
+L 130.263988 164.163546 
+L 133.315253 163.413579 
+L 135.603701 163.322085 
+L 139.417782 163.156758 
+L 140.180598 162.842744 
+L 143.994679 162.579858 
+L 144.757495 161.94275 
+L 147.808759 161.601148 
+L 150.860024 161.396647 
+L 151.62284 161.263201 
+L 153.148472 161.240084 
+L 153.911288 160.838951 
+L 157.725369 160.234356 
+L 159.251001 160.109282 
+L 160.013817 159.910929 
+L 166.879163 159.694671 
+L 167.641979 159.322505 
+L 169.930427 159.263703 
+L 170.693243 159.256957 
+L 172.218875 158.975729 
+L 176.795772 158.580869 
+L 178.321405 158.56521 
+L 179.847037 158.253652 
+L 182.898301 158.166598 
+L 185.18675 158.117518 
+L 185.949566 157.868665 
+L 188.238014 157.821274 
+L 189.00083 157.608144 
+L 195.866176 157.194746 
+L 196.628992 156.869869 
+L 197.391808 156.670779 
+L 199.680256 156.406387 
+L 201.205888 156.259177 
+L 202.731521 156.173116 
+L 204.257153 156.03006 
+L 205.782785 155.839993 
+L 208.83405 155.753982 
+L 209.596866 155.628367 
+L 211.122498 155.584576 
+L 211.885314 155.506888 
+L 213.410947 155.181306 
+L 217.225027 154.87407 
+L 217.987843 154.843443 
+L 218.750659 154.442014 
+L 219.513476 154.422596 
+L 220.276292 154.210317 
+L 221.801924 154.148079 
+L 222.56474 153.810211 
+L 223.327556 153.603459 
+L 224.853189 153.557729 
+L 226.378821 153.230071 
+L 228.667269 153.069317 
+L 230.955718 152.88322 
+L 231.718534 152.450444 
+L 234.006982 152.3233 
+L 234.769798 152.134519 
+L 236.295431 152.115034 
+L 237.058247 151.945408 
+L 238.583879 151.839322 
+L 240.109511 151.666856 
+L 245.449224 151.088942 
+L 246.21204 150.959765 
+L 248.500489 150.845755 
+L 249.263305 150.627533 
+L 252.314569 150.322623 
+L 253.077385 150.310711 
+L 254.603018 150.13036 
+L 255.365834 150.075699 
+L 256.12865 149.822793 
+L 263.756811 149.12969 
+L 264.519627 148.831532 
+L 265.282444 148.778336 
+L 269.096524 147.910338 
+L 271.384973 147.79732 
+L 272.147789 147.387129 
+L 273.673421 147.28368 
+L 274.436237 146.786541 
+L 275.199053 146.668254 
+L 275.961869 146.063444 
+L 279.013134 145.774616 
+L 279.77595 145.581132 
+L 280.538766 145.537607 
+L 281.301582 145.281673 
+L 282.064398 145.169039 
+L 282.827215 144.895869 
+L 284.352847 144.837179 
+L 285.115663 144.58229 
+L 285.878479 144.169557 
+L 290.455376 143.596838 
+L 291.218192 143.427843 
+L 292.743824 143.307991 
+L 293.50664 143.134732 
+L 294.269456 143.134732 
+L 295.795089 142.607616 
+L 297.320721 142.543874 
+L 298.846353 142.073895 
+L 299.609169 142.000914 
+L 300.371986 141.686779 
+L 301.134802 141.593928 
+L 301.897618 141.190807 
+L 303.42325 141.082607 
+L 305.711698 140.826872 
+L 307.237331 140.668998 
+L 308.762963 140.584547 
+L 309.525779 140.210233 
+L 311.051411 140.048989 
+L 312.577044 139.789482 
+L 314.102676 139.191137 
+L 314.865492 138.552623 
+L 315.628308 138.081143 
+L 316.391124 137.850395 
+L 317.916757 137.662741 
+L 318.679573 137.26606 
+L 319.442389 136.536756 
+L 320.205205 136.045096 
+L 321.730837 135.964017 
+L 322.493653 135.585949 
+L 323.256469 134.920677 
+L 324.019286 134.013369 
+L 325.544918 133.814182 
+L 327.07055 133.244156 
+L 327.833366 132.902598 
+L 328.596182 132.821464 
+L 329.358999 132.134823 
+L 330.121815 131.964656 
+L 330.884631 131.278068 
+L 333.935895 130.014485 
+L 334.698711 129.062912 
+L 336.224344 128.885065 
+L 336.98716 127.806385 
+L 337.749976 127.272868 
+L 339.275608 127.18637 
+L 340.038424 126.861173 
+L 340.80124 125.688163 
+L 341.564057 125.519553 
+L 342.326873 125.479288 
+L 343.852505 124.340541 
+L 344.615321 122.704964 
+L 345.378137 122.408812 
+L 346.140953 121.966084 
+L 346.90377 121.6749 
+L 348.429402 121.37397 
+L 349.955034 120.178948 
+L 350.71785 117.54619 
+L 351.480666 117.540491 
+L 352.243482 117.396751 
+L 353.006299 117.383715 
+L 354.531931 114.518742 
+L 355.294747 110.684736 
+L 356.057563 110.154127 
+L 356.820379 106.270746 
+L 357.583195 105.905793 
+L 358.346012 104.892937 
+L 359.108828 91.998746 
+L 359.871644 89.150238 
+L 360.63446 89.039155 
+L 361.397276 85.907486 
+L 362.160092 56.423289 
+L 362.922908 47.469703 
+L 363.685724 29.878125 
+L 363.685724 29.878125 
+" clip-path="url(#beyond-k-means-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="beyond-k-means-c3-1-patch_3">
+    <path d="M 44.103906 188.638125 
+L 44.103906 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="beyond-k-means-c3-1-patch_4">
+    <path d="M 378.903906 188.638125 
+L 378.903906 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="beyond-k-means-c3-1-patch_5">
+    <path d="M 44.103906 188.638125 
+L 378.903906 188.638125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="beyond-k-means-c3-1-patch_6">
+    <path d="M 44.103906 22.318125 
+L 378.903906 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="beyond-k-means-c3-1-text_16">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="211.503906" y="16.318125" transform="rotate(-0 211.503906 16.318125)">k-distance plot: pick eps at the knee</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="beyond-k-means-c3-1-p8542a24f1f">
+   <rect x="44.103906" y="22.318125" width="334.8" height="166.32"/>
+  </clipPath>
+ </defs>
+</svg>

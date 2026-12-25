@@ -1,0 +1,393 @@
+---
+title: Decision trees
+summary: "A model you can read: a flowchart of yes/no questions learned from data. Gini impurity, entropy and information gain computed by hand, how CART finds the best split, regression trees, depth limits and cost-complexity pruning, feature importance (and its trap), and why single trees are unstable, the problem ensembles solve."
+estimatedMinutes: 28
+difficulty: medium
+section: Classical supervised algorithms
+hardware: cpu
+objectives:
+  - Compute Gini impurity, entropy and the impurity decrease of a split by hand
+  - Explain how CART grows a tree greedily, for classification and regression
+  - Control overfitting with depth, leaf-size limits and cost-complexity pruning chosen by cross-validation
+  - Interpret a tree and its feature importances, knowing when impurity importance misleads
+prerequisites:
+  - Probability & information theory
+  - Overfitting, bias–variance & regularisation
+tags: [decision-trees, gini, entropy, information-gain, cart, pruning, feature-importance]
+---
+
+## Analogy
+
+The game of twenty questions. To guess an animal, you don't ask "is it a sloth?" first; you ask the
+question that splits the possibilities most evenly: "does it live in water?". Each answer narrows the
+field, and the next question depends on the previous answer. A good player asks the most
+**informative** question at every step.
+
+A decision tree learns exactly such a questionnaire from data: at each node, the yes/no question about
+one feature that best separates the classes, then the same again on each side.
+
+Where it breaks down: a player who keeps asking until each answer fits one specific animal they've
+seen ("is it the grey cat from next door?") has memorised, not learned. Trees grown without limits
+do exactly that.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Decision tree**: internal nodes test one feature against a threshold ($x_j \le t$); leaves hold a prediction (a class distribution or a mean value).
+- **Impurity**: how mixed a node's labels are. **Gini impurity** $1 - \sum_k p_k^2$; **entropy** $-\sum_k p_k \log_2 p_k$. Both are 0 for a pure node.
+- **Impurity decrease / information gain**: parent impurity minus the size-weighted impurity of the children. The split with the largest decrease wins.
+- **CART** (Classification And Regression Trees): grow greedily, one best binary split at a time, then optionally prune. scikit-learn implements an optimised CART.
+- **Regression tree**: impurity is the variance (MSE) of the targets; leaves predict the mean.
+- **Stopping and pruning**: `max_depth`, `min_samples_leaf`, `min_impurity_decrease`; **cost-complexity pruning** removes subtrees whose extra accuracy doesn't justify their size.
+- **Feature importance**: the total impurity decrease contributed by each feature.
+
+</Callout>
+
+Trees need no feature scaling, handle mixed feature types and interactions naturally, and can be
+printed as rules. Alone they overfit and are unstable; as ensembles (lessons 23–25) they are the
+strongest models for tabular data.
+
+## See it
+
+<TreeSplitBuilderViz />
+
+What to notice: every boundary is horizontal or vertical (one feature per question). Depth 2 already
+captures most of the structure; depth 8 has perfect training accuracy and carves tiny boxes around
+single noisy points, and its accuracy on new data drops.
+
+## The formulas
+
+<Formula title="Impurity measures">
+
+$$
+\text{Gini}(S) = 1 - \sum_{k} p_k^2,
+\qquad
+H(S) = -\sum_{k} p_k\log_2 p_k
+$$
+
+<InPlainWords>
+
+- $p_k$ is the share of class $k$ in node $S$. Gini is the chance that two random draws from the node have different labels; entropy is the average number of bits needed to tell the label (lesson 05).
+- Both are 0 for a pure node and maximal for a 50/50 node (Gini 0.5, entropy 1 bit for two classes). In practice they pick almost the same splits; Gini is slightly cheaper (no logarithm) and scikit-learn's default.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="The split criterion">
+
+$$
+\Delta I = I(S) - \frac{|S_L|}{|S|}\,I(S_L) - \frac{|S_R|}{|S|}\,I(S_R)
+$$
+
+<InPlainWords>
+
+- $I$ is Gini or entropy (with entropy, $\Delta I$ is the **information gain**). The children are weighted by their size, so a split that perfectly purifies 2 points but leaves 98 mixed scores low.
+- CART tries every feature and every threshold between consecutive sorted values, and takes the largest $\Delta I$. That's greedy: the best split now, not the best tree overall (finding the optimal tree is NP-hard).
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Regression trees and pruning">
+
+$$
+\text{MSE}(S) = \frac{1}{|S|}\sum_{i \in S}(y_i - \bar{y}_S)^2,
+\qquad
+R_\alpha(T) = R(T) + \alpha\,|\text{leaves}(T)|
+$$
+
+<InPlainWords>
+
+- For regression, impurity is the variance of the targets in the node and each leaf predicts their mean $\bar{y}_S$. A split is good if it creates groups with very different means: the tree is a step function.
+- Cost-complexity pruning: $R(T)$ is the tree's training error, $|\text{leaves}(T)|$ its size. For each $\alpha$ there is a best subtree; larger $\alpha$ = smaller trees. Choose $\alpha$ by cross-validation, like $\lambda$ in lesson 13 (`ccp_alpha` in scikit-learn).
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="one split, two criteria">
+
+A node has 10 examples: 6 positive, 4 negative. A candidate split sends 5 to the left (4 positive, 1 negative) and 5 to the right (2 positive, 3 negative).
+
+- **Gini**: parent $1 - 0.6^2 - 0.4^2 = 0.48$; left $1 - 0.8^2 - 0.2^2 = 0.32$; right $1 - 0.4^2 - 0.6^2 = 0.48$. Weighted children $0.5 \cdot 0.32 + 0.5 \cdot 0.48 = 0.40$. Decrease $0.08$.
+- **Entropy**: parent $0.971$ bits; left $0.722$; right $0.971$. Weighted $0.846$. Information gain $0.125$ bits.
+
+Cell 1 computes both, and cell 2 finds the best split of a small dataset the same way scikit-learn does.
+
+</WorkedExample>
+
+## Algorithm
+
+Growing a CART tree (recursive):
+
+1. If the node is pure, too small (`min_samples_split`), or at `max_depth`: make it a leaf (majority class or mean).
+2. For every feature, sort its values; for every threshold between consecutive distinct values, compute $\Delta I$.
+3. Take the split with the largest $\Delta I$ (if it's below `min_impurity_decrease`, make a leaf).
+4. Send rows with $x_j \le t$ left and the rest right; grow each child from step 1.
+5. Optionally prune with `ccp_alpha` chosen by cross-validation.
+
+Prediction: walk from the root, answering each question, to a leaf. Cost $O(\text{depth})$.
+
+## Code
+
+**Impurity by hand** (the worked example):
+
+```python cell
+import numpy as np
+import matplotlib.pyplot as plt
+
+def gini(labels):
+    _, counts = np.unique(labels, return_counts=True)
+    p = counts / counts.sum()
+    return 1 - np.sum(p ** 2)
+
+def entropy(labels):
+    _, counts = np.unique(labels, return_counts=True)
+    p = counts / counts.sum()
+    return -np.sum(p * np.log2(p))
+
+def decrease(parent, left, right, impurity):
+    n = len(parent)
+    return impurity(parent) - len(left) / n * impurity(left) - len(right) / n * impurity(right)
+
+parent = np.array([1] * 6 + [0] * 4)
+left, right = np.array([1, 1, 1, 1, 0]), np.array([1, 1, 0, 0, 0])
+print(f"Gini: parent {gini(parent):.3f}, left {gini(left):.3f}, right {gini(right):.3f} → decrease {decrease(parent, left, right, gini):.3f}")
+print(f"entropy: parent {entropy(parent):.3f}, left {entropy(left):.3f}, right {entropy(right):.3f} → information gain {decrease(parent, left, right, entropy):.3f} bits")
+```
+
+**Finding the best split from scratch**, compared with a depth-1 scikit-learn tree (a "stump"):
+
+```python cell
+from sklearn.datasets import make_moons
+from sklearn.tree import DecisionTreeClassifier
+
+X, y = make_moons(n_samples=200, noise=0.3, random_state=1)
+
+def best_split(X, y):
+    best = (None, None, -1.0)
+    for j in range(X.shape[1]):
+        values = np.unique(X[:, j])
+        for t in (values[:-1] + values[1:]) / 2:                 # midpoints between sorted values
+            mask = X[:, j] <= t
+            gain = decrease(y, y[mask], y[~mask], gini)
+            if gain > best[2]:
+                best = (j, t, gain)
+    return best
+
+j, t, gain = best_split(X, y)
+stump = DecisionTreeClassifier(max_depth=1).fit(X, y)
+print(f"from scratch: feature {j}, threshold {t:.4f}, Gini decrease {gain:.4f}")
+print(f"scikit-learn: feature {stump.tree_.feature[0]}, threshold {stump.tree_.threshold[0]:.4f}")
+```
+
+- The brute-force search tries every feature and every midpoint, exactly as CART does (scikit-learn adds sorting tricks to make it fast). Same split.
+
+**Depth and overfitting**, on a held-out set. Real labels contain mistakes, so 15% of these labels are flipped:
+
+```python cell
+from sklearn.model_selection import train_test_split
+
+Xm, ym = make_moons(n_samples=600, noise=0.3, random_state=2)
+flip = np.random.default_rng(5).random(600) < 0.15
+ym = np.where(flip, 1 - ym, ym)                                  # 15% label noise
+X_tr, X_te, y_tr, y_te = train_test_split(Xm, ym, test_size=0.5, random_state=0)
+gx, gy = np.meshgrid(np.linspace(-1.8, 2.8, 250), np.linspace(-1.4, 1.9, 250))
+fig, axes = plt.subplots(1, 3, figsize=(10, 3.2), sharey=True)
+for depth in [1, 2, 3, 4, 6, 8, 12, None]:
+    tree = DecisionTreeClassifier(max_depth=depth, random_state=0).fit(X_tr, y_tr)
+    print(f"max_depth {str(depth):>4}: leaves {tree.get_n_leaves():3d} | train {tree.score(X_tr, y_tr):.3f} | test {tree.score(X_te, y_te):.3f}")
+for ax, depth in zip(axes, [2, 4, None]):
+    tree = DecisionTreeClassifier(max_depth=depth, random_state=0).fit(X_tr, y_tr)
+    ax.contourf(gx, gy, tree.predict(np.c_[gx.ravel(), gy.ravel()]).reshape(gx.shape), alpha=0.25, colors=["C3", "C0"])
+    ax.scatter(*X_tr.T, c=np.where(y_tr == 1, "C0", "C3"), s=8)
+    ax.set_title(f"max_depth = {depth}")
+fig.suptitle("Axis-aligned boxes: from coarse to memorised")
+plt.show()
+```
+
+- Training accuracy climbs with every extra level until it hits 100%: every leaf pure, including leaves built around the flipped labels. Test accuracy never follows it: it is best at depth 2 (0.717) and the unlimited tree (63 leaves) scores 0.677. Depth is the capacity knob (lesson 13); with noisy labels, extra capacity mostly memorises noise.
+- The test curve is jumpy from depth to depth (0.657 at depth 3, 0.713 at depth 6): a single tree's behaviour depends heavily on which splits happen to be chosen. Choose depth by cross-validation, not by one test split.
+
+**A tree you can read:**
+
+```python cell
+from sklearn.tree import export_text
+
+small = DecisionTreeClassifier(max_depth=2, random_state=0).fit(X_tr, y_tr)
+print(export_text(small, feature_names=["x1", "x2"], show_weights=True))
+```
+
+- Each line is a question; each leaf shows the class counts it holds (no leaf is pure here: the label noise). This is why trees are popular where decisions must be explained (credit, medicine), as long as they stay small.
+
+**Regression trees**: step functions that predict the mean of each leaf.
+
+```python cell
+from sklearn.tree import DecisionTreeRegressor
+
+rng = np.random.default_rng(0)
+xr = np.sort(rng.uniform(0, 1, 80)).reshape(-1, 1)
+yr = np.sin(2 * np.pi * xr.ravel()) + rng.normal(0, 0.2, 80)
+grid = np.linspace(0, 1, 500).reshape(-1, 1)
+fig, ax = plt.subplots(figsize=(6.4, 3.2))
+ax.scatter(xr, yr, s=10, color="C0")
+for depth, colour in [(2, "C1"), (8, "C3")]:
+    reg = DecisionTreeRegressor(max_depth=depth).fit(xr, yr)
+    ax.plot(grid, reg.predict(grid), color=colour, label=f"max_depth {depth} ({reg.get_n_leaves()} leaves)")
+    print(f"depth {depth}: training MSE {np.mean((reg.predict(xr) - yr) ** 2):.4f}")
+ax.set_title("Regression trees: piecewise-constant fits")
+ax.legend()
+plt.show()
+```
+
+**Cost-complexity pruning**, with `ccp_alpha` chosen by cross-validation:
+
+```python cell
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+
+path = DecisionTreeClassifier(random_state=0).cost_complexity_pruning_path(X_tr, y_tr)
+alphas = path.ccp_alphas[::4]                                     # a subset of the candidate α values
+cv = StratifiedKFold(5, shuffle=True, random_state=0)
+scores = [cross_val_score(DecisionTreeClassifier(ccp_alpha=a, random_state=0), X_tr, y_tr, cv=cv).mean() for a in alphas]
+best_alpha = alphas[int(np.argmax(scores))]
+pruned = DecisionTreeClassifier(ccp_alpha=best_alpha, random_state=0).fit(X_tr, y_tr)
+full = DecisionTreeClassifier(random_state=0).fit(X_tr, y_tr)
+print(f"full tree: {full.get_n_leaves()} leaves, test {full.score(X_te, y_te):.3f}")
+print(f"pruned (ccp_alpha = {best_alpha:.4f}): {pruned.get_n_leaves()} leaves, test {pruned.score(X_te, y_te):.3f}")
+```
+
+- Pruning keeps 14 of the 63 leaves and does better on the test set (0.710 against 0.677): the removed leaves were fitting the flipped labels.
+
+**Feature importance, and its trap.** Six features of which only three carry signal, plus a column of pure random numbers, and noisy labels:
+
+```python cell
+import pandas as pd
+from sklearn.datasets import make_classification
+from sklearn.inspection import permutation_importance
+
+Xf, yf = make_classification(n_samples=800, n_features=6, n_informative=3, n_redundant=0, shuffle=False,
+                             flip_y=0.25, random_state=0)            # features 0–2 informative, 3–5 noise
+Xf = np.column_stack([Xf, np.random.default_rng(0).normal(size=800)])
+names = ["signal_0", "signal_1", "signal_2", "noise_3", "noise_4", "noise_5", "random_column"]
+Xf_tr, Xf_te, yf_tr, yf_te = train_test_split(Xf, yf, test_size=0.3, random_state=0)
+deep = DecisionTreeClassifier(random_state=0).fit(Xf_tr, yf_tr)
+perm = permutation_importance(deep, Xf_te, yf_te, n_repeats=20, random_state=0)
+imp = pd.DataFrame({"impurity importance": deep.feature_importances_,
+                    "permutation importance (test)": perm.importances_mean}, index=names)
+useless = ["noise_3", "noise_4", "noise_5", "random_column"]
+print(f"share of impurity importance given to the 4 useless columns: {imp.loc[useless, 'impurity importance'].sum():.0%}")
+imp.round(3)
+```
+
+- Impurity importance is computed on the **training** data while the tree is being grown. An unlimited tree keeps splitting on whatever reduces impurity a little, noise columns included, so they collect a large share of the credit.
+- Permutation importance measures how much **test** accuracy drops when one column is shuffled. For every useless column it's about zero (small negative values are noise). Prefer permutation importance (or SHAP) for anything you'll report.
+
+**Instability**: refit on bootstrap samples (the same data, resampled) and look at the root:
+
+```python cell
+from sklearn.datasets import load_breast_cancer
+
+data = load_breast_cancer()
+Xb_tr, Xb_te, yb_tr, yb_te = train_test_split(data.data, data.target, test_size=0.3, random_state=0)
+roots = []
+for seed in range(8):
+    idx = np.random.default_rng(seed).integers(0, len(Xb_tr), len(Xb_tr))
+    t = DecisionTreeClassifier(random_state=0).fit(Xb_tr[idx], yb_tr[idx])
+    roots.append(str(data.feature_names[t.tree_.feature[0]]))
+print("breast cancer, root split on 8 bootstrap samples:", roots)
+```
+
+- On a real dataset, resampling the same patients changes the first question between three different features, and therefore the whole tree below it. High variance: the reason single trees are rarely used alone, and the starting point of bagging (lesson 23).
+
+## Applications & trade-offs
+
+- **Where it's used**: rule extraction and explainable decisions (credit policies, clinical triage), quick baselines, and above all as the building block of random forests and gradient boosting.
+- **Strengths**: no scaling needed; handles numeric and (encoded) categorical features, missing values (scikit-learn ≥ 1.3 and all boosting libraries), non-linearities and interactions; readable when small; fast prediction.
+- **Weaknesses**: high variance (unstable); greedy splits; axis-aligned boundaries need many splits for a diagonal line; can't extrapolate (constant outside the training range, like kNN); impurity importance is biased.
+
+## Common mistakes
+
+<Callout type="warning" title="Passing text categories straight to scikit-learn's tree">
+
+Trees handle categories conceptually, but scikit-learn's implementation needs numbers:
+
+</Callout>
+
+```python cell raises
+DecisionTreeClassifier().fit(pd.DataFrame({"city": ["Paris", "Rome", "Paris", "Oslo"], "size": [50, 80, 65, 40]}), [1, 0, 1, 0])
+```
+
+Fix: encode first (`OrdinalEncoder` works well for trees, `OneHotEncoder` for few categories), or use a
+library with native categorical support (LightGBM, CatBoost, scikit-learn's
+`HistGradientBoostingClassifier(categorical_features=...)`, lesson 25).
+
+<Callout type="warning" title="Growing without limits">
+
+The depth table above: 100% training accuracy, lower test accuracy. Always set `max_depth`,
+`min_samples_leaf` or `ccp_alpha` (chosen by CV) for a single tree; ensembles handle this differently.
+
+</Callout>
+
+<Callout type="warning" title="Reporting impurity-based importance">
+
+In the importance cell, about a third of the impurity importance went to columns with no signal at all. Use permutation
+importance on held-out data (or SHAP values) for anything you present as "what drives the model".
+
+</Callout>
+
+<Callout type="warning" title="Scaling features for a tree">
+
+Not wrong, just wasted effort: a split on $x \le t$ is the same split on $(x - \mu)/\sigma \le (t - \mu)/\sigma$.
+Monotone transformations of a feature don't change a tree at all.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: a node with 8 positives and 2 negatives. Gini and entropy?">
+
+Gini $= 1 - 0.64 - 0.04 = 0.32$. Entropy $= -(0.8\log_2 0.8 + 0.2\log_2 0.2) = 0.722$ bits.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why do trees need no feature scaling, while kNN and SVMs do?">
+
+A split compares one feature with a threshold, so any monotone rescaling of that feature moves the threshold with it and gives the same partition. kNN and SVMs combine features in distances or dot products.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: training accuracy 100%, test 78%, max_depth=None. Two fixes?">
+
+Overfitting: limit `max_depth` or `min_samples_leaf`, prune with `ccp_alpha` chosen by CV, or use an ensemble (random forest).
+
+</Reveal>
+
+## Say it in an interview
+
+> "A decision tree recursively splits on the feature and threshold that most reduce impurity, Gini or
+> entropy for classification and variance for regression, greedily and top-down as in CART. It needs no
+> scaling and is interpretable, but it overfits and is unstable, so I control depth or prune with
+> cost-complexity pruning, and I trust permutation importance over impurity importance. In practice trees
+> shine inside ensembles."
+
+<KeyTakeaways>
+
+- A tree asks one feature-threshold question per node, chosen greedily by the largest **impurity decrease** (Gini or entropy; variance for regression).
+- Leaves predict a class distribution or a mean: boundaries are axis-aligned boxes, regression fits are step functions.
+- Unlimited trees memorise; control them with `max_depth`, `min_samples_leaf` or **cost-complexity pruning** chosen by CV.
+- Impurity importance is biased towards many-valued features; use **permutation importance**.
+- Single trees are unstable (high variance): the motivation for bagging and boosting.
+
+</KeyTakeaways>
+
+<References>
+
+- Leo Breiman, Jerome Friedman, Richard Olshen, Charles Stone, _Classification and Regression Trees_ (Wadsworth, 1984): CART and cost-complexity pruning.
+- J. Ross Quinlan, ["Induction of Decision Trees"](https://doi.org/10.1007/BF00116251), Machine Learning (1986): ID3 and information gain.
+- Carolin Strobl, Anne-Laure Boulesteix, Achim Zeileis, Torsten Hothorn, ["Bias in random forest variable importance measures"](https://doi.org/10.1186/1471-2105-8-25), BMC Bioinformatics (2007).
+- Gareth James et al., [_An Introduction to Statistical Learning_](https://www.statlearning.com/), chapter 8 (tree-based methods).
+- scikit-learn user guide, [Decision Trees](https://scikit-learn.org/stable/modules/tree.html) and [Permutation feature importance](https://scikit-learn.org/stable/modules/permutation_importance.html).
+
+</References>

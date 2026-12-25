@@ -23,6 +23,7 @@ const eslintConfig = defineConfig([
     "test-results/**",
     "src/components/viz/__generated__/**",
     ".venv-verify/**",
+    ".venv-ml/**",
     ".cache/**",
     "projects/**",
   ]),

@@ -9,6 +9,8 @@ import { LessonHeader } from "@/components/lesson/lesson-header"
 import { RelatedPractice } from "@/components/lesson/related-practice"
 import { BookmarkButton, DoneToggle } from "@/components/progress/progress-buttons"
 import { allLessonParams, getInterviewQuestions, getLesson, getProblems } from "@/lib/content"
+import { notebookCells } from "@/lib/content/samples"
+import { colabUrl, notebookPath } from "@/lib/notebook/ipynb"
 import { moduleComponents } from "@/lib/mdx/module-components"
 import { renderMdx } from "@/lib/mdx/render"
 
@@ -34,9 +36,20 @@ export default async function LessonPage({ params }: PageProps<"/learn/[module]/
   const data = await getLesson(module, slug)
   if (!data) notFound()
   const { lesson, prev, next } = data
+  const cells = notebookCells(lesson.body)
   const { content, toc } = await renderMdx(lesson.body, {
-    components: moduleComponents(module),
+    components: moduleComponents(module, undefined, {
+      lesson: slug,
+      hashes: cells.map((c) => c.hash),
+    }),
   })
+  const notebook = cells.length
+    ? {
+        download: `/${notebookPath(module, slug)}`,
+        colab: colabUrl(module, slug),
+        fileName: `${slug}.ipynb`,
+      }
+    : undefined
   const href = `/learn/${module}/${slug}`
   const [allProblems, allQuestions] = await Promise.all([
     getProblems(module),
@@ -59,7 +72,7 @@ export default async function LessonPage({ params }: PageProps<"/learn/[module]/
           ]}
         />
         <article>
-          <LessonHeader lesson={lesson} />
+          <LessonHeader lesson={lesson} notebook={notebook} />
           <div className="prose-notebook" data-testid="lesson-body">
             {content}
           </div>

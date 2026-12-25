@@ -1,0 +1,337 @@
+---
+title: Naive Bayes
+summary: "Bayes' rule turned into a classifier. The naive independence assumption and why it works anyway, Bernoulli, multinomial and Gaussian naive Bayes, Laplace smoothing, computing in log space, and a spam filter built by hand and with scikit-learn."
+estimatedMinutes: 22
+difficulty: simple
+section: Classical supervised algorithms
+hardware: cpu
+objectives:
+  - Apply Bayes' rule with the naive independence assumption to classify an example by hand
+  - Choose between Bernoulli, multinomial and Gaussian naive Bayes for a given kind of feature
+  - Explain and apply Laplace smoothing, and compute posteriors in log space
+  - Build a text classifier with CountVectorizer and MultinomialNB, and know when its probabilities can't be trusted
+prerequisites:
+  - Probability & information theory
+  - Classification metrics
+tags: [naive-bayes, bayes-rule, text-classification, laplace-smoothing, spam-filter]
+---
+
+## Analogy
+
+A doctor hears three symptoms: fever, cough, aching joints. For each one they know roughly how common
+it is in flu and in a cold, and they update their belief one symptom at a time: fever makes flu more
+likely, cough barely helps, aching joints point to flu again. They never ask how often fever _and_
+cough _and_ aching joints appear together, only about each symptom on its own.
+
+That shortcut is the **naive** assumption: treat each piece of evidence as independent given the
+diagnosis. It's usually false (fever and aches go together), yet the final decision is often right,
+because you only need to know _which_ diagnosis wins, not by exactly how much.
+
+Where it breaks down: when the same evidence is counted several times (two near-identical symptoms),
+the doctor becomes overconfident. Naive Bayes's probabilities are famously too extreme for that reason.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Bayes' rule**: $P(y \mid \mathbf{x}) = P(\mathbf{x} \mid y)\,P(y) / P(\mathbf{x})$: posterior = likelihood × prior / evidence (lesson 05).
+- **Prior** $P(y)$: the class frequency before looking at the example. **Likelihood** $P(\mathbf{x} \mid y)$: how typical the features are for the class.
+- **Naive (conditional independence) assumption**: given the class, the features are independent, so $P(\mathbf{x} \mid y) = \prod_j P(x_j \mid y)$.
+- **Bernoulli NB**: binary features (word present or not). **Multinomial NB**: counts (how many times each word appears). **Gaussian NB**: continuous features, each modelled as a normal distribution per class.
+- **Laplace (additive) smoothing** $\alpha$: add $\alpha$ to every count so no probability is exactly 0.
+- **Log space**: add log-probabilities instead of multiplying probabilities, to avoid underflow.
+- **Generative model**: models how the data is generated per class ($P(\mathbf{x} \mid y)$); logistic regression is **discriminative** (models $P(y \mid \mathbf{x})$ directly).
+
+</Callout>
+
+Naive Bayes trains in one pass by counting, needs very little data, and handles tens of thousands of
+features (words) easily. It was the first widely deployed spam filter and is still a strong baseline
+for text.
+
+## See it
+
+<BayesUpdateViz />
+
+What to notice: each word multiplies the **odds** of spam by a fixed ratio. "winner" is a strong spam
+signal (×11), "meeting" a strong ham signal (×0.14), and the order in which you read them doesn't
+matter.
+
+## The formulas
+
+<Formula title="The naive Bayes classifier">
+
+$$
+P(y \mid x_1, \dots, x_d) \propto P(y)\prod_{j=1}^{d}P(x_j \mid y),
+\qquad
+\hat{y} = \arg\max_y\Big[\log P(y) + \sum_{j=1}^{d}\log P(x_j \mid y)\Big]
+$$
+
+<InPlainWords>
+
+- Bayes' rule plus the naive assumption: the score for each class is its prior times the probability of each feature value under that class. $P(\mathbf{x})$ is the same for every class, so it can be dropped when choosing; normalising the scores to sum to 1 gives the posterior.
+- In practice, sum logs: multiplying hundreds of probabilities below 1 underflows to 0.0 in floating point.
+- In odds form (two classes): posterior odds = prior odds × $\prod_j \frac{P(x_j \mid \text{spam})}{P(x_j \mid \text{ham})}$. Each feature contributes a **likelihood ratio**: the visual above.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Estimating the probabilities, with Laplace smoothing">
+
+$$
+\text{Bernoulli: } P(x_j = 1 \mid y) = \frac{n_{j,y} + \alpha}{n_y + 2\alpha},
+\qquad
+\text{Multinomial: } P(\text{word } j \mid y) = \frac{N_{j,y} + \alpha}{N_y + \alpha V}
+$$
+
+<InPlainWords>
+
+- Bernoulli: $n_{j,y}$ = number of class-$y$ documents containing word $j$, $n_y$ = number of class-$y$ documents. Absent words count too: they contribute $1 - P(x_j = 1 \mid y)$.
+- Multinomial: $N_{j,y}$ = total count of word $j$ in class $y$, $N_y$ = all word occurrences in class $y$, $V$ = vocabulary size.
+- Without smoothing ($\alpha = 0$), a word never seen in spam gets probability 0, and one occurrence of it vetoes "spam" for the whole email, whatever else it says. $\alpha = 1$ (Laplace) pretends every word was seen once more in each class.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Gaussian naive Bayes">
+
+$$
+P(x_j \mid y) = \frac{1}{\sqrt{2\pi\sigma_{j,y}^2}}\exp\!\Big(-\frac{(x_j - \mu_{j,y})^2}{2\sigma_{j,y}^2}\Big)
+$$
+
+<InPlainWords>
+
+- For continuous features, estimate a mean $\mu_{j,y}$ and variance $\sigma^2_{j,y}$ for each feature in each class, and use the normal density as the likelihood.
+- Training is just computing means and variances: one pass over the data. The boundary between two classes is quadratic in general (linear if the variances are shared).
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="a three-word email">
+
+Training: 40 spam and 60 ham emails. "free" appears in 24 spam and 6 ham; "winner" in 14 and 1;
+"meeting" in 2 and 30. New email: "free", "winner", "meeting". $\alpha = 1$, presence-only (as in the visual).
+
+- Prior odds of spam: $40/60 = 0.667$ ($P = 0.40$).
+- "free": $P = 25/42 = 0.595$ in spam, $7/62 = 0.113$ in ham, ratio $5.27$ → odds $3.51$, $P = 0.779$.
+- "winner": $15/42 = 0.357$ vs $2/62 = 0.032$, ratio $11.07$ → odds $38.9$, $P = 0.975$.
+- "meeting": $3/42 = 0.071$ vs $31/62 = 0.5$, ratio $0.143$ → odds $5.56$, $P = 0.848$.
+
+Full Bernoulli NB also uses the **absent** word "invoice" (in 6 spam, 12 ham): factor $\frac{1 - 7/42}{1 - 13/62} = 1.05$, giving $P = 0.854$. Cells 1–2 check both.
+
+</WorkedExample>
+
+## Algorithm
+
+Training (one pass):
+
+1. For each class: count its examples (prior) and, per feature, its counts (Bernoulli/multinomial) or mean and variance (Gaussian).
+2. Turn counts into smoothed probabilities; store their logarithms.
+
+Prediction:
+
+1. For each class, add the log prior and the log-likelihood of every feature value.
+2. Predict the class with the highest total; normalise with log-sum-exp for probabilities.
+
+## Code
+
+**The worked example by hand**, presence-only and full Bernoulli:
+
+```python cell
+import numpy as np
+
+n_spam, n_ham = 40, 60
+counts = {"free": (24, 6), "winner": (14, 1), "meeting": (2, 30), "invoice": (6, 12)}   # (in spam, in ham)
+p_word = {w: ((s + 1) / (n_spam + 2), (h + 1) / (n_ham + 2)) for w, (s, h) in counts.items()}
+
+odds = n_spam / n_ham
+print(f"prior: P(spam) = {odds / (1 + odds):.3f}")
+for w in ["free", "winner", "meeting"]:
+    ratio = p_word[w][0] / p_word[w][1]
+    odds *= ratio
+    print(f"+ '{w}': ratio {ratio:6.2f} → P(spam) = {odds / (1 + odds):.3f}")
+absent = (1 - p_word["invoice"][0]) / (1 - p_word["invoice"][1])
+odds *= absent
+print(f"+ 'invoice' absent: ratio {absent:.3f} → P(spam) = {odds / (1 + odds):.3f}  (full Bernoulli NB)")
+```
+
+**The same model in scikit-learn.** Build 100 binary email rows with exactly those counts and fit `BernoulliNB`:
+
+```python cell
+from sklearn.naive_bayes import BernoulliNB
+
+words = list(counts)
+X = np.zeros((100, 4), dtype=int)
+y = np.array([1] * n_spam + [0] * n_ham)
+for j, w in enumerate(words):
+    s, h = counts[w]
+    X[:s, j] = 1                       # the first s spam emails contain the word
+    X[n_spam:n_spam + h, j] = 1        # the first h ham emails contain it
+nb = BernoulliNB(alpha=1.0).fit(X, y)
+email = np.array([[1, 1, 1, 0]])       # free, winner, meeting present; invoice absent
+print(f"scikit-learn P(spam) = {nb.predict_proba(email)[0, 1]:.3f}")
+print("learned P(word | spam):", {w: round(float(v), 3) for w, v in zip(words, np.exp(nb.feature_log_prob_[1]))})
+```
+
+- scikit-learn stores `feature_log_prob_`: it works in log space internally. Its answer equals the hand computation including the absent word.
+- How the words co-occur across rows doesn't matter to naive Bayes: only the per-class counts do. That's the naive assumption in action.
+
+**Why log space.** Multiplying many small probabilities underflows:
+
+```python cell
+probs = np.full(500, 0.01)                   # 500 words, each with probability 0.01
+print("product of probabilities:", np.prod(probs))
+print("sum of log-probabilities:", np.sum(np.log(probs)))
+```
+
+- $0.01^{500} = 10^{-1000}$ is far below the smallest float64 (about $10^{-308}$), so the product is exactly 0 for **every** class and the comparison is lost. The sum of logs, $-2302.6$, is perfectly representable.
+
+**A real text classifier**: `CountVectorizer` + `MultinomialNB` on short messages.
+
+```python cell
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.pipeline import make_pipeline
+
+messages = [
+    ("win a free prize now", 1), ("free entry to win cash", 1), ("claim your free reward today", 1),
+    ("urgent you have won a cash prize", 1), ("winner claim your prize now", 1), ("cheap loans click now", 1),
+    ("free free free call now", 1), ("you won a holiday claim now", 1),
+    ("are we still meeting tomorrow", 0), ("can you send the invoice", 0), ("lunch at noon?", 0),
+    ("the meeting moved to friday", 0), ("thanks for the notes", 0), ("call me when you land", 0),
+    ("see you at the meeting", 0), ("here is the report you asked for", 0), ("dinner tonight?", 0),
+    ("please review the attached invoice", 0),
+]
+texts, labels = zip(*messages)
+spam_filter = make_pipeline(CountVectorizer(), MultinomialNB(alpha=1.0)).fit(texts, labels)
+for msg in ["claim your free cash prize", "can we move the meeting", "free lunch at the meeting"]:
+    print(f"{msg!r:32} → P(spam) = {spam_filter.predict_proba([msg])[0, 1]:.3f}")
+
+vec, mnb = spam_filter
+ratio = mnb.feature_log_prob_[1] - mnb.feature_log_prob_[0]          # log P(w|spam) − log P(w|ham)
+vocab = vec.get_feature_names_out()
+print("strongest spam words:", list(vocab[np.argsort(ratio)[-5:][::-1]]))
+print("strongest ham words: ", list(vocab[np.argsort(ratio)[:5]]))
+```
+
+- Eighteen messages are enough for sensible predictions: naive Bayes estimates one probability per word per class, so it needs little data.
+- The log-probability ratios are the model, readable word by word. "free lunch at the meeting" is a tug of war between "free" and "meeting", and the ham words win (0.046).
+
+**Gaussian naive Bayes on continuous features**, compared with logistic regression:
+
+```python cell
+from sklearn.datasets import load_breast_cancer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+from sklearn.naive_bayes import GaussianNB
+from sklearn.preprocessing import StandardScaler
+
+Xc, yc = load_breast_cancer(return_X_y=True)
+cv = StratifiedKFold(5, shuffle=True, random_state=0)
+for name, model in [("Gaussian NB", GaussianNB()),
+                    ("logistic regression", make_pipeline(StandardScaler(), LogisticRegression(max_iter=5000)))]:
+    acc = cross_val_score(model, Xc, yc, cv=cv).mean()
+    ll = -cross_val_score(model, Xc, yc, cv=cv, scoring="neg_log_loss").mean()
+    print(f"{name:20s} accuracy {acc:.3f} | log-loss {ll:.3f}")
+```
+
+- Naive Bayes is a few points less accurate here, and its log-loss is much worse: these 30 features are strongly correlated (radius, perimeter and area measure nearly the same thing), so it counts the same evidence several times and becomes overconfident (lesson 15's reliability diagram). Accuracy survives the false assumption better than the probabilities do.
+
+## Applications & trade-offs
+
+- **Where it's used**: spam and content filtering, document categorisation, sentiment baselines, quick classifiers on small data, and as a feature for other models (NB log-count ratios in "NBSVM").
+- **Strengths**: trains in one pass, predicts fast, works with little data and huge vocabularies, naturally multi-class, interpretable per feature.
+- **Weaknesses**: the independence assumption makes probabilities overconfident (calibrate if you need them, lesson 15); correlated features are double-counted; usually beaten by logistic regression or boosting once there's enough data.
+- **Which variant**: word counts → multinomial; word presence (short texts) → Bernoulli; continuous measurements → Gaussian (or bin them).
+
+## Common mistakes
+
+<Callout type="warning" title="Feeding negative values to MultinomialNB">
+
+Multinomial NB models counts. Standardised features (with negative values) are an error:
+
+</Callout>
+
+```python cell raises
+MultinomialNB().fit(StandardScaler().fit_transform(Xc), yc)
+```
+
+Fix: use counts or frequencies (`CountVectorizer`, `TfidfVectorizer`) with `MultinomialNB`, and
+`GaussianNB` for continuous features. Don't standardise its inputs.
+
+<Callout type="warning" title="No smoothing: one unseen word decides everything">
+
+With $\alpha \approx 0$, a word that never appeared in one class has probability 0 there, and the
+posterior jumps to an extreme:
+
+</Callout>
+
+```python cell
+X_new = np.column_stack([X, np.r_[np.zeros(n_spam), np.ones(5), np.zeros(n_ham - 5)]])   # "agenda": 5 ham emails only
+email_agenda = np.array([[1, 1, 0, 0, 1]])                                               # free, winner, agenda
+for alpha in [1e-10, 1.0]:
+    p = BernoulliNB(alpha=alpha, force_alpha=True).fit(X_new, y).predict_proba(email_agenda)[0, 1]
+    print(f"alpha = {alpha:g}: P(spam | free, winner, agenda) = {p:.6f}")
+```
+
+"free" and "winner" are strong spam evidence, but "agenda" was never seen in spam; without smoothing
+it vetoes spam completely. With $\alpha = 1$ the evidence is weighed instead. Keep $\alpha > 0$ (tune it
+like any hyperparameter).
+
+<Callout type="warning" title="Using naive Bayes probabilities as real probabilities">
+
+The breast-cancer comparison: decent accuracy, poor log-loss. If the probabilities drive a decision
+(a threshold from costs, a risk score shown to people), calibrate first (`CalibratedClassifierCV`,
+lesson 15).
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: prior P(spam) = 0.5. A word is 4× as likely in spam, another 0.5× as likely. Posterior?">
+
+Odds $= 1 \times 4 \times 0.5 = 2$, so $P(\text{spam}) = 2/3 \approx 0.667$.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: a word appears in 0 of 50 spam emails. Its smoothed Bernoulli probability with α = 1?">
+
+$(0 + 1)/(50 + 2) = 0.019$: small, but no longer a veto.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why is naive Bayes called generative and logistic regression discriminative?">
+
+Naive Bayes models how features are generated within each class, $P(\mathbf{x} \mid y)$ and $P(y)$, then applies Bayes' rule. Logistic regression models $P(y \mid \mathbf{x})$ directly and never describes the features themselves.
+
+</Reveal>
+
+## Say it in an interview
+
+> "Naive Bayes applies Bayes' rule assuming features are independent given the class, so the
+> likelihood is a product of per-feature probabilities, computed as a sum of logs. It trains by counting,
+> needs Laplace smoothing so unseen words don't zero out a class, and works well for text. Its
+> independence assumption makes the probabilities overconfident, so I'd calibrate them if they're used
+> as probabilities."
+
+<KeyTakeaways>
+
+- Naive Bayes = Bayes' rule + "features independent given the class": prior × product of per-feature likelihoods.
+- Bernoulli (presence), multinomial (counts), Gaussian (continuous) differ only in the per-feature likelihood.
+- Laplace smoothing ($\alpha > 0$) prevents zero probabilities; compute in log space to prevent underflow.
+- Fast, data-efficient, interpretable; a strong text baseline.
+- Accuracy often survives the naive assumption; calibrated probabilities don't.
+
+</KeyTakeaways>
+
+<References>
+
+- Mehran Sahami, Susan Dumais, David Heckerman, Eric Horvitz, ["A Bayesian Approach to Filtering Junk E-Mail"](https://cdn.aaai.org/Workshops/1998/WS-98-05/WS98-05-009.pdf), AAAI Workshop (1998).
+- Andrew McCallum, Kamal Nigam, ["A Comparison of Event Models for Naive Bayes Text Classification"](https://cdn.aaai.org/Workshops/1998/WS-98-05/WS98-05-007.pdf), AAAI Workshop (1998): Bernoulli vs multinomial.
+- Pedro Domingos, Michael Pazzani, ["On the Optimality of the Simple Bayesian Classifier under Zero-One Loss"](https://doi.org/10.1023/A:1007413511361), Machine Learning (1997): why it works despite the false assumption.
+- Andrew Ng, Michael Jordan, ["On Discriminative vs. Generative classifiers"](https://papers.nips.cc/paper/2001/hash/7b7a53e239400a13bd6be6c91c4f6c4e-Abstract.html), NeurIPS (2001).
+- scikit-learn user guide, [Naive Bayes](https://scikit-learn.org/stable/modules/naive_bayes.html).
+
+</References>

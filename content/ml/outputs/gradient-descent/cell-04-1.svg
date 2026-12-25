@@ -1,0 +1,554 @@
+<svg role="img" aria-label="Figure: Too small crawls, too big diverges" style="width:100%;height:auto;max-width:555px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 416.020781 260.102125" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="gradient-descent-c4-1-figure_1">
+  <g id="gradient-descent-c4-1-patch_1">
+   <path d="M 0 260.102125 
+L 416.020781 260.102125 
+L 416.020781 0 
+L 0 0 
+L 0 260.102125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="gradient-descent-c4-1-axes_1">
+   <g id="gradient-descent-c4-1-patch_2">
+    <path d="M 51.700781 221.902125 
+L 408.820781 221.902125 
+L 408.820781 22.318125 
+L 51.700781 22.318125 
+L 51.700781 221.902125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="gradient-descent-c4-1-matplotlib.axis_1">
+    <g id="gradient-descent-c4-1-xtick_1">
+     <g id="gradient-descent-c4-1-line2d_1">
+      <path d="M 67.933509 221.902125 
+L 67.933509 22.318125 
+" clip-path="url(#gradient-descent-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gradient-descent-c4-1-line2d_2">
+      <defs>
+       <path id="gradient-descent-c4-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#gradient-descent-c4-1-mb1acc0306a" x="67.933509" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="gradient-descent-c4-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="67.933509" y="236.499781" transform="rotate(-0 67.933509 236.499781)">0</text>
+     </g>
+    </g>
+    <g id="gradient-descent-c4-1-xtick_2">
+     <g id="gradient-descent-c4-1-line2d_3">
+      <path d="M 108.515327 221.902125 
+L 108.515327 22.318125 
+" clip-path="url(#gradient-descent-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gradient-descent-c4-1-line2d_4">
+      <g>
+       <use xlink:href="#gradient-descent-c4-1-mb1acc0306a" x="108.515327" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="gradient-descent-c4-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="108.515327" y="236.499781" transform="rotate(-0 108.515327 236.499781)">5</text>
+     </g>
+    </g>
+    <g id="gradient-descent-c4-1-xtick_3">
+     <g id="gradient-descent-c4-1-line2d_5">
+      <path d="M 149.097145 221.902125 
+L 149.097145 22.318125 
+" clip-path="url(#gradient-descent-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gradient-descent-c4-1-line2d_6">
+      <g>
+       <use xlink:href="#gradient-descent-c4-1-mb1acc0306a" x="149.097145" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="gradient-descent-c4-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="149.097145" y="236.499781" transform="rotate(-0 149.097145 236.499781)">10</text>
+     </g>
+    </g>
+    <g id="gradient-descent-c4-1-xtick_4">
+     <g id="gradient-descent-c4-1-line2d_7">
+      <path d="M 189.678963 221.902125 
+L 189.678963 22.318125 
+" clip-path="url(#gradient-descent-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gradient-descent-c4-1-line2d_8">
+      <g>
+       <use xlink:href="#gradient-descent-c4-1-mb1acc0306a" x="189.678963" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="gradient-descent-c4-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="189.678963" y="236.499781" transform="rotate(-0 189.678963 236.499781)">15</text>
+     </g>
+    </g>
+    <g id="gradient-descent-c4-1-xtick_5">
+     <g id="gradient-descent-c4-1-line2d_9">
+      <path d="M 230.260781 221.902125 
+L 230.260781 22.318125 
+" clip-path="url(#gradient-descent-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gradient-descent-c4-1-line2d_10">
+      <g>
+       <use xlink:href="#gradient-descent-c4-1-mb1acc0306a" x="230.260781" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="gradient-descent-c4-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="230.260781" y="236.499781" transform="rotate(-0 230.260781 236.499781)">20</text>
+     </g>
+    </g>
+    <g id="gradient-descent-c4-1-xtick_6">
+     <g id="gradient-descent-c4-1-line2d_11">
+      <path d="M 270.842599 221.902125 
+L 270.842599 22.318125 
+" clip-path="url(#gradient-descent-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gradient-descent-c4-1-line2d_12">
+      <g>
+       <use xlink:href="#gradient-descent-c4-1-mb1acc0306a" x="270.842599" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="gradient-descent-c4-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="270.842599" y="236.499781" transform="rotate(-0 270.842599 236.499781)">25</text>
+     </g>
+    </g>
+    <g id="gradient-descent-c4-1-xtick_7">
+     <g id="gradient-descent-c4-1-line2d_13">
+      <path d="M 311.424418 221.902125 
+L 311.424418 22.318125 
+" clip-path="url(#gradient-descent-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gradient-descent-c4-1-line2d_14">
+      <g>
+       <use xlink:href="#gradient-descent-c4-1-mb1acc0306a" x="311.424418" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="gradient-descent-c4-1-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="311.424418" y="236.499781" transform="rotate(-0 311.424418 236.499781)">30</text>
+     </g>
+    </g>
+    <g id="gradient-descent-c4-1-xtick_8">
+     <g id="gradient-descent-c4-1-line2d_15">
+      <path d="M 352.006236 221.902125 
+L 352.006236 22.318125 
+" clip-path="url(#gradient-descent-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gradient-descent-c4-1-line2d_16">
+      <g>
+       <use xlink:href="#gradient-descent-c4-1-mb1acc0306a" x="352.006236" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="gradient-descent-c4-1-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="352.006236" y="236.499781" transform="rotate(-0 352.006236 236.499781)">35</text>
+     </g>
+    </g>
+    <g id="gradient-descent-c4-1-xtick_9">
+     <g id="gradient-descent-c4-1-line2d_17">
+      <path d="M 392.588054 221.902125 
+L 392.588054 22.318125 
+" clip-path="url(#gradient-descent-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gradient-descent-c4-1-line2d_18">
+      <g>
+       <use xlink:href="#gradient-descent-c4-1-mb1acc0306a" x="392.588054" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="gradient-descent-c4-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="392.588054" y="236.499781" transform="rotate(-0 392.588054 236.499781)">40</text>
+     </g>
+    </g>
+    <g id="gradient-descent-c4-1-text_10">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="230.260781" y="250.499781" transform="rotate(-0 230.260781 250.499781)">step</text>
+    </g>
+   </g>
+   <g id="gradient-descent-c4-1-matplotlib.axis_2">
+    <g id="gradient-descent-c4-1-ytick_1">
+     <g id="gradient-descent-c4-1-line2d_19">
+      <path d="M 51.700781 216.069624 
+L 408.820781 216.069624 
+" clip-path="url(#gradient-descent-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gradient-descent-c4-1-line2d_20">
+      <defs>
+       <path id="gradient-descent-c4-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#gradient-descent-c4-1-m1d6ed24c6e" x="51.700781" y="216.069624" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="gradient-descent-c4-1-text_11">
+      <!-- $\mathdefault{10^{-2}}$ -->
+      <g style="fill: var(--ink)" transform="translate(21.200781 220.769624)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">−</tspan>
+        <tspan x="18.685547" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">2</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="gradient-descent-c4-1-ytick_2">
+     <g id="gradient-descent-c4-1-line2d_21">
+      <path d="M 51.700781 177.319324 
+L 408.820781 177.319324 
+" clip-path="url(#gradient-descent-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gradient-descent-c4-1-line2d_22">
+      <g>
+       <use xlink:href="#gradient-descent-c4-1-m1d6ed24c6e" x="51.700781" y="177.319324" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="gradient-descent-c4-1-text_12">
+      <!-- $\mathdefault{10^{0}}$ -->
+      <g style="fill: var(--ink)" transform="translate(27.100781 182.019324)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="gradient-descent-c4-1-ytick_3">
+     <g id="gradient-descent-c4-1-line2d_23">
+      <path d="M 51.700781 138.569024 
+L 408.820781 138.569024 
+" clip-path="url(#gradient-descent-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gradient-descent-c4-1-line2d_24">
+      <g>
+       <use xlink:href="#gradient-descent-c4-1-m1d6ed24c6e" x="51.700781" y="138.569024" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="gradient-descent-c4-1-text_13">
+      <!-- $\mathdefault{10^{2}}$ -->
+      <g style="fill: var(--ink)" transform="translate(27.100781 143.269024)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">2</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="gradient-descent-c4-1-ytick_4">
+     <g id="gradient-descent-c4-1-line2d_25">
+      <path d="M 51.700781 99.818724 
+L 408.820781 99.818724 
+" clip-path="url(#gradient-descent-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gradient-descent-c4-1-line2d_26">
+      <g>
+       <use xlink:href="#gradient-descent-c4-1-m1d6ed24c6e" x="51.700781" y="99.818724" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="gradient-descent-c4-1-text_14">
+      <!-- $\mathdefault{10^{4}}$ -->
+      <g style="fill: var(--ink)" transform="translate(27.100781 104.468724)">
+       <text>
+        <tspan x="0" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">4</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="gradient-descent-c4-1-ytick_5">
+     <g id="gradient-descent-c4-1-line2d_27">
+      <path d="M 51.700781 61.068425 
+L 408.820781 61.068425 
+" clip-path="url(#gradient-descent-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gradient-descent-c4-1-line2d_28">
+      <g>
+       <use xlink:href="#gradient-descent-c4-1-m1d6ed24c6e" x="51.700781" y="61.068425" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="gradient-descent-c4-1-text_15">
+      <!-- $\mathdefault{10^{6}}$ -->
+      <g style="fill: var(--ink)" transform="translate(27.100781 65.768425)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">6</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="gradient-descent-c4-1-ytick_6">
+     <g id="gradient-descent-c4-1-line2d_29">
+      <path d="M 51.700781 22.318125 
+L 408.820781 22.318125 
+" clip-path="url(#gradient-descent-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gradient-descent-c4-1-line2d_30">
+      <g>
+       <use xlink:href="#gradient-descent-c4-1-m1d6ed24c6e" x="51.700781" y="22.318125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="gradient-descent-c4-1-text_16">
+      <!-- $\mathdefault{10^{8}}$ -->
+      <g style="fill: var(--ink)" transform="translate(27.100781 27.018125)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">8</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="gradient-descent-c4-1-text_17">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.798438" y="122.110125" transform="rotate(-90 14.798438 122.110125)">cost J (log scale)</text>
+    </g>
+   </g>
+   <g id="gradient-descent-c4-1-line2d_31">
+    <path d="M 67.933509 160.8921 
+L 76.049872 163.754014 
+L 84.166236 166.611081 
+L 92.282599 169.461392 
+L 100.398963 172.302303 
+L 108.515327 175.130166 
+L 116.63169 177.939971 
+L 124.748054 180.724897 
+L 132.864418 183.475752 
+L 140.980781 186.18033 
+L 149.097145 188.822754 
+L 157.213509 191.382943 
+L 165.329872 193.836461 
+L 173.446236 196.155099 
+L 181.562599 198.308589 
+L 189.678963 200.267641 
+L 197.795327 202.008034 
+L 205.91169 203.514849 
+L 214.028054 204.785444 
+L 222.144418 205.830011 
+L 230.260781 206.669471 
+L 238.377145 207.331587 
+L 246.493509 207.846658 
+L 254.609872 208.243992 
+L 262.726236 208.549664 
+L 270.842599 208.785519 
+L 278.958963 208.969073 
+L 287.075327 209.11393 
+L 295.19169 209.23041 
+L 303.308054 209.326213 
+L 311.424418 209.407016 
+L 319.540781 209.476962 
+L 327.657145 209.539061 
+L 335.773509 209.595487 
+L 343.889872 209.647807 
+L 352.006236 209.697144 
+L 360.122599 209.744307 
+L 368.238963 209.789874 
+L 376.355327 209.834257 
+L 384.47169 209.877754 
+L 392.588054 209.920576 
+" clip-path="url(#gradient-descent-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="gradient-descent-c4-1-line2d_32">
+    <path d="M 67.933509 160.8921 
+L 76.049872 202.799985 
+L 84.166236 208.685976 
+L 92.282599 208.986358 
+L 100.398963 209.253919 
+L 108.515327 209.516189 
+L 116.63169 209.773204 
+L 124.748054 210.024912 
+L 132.864418 210.271267 
+L 140.980781 210.512229 
+L 149.097145 210.747764 
+L 157.213509 210.977846 
+L 165.329872 211.202454 
+L 173.446236 211.421578 
+L 181.562599 211.63521 
+L 189.678963 211.843353 
+L 197.795327 212.046015 
+L 205.91169 212.243214 
+L 214.028054 212.434971 
+L 222.144418 212.621317 
+L 230.260781 212.802288 
+L 238.377145 212.977927 
+L 246.493509 213.148285 
+L 254.609872 213.313416 
+L 262.726236 213.473383 
+L 270.842599 213.628252 
+L 278.958963 213.778096 
+L 287.075327 213.922992 
+L 295.19169 214.063021 
+L 303.308054 214.19827 
+L 311.424418 214.328828 
+L 319.540781 214.454788 
+L 327.657145 214.576246 
+L 335.773509 214.693303 
+L 343.889872 214.806057 
+L 352.006236 214.914614 
+L 360.122599 215.019077 
+L 368.238963 215.119553 
+L 376.355327 215.216149 
+L 384.47169 215.308972 
+L 392.588054 215.398131 
+" clip-path="url(#gradient-descent-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="gradient-descent-c4-1-line2d_33">
+    <path d="M 67.933509 160.8921 
+L 76.049872 162.961982 
+L 84.166236 165.030582 
+L 92.282599 167.097605 
+L 100.398963 169.162683 
+L 108.515327 171.225357 
+L 116.63169 173.285056 
+L 124.748054 175.341067 
+L 132.864418 177.392502 
+L 140.980781 179.438251 
+L 149.097145 181.476936 
+L 157.213509 183.506839 
+L 165.329872 185.525833 
+L 173.446236 187.531287 
+L 181.562599 189.519965 
+L 189.678963 191.487917 
+L 197.795327 193.430349 
+L 205.91169 195.341519 
+L 214.028054 197.21463 
+L 222.144418 199.04178 
+L 230.260781 200.813977 
+L 238.377145 202.521263 
+L 246.493509 204.152985 
+L 254.609872 205.698232 
+L 262.726236 207.146449 
+L 270.842599 208.488181 
+L 278.958963 209.71587 
+L 287.075327 210.824573 
+L 295.19169 211.81248 
+L 303.308054 212.681104 
+L 311.424418 213.435116 
+L 319.540781 214.081855 
+L 327.657145 214.630619 
+L 335.773509 215.091869 
+L 343.889872 215.476476 
+L 352.006236 215.795104 
+L 360.122599 216.057746 
+L 368.238963 216.273452 
+L 376.355327 216.45019 
+L 384.47169 216.594824 
+L 392.588054 216.713163 
+" clip-path="url(#gradient-descent-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--simple); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="gradient-descent-c4-1-line2d_34">
+    <path d="M 67.933509 160.8921 
+L 76.049872 157.863547 
+L 84.166236 154.831078 
+L 92.282599 151.796113 
+L 100.398963 148.759552 
+L 108.515327 145.721969 
+L 116.63169 142.68373 
+L 124.748054 139.645067 
+L 132.864418 136.60613 
+L 140.980781 133.567015 
+L 149.097145 130.527785 
+L 157.213509 127.48848 
+L 165.329872 124.449124 
+L 173.446236 121.409736 
+L 181.562599 118.370327 
+L 189.678963 115.330903 
+L 197.795327 112.29147 
+L 205.91169 109.25203 
+L 214.028054 106.212586 
+L 222.144418 103.173139 
+L 230.260781 100.13369 
+L 238.377145 97.09424 
+L 246.493509 94.054789 
+L 254.609872 91.015337 
+L 262.726236 87.975885 
+L 270.842599 84.936433 
+L 278.958963 81.89698 
+L 287.075327 78.857528 
+L 295.19169 75.818075 
+L 303.308054 72.778622 
+L 311.424418 69.739169 
+L 319.540781 66.699716 
+L 327.657145 63.660264 
+L 335.773509 60.620811 
+L 343.889872 57.581358 
+L 352.006236 54.541905 
+L 360.122599 51.502452 
+L 368.238963 48.462999 
+L 376.355327 45.423546 
+L 384.47169 42.384093 
+L 392.588054 39.34464 
+" clip-path="url(#gradient-descent-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--hard); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="gradient-descent-c4-1-patch_3">
+    <path d="M 51.700781 221.902125 
+L 51.700781 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="gradient-descent-c4-1-patch_4">
+    <path d="M 408.820781 221.902125 
+L 408.820781 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="gradient-descent-c4-1-patch_5">
+    <path d="M 51.700781 221.902125 
+L 408.820781 221.902125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="gradient-descent-c4-1-patch_6">
+    <path d="M 51.700781 22.318125 
+L 408.820781 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="gradient-descent-c4-1-text_18">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="230.260781" y="16.318125" transform="rotate(-0 230.260781 16.318125)">Too small crawls, too big diverges</text>
+   </g>
+   <g id="gradient-descent-c4-1-legend_1">
+    <g id="gradient-descent-c4-1-line2d_35">
+     <path d="M 60.700781 35.416563 
+L 70.700781 35.416563 
+L 80.700781 35.416563 
+" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="gradient-descent-c4-1-text_19">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="88.700781" y="38.916563" transform="rotate(-0 88.700781 38.916563)">lr = 0.05</text>
+    </g>
+    <g id="gradient-descent-c4-1-line2d_36">
+     <path d="M 60.700781 50.417344 
+L 70.700781 50.417344 
+L 80.700781 50.417344 
+" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="gradient-descent-c4-1-text_20">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="88.700781" y="53.917344" transform="rotate(-0 88.700781 53.917344)">lr = 0.3</text>
+    </g>
+    <g id="gradient-descent-c4-1-line2d_37">
+     <path d="M 60.700781 65.418125 
+L 70.700781 65.418125 
+L 80.700781 65.418125 
+" style="fill: none; stroke: var(--simple); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="gradient-descent-c4-1-text_21">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="88.700781" y="68.918125" transform="rotate(-0 88.700781 68.918125)">lr = 0.6</text>
+    </g>
+    <g id="gradient-descent-c4-1-line2d_38">
+     <path d="M 60.700781 80.418906 
+L 70.700781 80.418906 
+L 80.700781 80.418906 
+" style="fill: none; stroke: var(--hard); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="gradient-descent-c4-1-text_22">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="88.700781" y="83.918906" transform="rotate(-0 88.700781 83.918906)">lr = 0.7</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="gradient-descent-c4-1-p4c6c8f345a">
+   <rect x="51.700781" y="22.318125" width="357.12" height="199.584"/>
+  </clipPath>
+ </defs>
+</svg>

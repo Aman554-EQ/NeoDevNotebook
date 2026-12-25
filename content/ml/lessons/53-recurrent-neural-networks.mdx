@@ -1,0 +1,514 @@
+---
+title: Recurrent neural networks
+summary: "Models for sequences: one cell with shared weights applied at every time step, a hidden state that carries the past forward, many-to-one and many-to-many set-ups, backpropagation through time (written from scratch and checked against autograd), why gradients vanish or explode over time (a product of Jacobians), gradient clipping and truncated BPTT, with a character-level language model trained on Wikipedia text."
+estimatedMinutes: 28
+difficulty: hard
+section: Sequence models & attention
+hardware: cpu
+objectives:
+  - Write the RNN recurrence and run it over a batch of sequences in NumPy and PyTorch
+  - Derive backpropagation through time and check a from-scratch implementation against autograd
+  - Explain why gradients vanish or explode over long sequences, as a product of Jacobians
+  - Train a sequence model with truncated BPTT and gradient clipping
+prerequisites:
+  - Backpropagation
+  - Initialisation, vanishing & exploding gradients
+  - PyTorch essentials for this module
+tags:
+  [
+    rnn,
+    sequence-models,
+    hidden-state,
+    bptt,
+    vanishing-gradient,
+    exploding-gradient,
+    gradient-clipping,
+    truncated-bptt,
+    language-model,
+  ]
+---
+
+## Analogy
+
+Reading a novel one word at a time, you don't remember every word: you keep a running summary in
+your head ("the detective suspects the gardener"), and each new word updates it. A **recurrent
+neural network** does the same: a fixed-size **hidden state** is updated by the same rule at every
+step, from the previous state and the new input.
+
+Where it breaks down: you can flip back a hundred pages to check a detail; an RNN can't. Everything
+it knows about the past must survive inside the summary, rewritten at every step, and the signal
+that would teach it what to keep fades as it travels back through those rewrites. That fading is
+the vanishing gradient, the subject of half this lesson.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Sequence**: inputs $x_1, \dots, x_T$ in order (words, characters, sensor readings, prices). $T$ can differ between examples.
+- **Recurrence**: $h_t = f(h_{t-1}, x_t)$. The same function, with the **same weights**, at every step: a 10-step and a 1,000-step sequence use the same parameters.
+- **Hidden state** $h_t$: a vector summarising $x_1, \dots, x_t$; $h_0$ is usually zeros.
+- **Unrolling**: drawing the recurrence as a chain of $T$ copies of the cell, one per time step. The unrolled chain is an ordinary deep network whose layers share weights.
+- **Many-to-one**: read the whole sequence, predict once from $h_T$ (sentiment, classifying a time series). **Many-to-many**: predict at every step (next character, tagging each word). **One-to-many**: generate a sequence from one input (captioning).
+- **BPTT** (backpropagation through time): backprop through the unrolled chain; each shared weight's gradient is the sum of its gradients at every step.
+- **Truncated BPTT**: backprop only through the last $k$ steps of a long stream, carrying the hidden state forward but cutting the gradient (`detach`).
+- **Vanishing / exploding gradients over time**: the gradient reaching step $t$ from step $T$ is a product of $T - t$ Jacobians; it shrinks or grows exponentially in the distance (lesson 42 saw the same over depth).
+- **Gradient clipping**: rescale the gradient when its norm exceeds a threshold, so one exploding step can't wreck the weights.
+
+</Callout>
+
+## See it
+
+<RnnUnrollViz />
+
+What to notice: the forward pass moves left to right, reusing the same three weights. The backward
+pass multiplies by $w_h \cdot (1 - h^2)$ at every step it travels back, so the gradient from the last
+step to the first shrinks, here from 1 to about 0.52 after two steps, and exponentially further on a
+longer chain.
+
+## The formulas
+
+<Formula title="The RNN cell">
+
+$$
+h_t = \tanh\big(W_{xh}\,x_t + W_{hh}\,h_{t-1} + b_h\big), \qquad \hat{y}_t = W_{hy}\,h_t + b_y
+$$
+
+<InPlainWords>
+
+- $x_t$ is the input at step $t$ (size $D$), $h_t$ the hidden state (size $H$). $W_{xh}$ is $H \times D$, $W_{hh}$ is $H \times H$, $b_h$ has size $H$: the cell has $H(D + H + 1)$ parameters, whatever the sequence length.
+- The new state mixes the new input with the old state and squashes the result into $(-1, 1)$ with tanh.
+- The output $\hat{y}_t$ is read from the state: at every step (many-to-many) or only at the end (many-to-one).
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Backpropagation through time">
+
+$$
+\frac{\partial L}{\partial W_{hh}} = \sum_{t=1}^{T} \delta_t\, h_{t-1}^\top, \qquad
+\delta_t = \Big(\frac{\partial L}{\partial h_t}\Big) \odot (1 - h_t^2), \qquad
+\frac{\partial L}{\partial h_{t-1}} \mathrel{+}= W_{hh}^\top\, \delta_t
+$$
+
+<InPlainWords>
+
+- Walk backwards from $t = T$ to 1. At each step, the gradient arriving at $h_t$ (from the loss at step $t$, plus what flowed back from step $t + 1$) is multiplied by tanh's derivative $1 - h_t^2$ to get $\delta_t$.
+- Each shared weight collects one contribution per step: $\delta_t h_{t-1}^\top$ for $W_{hh}$, $\delta_t x_t^\top$ for $W_{xh}$, $\delta_t$ for $b_h$.
+- The gradient passed to the previous state is $W_{hh}^\top \delta_t$: the same matrix at every step.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Why gradients vanish or explode over time">
+
+$$
+\frac{\partial h_T}{\partial h_k} = \prod_{t=k+1}^{T} \operatorname{diag}\!\big(1 - h_t^2\big)\, W_{hh},
+\qquad
+\Big\lVert \frac{\partial h_T}{\partial h_k} \Big\rVert \le \big(\sigma_{\max}(W_{hh})\big)^{T-k}
+$$
+
+<InPlainWords>
+
+- How much the last state depends on an early one is a product of $T - k$ matrices, one per step in between.
+- tanh's derivative is at most 1, so if the largest singular value of $W_{hh}$ is below 1, the product shrinks at least exponentially: the gradient from step $T$ barely reaches step $k$, and the network can't learn that $x_k$ mattered.
+- If it is above 1, the product can grow exponentially instead (exploding gradients), unless saturation ($h \approx \pm 1$, derivative near 0) cuts it down. Clipping handles explosions; vanishing needs a different cell (lesson 47).
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="a one-number RNN, forward and backward">
+
+- One hidden unit, $w_x = 0.5$, $w_h = 0.8$, $b = 0$, inputs $x = (1, 0, 0)$, $h_0 = 0$.
+- Forward: $h_1 = \tanh(0.5) = 0.4621$; $h_2 = \tanh(0.8 \cdot 0.4621) = \tanh(0.3697) = 0.3537$; $h_3 = \tanh(0.8 \cdot 0.3537) = \tanh(0.2830) = 0.2757$. The first input's trace fades even in the forward pass.
+- Backward: $\partial h_3 / \partial h_2 = w_h(1 - h_3^2) = 0.8 \cdot 0.9240 = 0.7392$; $\partial h_2 / \partial h_1 = 0.8 \cdot 0.8749 = 0.6999$; so $\partial h_3 / \partial h_1 = 0.7392 \cdot 0.6999 = 0.5174$. Every step back multiplies by $w_h(1 - h^2) < w_h = 0.8$: after 20 steps the gradient is below $0.8^{20} \approx 0.012$.
+- Cell 1 reproduces the forward values, and cell 2 the gradients, with autograd checking the from-scratch BPTT.
+
+</WorkedExample>
+
+## Algorithm
+
+Forward (one batch of sequences):
+
+1. $h_0 = 0$. For $t = 1, \dots, T$: $h_t = \tanh(W_{xh} x_t + W_{hh} h_{t-1} + b_h)$; keep every $h_t$.
+2. Outputs: $\hat{y}_t = W_{hy} h_t + b_y$ at every step (many-to-many) or from $h_T$ only (many-to-one); loss summed or averaged over the predictions.
+
+Backward (BPTT):
+
+1. Start with $\partial L / \partial h_{T+1} = 0$ and all gradients zero.
+2. For $t = T, \dots, 1$: add the loss's gradient at $h_t$ to what came from $t + 1$; $\delta_t = (\cdot) \odot (1 - h_t^2)$; accumulate $\delta_t x_t^\top$, $\delta_t h_{t-1}^\top$, $\delta_t$; pass $W_{hh}^\top \delta_t$ to step $t - 1$.
+3. Clip the total gradient norm (e.g. to 1), then take an optimiser step.
+
+Truncated BPTT on a long stream: split it into chunks of $k$ steps, run the chunks in order, carry $h$
+from one chunk to the next, but `detach()` it first so backprop stops at the chunk boundary.
+
+## Code
+
+**The forward pass, from scratch and with `nn.RNN`**, on a batch of random sequences and on the
+worked example:
+
+```python cell
+import numpy as np
+import matplotlib.pyplot as plt
+import torch
+import torch.nn.functional as F
+from torch import nn
+
+def rnn_forward(x, W_xh, W_hh, b):
+    """x: (batch, time, D). Returns all hidden states, (batch, time, H)."""
+    h = np.zeros((x.shape[0], W_hh.shape[0]))
+    states = []
+    for t in range(x.shape[1]):
+        h = np.tanh(x[:, t] @ W_xh.T + h @ W_hh.T + b)
+        states.append(h)
+    return np.stack(states, axis=1)
+
+rng = np.random.default_rng(0)
+B, T, D, H = 2, 6, 3, 4
+x = rng.normal(size=(B, T, D))
+W_xh, W_hh, b = rng.normal(0, 0.5, (H, D)), rng.normal(0, 0.5, (H, H)), rng.normal(0, 0.1, H)
+states = rnn_forward(x, W_xh, W_hh, b)
+
+rnn = nn.RNN(D, H, batch_first=True)                    # input (batch, time, features)
+with torch.no_grad():
+    rnn.weight_ih_l0.copy_(torch.tensor(W_xh))
+    rnn.weight_hh_l0.copy_(torch.tensor(W_hh))
+    rnn.bias_ih_l0.copy_(torch.tensor(b))
+    rnn.bias_hh_l0.zero_()                              # PyTorch has two biases; they simply add up
+    out, h_n = rnn(torch.tensor(x, dtype=torch.float32))
+print(f"output {tuple(out.shape)} = (batch, time, hidden) | final state h_n {tuple(h_n.shape)} = (layers, batch, hidden)")
+print(f"NumPy = nn.RNN (to 1e-6): {np.allclose(states, out.numpy(), atol=1e-6)} | h_n equals the last output: {torch.equal(h_n[0], out[:, -1])}")
+print(f"parameters: {sum(p.numel() for p in rnn.parameters())} = H·D + H·H + 2H = {H * D} + {H * H} + {2 * H}, for any sequence length")
+
+h = rnn_forward(np.array([[[1.0], [0.0], [0.0]]]), np.array([[0.5]]), np.array([[0.8]]), np.zeros(1))
+print("worked example, h_1..h_3:", h.ravel().round(4))
+```
+
+- The loop is the whole model: one matrix multiply for the input, one for the state, a tanh. The same weights serve every step, so the parameter count doesn't depend on $T$.
+- PyTorch returns two things: `out`, every step's state (for many-to-many), and `h_n`, the last one (for many-to-one, or to continue the sequence later).
+
+**Backpropagation through time, from scratch**, checked against autograd:
+
+```python cell
+def rnn_backward(x, states, W_hh, dstates):
+    """dstates: dL/dh_t from the loss at every step. Returns the gradients of W_xh, W_hh and b."""
+    dW_xh, dW_hh, db = np.zeros((W_hh.shape[0], x.shape[2])), np.zeros_like(W_hh), np.zeros(W_hh.shape[0])
+    dh_next = np.zeros_like(states[:, 0])
+    for t in reversed(range(x.shape[1])):
+        h_prev = states[:, t - 1] if t > 0 else np.zeros_like(states[:, 0])
+        delta = (dstates[:, t] + dh_next) * (1 - states[:, t] ** 2)   # through tanh
+        dW_xh += delta.T @ x[:, t]
+        dW_hh += delta.T @ h_prev
+        db += delta.sum(0)
+        dh_next = delta @ W_hh                                        # to the previous step: W_hhᵀ δ
+    return dW_xh, dW_hh, db
+
+target = rng.normal(size=states.shape)
+dstates = states - target                                             # L = ½ Σ ‖h_t − target_t‖²
+grads = rnn_backward(x, states, W_hh, dstates)
+
+params = [torch.tensor(p, requires_grad=True) for p in (W_xh, W_hh, b)]
+h, loss = torch.zeros(B, H, dtype=torch.float64), 0
+for t in range(T):
+    h = torch.tanh(torch.tensor(x[:, t]) @ params[0].T + h @ params[1].T + params[2])
+    loss = loss + 0.5 * ((h - torch.tensor(target[:, t])) ** 2).sum()
+loss.backward()
+for name, mine, p in zip(["W_xh", "W_hh", "b"], grads, params):
+    print(f"{name}: from scratch = autograd (to 1e-12): {np.allclose(mine, p.grad.numpy(), rtol=0, atol=1e-12)}")
+
+w = torch.tensor(0.8, requires_grad=True)
+h1 = torch.tanh(torch.tensor(0.5))
+h2 = torch.tanh(w * h1)
+h3 = torch.tanh(w * h2)
+print(f"worked example: dh3/dh2 = {0.8 * (1 - h3.item()**2):.4f} | dh2/dh1 = {0.8 * (1 - h2.item()**2):.4f} | dh3/dh1 = {torch.autograd.grad(h3, h2)[0].item() * 0.8 * (1 - h2.item()**2):.4f}")
+```
+
+- The backward loop mirrors the forward one in reverse. The line `dh_next = delta @ W_hh` is where the gradient travels back one step, and where it is multiplied by the same matrix again and again.
+
+**How far does a gradient travel?** The norm of $\partial h_T / \partial h_k$ for a 32-unit RNN on
+a 60-step sequence, with the recurrent matrix scaled to three sizes:
+
+```python cell
+def jacobian_norms(scale, T=60, H=32, seed=0):
+    g = np.random.default_rng(seed)
+    W_hh = scale * np.linalg.qr(g.normal(size=(H, H)))[0]               # orthogonal × scale: all singular values = scale
+    W_xh = g.normal(0, 0.5, (H, 1))
+    states = rnn_forward(g.normal(size=(1, T, 1)), W_xh, W_hh, np.zeros(H))[0]
+    J, norms = np.eye(H), {}
+    for t in range(T - 1, 0, -1):                                       # ∂h_T/∂h_k = Π diag(1 − h_t²) W_hh
+        J = J @ np.diag(1 - states[t] ** 2) @ W_hh
+        norms[T - t] = np.linalg.norm(J, 2)
+    return norms
+
+fig, ax = plt.subplots(figsize=(6.4, 3.4))
+for scale in [0.5, 1.0, 2.0]:
+    norms = jacobian_norms(scale)
+    ax.semilogy(list(norms), list(norms.values()), label=f"σ(W_hh) = {scale}")
+    print(f"σ(W_hh) = {scale}: ‖∂h_T/∂h_k‖ at distance 1: {norms[1]:.3f} | 5: {norms[5]:.2e} | 20: {norms[20]:.2e} | 59: {norms[59]:.2e}")
+ax.set_xlabel("distance T − k (time steps back)")
+ax.set_ylabel("‖∂h_T / ∂h_k‖")
+ax.legend()
+plt.show()
+```
+
+- With the matrix's singular values at 0.5, the gradient is gone after a handful of steps, as the bound predicts ($0.5^{20} \approx 10^{-6}$). Even at exactly 1 it decays, because tanh's derivative is below 1 wherever $h \neq 0$.
+- At 2 the gradient grows instead: about 18 times after 20 steps, 915 times after 59. That is far below the $2^{59} \approx 6 \cdot 10^{17}$ the matrix alone would give, because many states saturate near ±1, where tanh is flat and its derivative close to 0. Either way, the signal from far away arrives distorted beyond use.
+
+**Many-to-one: remember the first bit.** A sequence of random ±1 values; the label is the first
+one. The network must carry one bit across the whole sequence:
+
+```python cell
+def first_bit_task(n, T, g):
+    x = torch.randint(0, 2, (n, T, 1), generator=g).float() * 2 - 1
+    return x, (x[:, 0, 0] > 0).long()
+
+class Classifier(nn.Module):
+    def __init__(self, cell=nn.RNN, hidden=32):
+        super().__init__()
+        self.rnn = cell(1, hidden, batch_first=True)
+        self.head = nn.Linear(hidden, 2)
+
+    def forward(self, x):
+        out, _ = self.rnn(x)
+        return self.head(out[:, -1])                                    # many-to-one: the last state only
+
+def train_first_bit(T, cell=nn.RNN, steps=600):
+    torch.manual_seed(0)
+    model = Classifier(cell)
+    opt = torch.optim.Adam(model.parameters(), lr=3e-3)
+    g = torch.Generator().manual_seed(0)
+    x0, y0 = first_bit_task(256, T, torch.Generator().manual_seed(2))
+    x0.requires_grad_(True)
+    F.cross_entropy(model(x0), y0).backward()
+    first_grad = x0.grad[:, 0].abs().mean().item() / x0.grad[:, -1].abs().mean().item()
+    model.zero_grad()
+    for _ in range(steps):
+        x, y = first_bit_task(128, T, g)
+        loss = F.cross_entropy(model(x), y)
+        opt.zero_grad()
+        loss.backward()
+        nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        opt.step()
+    x, y = first_bit_task(2000, T, torch.Generator().manual_seed(1))
+    with torch.no_grad():
+        return (model(x).argmax(1) == y).float().mean().item(), first_grad
+
+for T in [5, 20, 50]:
+    acc, ratio = train_first_bit(T)
+    print(f"T = {T:>2}: test accuracy {acc:.1%} | at the start, |∂L/∂x_1| / |∂L/∂x_T| = {ratio:.1e}")
+```
+
+- At $T = 5$ and $T = 20$ the RNN learns the task perfectly; at $T = 50$ it is stuck at a coin flip. The last column shows why: before training, the gradient reaching the first input is a tiny fraction of the gradient at the last input, and that fraction shrinks exponentially with $T$. The signal saying "the first bit matters" never arrives.
+
+**Many-to-many with truncated BPTT**: a character-level language model on the first 2 million
+characters of Wikipedia (the text8 corpus, letters and spaces only). It predicts the next character
+at every step:
+
+```python cell
+import os, urllib.request, zipfile
+if not os.path.exists("data/text8"):
+    urllib.request.urlretrieve("http://mattmahoney.net/dc/text8.zip", "data/text8.zip")   # 31 MB, once
+    zipfile.ZipFile("data/text8.zip").extractall("data")
+with open("data/text8") as f:
+    text = f.read(2_000_000)
+chars = sorted(set(text))
+stoi = {c: i for i, c in enumerate(chars)}
+data = torch.tensor([stoi[c] for c in text])
+print(f"{len(chars)} symbols: {''.join(chars)!r} | first 60 characters: {text[:60]!r}")
+
+class CharRNN(nn.Module):
+    def __init__(self, vocab, hidden=256):
+        super().__init__()
+        self.emb = nn.Embedding(vocab, 32)
+        self.rnn = nn.RNN(32, hidden, batch_first=True)
+        self.head = nn.Linear(hidden, vocab)
+
+    def forward(self, x, h=None):
+        out, h = self.rnn(self.emb(x), h)
+        return self.head(out), h
+
+def train_char_rnn(chunk=64, streams=64, steps=1200, detach=True):
+    torch.manual_seed(0)
+    model = CharRNN(len(chars))
+    opt = torch.optim.Adam(model.parameters(), lr=2e-3)
+    n = (len(data) - 1) // streams
+    X = data[: n * streams].view(streams, n)                         # 64 parallel streams of text
+    Y = data[1 : n * streams + 1].view(streams, n)                    # each target is the next character
+    h, history = None, []
+    for step in range(steps):
+        start = (step * chunk) % (n - chunk)
+        if start < chunk:
+            h = None                                                  # a stream wrapped around: start fresh
+        logits, h = model(X[:, start : start + chunk], h)
+        if detach:
+            h = h.detach()                                            # carry the state, cut the gradient
+        loss = F.cross_entropy(logits.reshape(-1, len(chars)), Y[:, start : start + chunk].reshape(-1))
+        opt.zero_grad()
+        loss.backward()
+        nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        opt.step()
+        history.append(loss.item())
+    return model, history
+
+char_model, history = train_char_rnn()
+print(f"loss per character: start {history[0]:.3f} (ln {len(chars)} = {np.log(len(chars)):.3f}, a uniform guess) | "
+      f"last 100 steps {np.mean(history[-100:]):.3f}")
+
+def generate(model, prompt, n=120, temperature=None, seed=0):
+    g = torch.Generator().manual_seed(seed)
+    h, out = None, prompt
+    x = torch.tensor([[stoi[c] for c in prompt]])
+    with torch.no_grad():
+        for _ in range(n):
+            logits, h = model(x, h)
+            if temperature is None:
+                nxt = logits[0, -1].argmax().item()                   # greedy: the most likely character
+            else:                                                     # sample from the softened distribution
+                nxt = torch.multinomial((logits[0, -1] / temperature).softmax(0), 1, generator=g).item()
+            out += chars[nxt]
+            x = torch.tensor([[nxt]])
+    return out
+
+print("greedy:          ", repr(generate(char_model, "the history of ")))
+print("sampled, T = 0.7:", repr(generate(char_model, "the history of ", temperature=0.7)))
+```
+
+- The loss falls from 3.30 (no idea which of 27 symbols comes next) to 1.47 nats per character, in under 30 seconds of CPU training. The model has learned spelling and frequent word pairs, with no understanding behind them.
+- Greedy decoding always takes the single most likely character and soon falls into a loop ("the province the and the province…"): once in a loop, the loop is the most likely continuation. Sampling from the softmax, with a temperature below 1 to stay near the likely choices, breaks it. Lesson 49 returns to decoding.
+- `h.detach()` is truncated BPTT: the state still flows from chunk to chunk (the model remembers across the boundary), but backprop stops there, so each step costs 64 time steps of backprop instead of the whole stream.
+
+## Applications & trade-offs
+
+- **Where RNNs are used**: small on-device models (keyboard prediction, wake-word detection), streaming signals where each step must be processed as it arrives (sensors, audio), time-series forecasting, and as a baseline. Gated versions (LSTM, GRU, lesson 47) replaced the plain cell almost everywhere.
+- **Strengths**: constant memory per step at inference (only $h$), any sequence length with the same weights, natural for streaming.
+- **Weaknesses**: the computation is **sequential** in time (step $t$ needs step $t - 1$), so training can't be parallelised over the sequence on a GPU; long-range dependencies are hard to learn (vanishing gradients). Transformers (lesson 50) solve both, at the cost of attention that grows with the square of the length; modern state-space models (Mamba, RWKV) bring recurrence back with parallel training.
+- **Cost**: per step $O(H^2 + HD)$; per sequence $O(T(H^2 + HD))$, and BPTT stores all $T$ states.
+
+## Common mistakes
+
+<Callout type="warning" title="Carrying the hidden state across chunks without detaching it">
+
+In truncated BPTT the state returned by one chunk is fed into the next. Without `detach()`, the next
+`backward()` tries to go back through the previous chunk's graph, whose buffers were already freed:
+
+</Callout>
+
+```python raises cell
+char_model_bad, _ = train_char_rnn(steps=2, detach=False)
+```
+
+The fix is `h = h.detach()` after each chunk (cell 5). Passing `retain_graph=True` instead silences
+the error, but then every step backpropagates through the whole history: slower each step, and
+memory grows without limit.
+
+<Callout type="warning" title="Training without gradient clipping">
+
+A ReLU RNN whose recurrent matrix starts as the identity (a published initialisation, the "IRNN")
+passes its signal and gradient through 100 steps undamped, and the gradient is huge. The task: output
+the sum of 100 random numbers. One plain SGD step without clipping is enough to break it:
+
+</Callout>
+
+```python cell
+def exploding_run(clip, steps=60):
+    torch.manual_seed(0)
+    model = nn.RNN(1, 16, nonlinearity="relu", batch_first=True)
+    with torch.no_grad():
+        model.weight_hh_l0.copy_(torch.eye(16))                      # identity: nothing is damped over time
+    head = nn.Linear(16, 1)
+    params = [*model.parameters(), *head.parameters()]
+    opt = torch.optim.SGD(params, lr=0.01)
+    g = torch.Generator().manual_seed(0)
+    for step in range(1, steps + 1):
+        x = torch.rand(32, 100, 1, generator=g) - 0.5
+        out, _ = model(x)
+        loss = F.mse_loss(head(out[:, -1]).squeeze(1), x.sum((1, 2)))
+        opt.zero_grad()
+        loss.backward()
+        norm = nn.utils.clip_grad_norm_(params, 1.0 if clip else float("inf"))
+        opt.step()
+        if step <= 3 or step == steps:
+            print(f"  step {step:>2}: loss {loss.item():.3g} | gradient norm before clipping {norm.item():.3g}")
+
+print("without clipping:")
+exploding_run(clip=False)
+print("with clip_grad_norm_(…, 1.0):")
+exploding_run(clip=True)
+```
+
+The first gradient has a norm of about 8,000. Without clipping, that single step throws the weights
+so far that every later loss is NaN. With clipping, the same gradient is rescaled to norm 1, the loss
+stays finite and settles between 8 and 9, the error of always predicting 0 (the target's variance is
+$100/12 \approx 8.3$). Clipping keeps training alive; it doesn't make a hard task easy. Clip in every
+RNN training loop, between `backward()` and `step()`; a threshold between 0.5 and 5 is typical.
+
+<Callout type="warning" title="Feeding (batch, time, features) to a layer that expects (time, batch, features)">
+
+PyTorch's `nn.RNN`, `nn.LSTM` and `nn.GRU` default to `batch_first=False`. Give one a batch of 32
+sequences of length 10 in batch-first order, and it reads 10 sequences of length 32, with no error,
+until the shapes no longer line up:
+
+</Callout>
+
+```python raises cell
+layer = nn.RNN(input_size=1, hidden_size=8)                  # batch_first=False by default
+x, y = torch.randn(32, 10, 1), torch.randint(0, 2, (32,))     # 32 sequences, 10 steps each
+out, h_n = layer(x)
+print(f"out {tuple(out.shape)}, h_n {tuple(h_n.shape)}: the RNN saw 10 sequences of 32 steps")
+F.cross_entropy(nn.Linear(8, 2)(h_n[0]), y)
+```
+
+If the next layer had happened to accept 10 rows, this would have trained on nonsense. Pass
+`batch_first=True` (as everywhere in this module) or transpose with `x.transpose(0, 1)`, and print
+the shapes once when you write a new sequence model.
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: an RNN has input size 50 and hidden size 128. How many parameters does the cell have in PyTorch, and how does that change for sequences 10 times longer?">
+
+$128 \cdot 50 + 128 \cdot 128 + 2 \cdot 128 = 6{,}400 + 16{,}384 + 256 = 23{,}040$. It doesn't change: the same weights are applied at every step.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why does clipping help with exploding gradients but not with vanishing ones?">
+
+Clipping rescales a gradient that is too large, keeping its direction. A vanishing gradient is too small, and scaling it up would amplify noise rather than the missing long-range signal. Vanishing gradients need an architecture with a path along which the gradient isn't repeatedly shrunk: the LSTM's cell state (lesson 47) or attention (lessons 49 and 50).
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: with truncated BPTT over chunks of 64 steps, can the model use information from 200 steps ago?">
+
+It can carry it, since the hidden state flows across chunk boundaries, but it can't learn to: no gradient connects a prediction to inputs more than 64 steps back, so nothing teaches the state to keep that information. In practice a plain RNN rarely uses more than a few dozen steps of context anyway.
+
+</Reveal>
+
+## Say it in an interview
+
+> "An RNN applies the same cell at every time step: the new hidden state is tanh of a linear function of the input
+> and the previous state, so it handles any length with a fixed number of parameters. It's trained with
+> backpropagation through time, which sums each shared weight's gradient over the steps. The gradient from step T
+> back to step k is a product of T − k Jacobians, so it vanishes or explodes exponentially with distance; I clip
+> gradients to handle explosions, use truncated BPTT with detached state for long streams, and for long-range
+> dependencies I'd use an LSTM, a GRU or attention, which give the gradient a path that isn't shrunk at every step."
+
+<KeyTakeaways>
+
+- $h_t = \tanh(W_{xh} x_t + W_{hh} h_{t-1} + b)$: one cell, shared weights, any length.
+- BPTT is backprop through the unrolled chain; shared weights sum their gradients over steps.
+- The gradient over $T - k$ steps is a product of Jacobians: it vanishes (or explodes) exponentially.
+- Clip gradients in every RNN loop; detach the carried state in truncated BPTT.
+- Mind the shape convention: `batch_first=True`, or inputs as (time, batch, features).
+
+</KeyTakeaways>
+
+<References>
+
+- Jeffrey Elman, ["Finding Structure in Time"](https://doi.org/10.1207/s15516709cog1402_1), _Cognitive Science_ (1990).
+- Yoshua Bengio, Patrice Simard, Paolo Frasconi, ["Learning Long-Term Dependencies with Gradient Descent is Difficult"](https://doi.org/10.1109/72.279181), _IEEE Transactions on Neural Networks_ (1994).
+- Razvan Pascanu, Tomas Mikolov, Yoshua Bengio, ["On the Difficulty of Training Recurrent Neural Networks"](https://arxiv.org/abs/1211.5063), ICML (2013).
+- Andrej Karpathy, ["The Unreasonable Effectiveness of Recurrent Neural Networks"](https://karpathy.github.io/2015/05/21/rnn-effectiveness/) (2015).
+- Aston Zhang et al., [_Dive into Deep Learning_, chapter 9: Recurrent Neural Networks](https://d2l.ai/chapter_recurrent-neural-networks/index.html); PyTorch, [`torch.nn.RNN`](https://docs.pytorch.org/docs/stable/generated/torch.nn.RNN.html).
+
+</References>

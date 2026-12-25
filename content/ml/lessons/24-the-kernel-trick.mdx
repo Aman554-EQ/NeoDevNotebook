@@ -1,0 +1,353 @@
+---
+title: The kernel trick
+summary: "Curved boundaries from linear methods. Lifting data into more dimensions so a plane separates it, the kernel as a dot product in that space computed without ever building it, polynomial and RBF kernels and what gamma does, Mercer's condition in plain words, and kernels beyond SVMs, all verified numerically."
+estimatedMinutes: 25
+difficulty: medium
+section: Classical supervised algorithms
+hardware: cpu
+objectives:
+  - Explain why mapping data to a higher-dimensional feature space can make it linearly separable
+  - Show numerically that a kernel equals a dot product of feature maps without computing them
+  - Tune the RBF kernel's gamma and C, recognising under- and overfitting
+  - Use kernels beyond SVMs and scale them up with random features
+prerequisites:
+  - Support Vector Machines
+tags: [kernel-trick, rbf, polynomial-kernel, gamma, mercer, feature-map, kernel-ridge]
+---
+
+## Analogy
+
+Coins of two sizes lie mixed on a table: big ones in the middle, small ones around them. No straight
+ruler laid on the table separates them. Now shake the table so each coin jumps to a height that
+depends on its distance from the centre: the small outer ones fly high, the middle ones barely move.
+From the side, a flat sheet of paper slid between the two heights separates them perfectly.
+
+That's a **feature map**: add a dimension where the classes come apart, then use a linear method
+there. The **kernel trick** is the shortcut: compute what the linear method needs (dot products in the
+lifted space) directly from the original coordinates, without ever doing the lift.
+
+Where it breaks down: you can't actually see the lifted space for the RBF kernel: it has infinitely
+many dimensions. The intuition carries over, the picture doesn't.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Feature map** $\phi(\mathbf{x})$: a transformation into a (usually higher-dimensional) space, e.g. $(x_1, x_2) \mapsto (x_1, x_2, x_1^2 + x_2^2)$.
+- **Kernel** $K(\mathbf{x}, \mathbf{z}) = \phi(\mathbf{x})^\top\phi(\mathbf{z})$: a similarity function that equals a dot product in the feature space.
+- **Kernel trick**: any algorithm that uses the data only through dot products can be "kernelised" by replacing $\mathbf{x}^\top\mathbf{z}$ with $K(\mathbf{x}, \mathbf{z})$.
+- **Polynomial kernel** $(\mathbf{x}^\top\mathbf{z} + c)^d$: all products of features up to degree $d$.
+- **RBF (Gaussian) kernel** $\exp(-\gamma\lVert\mathbf{x} - \mathbf{z}\rVert^2)$: similarity that decays with distance; $\gamma$ sets how fast.
+- **Gram (kernel) matrix** $K_{ij} = K(\mathbf{x}_i, \mathbf{x}_j)$: all pairwise similarities of the training set.
+- **Mercer's condition**: a function is a valid kernel if every Gram matrix it produces is positive semi-definite (no negative eigenvalues).
+
+</Callout>
+
+Lesson 20 ended with the dual form, in which the data appears only as dot products $\mathbf{x}_i^\top\mathbf{x}_j$.
+This lesson exploits that: swap the dot product for a kernel and the same convex SVM learns circles,
+spirals and moons.
+
+## See it
+
+<KernelLiftViz />
+
+What to notice: the separating surface is a flat plane in 3D and a circle back in 2D. The last step is
+the trick itself: the kernel gives the 6-dimensional dot product (4) from a 2-dimensional computation.
+
+## The formulas
+
+<Formula title="A kernel is a dot product in feature space">
+
+$$
+K(\mathbf{x}, \mathbf{z}) = \phi(\mathbf{x})^\top\phi(\mathbf{z}),
+\qquad
+f(\mathbf{x}) = \sum_{i \in \text{SV}}\alpha_i y_i\,K(\mathbf{x}_i, \mathbf{x}) + b
+$$
+
+<InPlainWords>
+
+- The SVM's decision function from lesson 20, with $\mathbf{x}_i^\top\mathbf{x}$ replaced by $K(\mathbf{x}_i, \mathbf{x})$: a weighted sum of similarities to the support vectors.
+- The boundary is linear in $\phi$-space but can be any curved shape in the original space.
+- We never need $\phi$ itself; only $K$ for pairs of points. That's what makes infinite-dimensional feature spaces usable.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="The polynomial kernel and its explicit feature map">
+
+$$
+(\mathbf{x}^\top\mathbf{z} + 1)^2 = \phi(\mathbf{x})^\top\phi(\mathbf{z}),
+\qquad
+\phi(x_1, x_2) = \big(x_1^2,\ x_2^2,\ \sqrt{2}\,x_1x_2,\ \sqrt{2}\,x_1,\ \sqrt{2}\,x_2,\ 1\big)
+$$
+
+<InPlainWords>
+
+- Expanding the square gives every product of features up to degree 2, with exactly those coefficients. Computing the left side costs one dot product in 2D; the right side needs the 6 features.
+- With $d$ input features and degree $p$, $\phi$ has $\binom{d + p}{p}$ entries: for 1,000 features and degree 3, about 167 million. The kernel still costs one dot product.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="The RBF kernel">
+
+$$
+K(\mathbf{x}, \mathbf{z}) = \exp\!\big(-\gamma\,\lVert\mathbf{x} - \mathbf{z}\rVert^2\big)
+$$
+
+<InPlainWords>
+
+- 1 for identical points, falling towards 0 with distance. $\gamma$ sets the reach: large $\gamma$ = only very close points count as similar (wiggly boundaries, overfitting); small $\gamma$ = broad similarity (smooth boundaries, eventually almost linear).
+- Its feature space is infinite-dimensional (the Taylor series of $e^{x}$ has infinitely many terms), yet every evaluation is one distance and one exponential.
+- With $\gamma = 1/(2\sigma^2)$ this is a Gaussian bump of width $\sigma$ around each support vector; the decision function is a weighted sum of bumps. scikit-learn's default `gamma="scale"` is $1/(d \cdot \operatorname{Var}(X))$, sensible only on standardised data.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Mercer's condition">
+
+$$
+\mathbf{c}^\top K\,\mathbf{c} = \sum_{i,j} c_i c_j K(\mathbf{x}_i, \mathbf{x}_j) \ge 0
+\quad\text{for every set of points and every vector } \mathbf{c}
+$$
+
+<InPlainWords>
+
+- A function is a valid kernel (a dot product in _some_ space) exactly when every Gram matrix it builds has no negative eigenvalues.
+- Then the SVM's optimisation stays convex. With an invalid "kernel" the problem can have no sensible solution. Sums and products of valid kernels are valid, which is how custom kernels are built.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="the same number two ways">
+
+$\mathbf{x} = (1, 2)$, $\mathbf{z} = (3, -1)$.
+
+- Kernel: $\mathbf{x}^\top\mathbf{z} = 3 - 2 = 1$, so $(1 + 1)^2 = 4$.
+- Feature map: $\phi(\mathbf{x}) = (1, 4, 2\sqrt2, \sqrt2, 2\sqrt2, 1)$, $\phi(\mathbf{z}) = (9, 1, -3\sqrt2, 3\sqrt2, -\sqrt2, 1)$.
+- Dot product: $9 + 4 - 12 + 6 - 4 + 1 = 4$. Same answer, without building 6-dimensional vectors.
+- RBF with $\gamma = 0.5$: $\lVert\mathbf{x} - \mathbf{z}\rVert^2 = 4 + 9 = 13$, $K = e^{-6.5} = 0.0015$: far apart, almost no similarity.
+
+Cell 2 checks all three.
+
+</WorkedExample>
+
+## Algorithm
+
+Using a kernel SVM:
+
+1. Standardise the features.
+2. Pick a kernel: RBF as the default; polynomial if interactions of a known degree make sense; linear for very high-dimensional data (text), where lifting rarely helps.
+3. Tune $C$ and $\gamma$ (and degree) together by cross-validation on a log-scale grid; they interact.
+4. Train in the dual (`SVC`): it needs the $n \times n$ Gram matrix, so it's for up to tens of thousands of rows.
+5. For more data: approximate the kernel with random features (`RBFSampler`, `Nystroem`) and train a linear model on them.
+
+## Code
+
+**Lift, then a straight line works.** The visual's disc-and-ring data (the same formula), with and without the extra feature:
+
+```python cell
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.svm import SVC, LinearSVC
+
+i = np.arange(200)
+inside = i % 2 == 0
+r = np.where(inside, 0.25 + 0.45 * ((i * 0.37) % 1), 1.1 + 0.4 * ((i * 0.61) % 1))
+X = np.column_stack([r * np.cos(i * 2.399963), r * np.sin(i * 2.399963)])
+y = inside.astype(int)
+
+flat = LinearSVC().fit(X, y)
+lifted_X = np.column_stack([X, (X ** 2).sum(axis=1)])          # add z = x² + y²
+lifted = LinearSVC().fit(lifted_X, y)
+print(f"linear SVM on (x, y):          training accuracy {flat.score(X, y):.3f}")
+print(f"linear SVM on (x, y, x² + y²): training accuracy {lifted.score(lifted_X, y):.3f}")
+w = lifted.coef_[0]
+print(f"lifted boundary: {w[0]:.2f}·x + {w[1]:.2f}·y + {w[2]:.2f}·z + {lifted.intercept_[0]:.2f} = 0  (almost only z matters)")
+```
+
+- In 2D a line gets about half right; in 3D a plane is perfect, and its weights say "threshold on $z$", i.e. on the distance from the centre.
+
+**The worked example**, and a random check that the identity always holds:
+
+```python cell
+from sklearn.metrics.pairwise import polynomial_kernel, rbf_kernel
+
+def phi(v):
+    a, b = v
+    return np.array([a * a, b * b, np.sqrt(2) * a * b, np.sqrt(2) * a, np.sqrt(2) * b, 1.0])
+
+x, z = np.array([1.0, 2.0]), np.array([3.0, -1.0])
+print(f"(x·z + 1)² = {(x @ z + 1) ** 2} | φ(x)·φ(z) = {phi(x) @ phi(z):.10f} | sklearn = {polynomial_kernel([x], [z], degree=2, gamma=1, coef0=1)[0, 0]}")
+print(f"RBF, γ = 0.5: {np.exp(-0.5 * np.sum((x - z) ** 2)):.4f} | sklearn = {rbf_kernel([x], [z], gamma=0.5)[0, 0]:.4f}")
+rng = np.random.default_rng(0)
+A, B = rng.normal(size=(1000, 2)), rng.normal(size=(1000, 2))
+print("identity holds for 1,000 random pairs:", np.allclose(((A * B).sum(1) + 1) ** 2, [phi(a) @ phi(b) for a, b in zip(A, B)]))
+```
+
+**Mercer's condition in practice**: Gram matrices of valid kernels have no negative eigenvalues.
+
+```python cell
+P = rng.normal(size=(50, 3))
+for name, K in [("RBF", rbf_kernel(P, gamma=0.5)), ("polynomial", polynomial_kernel(P, degree=3, coef0=1)),
+                ("tanh(x·z − 1)  (not always valid)", np.tanh(P @ P.T - 1.0))]:
+    print(f"{name:34s} smallest eigenvalue {np.linalg.eigvalsh(K).min():10.4f}")
+```
+
+- RBF and polynomial: smallest eigenvalue ≥ 0 (up to rounding). The "sigmoid kernel" $\tanh(\mathbf{x}^\top\mathbf{z} + c)$ isn't PSD for all parameters, so its Gram matrix can have negative eigenvalues: one reason it's rarely used despite being in every library.
+
+**What γ does**, on noisy moons (train vs test):
+
+```python cell
+from sklearn.datasets import make_moons
+from sklearn.model_selection import train_test_split
+
+Xm, ym = make_moons(n_samples=300, noise=0.3, random_state=0)
+Xm_tr, Xm_te, ym_tr, ym_te = train_test_split(Xm, ym, test_size=0.5, random_state=0)
+gx, gy = np.meshgrid(np.linspace(-1.8, 2.8, 250), np.linspace(-1.4, 1.9, 250))
+fig, axes = plt.subplots(1, 3, figsize=(10, 3.2), sharey=True)
+for ax, gamma in zip(axes, [0.05, 1, 50]):
+    m = SVC(kernel="rbf", gamma=gamma, C=1).fit(Xm_tr, ym_tr)
+    print(f"γ = {gamma:>5}: train {m.score(Xm_tr, ym_tr):.3f} | test {m.score(Xm_te, ym_te):.3f} | support vectors {len(m.support_)}")
+    ax.contourf(gx, gy, m.decision_function(np.c_[gx.ravel(), gy.ravel()]).reshape(gx.shape) > 0, alpha=0.25, colors=["C3", "C0"])
+    ax.scatter(*Xm_tr.T, c=np.where(ym_tr == 1, "C0", "C3"), s=10)
+    ax.set_title(f"γ = {gamma}")
+fig.suptitle("Small γ: too smooth · medium: right · large: islands around points")
+plt.show()
+```
+
+- $\gamma = 0.05$: each support vector's bump is so wide that the boundary is nearly a straight line (underfit). $\gamma = 1$: follows the moons. $\gamma = 50$: tiny bumps around individual points, near-perfect training accuracy and worse test accuracy (overfit).
+
+**Tuning C and γ together:**
+
+```python cell
+import pandas as pd
+from sklearn.model_selection import GridSearchCV, StratifiedKFold
+
+grid = GridSearchCV(SVC(kernel="rbf"), {"C": [0.1, 1, 10, 100], "gamma": [0.01, 0.1, 1, 10, 100]},
+                    cv=StratifiedKFold(5, shuffle=True, random_state=0)).fit(Xm_tr, ym_tr)
+table = pd.DataFrame(grid.cv_results_["mean_test_score"].reshape(4, 5), index=[f"C={c}" for c in [0.1, 1, 10, 100]],
+                     columns=[f"γ={g}" for g in [0.01, 0.1, 1, 10, 100]])
+print(f"best: {grid.best_params_}, CV accuracy {grid.best_score_:.3f}, test accuracy {grid.score(Xm_te, ym_te):.3f}")
+table.round(3)
+```
+
+- The good region is a diagonal band: a larger $\gamma$ (more flexible) works with a smaller $C$ (more regularisation) and vice versa. That's why they must be tuned together, on a log grid.
+
+**Kernels beyond SVMs, and scaling up.** Kernel ridge regression uses the same trick; random Fourier
+features approximate the RBF kernel with an explicit, finite feature map:
+
+```python cell
+from sklearn.kernel_approximation import RBFSampler
+from sklearn.kernel_ridge import KernelRidge
+from sklearn.linear_model import Ridge
+from sklearn.pipeline import make_pipeline
+
+xr = np.sort(rng.uniform(0, 1, 80)).reshape(-1, 1)
+yr = np.sin(2 * np.pi * xr.ravel()) + rng.normal(0, 0.2, 80)
+x_test = np.linspace(0, 1, 500).reshape(-1, 1)
+y_test = np.sin(2 * np.pi * x_test.ravel())
+for name, model in [("linear ridge", Ridge(alpha=1e-3)),
+                    ("kernel ridge, RBF", KernelRidge(kernel="rbf", gamma=10, alpha=1e-2)),
+                    ("ridge on 300 random Fourier features", make_pipeline(RBFSampler(gamma=10, n_components=300, random_state=0), Ridge(alpha=1e-2)))]:
+    pred = model.fit(xr, yr).predict(x_test)
+    print(f"{name:37s} test MSE vs the true curve {np.mean((pred - y_test) ** 2):.4f}")
+```
+
+- A linear model can't fit a sine; the RBF kernel can. The random-feature version gets about the same answer with a plain linear model on 300 explicit features, which scales to millions of rows (training is linear in $n$, not quadratic).
+
+## Applications & trade-offs
+
+- **Where it's used**: RBF SVMs for small and medium tabular, bioinformatics and chemistry data; string and graph kernels for sequences and molecules; Gaussian processes (a kernel _is_ the GP's covariance); kernel PCA; and the theory of wide neural networks (the "neural tangent kernel").
+- **Strengths**: flexible non-linear boundaries with a convex problem and few hyperparameters; works well on small data.
+- **Weaknesses**: the $n \times n$ Gram matrix (memory and time grow with $n^2$ or worse); $\gamma$ and $C$ need careful joint tuning; results are hard to interpret; on large tabular data boosted trees usually win (lessons 24–25), and on images or text neural networks do.
+
+## Common mistakes
+
+<Callout type="warning" title="A precomputed kernel built between the wrong sets">
+
+With `kernel="precomputed"`, `fit` takes the training Gram matrix and `predict` needs the kernel between
+**test and training** points. Here the test and training sets happen to have the same size (150), so
+the wrong test × test matrix even has the right shape, and nothing complains:
+
+</Callout>
+
+```python cell
+K_train = rbf_kernel(Xm_tr, gamma=1)
+pre = SVC(kernel="precomputed").fit(K_train, ym_tr)
+wrong = pre.predict(rbf_kernel(Xm_te, gamma=1))              # test × test: no error!
+right = pre.predict(rbf_kernel(Xm_te, Xm_tr, gamma=1))       # test × train
+print(f"test accuracy, wrong kernel matrix: {np.mean(wrong == ym_te):.3f} | right one: {np.mean(right == ym_te):.3f}")
+```
+
+With different sizes you'd get a shape error; with equal sizes you get silently meaningless
+predictions. Fix: always build `kernel(X_new, X_train)`, of shape (n_new, n_train), and assert the
+shape in your code.
+
+<Callout type="warning" title="Large γ read as 'more powerful'">
+
+$\gamma = 50$ above had near-perfect training accuracy and worse test accuracy: the boundary had
+become a set of islands around training points. Always look at validation scores across a $\gamma$
+range, not training accuracy.
+
+</Callout>
+
+<Callout type="warning" title="RBF on unscaled features">
+
+The RBF kernel compares Euclidean distances, so one large-unit feature decides every similarity, and
+`gamma="scale"` is computed from the overall variance. Standardise first (lesson 20's breast-cancer
+example lost more than five points without it).
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: compute (x·z + 1)² for x = (2, 0) and z = (1, 3).">
+
+$\mathbf{x}^\top\mathbf{z} = 2$, so $(2 + 1)^2 = 9$.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: an RBF SVM has 95% of training points as support vectors and poor validation accuracy. Too large or too small γ?">
+
+Usually too large: each point needs its own bump. (A very small $C$ can also make most points support vectors, but then training accuracy is low too.)
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why can an SVM use a kernel whose feature space is infinite-dimensional?">
+
+The dual and the decision function only need $K(\mathbf{x}_i, \mathbf{x}_j)$ between pairs of points, a finite computation; $\phi$ itself is never built.
+
+</Reveal>
+
+## Say it in an interview
+
+> "Many algorithms, the SVM dual among them, only use dot products between examples. A kernel computes
+> the dot product of a feature map, φ(x)·φ(z), directly from x and z, so we get a linear model in a
+> high- or even infinite-dimensional space at the cost of the original dimension. The RBF kernel's γ
+> sets how local the similarity is and is tuned together with C; valid kernels have positive
+> semi-definite Gram matrices, and for large data I'd approximate them with random features."
+
+<KeyTakeaways>
+
+- Mapping data to more dimensions can make it linearly separable; a linear boundary there is curved in the original space.
+- A **kernel** $K(\mathbf{x}, \mathbf{z}) = \phi(\mathbf{x})^\top\phi(\mathbf{z})$ gives that dot product without computing $\phi$.
+- **Polynomial** kernels = feature products up to degree $d$; **RBF** = infinite-dimensional, locality set by $\gamma$.
+- Tune $\gamma$ and $C$ jointly on a log grid; scale features first.
+- Valid kernels have PSD Gram matrices (Mercer); random features scale kernels to big data.
+
+</KeyTakeaways>
+
+<References>
+
+- Bernhard Schölkopf, Alexander Smola, [_Learning with Kernels_](https://mitpress.mit.edu/9780262536578/learning-with-kernels/) (MIT Press, 2002), chapters 1–2.
+- Ali Rahimi, Benjamin Recht, ["Random Features for Large-Scale Kernel Machines"](https://papers.nips.cc/paper/2007/hash/013a006f03dbc5392effeb8f18fda755-Abstract.html), NeurIPS (2007).
+- Andrew Ng, [CS229 lecture notes](https://cs229.stanford.edu/main_notes.pdf), chapter 5 (kernel methods).
+- Chih-Wei Hsu, Chih-Chung Chang, Chih-Jen Lin, ["A Practical Guide to Support Vector Classification"](https://www.csie.ntu.edu.tw/~cjlin/papers/guide/guide.pdf) (LIBSVM authors): scaling and C/γ grid search.
+- scikit-learn user guide, [Kernel functions](https://scikit-learn.org/stable/modules/svm.html#kernel-functions) and [Kernel approximation](https://scikit-learn.org/stable/modules/kernel_approximation.html).
+
+</References>

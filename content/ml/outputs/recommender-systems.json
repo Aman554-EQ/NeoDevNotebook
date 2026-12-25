@@ -1,0 +1,219 @@
+{
+  "module": "ml",
+  "lesson": "recommender-systems",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "9723aa3396af0c05",
+      "stdout": "20 of 30 ratings known (33% missing)\n",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "Alien",
+          "Blade Runner",
+          "Dune",
+          "Notting Hill",
+          "Amélie",
+          "Love Actually"
+        ],
+        "index": [
+          "user 1",
+          "user 2",
+          "user 3",
+          "user 4",
+          "user 5"
+        ],
+        "rows": [
+          [
+            "5.0",
+            "4.0",
+            "NaN",
+            "1.0",
+            "NaN",
+            "1.0"
+          ],
+          [
+            "4.0",
+            "NaN",
+            "5.0",
+            "1.0",
+            "1.0",
+            "NaN"
+          ],
+          [
+            "NaN",
+            "5.0",
+            "4.0",
+            "NaN",
+            "2.0",
+            "1.0"
+          ],
+          [
+            "1.0",
+            "NaN",
+            "1.0",
+            "5.0",
+            "4.0",
+            "NaN"
+          ],
+          [
+            "NaN",
+            "1.0",
+            "2.0",
+            "4.0",
+            "NaN",
+            "5.0"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 0.31,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "6e6a1bfc0a35b177",
+      "stdout": "RMSE on the known ratings: 0.303\n",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "Alien",
+          "Blade Runner",
+          "Dune",
+          "Notting Hill",
+          "Amélie",
+          "Love Actually"
+        ],
+        "index": [
+          "user 1",
+          "user 2",
+          "user 3",
+          "user 4",
+          "user 5"
+        ],
+        "rows": [
+          [
+            "5 → 4.5",
+            "4 → 4.4",
+            "4.4 ?",
+            "1 → 1.2",
+            "1.6 ?",
+            "1 → 1.0"
+          ],
+          [
+            "4 → 4.4",
+            "4.5 ?",
+            "5 → 4.4",
+            "1 → 1.0",
+            "1 → 1.3",
+            "1.0 ?"
+          ],
+          [
+            "4.5 ?",
+            "5 → 4.5",
+            "4 → 4.5",
+            "1.3 ?",
+            "2 → 1.7",
+            "1 → 1.1"
+          ],
+          [
+            "1 → 1.0",
+            "1.0 ?",
+            "1 → 1.0",
+            "5 → 4.9",
+            "4 → 4.0",
+            "5.0 ?"
+          ],
+          [
+            "2.0 ?",
+            "1 → 1.0",
+            "2 → 1.9",
+            "4 → 4.0",
+            "3.5 ?",
+            "5 → 4.9"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 0.03,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "938279dba913e4e2",
+      "stdout": "film factors (V):\n               factor 1  factor 2\nAlien              0.72      1.99\nBlade Runner       0.27      2.12\nDune               0.70      1.98\nNotting Hill       1.89     -0.03\nAmélie             1.58      0.27\nLove Actually      2.30     -0.29\n\nworked example: (1.2, 0.3) · (3.5, 0.5) = 4.35\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "5cebcc4cefd71b19",
+      "stdout": "plain MF, new user:      [0. 0. 0. 0. 0. 0.]\nmean-normalised, new user: [3.33 3.34 3.   2.75 2.33 2.33]\nitem means:               [3.33 3.33 3.   2.75 2.33 2.33]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.07,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "41932568eb75929e",
+      "stdout": "test RMSE: global mean 1.111 | item mean 0.980 | MF with biases 0.692\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 3.01,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "e20d3b6e9482f285",
+      "stdout": "DCG 4.693 | ideal 4.762 | NDCG@4 0.985\nprecision@3 0.667 | recall@3 0.667\nscikit-learn ndcg_score: 0.985\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.09,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "b3cec78883c8124b",
+      "stdout": "zero-filled SVD, predictions for user 1's unknowns: [2.77 0.64]\nMF on known cells only:                           [4.42 1.59]\nmean prediction over all unknown cells: zero-filled 1.62 vs MF 2.88\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "c627405baf9b32cf",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "IndexError: index out of range in self",
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}
