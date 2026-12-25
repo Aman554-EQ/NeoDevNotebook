@@ -1,0 +1,622 @@
+<svg role="img" aria-label="Figure: Large C bends to the outlier; small C keeps a wide margin; C = 10000; C = 1" style="width:100%;height:auto;max-width:730px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 547.454687 269.432" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="support-vector-machines-c4-1-figure_1">
+  <g id="support-vector-machines-c4-1-patch_1">
+   <path d="M 0 269.432 
+L 547.454687 269.432 
+L 547.454687 0 
+L 0 0 
+L 0 269.432 
+z
+" style="fill: none"/>
+  </g>
+  <g id="support-vector-machines-c4-1-axes_1">
+   <g id="support-vector-machines-c4-1-patch_2">
+    <path d="M 30.103125 245.232 
+L 258.375852 245.232 
+L 258.375852 34.56 
+L 30.103125 34.56 
+L 30.103125 245.232 
+z
+" style="fill: none"/>
+   </g>
+   <g id="support-vector-machines-c4-1-PathCollection_1">
+    <defs>
+     <path id="support-vector-machines-c4-1-mee49a13921" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: var(--accent)"/>
+    </defs>
+    <g clip-path="url(#support-vector-machines-c4-1-p6b4997403a)">
+     <use xlink:href="#support-vector-machines-c4-1-mee49a13921" x="171.632216" y="80.90784" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#support-vector-machines-c4-1-mee49a13921" x="201.30767" y="118.8288" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#support-vector-machines-c4-1-mee49a13921" x="212.721307" y="66.1608" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#support-vector-machines-c4-1-mee49a13921" x="155.653125" y="55.6272" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#support-vector-machines-c4-1-mee49a13921" x="235.54858" y="97.7616" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#support-vector-machines-c4-1-mee49a13921" x="189.894034" y="45.0936" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#support-vector-machines-c4-1-mee49a13921" x="178.480398" y="114.61536" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#support-vector-machines-c4-1-mee49a13921" x="112.281307" y="118.8288" style="fill: var(--accent); stroke: var(--accent)"/>
+    </g>
+   </g>
+   <g id="support-vector-machines-c4-1-PathCollection_2">
+    <defs>
+     <path id="support-vector-machines-c4-1-m66196576d7" d="M -3 3 
+L 3 3 
+L 3 -3 
+L -3 -3 
+z
+" style="stroke: var(--hard)"/>
+    </defs>
+    <g clip-path="url(#support-vector-machines-c4-1-p6b4997403a)">
+     <use xlink:href="#support-vector-machines-c4-1-m66196576d7" x="64.344034" y="182.0304" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#support-vector-machines-c4-1-m66196576d7" x="87.171307" y="213.6312" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#support-vector-machines-c4-1-m66196576d7" x="98.584943" y="156.74976" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#support-vector-machines-c4-1-m66196576d7" x="125.97767" y="192.564" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#support-vector-machines-c4-1-m66196576d7" x="75.75767" y="129.3624" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#support-vector-machines-c4-1-m66196576d7" x="139.674034" y="224.1648" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#support-vector-machines-c4-1-m66196576d7" x="121.412216" y="150.4296" style="fill: var(--hard); stroke: var(--hard)"/>
+    </g>
+   </g>
+   <g id="support-vector-machines-c4-1-PathCollection_3">
+    <defs>
+     <path id="support-vector-machines-c4-1-C0_0_11a39fcb91" d="M 0 5.91608 
+C 1.568963 5.91608 3.073876 5.292724 4.1833 4.1833 
+C 5.292724 3.073876 5.91608 1.568963 5.91608 -0 
+C 5.91608 -1.568963 5.292724 -3.073876 4.1833 -4.1833 
+C 3.073876 -5.292724 1.568963 -5.91608 0 -5.91608 
+C -1.568963 -5.91608 -3.073876 -5.292724 -4.1833 -4.1833 
+C -5.292724 -3.073876 -5.91608 -1.568963 -5.91608 0 
+C -5.91608 1.568963 -5.292724 3.073876 -4.1833 4.1833 
+C -3.073876 5.292724 -1.568963 5.91608 0 5.91608 
+z
+"/>
+    </defs>
+    <g clip-path="url(#support-vector-machines-c4-1-p6b4997403a)">
+     <use xlink:href="#support-vector-machines-c4-1-C0_0_11a39fcb91" x="75.75767" y="129.3624" style="fill: none; stroke: var(--simple)"/>
+    </g>
+    <g clip-path="url(#support-vector-machines-c4-1-p6b4997403a)">
+     <use xlink:href="#support-vector-machines-c4-1-C0_0_11a39fcb91" x="121.412216" y="150.4296" style="fill: none; stroke: var(--simple)"/>
+    </g>
+    <g clip-path="url(#support-vector-machines-c4-1-p6b4997403a)">
+     <use xlink:href="#support-vector-machines-c4-1-C0_0_11a39fcb91" x="112.281307" y="118.8288" style="fill: none; stroke: var(--simple)"/>
+    </g>
+   </g>
+   <g id="support-vector-machines-c4-1-matplotlib.axis_1">
+    <g id="support-vector-machines-c4-1-xtick_1">
+     <g id="support-vector-machines-c4-1-line2d_1">
+      <path d="M 30.103125 245.232 
+L 30.103125 34.56 
+" clip-path="url(#support-vector-machines-c4-1-p6b4997403a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="support-vector-machines-c4-1-line2d_2">
+      <defs>
+       <path id="support-vector-machines-c4-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#support-vector-machines-c4-1-mb1acc0306a" x="30.103125" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="support-vector-machines-c4-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="30.103125" y="259.829656" transform="rotate(-0 30.103125 259.829656)">0.0</text>
+     </g>
+    </g>
+    <g id="support-vector-machines-c4-1-xtick_2">
+     <g id="support-vector-machines-c4-1-line2d_3">
+      <path d="M 75.75767 245.232 
+L 75.75767 34.56 
+" clip-path="url(#support-vector-machines-c4-1-p6b4997403a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="support-vector-machines-c4-1-line2d_4">
+      <g>
+       <use xlink:href="#support-vector-machines-c4-1-mb1acc0306a" x="75.75767" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="support-vector-machines-c4-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="75.75767" y="259.829656" transform="rotate(-0 75.75767 259.829656)">0.2</text>
+     </g>
+    </g>
+    <g id="support-vector-machines-c4-1-xtick_3">
+     <g id="support-vector-machines-c4-1-line2d_5">
+      <path d="M 121.412216 245.232 
+L 121.412216 34.56 
+" clip-path="url(#support-vector-machines-c4-1-p6b4997403a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="support-vector-machines-c4-1-line2d_6">
+      <g>
+       <use xlink:href="#support-vector-machines-c4-1-mb1acc0306a" x="121.412216" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="support-vector-machines-c4-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="121.412216" y="259.829656" transform="rotate(-0 121.412216 259.829656)">0.4</text>
+     </g>
+    </g>
+    <g id="support-vector-machines-c4-1-xtick_4">
+     <g id="support-vector-machines-c4-1-line2d_7">
+      <path d="M 167.066761 245.232 
+L 167.066761 34.56 
+" clip-path="url(#support-vector-machines-c4-1-p6b4997403a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="support-vector-machines-c4-1-line2d_8">
+      <g>
+       <use xlink:href="#support-vector-machines-c4-1-mb1acc0306a" x="167.066761" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="support-vector-machines-c4-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="167.066761" y="259.829656" transform="rotate(-0 167.066761 259.829656)">0.6</text>
+     </g>
+    </g>
+    <g id="support-vector-machines-c4-1-xtick_5">
+     <g id="support-vector-machines-c4-1-line2d_9">
+      <path d="M 212.721307 245.232 
+L 212.721307 34.56 
+" clip-path="url(#support-vector-machines-c4-1-p6b4997403a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="support-vector-machines-c4-1-line2d_10">
+      <g>
+       <use xlink:href="#support-vector-machines-c4-1-mb1acc0306a" x="212.721307" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="support-vector-machines-c4-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="212.721307" y="259.829656" transform="rotate(-0 212.721307 259.829656)">0.8</text>
+     </g>
+    </g>
+    <g id="support-vector-machines-c4-1-xtick_6">
+     <g id="support-vector-machines-c4-1-line2d_11">
+      <path d="M 258.375852 245.232 
+L 258.375852 34.56 
+" clip-path="url(#support-vector-machines-c4-1-p6b4997403a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="support-vector-machines-c4-1-line2d_12">
+      <g>
+       <use xlink:href="#support-vector-machines-c4-1-mb1acc0306a" x="258.375852" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="support-vector-machines-c4-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="258.375852" y="259.829656" transform="rotate(-0 258.375852 259.829656)">1.0</text>
+     </g>
+    </g>
+   </g>
+   <g id="support-vector-machines-c4-1-matplotlib.axis_2">
+    <g id="support-vector-machines-c4-1-ytick_1">
+     <g id="support-vector-machines-c4-1-line2d_13">
+      <path d="M 30.103125 245.232 
+L 258.375852 245.232 
+" clip-path="url(#support-vector-machines-c4-1-p6b4997403a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="support-vector-machines-c4-1-line2d_14">
+      <defs>
+       <path id="support-vector-machines-c4-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#support-vector-machines-c4-1-m1d6ed24c6e" x="30.103125" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="support-vector-machines-c4-1-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="23.103125" y="249.030828" transform="rotate(-0 23.103125 249.030828)">0.0</text>
+     </g>
+    </g>
+    <g id="support-vector-machines-c4-1-ytick_2">
+     <g id="support-vector-machines-c4-1-line2d_15">
+      <path d="M 30.103125 203.0976 
+L 258.375852 203.0976 
+" clip-path="url(#support-vector-machines-c4-1-p6b4997403a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="support-vector-machines-c4-1-line2d_16">
+      <g>
+       <use xlink:href="#support-vector-machines-c4-1-m1d6ed24c6e" x="30.103125" y="203.0976" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="support-vector-machines-c4-1-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="23.103125" y="206.896428" transform="rotate(-0 23.103125 206.896428)">0.2</text>
+     </g>
+    </g>
+    <g id="support-vector-machines-c4-1-ytick_3">
+     <g id="support-vector-machines-c4-1-line2d_17">
+      <path d="M 30.103125 160.9632 
+L 258.375852 160.9632 
+" clip-path="url(#support-vector-machines-c4-1-p6b4997403a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="support-vector-machines-c4-1-line2d_18">
+      <g>
+       <use xlink:href="#support-vector-machines-c4-1-m1d6ed24c6e" x="30.103125" y="160.9632" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="support-vector-machines-c4-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="23.103125" y="164.762028" transform="rotate(-0 23.103125 164.762028)">0.4</text>
+     </g>
+    </g>
+    <g id="support-vector-machines-c4-1-ytick_4">
+     <g id="support-vector-machines-c4-1-line2d_19">
+      <path d="M 30.103125 118.8288 
+L 258.375852 118.8288 
+" clip-path="url(#support-vector-machines-c4-1-p6b4997403a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="support-vector-machines-c4-1-line2d_20">
+      <g>
+       <use xlink:href="#support-vector-machines-c4-1-m1d6ed24c6e" x="30.103125" y="118.8288" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="support-vector-machines-c4-1-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="23.103125" y="122.627628" transform="rotate(-0 23.103125 122.627628)">0.6</text>
+     </g>
+    </g>
+    <g id="support-vector-machines-c4-1-ytick_5">
+     <g id="support-vector-machines-c4-1-line2d_21">
+      <path d="M 30.103125 76.6944 
+L 258.375852 76.6944 
+" clip-path="url(#support-vector-machines-c4-1-p6b4997403a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="support-vector-machines-c4-1-line2d_22">
+      <g>
+       <use xlink:href="#support-vector-machines-c4-1-m1d6ed24c6e" x="30.103125" y="76.6944" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="support-vector-machines-c4-1-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="23.103125" y="80.493228" transform="rotate(-0 23.103125 80.493228)">0.8</text>
+     </g>
+    </g>
+    <g id="support-vector-machines-c4-1-ytick_6">
+     <g id="support-vector-machines-c4-1-line2d_23">
+      <path d="M 30.103125 34.56 
+L 258.375852 34.56 
+" clip-path="url(#support-vector-machines-c4-1-p6b4997403a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="support-vector-machines-c4-1-line2d_24">
+      <g>
+       <use xlink:href="#support-vector-machines-c4-1-m1d6ed24c6e" x="30.103125" y="34.56" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="support-vector-machines-c4-1-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="23.103125" y="38.358828" transform="rotate(-0 23.103125 38.358828)">1.0</text>
+     </g>
+    </g>
+   </g>
+   <g id="support-vector-machines-c4-1-QuadContourSet_1">
+    <path d="M 30.103125 108.297576 
+L 258.375852 213.624567 
+L 258.375852 213.624567 
+" clip-path="url(#support-vector-machines-c4-1-p6b4997403a)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: var(--medium); stroke-width: 1.5"/>
+    <path d="M 30.103125 94.604639 
+L 258.375852 199.931629 
+L 258.375852 199.931629 
+" clip-path="url(#support-vector-machines-c4-1-p6b4997403a)" style="fill: none; stroke: var(--accent); stroke-width: 1.5"/>
+    <path d="M 30.103125 80.911701 
+L 258.375852 186.238692 
+L 258.375852 186.238692 
+" clip-path="url(#support-vector-machines-c4-1-p6b4997403a)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: var(--medium); stroke-width: 1.5"/>
+   </g>
+   <g id="support-vector-machines-c4-1-patch_3">
+    <path d="M 30.103125 245.232 
+L 30.103125 34.56 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="support-vector-machines-c4-1-patch_4">
+    <path d="M 258.375852 245.232 
+L 258.375852 34.56 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="support-vector-machines-c4-1-patch_5">
+    <path d="M 30.103125 245.232 
+L 258.375852 245.232 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="support-vector-machines-c4-1-patch_6">
+    <path d="M 30.103125 34.56 
+L 258.375852 34.56 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="support-vector-machines-c4-1-text_13">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="144.239489" y="28.56" transform="rotate(-0 144.239489 28.56)">C = 10000</text>
+   </g>
+  </g>
+  <g id="support-vector-machines-c4-1-axes_2">
+   <g id="support-vector-machines-c4-1-patch_7">
+    <path d="M 304.030398 245.232 
+L 532.303125 245.232 
+L 532.303125 34.56 
+L 304.030398 34.56 
+L 304.030398 245.232 
+z
+" style="fill: none"/>
+   </g>
+   <g id="support-vector-machines-c4-1-PathCollection_4">
+    <g clip-path="url(#support-vector-machines-c4-1-p51d0104f37)">
+     <use xlink:href="#support-vector-machines-c4-1-mee49a13921" x="445.559489" y="80.90784" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#support-vector-machines-c4-1-mee49a13921" x="475.234943" y="118.8288" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#support-vector-machines-c4-1-mee49a13921" x="486.64858" y="66.1608" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#support-vector-machines-c4-1-mee49a13921" x="429.580398" y="55.6272" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#support-vector-machines-c4-1-mee49a13921" x="509.475852" y="97.7616" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#support-vector-machines-c4-1-mee49a13921" x="463.821307" y="45.0936" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#support-vector-machines-c4-1-mee49a13921" x="452.40767" y="114.61536" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#support-vector-machines-c4-1-mee49a13921" x="386.20858" y="118.8288" style="fill: var(--accent); stroke: var(--accent)"/>
+    </g>
+   </g>
+   <g id="support-vector-machines-c4-1-PathCollection_5">
+    <g clip-path="url(#support-vector-machines-c4-1-p51d0104f37)">
+     <use xlink:href="#support-vector-machines-c4-1-m66196576d7" x="338.271307" y="182.0304" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#support-vector-machines-c4-1-m66196576d7" x="361.09858" y="213.6312" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#support-vector-machines-c4-1-m66196576d7" x="372.512216" y="156.74976" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#support-vector-machines-c4-1-m66196576d7" x="399.904943" y="192.564" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#support-vector-machines-c4-1-m66196576d7" x="349.684943" y="129.3624" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#support-vector-machines-c4-1-m66196576d7" x="413.601307" y="224.1648" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#support-vector-machines-c4-1-m66196576d7" x="395.339489" y="150.4296" style="fill: var(--hard); stroke: var(--hard)"/>
+    </g>
+   </g>
+   <g id="support-vector-machines-c4-1-PathCollection_6">
+    <defs>
+     <path id="support-vector-machines-c4-1-C1_0_11a39fcb91" d="M 0 5.91608 
+C 1.568963 5.91608 3.073876 5.292724 4.1833 4.1833 
+C 5.292724 3.073876 5.91608 1.568963 5.91608 -0 
+C 5.91608 -1.568963 5.292724 -3.073876 4.1833 -4.1833 
+C 3.073876 -5.292724 1.568963 -5.91608 0 -5.91608 
+C -1.568963 -5.91608 -3.073876 -5.292724 -4.1833 -4.1833 
+C -5.292724 -3.073876 -5.91608 -1.568963 -5.91608 0 
+C -5.91608 1.568963 -5.292724 3.073876 -4.1833 4.1833 
+C -3.073876 5.292724 -1.568963 5.91608 0 5.91608 
+z
+"/>
+    </defs>
+    <g clip-path="url(#support-vector-machines-c4-1-p51d0104f37)">
+     <use xlink:href="#support-vector-machines-c4-1-C1_0_11a39fcb91" x="338.271307" y="182.0304" style="fill: none; stroke: var(--simple)"/>
+    </g>
+    <g clip-path="url(#support-vector-machines-c4-1-p51d0104f37)">
+     <use xlink:href="#support-vector-machines-c4-1-C1_0_11a39fcb91" x="372.512216" y="156.74976" style="fill: none; stroke: var(--simple)"/>
+    </g>
+    <g clip-path="url(#support-vector-machines-c4-1-p51d0104f37)">
+     <use xlink:href="#support-vector-machines-c4-1-C1_0_11a39fcb91" x="399.904943" y="192.564" style="fill: none; stroke: var(--simple)"/>
+    </g>
+    <g clip-path="url(#support-vector-machines-c4-1-p51d0104f37)">
+     <use xlink:href="#support-vector-machines-c4-1-C1_0_11a39fcb91" x="349.684943" y="129.3624" style="fill: none; stroke: var(--simple)"/>
+    </g>
+    <g clip-path="url(#support-vector-machines-c4-1-p51d0104f37)">
+     <use xlink:href="#support-vector-machines-c4-1-C1_0_11a39fcb91" x="413.601307" y="224.1648" style="fill: none; stroke: var(--simple)"/>
+    </g>
+    <g clip-path="url(#support-vector-machines-c4-1-p51d0104f37)">
+     <use xlink:href="#support-vector-machines-c4-1-C1_0_11a39fcb91" x="395.339489" y="150.4296" style="fill: none; stroke: var(--simple)"/>
+    </g>
+    <g clip-path="url(#support-vector-machines-c4-1-p51d0104f37)">
+     <use xlink:href="#support-vector-machines-c4-1-C1_0_11a39fcb91" x="445.559489" y="80.90784" style="fill: none; stroke: var(--simple)"/>
+    </g>
+    <g clip-path="url(#support-vector-machines-c4-1-p51d0104f37)">
+     <use xlink:href="#support-vector-machines-c4-1-C1_0_11a39fcb91" x="475.234943" y="118.8288" style="fill: none; stroke: var(--simple)"/>
+    </g>
+    <g clip-path="url(#support-vector-machines-c4-1-p51d0104f37)">
+     <use xlink:href="#support-vector-machines-c4-1-C1_0_11a39fcb91" x="429.580398" y="55.6272" style="fill: none; stroke: var(--simple)"/>
+    </g>
+    <g clip-path="url(#support-vector-machines-c4-1-p51d0104f37)">
+     <use xlink:href="#support-vector-machines-c4-1-C1_0_11a39fcb91" x="509.475852" y="97.7616" style="fill: none; stroke: var(--simple)"/>
+    </g>
+    <g clip-path="url(#support-vector-machines-c4-1-p51d0104f37)">
+     <use xlink:href="#support-vector-machines-c4-1-C1_0_11a39fcb91" x="452.40767" y="114.61536" style="fill: none; stroke: var(--simple)"/>
+    </g>
+    <g clip-path="url(#support-vector-machines-c4-1-p51d0104f37)">
+     <use xlink:href="#support-vector-machines-c4-1-C1_0_11a39fcb91" x="386.20858" y="118.8288" style="fill: none; stroke: var(--simple)"/>
+    </g>
+   </g>
+   <g id="support-vector-machines-c4-1-matplotlib.axis_3">
+    <g id="support-vector-machines-c4-1-xtick_7">
+     <g id="support-vector-machines-c4-1-line2d_25">
+      <path d="M 304.030398 245.232 
+L 304.030398 34.56 
+" clip-path="url(#support-vector-machines-c4-1-p51d0104f37)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="support-vector-machines-c4-1-line2d_26">
+      <g>
+       <use xlink:href="#support-vector-machines-c4-1-mb1acc0306a" x="304.030398" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="support-vector-machines-c4-1-text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="304.030398" y="259.829656" transform="rotate(-0 304.030398 259.829656)">0.0</text>
+     </g>
+    </g>
+    <g id="support-vector-machines-c4-1-xtick_8">
+     <g id="support-vector-machines-c4-1-line2d_27">
+      <path d="M 349.684943 245.232 
+L 349.684943 34.56 
+" clip-path="url(#support-vector-machines-c4-1-p51d0104f37)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="support-vector-machines-c4-1-line2d_28">
+      <g>
+       <use xlink:href="#support-vector-machines-c4-1-mb1acc0306a" x="349.684943" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="support-vector-machines-c4-1-text_15">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="349.684943" y="259.829656" transform="rotate(-0 349.684943 259.829656)">0.2</text>
+     </g>
+    </g>
+    <g id="support-vector-machines-c4-1-xtick_9">
+     <g id="support-vector-machines-c4-1-line2d_29">
+      <path d="M 395.339489 245.232 
+L 395.339489 34.56 
+" clip-path="url(#support-vector-machines-c4-1-p51d0104f37)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="support-vector-machines-c4-1-line2d_30">
+      <g>
+       <use xlink:href="#support-vector-machines-c4-1-mb1acc0306a" x="395.339489" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="support-vector-machines-c4-1-text_16">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="395.339489" y="259.829656" transform="rotate(-0 395.339489 259.829656)">0.4</text>
+     </g>
+    </g>
+    <g id="support-vector-machines-c4-1-xtick_10">
+     <g id="support-vector-machines-c4-1-line2d_31">
+      <path d="M 440.994034 245.232 
+L 440.994034 34.56 
+" clip-path="url(#support-vector-machines-c4-1-p51d0104f37)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="support-vector-machines-c4-1-line2d_32">
+      <g>
+       <use xlink:href="#support-vector-machines-c4-1-mb1acc0306a" x="440.994034" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="support-vector-machines-c4-1-text_17">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="440.994034" y="259.829656" transform="rotate(-0 440.994034 259.829656)">0.6</text>
+     </g>
+    </g>
+    <g id="support-vector-machines-c4-1-xtick_11">
+     <g id="support-vector-machines-c4-1-line2d_33">
+      <path d="M 486.64858 245.232 
+L 486.64858 34.56 
+" clip-path="url(#support-vector-machines-c4-1-p51d0104f37)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="support-vector-machines-c4-1-line2d_34">
+      <g>
+       <use xlink:href="#support-vector-machines-c4-1-mb1acc0306a" x="486.64858" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="support-vector-machines-c4-1-text_18">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="486.64858" y="259.829656" transform="rotate(-0 486.64858 259.829656)">0.8</text>
+     </g>
+    </g>
+    <g id="support-vector-machines-c4-1-xtick_12">
+     <g id="support-vector-machines-c4-1-line2d_35">
+      <path d="M 532.303125 245.232 
+L 532.303125 34.56 
+" clip-path="url(#support-vector-machines-c4-1-p51d0104f37)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="support-vector-machines-c4-1-line2d_36">
+      <g>
+       <use xlink:href="#support-vector-machines-c4-1-mb1acc0306a" x="532.303125" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="support-vector-machines-c4-1-text_19">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="532.303125" y="259.829656" transform="rotate(-0 532.303125 259.829656)">1.0</text>
+     </g>
+    </g>
+   </g>
+   <g id="support-vector-machines-c4-1-matplotlib.axis_4">
+    <g id="support-vector-machines-c4-1-ytick_7">
+     <g id="support-vector-machines-c4-1-line2d_37">
+      <path d="M 304.030398 245.232 
+L 532.303125 245.232 
+" clip-path="url(#support-vector-machines-c4-1-p51d0104f37)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="support-vector-machines-c4-1-line2d_38">
+      <g>
+       <use xlink:href="#support-vector-machines-c4-1-m1d6ed24c6e" x="304.030398" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="support-vector-machines-c4-1-ytick_8">
+     <g id="support-vector-machines-c4-1-line2d_39">
+      <path d="M 304.030398 203.0976 
+L 532.303125 203.0976 
+" clip-path="url(#support-vector-machines-c4-1-p51d0104f37)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="support-vector-machines-c4-1-line2d_40">
+      <g>
+       <use xlink:href="#support-vector-machines-c4-1-m1d6ed24c6e" x="304.030398" y="203.0976" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="support-vector-machines-c4-1-ytick_9">
+     <g id="support-vector-machines-c4-1-line2d_41">
+      <path d="M 304.030398 160.9632 
+L 532.303125 160.9632 
+" clip-path="url(#support-vector-machines-c4-1-p51d0104f37)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="support-vector-machines-c4-1-line2d_42">
+      <g>
+       <use xlink:href="#support-vector-machines-c4-1-m1d6ed24c6e" x="304.030398" y="160.9632" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="support-vector-machines-c4-1-ytick_10">
+     <g id="support-vector-machines-c4-1-line2d_43">
+      <path d="M 304.030398 118.8288 
+L 532.303125 118.8288 
+" clip-path="url(#support-vector-machines-c4-1-p51d0104f37)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="support-vector-machines-c4-1-line2d_44">
+      <g>
+       <use xlink:href="#support-vector-machines-c4-1-m1d6ed24c6e" x="304.030398" y="118.8288" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="support-vector-machines-c4-1-ytick_11">
+     <g id="support-vector-machines-c4-1-line2d_45">
+      <path d="M 304.030398 76.6944 
+L 532.303125 76.6944 
+" clip-path="url(#support-vector-machines-c4-1-p51d0104f37)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="support-vector-machines-c4-1-line2d_46">
+      <g>
+       <use xlink:href="#support-vector-machines-c4-1-m1d6ed24c6e" x="304.030398" y="76.6944" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="support-vector-machines-c4-1-ytick_12">
+     <g id="support-vector-machines-c4-1-line2d_47">
+      <path d="M 304.030398 34.56 
+L 532.303125 34.56 
+" clip-path="url(#support-vector-machines-c4-1-p51d0104f37)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="support-vector-machines-c4-1-line2d_48">
+      <g>
+       <use xlink:href="#support-vector-machines-c4-1-m1d6ed24c6e" x="304.030398" y="34.56" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="support-vector-machines-c4-1-QuadContourSet_2">
+    <path d="M 304.030398 156.43026 
+L 422.805207 245.232 
+L 422.805207 245.232 
+" clip-path="url(#support-vector-machines-c4-1-p51d0104f37)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: var(--medium); stroke-width: 1.5"/>
+    <path d="M 304.030398 50.295491 
+L 532.303125 220.963123 
+L 532.303125 220.963123 
+" clip-path="url(#support-vector-machines-c4-1-p51d0104f37)" style="fill: none; stroke: var(--accent); stroke-width: 1.5"/>
+    <path d="M 424.941959 34.56 
+L 532.303125 114.828354 
+L 532.303125 114.828354 
+" clip-path="url(#support-vector-machines-c4-1-p51d0104f37)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: var(--medium); stroke-width: 1.5"/>
+   </g>
+   <g id="support-vector-machines-c4-1-patch_8">
+    <path d="M 304.030398 245.232 
+L 304.030398 34.56 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="support-vector-machines-c4-1-patch_9">
+    <path d="M 532.303125 245.232 
+L 532.303125 34.56 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="support-vector-machines-c4-1-patch_10">
+    <path d="M 304.030398 245.232 
+L 532.303125 245.232 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="support-vector-machines-c4-1-patch_11">
+    <path d="M 304.030398 34.56 
+L 532.303125 34.56 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="support-vector-machines-c4-1-text_20">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="418.166761" y="28.56" transform="rotate(-0 418.166761 28.56)">C = 1</text>
+   </g>
+  </g>
+  <g id="support-vector-machines-c4-1-text_21">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="273.103125" y="16.318125" transform="rotate(-0 273.103125 16.318125)">Large C bends to the outlier; small C keeps a wide margin</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="support-vector-machines-c4-1-p6b4997403a">
+   <rect x="30.103125" y="34.56" width="228.272727" height="210.672"/>
+  </clipPath>
+  <clipPath id="support-vector-machines-c4-1-p51d0104f37">
+   <rect x="304.030398" y="34.56" width="228.272727" height="210.672"/>
+  </clipPath>
+ </defs>
+</svg>

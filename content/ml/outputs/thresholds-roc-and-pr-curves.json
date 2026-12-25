@@ -1,0 +1,105 @@
+{
+  "module": "ml",
+  "lesson": "thresholds-roc-and-pr-curves",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "9809d3e988675583",
+      "stdout": "AUC: trapezoid by hand 0.8438 | roc_auc_score 0.8438 | pairs ranked right 0.8438\nroc_curve keeps only the corners: 12 of 21 points\nworked example: 0.667 = 0.667\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.42,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "ee762b78cdea8472",
+      "stdout": "average precision 0.7926\n",
+      "result": null,
+      "images": [
+        "cell-02-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "79735f6825c6d773",
+      "stdout": "  negatives per positive | ROC AUC | average precision | precision at recall 0.8\n                       1 |   0.871 |             0.873 | 0.786\n                      10 |   0.850 |             0.450 | 0.234\n                     100 |   0.853 |             0.106 | 0.030\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.03,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "93755b16841c892c",
+      "stdout": "theory t* = 0.091 | best on validation = 0.11\ndefault 0.5       t = 0.500: test cost  2445 | recall 0.40 | flagged 2.8%\ntheory            t = 0.091: test cost  1321 | recall 0.82 | flagged 12.6%\nvalidation-chosen t = 0.110: test cost  1341 | recall 0.79 | flagged 10.9%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.15,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "85a40262f5137cb7",
+      "stdout": "threshold 0.200: validation precision 0.500, recall 0.652\non test: precision 0.536, recall 0.694\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "5d63a7ffd332bef6",
+      "stdout": "logistic regression     Brier 0.1504 | ROC AUC 0.8628\nnaive Bayes             Brier 0.1485 | ROC AUC 0.8989\nnaive Bayes + Platt     Brier 0.1377 | ROC AUC 0.8989\nnaive Bayes + isotonic  Brier 0.1288 | ROC AUC 0.8989\n",
+      "result": null,
+      "images": [
+        "cell-06-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.18,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "9d5423f5ca0e90e5",
+      "stdout": "AUC from probabilities: 0.939\nAUC from 0/1 predictions: 0.698  (no error, just wrong)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "fbe7d4d3a858835d",
+      "stdout": "average_precision_score: 0.7926\ntrapezoid auc(recall, precision): 0.7757\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

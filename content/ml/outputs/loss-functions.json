@@ -1,0 +1,126 @@
+{
+  "module": "ml",
+  "lesson": "loss-functions",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "53ed568cae8de764",
+      "stdout": "MSE      6.7500 | torch 6.7500\nMAE      2.1667 | torch 2.1667\nHuber    1.7083 | torch 1.7083\nlog-cosh 1.5841\npinball(τ = 0.9) 0.7500\neasy example p_t = 0.900: CE 0.1054 | focal 0.00105 | ratio 100×\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.64,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "a48fd4d3770b620e",
+      "stdout": "MSE            best constant =  24.25\nMAE            best constant =  14.70\nHuber δ=1      best constant =  14.50\npinball τ=0.9  best constant =  95.00\nmean 24.25 | median 14.50 | 90th percentile 39.70\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.52,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "f2ec1683c0e29c7e",
+      "stdout": "MSE (LinearRegression)          slope 2.688, intercept 10.629\nHuber (HuberRegressor)          slope 3.069, intercept 5.286\nMAE (QuantileRegressor, τ=0.5)  slope 2.991, intercept 5.608\ntrue line: slope 3.000, intercept 5.000\n",
+      "result": null,
+      "images": [
+        "cell-03-1.svg"
+      ],
+      "error": null,
+      "seconds": 1.1,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "b114f683fa82485e",
+      "stdout": "80% interval covers 80.0% of deliveries\n 2 km: between 12.7 and 14.7 minutes\n15 km: between 31.7 and 48.0 minutes\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "8a3269abc3f5629f",
+      "stdout": "margin y·z     -2.0    -0.5     0.0     0.5     1.0     2.0     4.0\nlogistic (CE) 2.127   0.974   0.693   0.474   0.313   0.127   0.018\nhinge         3.000   1.500   1.000   0.500   0.000   0.000   0.000\nfocal γ=2     1.650   0.377   0.173   0.068   0.023   0.002   0.000\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "c331245a376ff57d",
+      "stdout": "KL(teacher ‖ student): torch 0.0989 | by hand 0.0989\ncross-entropy = entropy + KL: 0.9007 = 0.8018 + 0.0989\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "3291b55ca4c5dcc6",
+      "stdout": "negative at distance 1.0: loss = max(0, 0.5 − d_neg + 1) = 0.500\nnegative at distance 5.0: loss = max(0, 0.5 − d_neg + 1) = 0.000\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "ea5f27d5efdf0bd9",
+      "stdout": "probabilities as input: -1.2232  (wrong: KL is never negative)\nreduction='mean':       0.0330  (KL / 3)\ncorrect:                0.0989\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "warnings": [
+        "UserWarning: reduction: 'mean' divides the total loss by both the batch size and the support size.'batchmean' divides only by the batch size, and aligns with the KL div math definition.'mean' will be changed to behave the same as 'batchmean' in the next major release."
+      ],
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "431a353eddf5849f",
+      "stdout": "residuals inside δ = 1: 0.5% → behaves like MAE\nwith δ = 300 (one typical error): 66.6% inside the quadratic zone\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 10,
+      "hash": "6012d46986d8135d",
+      "stdout": "mean 32.6 | median 19.9\nforecast total with the median: 199,089 vs actual 325,835 (-39%)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

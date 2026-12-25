@@ -1,0 +1,690 @@
+<svg role="img" aria-label="Figure: J(w, b): a long, narrow valley with one lowest point" style="width:100%;height:auto;max-width:526px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 394.483594 271.190906" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="linear-regression-and-the-cost-function-c3-1-figure_1">
+  <g id="linear-regression-and-the-cost-function-c3-1-patch_1">
+   <path d="M 0 271.190906 
+L 394.483594 271.190906 
+L 394.483594 0 
+L 0 0 
+L 0 271.190906 
+z
+" style="fill: none"/>
+  </g>
+  <g id="linear-regression-and-the-cost-function-c3-1-axes_1">
+   <g id="linear-regression-and-the-cost-function-c3-1-patch_2">
+    <path d="M 52.483594 232.990125 
+L 387.283594 232.990125 
+L 387.283594 22.318125 
+L 52.483594 22.318125 
+L 52.483594 232.990125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="linear-regression-and-the-cost-function-c3-1-matplotlib.axis_1">
+    <g id="linear-regression-and-the-cost-function-c3-1-xtick_1">
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_1">
+      <path d="M 67.701776 232.990125 
+L 67.701776 22.318125 
+" clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_2">
+      <defs>
+       <path id="linear-regression-and-the-cost-function-c3-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#linear-regression-and-the-cost-function-c3-1-mb1acc0306a" x="67.701776" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="67.701776" y="247.587781" transform="rotate(-0 67.701776 247.587781)">0.0</text>
+     </g>
+    </g>
+    <g id="linear-regression-and-the-cost-function-c3-1-xtick_2">
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_3">
+      <path d="M 105.74723 232.990125 
+L 105.74723 22.318125 
+" clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_4">
+      <g>
+       <use xlink:href="#linear-regression-and-the-cost-function-c3-1-mb1acc0306a" x="105.74723" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="105.74723" y="247.587781" transform="rotate(-0 105.74723 247.587781)">0.5</text>
+     </g>
+    </g>
+    <g id="linear-regression-and-the-cost-function-c3-1-xtick_3">
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_5">
+      <path d="M 143.792685 232.990125 
+L 143.792685 22.318125 
+" clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_6">
+      <g>
+       <use xlink:href="#linear-regression-and-the-cost-function-c3-1-mb1acc0306a" x="143.792685" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="143.792685" y="247.587781" transform="rotate(-0 143.792685 247.587781)">1.0</text>
+     </g>
+    </g>
+    <g id="linear-regression-and-the-cost-function-c3-1-xtick_4">
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_7">
+      <path d="M 181.838139 232.990125 
+L 181.838139 22.318125 
+" clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_8">
+      <g>
+       <use xlink:href="#linear-regression-and-the-cost-function-c3-1-mb1acc0306a" x="181.838139" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="181.838139" y="247.587781" transform="rotate(-0 181.838139 247.587781)">1.5</text>
+     </g>
+    </g>
+    <g id="linear-regression-and-the-cost-function-c3-1-xtick_5">
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_9">
+      <path d="M 219.883594 232.990125 
+L 219.883594 22.318125 
+" clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_10">
+      <g>
+       <use xlink:href="#linear-regression-and-the-cost-function-c3-1-mb1acc0306a" x="219.883594" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="219.883594" y="247.587781" transform="rotate(-0 219.883594 247.587781)">2.0</text>
+     </g>
+    </g>
+    <g id="linear-regression-and-the-cost-function-c3-1-xtick_6">
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_11">
+      <path d="M 257.929048 232.990125 
+L 257.929048 22.318125 
+" clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_12">
+      <g>
+       <use xlink:href="#linear-regression-and-the-cost-function-c3-1-mb1acc0306a" x="257.929048" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="257.929048" y="247.587781" transform="rotate(-0 257.929048 247.587781)">2.5</text>
+     </g>
+    </g>
+    <g id="linear-regression-and-the-cost-function-c3-1-xtick_7">
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_13">
+      <path d="M 295.974503 232.990125 
+L 295.974503 22.318125 
+" clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_14">
+      <g>
+       <use xlink:href="#linear-regression-and-the-cost-function-c3-1-mb1acc0306a" x="295.974503" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="295.974503" y="247.587781" transform="rotate(-0 295.974503 247.587781)">3.0</text>
+     </g>
+    </g>
+    <g id="linear-regression-and-the-cost-function-c3-1-xtick_8">
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_15">
+      <path d="M 334.019957 232.990125 
+L 334.019957 22.318125 
+" clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_16">
+      <g>
+       <use xlink:href="#linear-regression-and-the-cost-function-c3-1-mb1acc0306a" x="334.019957" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="334.019957" y="247.587781" transform="rotate(-0 334.019957 247.587781)">3.5</text>
+     </g>
+    </g>
+    <g id="linear-regression-and-the-cost-function-c3-1-xtick_9">
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_17">
+      <path d="M 372.065412 232.990125 
+L 372.065412 22.318125 
+" clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_18">
+      <g>
+       <use xlink:href="#linear-regression-and-the-cost-function-c3-1-mb1acc0306a" x="372.065412" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="372.065412" y="247.587781" transform="rotate(-0 372.065412 247.587781)">4.0</text>
+     </g>
+    </g>
+    <g id="linear-regression-and-the-cost-function-c3-1-text_10">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="219.883594" y="261.588562" transform="rotate(-0 219.883594 261.588562)">w (slope)</text>
+    </g>
+   </g>
+   <g id="linear-regression-and-the-cost-function-c3-1-matplotlib.axis_2">
+    <g id="linear-regression-and-the-cost-function-c3-1-ytick_1">
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_19">
+      <path d="M 52.483594 228.202125 
+L 387.283594 228.202125 
+" clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_20">
+      <defs>
+       <path id="linear-regression-and-the-cost-function-c3-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#linear-regression-and-the-cost-function-c3-1-m1d6ed24c6e" x="52.483594" y="228.202125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="45.483594" y="232.000953" transform="rotate(-0 45.483594 232.000953)">−1.5</text>
+     </g>
+    </g>
+    <g id="linear-regression-and-the-cost-function-c3-1-ytick_2">
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_21">
+      <path d="M 52.483594 204.262125 
+L 387.283594 204.262125 
+" clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_22">
+      <g>
+       <use xlink:href="#linear-regression-and-the-cost-function-c3-1-m1d6ed24c6e" x="52.483594" y="204.262125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="45.483594" y="208.060953" transform="rotate(-0 45.483594 208.060953)">−1.0</text>
+     </g>
+    </g>
+    <g id="linear-regression-and-the-cost-function-c3-1-ytick_3">
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_23">
+      <path d="M 52.483594 180.322125 
+L 387.283594 180.322125 
+" clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_24">
+      <g>
+       <use xlink:href="#linear-regression-and-the-cost-function-c3-1-m1d6ed24c6e" x="52.483594" y="180.322125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="45.483594" y="184.120953" transform="rotate(-0 45.483594 184.120953)">−0.5</text>
+     </g>
+    </g>
+    <g id="linear-regression-and-the-cost-function-c3-1-ytick_4">
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_25">
+      <path d="M 52.483594 156.382125 
+L 387.283594 156.382125 
+" clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_26">
+      <g>
+       <use xlink:href="#linear-regression-and-the-cost-function-c3-1-m1d6ed24c6e" x="52.483594" y="156.382125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="45.483594" y="160.180953" transform="rotate(-0 45.483594 160.180953)">0.0</text>
+     </g>
+    </g>
+    <g id="linear-regression-and-the-cost-function-c3-1-ytick_5">
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_27">
+      <path d="M 52.483594 132.442125 
+L 387.283594 132.442125 
+" clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_28">
+      <g>
+       <use xlink:href="#linear-regression-and-the-cost-function-c3-1-m1d6ed24c6e" x="52.483594" y="132.442125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-text_15">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="45.483594" y="136.240953" transform="rotate(-0 45.483594 136.240953)">0.5</text>
+     </g>
+    </g>
+    <g id="linear-regression-and-the-cost-function-c3-1-ytick_6">
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_29">
+      <path d="M 52.483594 108.502125 
+L 387.283594 108.502125 
+" clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_30">
+      <g>
+       <use xlink:href="#linear-regression-and-the-cost-function-c3-1-m1d6ed24c6e" x="52.483594" y="108.502125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-text_16">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="45.483594" y="112.300953" transform="rotate(-0 45.483594 112.300953)">1.0</text>
+     </g>
+    </g>
+    <g id="linear-regression-and-the-cost-function-c3-1-ytick_7">
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_31">
+      <path d="M 52.483594 84.562125 
+L 387.283594 84.562125 
+" clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_32">
+      <g>
+       <use xlink:href="#linear-regression-and-the-cost-function-c3-1-m1d6ed24c6e" x="52.483594" y="84.562125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-text_17">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="45.483594" y="88.360953" transform="rotate(-0 45.483594 88.360953)">1.5</text>
+     </g>
+    </g>
+    <g id="linear-regression-and-the-cost-function-c3-1-ytick_8">
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_33">
+      <path d="M 52.483594 60.622125 
+L 387.283594 60.622125 
+" clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_34">
+      <g>
+       <use xlink:href="#linear-regression-and-the-cost-function-c3-1-m1d6ed24c6e" x="52.483594" y="60.622125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-text_18">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="45.483594" y="64.420953" transform="rotate(-0 45.483594 64.420953)">2.0</text>
+     </g>
+    </g>
+    <g id="linear-regression-and-the-cost-function-c3-1-ytick_9">
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_35">
+      <path d="M 52.483594 36.682125 
+L 387.283594 36.682125 
+" clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-line2d_36">
+      <g>
+       <use xlink:href="#linear-regression-and-the-cost-function-c3-1-m1d6ed24c6e" x="52.483594" y="36.682125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="linear-regression-and-the-cost-function-c3-1-text_19">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="45.483594" y="40.480953" transform="rotate(-0 45.483594 40.480953)">2.5</text>
+     </g>
+    </g>
+    <g id="linear-regression-and-the-cost-function-c3-1-text_20">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.798438" y="127.654125" transform="rotate(-90 14.798438 127.654125)">b (intercept)</text>
+    </g>
+   </g>
+   <g id="linear-regression-and-the-cost-function-c3-1-QuadContourSet_1">
+    <path d="M 267.832337 166.32407 
+L 266.149925 165.929411 
+L 264.180795 165.236316 
+L 261.102689 163.840257 
+L 257.737865 162.014512 
+L 254.349999 159.94305 
+L 249.325805 156.558057 
+L 242.445611 151.473823 
+L 235.82205 146.180557 
+L 228.477431 139.87837 
+M 210.266387 122.471091 
+L 202.831249 114.420959 
+L 200.073528 111.244999 
+L 196.589425 107.010386 
+L 193.806207 103.411763 
+L 190.407977 98.54116 
+L 187.988741 94.306547 
+L 186.99968 92.189241 
+L 186.402654 90.071934 
+L 186.290543 89.013281 
+L 186.431273 87.954628 
+L 187.105594 86.895974 
+L 188.758971 86.483106 
+L 190.441383 86.659014 
+L 192.123795 87.120463 
+L 194.244224 87.954628 
+L 197.171031 89.342598 
+L 200.535855 91.217901 
+L 205.583091 94.420368 
+L 211.402221 98.54116 
+L 215.677564 101.752232 
+L 223.463872 108.06904 
+L 227.454448 111.467785 
+L 236.546444 119.714226 
+L 240.982741 123.948839 
+L 249.325805 132.422645 
+L 256.940376 140.887291 
+L 259.620469 144.063251 
+L 264.467513 150.301049 
+L 266.730132 153.59113 
+L 268.688727 156.76709 
+L 269.829867 158.884396 
+L 270.734126 161.001703 
+L 271.197162 162.463778 
+L 271.330997 163.119009 
+L 271.381899 164.177663 
+L 271.149645 165.236316 
+L 269.51475 166.34256 
+L 267.832337 166.32407 
+L 267.832337 166.32407 
+" clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)" style="fill: none; stroke: var(--accent); stroke-width: 1.5"/>
+    <path d="M 321.669523 222.554704 
+L 318.304699 221.673283 
+L 314.429403 220.286286 
+L 311.575051 219.097285 
+L 306.527815 216.68427 
+L 301.380628 213.934366 
+L 295.934056 210.758406 
+L 289.703694 206.877575 
+L 281.236626 201.230527 
+L 272.879574 195.301402 
+L 262.423378 187.468035 
+L 254.31376 181.116115 
+L 243.937725 172.646889 
+L 235.191561 165.236316 
+L 227.454448 158.486351 
+L 215.030282 147.23921 
+L 207.120127 139.828638 
+L 196.20798 129.242105 
+L 188.758971 121.778916 
+L 177.634599 110.186346 
+L 171.75356 103.834427 
+L 163.258569 94.306547 
+L 156.056708 85.837321 
+L 151.724954 80.544055 
+L 145.016257 71.901026 
+L 139.786332 64.664256 
+L 135.563496 58.312336 
+L 132.971768 54.077723 
+L 130.630167 49.84311 
+L 129.064661 46.66715 
+L 127.712349 43.49119 
+L 126.642608 40.315231 
+L 126.168844 38.197924 
+L 125.954144 36.080617 
+L 125.980723 35.021964 
+L 126.132108 33.963311 
+L 126.509724 32.775384 
+L 127.114514 31.846004 
+L 128.287745 30.787351 
+L 129.874549 30.150178 
+L 131.556961 29.897785 
+L 133.239373 29.916127 
+L 134.921785 30.115716 
+L 138.286609 30.867442 
+L 141.651433 31.965827 
+L 145.016257 33.307488 
+L 148.776104 35.021964 
+L 153.428317 37.378022 
+L 158.696822 40.315231 
+L 163.985526 43.49119 
+L 170.252438 47.486022 
+L 179.903568 54.077723 
+L 185.791192 58.312336 
+L 192.87882 63.605602 
+L 200.535855 69.531456 
+L 212.312739 79.055562 
+L 224.089624 89.030852 
+L 236.030496 99.599813 
+L 246.380436 109.127693 
+L 254.373041 116.718256 
+L 265.480126 127.647732 
+M 282.939462 145.817273 
+L 288.109175 151.473823 
+L 296.503994 161.001703 
+L 304.845403 170.993834 
+L 311.575051 179.571034 
+L 316.622287 186.435884 
+L 321.669523 193.892728 
+L 325.463589 200.171874 
+L 327.717525 204.406487 
+L 329.19432 207.582447 
+L 330.43387 210.758406 
+L 331.325253 213.934366 
+L 331.661034 216.051673 
+L 331.708108 217.110326 
+L 331.641597 218.168979 
+L 331.422562 219.227633 
+L 330.991971 220.286286 
+L 330.081584 221.520768 
+L 328.399172 222.520153 
+L 326.71676 222.896879 
+L 325.034348 222.966274 
+L 323.351935 222.831657 
+L 321.669523 222.554704 
+L 321.669523 222.554704 
+" clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)" style="fill: none; stroke: var(--accent); stroke-width: 1.5"/>
+    <path d="M 287.166671 232.990125 
+L 277.665596 225.579552 
+L 265.781992 216.051673 
+L 254.21884 206.523793 
+L 240.913745 195.252293 
+L 225.772036 182.037351 
+L 210.630327 168.410394 
+L 199.369075 158.00103 
+M 181.116634 140.626687 
+L 171.651836 131.359411 
+L 158.983773 118.655572 
+L 149.711083 109.127693 
+L 138.286609 97.094319 
+L 125.980356 83.720014 
+L 116.415252 72.995756 
+L 105.59063 60.429643 
+L 98.537067 51.960416 
+L 91.698587 43.49119 
+L 85.905138 36.080617 
+L 78.756236 26.552738 
+L 75.692564 22.318125 
+M 173.646288 22.318125 
+L 187.076559 32.937036 
+L 201.273901 44.549844 
+L 212.312739 53.831446 
+L 227.454448 66.926815 
+L 242.716676 80.544055 
+L 244.987074 82.609262 
+M 263.467833 99.74052 
+L 274.561986 110.331387 
+L 289.703694 125.187389 
+L 304.153205 139.828638 
+L 313.311833 149.356517 
+L 326.170318 163.119009 
+L 335.12882 172.991155 
+L 345.999854 185.350728 
+L 353.635353 194.309208 
+L 362.816733 205.46514 
+L 368.777061 212.961473 
+L 377.189121 224.002227 
+L 383.682544 232.990125 
+L 383.682544 232.990125 
+" clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)" style="fill: none; stroke: var(--accent); stroke-width: 1.5"/>
+    <path d="M 256.468055 232.990125 
+L 244.066371 222.403592 
+L 228.279609 208.6411 
+L 215.192984 196.995914 
+L 202.218267 185.237316 
+L 185.18905 169.470929 
+L 169.546893 154.649783 
+L 156.409982 141.945944 
+L 154.628356 140.204054 
+M 136.739134 122.455682 
+L 124.654092 110.186346 
+L 109.685604 94.650083 
+L 95.443501 79.485401 
+L 84.449423 67.503451 
+L 70.55373 51.960416 
+L 59.512915 39.256577 
+L 52.483594 30.981835 
+M 204.06347 22.318125 
+L 220.069068 36.080617 
+L 233.328163 47.725803 
+L 246.342392 59.370989 
+L 261.102689 72.83983 
+L 272.616344 83.542586 
+M 290.890751 100.894121 
+L 303.732979 113.362306 
+L 316.622287 126.112671 
+L 333.446408 143.144494 
+L 349.599175 159.94305 
+L 360.540739 171.588236 
+L 374.144507 186.409381 
+L 386.44439 200.171874 
+L 387.283594 201.120436 
+L 387.283594 201.120436 
+" clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)" style="fill: none; stroke: var(--accent); stroke-width: 1.5"/>
+    <path d="M 216.916047 232.990125 
+L 200.427493 218.168979 
+L 180.34691 199.785591 
+L 160.157966 180.930758 
+L 139.969021 161.690392 
+L 133.017233 154.973132 
+M 115.007587 137.346809 
+L 100.488523 122.890185 
+L 85.835739 108.06904 
+L 69.307714 91.053561 
+L 52.483594 73.384602 
+M 243.466759 22.318125 
+L 259.909535 37.139271 
+L 276.244398 52.103699 
+L 296.514937 71.016175 
+L 316.622287 90.158845 
+L 327.133275 100.323627 
+M 345.120259 117.973076 
+L 359.588892 132.418065 
+L 374.202001 147.23921 
+L 387.283594 160.716967 
+L 387.283594 160.716967 
+" clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)" style="fill: none; stroke: var(--accent); stroke-width: 1.5"/>
+    <path d="M 179.034571 232.990125 
+L 160.664076 216.051673 
+L 142.549422 199.11322 
+L 124.683147 182.174768 
+L 112.846187 170.820182 
+M 94.763392 153.268846 
+L 77.719775 136.491892 
+L 55.658414 114.420959 
+L 52.483594 111.211622 
+M 281.279419 22.318125 
+L 298.473071 38.197924 
+L 318.811017 57.253683 
+L 337.729331 75.250788 
+L 347.32331 84.479224 
+M 365.388835 102.048335 
+L 382.236358 118.664896 
+L 387.283594 123.688779 
+L 387.283594 123.688779 
+" clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)" style="fill: none; stroke: var(--accent); stroke-width: 1.5"/>
+   </g>
+   <g id="linear-regression-and-the-cost-function-c3-1-line2d_37">
+    <defs>
+     <path id="linear-regression-and-the-cost-function-c3-1-mf5e824b907" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: var(--hard)"/>
+    </defs>
+    <g clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)">
+     <use xlink:href="#linear-regression-and-the-cost-function-c3-1-mf5e824b907" x="105.74723" y="36.682125" style="fill: var(--hard); stroke: var(--hard)"/>
+    </g>
+   </g>
+   <g id="linear-regression-and-the-cost-function-c3-1-line2d_38">
+    <g clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)">
+     <use xlink:href="#linear-regression-and-the-cost-function-c3-1-mf5e824b907" x="295.974503" y="156.382125" style="fill: var(--hard); stroke: var(--hard)"/>
+    </g>
+   </g>
+   <g id="linear-regression-and-the-cost-function-c3-1-line2d_39">
+    <g clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)">
+     <use xlink:href="#linear-regression-and-the-cost-function-c3-1-mf5e824b907" x="219.883594" y="118.078125" style="fill: var(--hard); stroke: var(--hard)"/>
+    </g>
+   </g>
+   <g id="linear-regression-and-the-cost-function-c3-1-line2d_40">
+    <defs>
+     <path id="linear-regression-and-the-cost-function-c3-1-m5a34762794" d="M -5 5 
+L 5 -5 
+M -5 -5 
+L 5 5 
+" style="stroke: var(--medium); stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)">
+     <use xlink:href="#linear-regression-and-the-cost-function-c3-1-m5a34762794" x="229.13686" y="127.124798" style="fill: var(--medium); stroke: var(--medium); stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="linear-regression-and-the-cost-function-c3-1-patch_3">
+    <path d="M 52.483594 232.990125 
+L 52.483594 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="linear-regression-and-the-cost-function-c3-1-patch_4">
+    <path d="M 387.283594 232.990125 
+L 387.283594 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="linear-regression-and-the-cost-function-c3-1-patch_5">
+    <path d="M 52.483594 232.990125 
+L 387.283594 232.990125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="linear-regression-and-the-cost-function-c3-1-patch_6">
+    <path d="M 52.483594 22.318125 
+L 387.283594 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="linear-regression-and-the-cost-function-c3-1-text_21">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="219.883594" y="16.318125" transform="rotate(-0 219.883594 16.318125)">J(w, b): a long, narrow valley with one lowest point</text>
+   </g>
+   <g id="linear-regression-and-the-cost-function-c3-1-text_22">
+    <g clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: var(--accent)" transform="translate(211.324132 126.70286) rotate(-316.257819)">0.05</text>
+    </g>
+   </g>
+   <g id="linear-regression-and-the-cost-function-c3-1-text_23">
+    <g clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: var(--accent)" transform="translate(266.623922 131.670029) rotate(-313.853572)">0.25</text>
+    </g>
+   </g>
+   <g id="linear-regression-and-the-cost-function-c3-1-text_24">
+    <g clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: var(--accent)" transform="translate(182.31804 144.721954) rotate(-316.417742)">0.75</text>
+    </g>
+   </g>
+   <g id="linear-regression-and-the-cost-function-c3-1-text_25">
+    <g clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: var(--accent)" transform="translate(246.324202 86.599845) rotate(-317.169352)">0.75</text>
+    </g>
+   </g>
+   <g id="linear-regression-and-the-cost-function-c3-1-text_26">
+    <g clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: var(--accent)" transform="translate(137.868579 126.561461) rotate(-315.222972)">1.50</text>
+    </g>
+   </g>
+   <g id="linear-regression-and-the-cost-function-c3-1-text_27">
+    <g clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: var(--accent)" transform="translate(273.891292 87.564376) rotate(-316.488199)">1.50</text>
+    </g>
+   </g>
+   <g id="linear-regression-and-the-cost-function-c3-1-text_28">
+    <g clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: var(--accent)" transform="translate(116.173611 141.436234) rotate(-315.616779)">3.00</text>
+    </g>
+   </g>
+   <g id="linear-regression-and-the-cost-function-c3-1-text_29">
+    <g clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: var(--accent)" transform="translate(328.334716 104.372953) rotate(-315.54042)">3.00</text>
+    </g>
+   </g>
+   <g id="linear-regression-and-the-cost-function-c3-1-text_30">
+    <g clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: var(--accent)" transform="translate(95.951137 157.348528) rotate(-315.854613)">5.00</text>
+    </g>
+   </g>
+   <g id="linear-regression-and-the-cost-function-c3-1-text_31">
+    <g clip-path="url(#linear-regression-and-the-cost-function-c3-1-p7daddeaf5b)">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: var(--accent)" transform="translate(348.538077 88.528036) rotate(-315.795898)">5.00</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="linear-regression-and-the-cost-function-c3-1-p7daddeaf5b">
+   <rect x="52.483594" y="22.318125" width="334.8" height="210.672"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,113 @@
+{
+  "module": "ml",
+  "lesson": "support-vector-machines",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "559b88f33fb259cd",
+      "stdout": "w = [5.47 3.72], b = -4.862, margin width 2/‖w‖ = 0.302\nsupport vectors (indices): [ 6 13] | margins y·f(x): [1. 1.]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.49,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "1903a15fdb2cc0e1",
+      "stdout": "w = [0.5 0.5], b = -2.000, margin width = 2.828, distance between points = 2.828\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "a53aeac9d3be57e7",
+      "stdout": "same w: True | same b: True\nmoving a non-support point changes nothing: True\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "0732d73b782bb47a",
+      "stdout": "C =     0.1: margin width 5.362 | support vectors 14 | training accuracy 0.533\nC =       1: margin width 0.783 | support vectors 12 | training accuracy 0.933\nC =      10: margin width 0.436 | support vectors  5 | training accuracy 0.933\nC =     100: margin width 0.172 | support vectors  3 | training accuracy 1.000\nC =   10000: margin width 0.116 | support vectors  3 | training accuracy 1.000\n",
+      "result": null,
+      "images": [
+        "cell-04-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.07,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "b446cd1966af354e",
+      "stdout": "LinearSVC (hinge², liblinear)  CV accuracy 0.981\nSVC linear (hinge, libsvm)     CV accuracy 0.977\nSGDClassifier(loss='hinge')    CV accuracy 0.968\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.13,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "9c19bce1dd511cfc",
+      "stdout": "α·y for the support vectors: [-21.882  21.882]\nΣ αᵢ yᵢ xᵢ = [5.47 3.72] | coef_ = [5.47 3.72] | Σ αᵢ yᵢ = 0.0\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "9d0d02cd5a57f6d3",
+      "stdout": "ε = 0.5: slope 2.007 | support vectors 44 of 60 | points outside the tube 42\nε = 1.5: slope 1.955 | support vectors  8 of 60 | points outside the tube  7\nε = 3.0: slope 1.703 | support vectors  2 of 60 | points outside the tube  0\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "fe19b4cd40de66cb",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "AttributeError: This 'SVC' has no attribute 'predict_proba'",
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "cd9b88250a369a68",
+      "stdout": "RBF SVC on raw features: 0.921 | standardised: 0.977\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.07,
+      "device": "cpu"
+    }
+  ]
+}

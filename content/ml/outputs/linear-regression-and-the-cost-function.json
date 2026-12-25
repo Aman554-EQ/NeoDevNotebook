@@ -1,0 +1,125 @@
+{
+  "module": "ml",
+  "lesson": "linear-regression-and-the-cost-function",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "cf39cfd0baaf9096",
+      "stdout": "m = 10 houses | size 0.6–2.3 | price 1.9–5.6\n",
+      "result": null,
+      "images": [
+        "cell-01-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "3a78fb4e9812051f",
+      "stdout": "w = 0.5, b = 2.5: J = 0.430\nw = 3.0, b = 0.0: J = 0.298\nw = 2.0, b = 0.8: J = 0.010\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "e9c26729523ddc85",
+      "stdout": "lowest grid cell: w ≈ 2.122, b ≈ 0.611, J ≈ 0.0087\n",
+      "result": null,
+      "images": [
+        "cell-03-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.04,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "7535ac068c6e6e91",
+      "stdout": "w* = 2.1174, b* = 0.6256, J(w*, b*) = 0.00863\nthe line passes through the centre: f(x̄) = 3.5900, ȳ = 3.5900\nresiduals sum to +4.0e-15 and are uncorrelated with x: +6.7e-15\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "407e67462a76bab0",
+      "stdout": "X.T @ X =\n [[10.   14.  ]\n [14.   22.24]]\nsolve:   b = 0.6256, w = 2.1174\nlstsq:   b = 0.6256, w = 2.1174\nsklearn: b = 0.6256, w = 2.1174\nsklearn's MSE = 0.01726 = 2 × J = 0.01726\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.47,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "59946ab43d277418",
+      "stdout": "w* = 1.5000, b* = 0.3333\npredictions: [1.833 3.333 4.833] | residuals: [-0.167  0.333 -0.167]\nJ = 0.0278\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "70078f3b17fb916b",
+      "stdout": "Hessian:\n [[1.    1.4  ]\n [1.4   2.224]]\neigenvalues: [0.0841 3.1399] → all positive: True\nratio (largest / smallest) = 37.3\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "d56007b52412819e",
+      "stdout": "120 m² → predicted price $317k\n170 m² → predicted price $423k\ntypical miss on the training houses (RMSE): $13k\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "441304615229cbea",
+      "stdout": "condition number of X_bad.T @ X_bad: 6.9e+16\nsolve, all 3 columns:   [-5.171  2.14   5.782  5.822  5.685]\nlstsq, all 3 columns:   [0.444 2.14  0.167 0.207 0.07 ]\nsolve, A dropped:       [ 0.61   2.14   0.04  -0.097]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 10,
+      "hash": "43b57cf7bc4825f3",
+      "stdout": "through the origin: w = 2.5112, J = 0.0319\nwith an intercept:  w = 2.1174, J = 0.0086\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "module": "ml",
+  "lesson": "diffusion-models",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "efdab99b04c281bc",
+      "stdout": "t =    1: linear ᾱ = 0.9999, √ᾱ = 0.9999, √(1 − ᾱ) = 0.0100, SNR = 9999 | cosine ᾱ = 1.0000\nt =  100: linear ᾱ = 0.8970, √ᾱ = 0.9471, √(1 − ᾱ) = 0.3209, SNR = 8.71 | cosine ᾱ = 0.9721\nt =  250: linear ᾱ = 0.5241, √ᾱ = 0.7239, √(1 − ᾱ) = 0.6899, SNR = 1.101 | cosine ᾱ = 0.8470\nt =  500: linear ᾱ = 0.0786, √ᾱ = 0.2803, √(1 − ᾱ) = 0.9599, SNR = 0.08529 | cosine ᾱ = 0.4938\nt =  750: linear ᾱ = 0.0034, √ᾱ = 0.0579, √(1 − ᾱ) = 0.9983, SNR = 0.003362 | cosine ᾱ = 0.1443\nt = 1000: linear ᾱ = 0.0000, √ᾱ = 0.0064, √(1 − ᾱ) = 1.0000, SNR = 4.036e-05 | cosine ᾱ = 0.0000\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.42,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "dbd2504e80f13b5b",
+      "stdout": "500 small steps: mean 0.5609, std 0.9566 | closed form: mean 0.5607, std 0.9599\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.1,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "efeefc554d58ee96",
+      "stdout": "step    0: loss 0.9515\nstep 2000: loss 0.1987\nstep 4000: loss 0.1601\nstep 5999: loss 0.2139\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 24.14,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "0387ba1c2aca37e5",
+      "stdout": "       pure noise: mean distance to the nearest data point 0.253\n DDPM, 1000 steps: mean distance to the nearest data point 0.070\n  DDIM, 100 steps: mean distance to the nearest data point 0.074\n   DDIM, 20 steps: mean distance to the nearest data point 0.079\n    DDIM, 5 steps: mean distance to the nearest data point 0.112\nnetwork calls per sample: DDPM 1,000 | DDIM 100, 20 or 5: up to 200 times fewer\n",
+      "result": null,
+      "images": [
+        "cell-04-1.svg"
+      ],
+      "error": null,
+      "seconds": 3.27,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "fa68c16dea7cf82d",
+      "stdout": "guidance w = 0.0: on the requested moon 0.999 | distance to data 0.016 | spread (std of x, y) [0.824 0.63 ]\nguidance w = 1.0: on the requested moon 1.000 | distance to data 0.012 | spread (std of x, y) [0.728 0.576]\nguidance w = 3.0: on the requested moon 1.000 | distance to data 0.011 | spread (std of x, y) [0.61 0.59]\nguidance w = 8.0: on the requested moon 1.000 | distance to data 0.013 | spread (std of x, y) [0.36  0.424]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 8.9,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "bcbae29f3aea1e0f",
+      "stdout": "pixels 786,432 | latent 16,384 | 48× fewer numbers per denoising step\n50 sampling steps × 2 (guidance) = 100 U-Net calls per image, then one VAE decode\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "2415a8458be41ce3",
+      "stdout": "DDPM update at 20 steps: distance to data 0.228 | DDIM at 20 steps: 0.079 | pure noise: 0.253\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.08,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "14a7e195ecdceb7a",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "RuntimeError: mat1 and mat2 must have the same dtype, but got Long and Float",
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+---
+title: "Lab H: Sentiment, an LSTM vs a fine-tuned DistilBERT"
+summary: "Classify 50,000 IMDB movie reviews as positive or negative, three ways: a TF-IDF + logistic-regression baseline, a bidirectional LSTM trained from scratch on padded, packed sequences, and a pretrained DistilBERT fine-tuned with Hugging Face transformers. Compare accuracy, F1, size and compute, analyse the errors by review length and confidence, and test all three on sentences written to trip them up. GPU recommended; a SMALL setting runs on a CPU."
+estimatedMinutes: 45
+difficulty: hard
+section: Sequence models & attention
+kind: lab
+hardware: gpu
+objectives:
+  - Build a text-classification pipeline from raw reviews to a held-out test score
+  - Train an LSTM classifier on padded, packed sequences and fine-tune a pretrained transformer
+  - Compare models fairly on accuracy, F1, size and compute against a classical baseline
+  - Analyse errors by length and confidence, and probe models with hand-written examples
+prerequisites:
+  - LSTM & GRU
+  - BERT, GPT & T5 (overview)
+  - Classification metrics
+tags: [lab, imdb, sentiment, nlp, lstm, distilbert, fine-tuning, tf-idf, transformers]
+---
+
+## Goal
+
+Sentiment classification is the "hello world" of NLP, and a good place to see how much the last
+decade of sequence models changed. You'll build three classifiers for the same reviews and the same
+test set: a bag-of-words baseline that ignores word order completely, an LSTM that reads the review
+word by word but starts from nothing, and DistilBERT, which arrives already knowing English from
+pre-training and only has to learn the task.
+
+The question isn't just "which is best" but by how much, at what cost, and where each one fails.
+
+<KaggleSettings
+  accelerator="GPU T4 ×2"
+  internet="On"
+  runtime="about 5 minutes on our GPU, roughly 15 on a Kaggle T4; with SMALL = True, 15–25 minutes on a CPU"
+/>
+
+Internet is needed for the IMDB reviews (84 MB) and the DistilBERT weights (270 MB). Without a GPU,
+step 1 switches to `SMALL = True`: DistilBERT is fine-tuned on 2,000 reviews cut to 128 tokens and
+all models are tested on 2,000 test reviews, so expect a few points less accuracy.
+
+## Steps
+
+### Step 1: Setup
+
+```python gpu cell
+import os
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")           # needed for deterministic GPU matmuls
+import re
+from collections import Counter
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import torch
+import torch.nn.functional as F
+from torch import nn
+
+device = "cuda" if torch.cuda.is_available() else "cpu"
+SMALL = device == "cpu"                                                # CPU fallback: fewer reviews, shorter inputs
+torch.manual_seed(0)
+torch.use_deterministic_algorithms(True)                               # reproducible results (a little slower)
+torch.backends.cudnn.benchmark = False
+if device == "cuda":                                                   # the reference attention kernel is deterministic
+    torch.backends.cuda.enable_flash_sdp(False)
+    torch.backends.cuda.enable_mem_efficient_sdp(False)
+
+BERT_TRAIN = 2_000 if SMALL else 22_500                                # reviews used to fine-tune DistilBERT
+BERT_LEN = 128 if SMALL else 256                                       # DistilBERT input length in tokens
+N_TEST = 2_000 if SMALL else 25_000
+print(f"device {device} | SMALL = {SMALL} | DistilBERT: {BERT_TRAIN:,} training reviews of up to {BERT_LEN} tokens | {N_TEST:,} test reviews")
+print("torch", torch.__version__, "|", torch.cuda.get_device_name(0) if device == "cuda" else "CPU")
+```
+
+- `use_deterministic_algorithms(True)` makes every run give the same numbers, including the embedding layers' backward pass, which is otherwise non-deterministic on a GPU. It costs a little speed; drop it once your pipeline works.
+
+### Step 2: Load and explore the reviews
+
+```python gpu cell
+from huggingface_hub import hf_hub_download
+
+def load(split):
+    path = hf_hub_download("stanfordnlp/imdb", f"plain_text/{split}-00000-of-00001.parquet", repo_type="dataset")
+    df = pd.read_parquet(path)
+    df["text"] = df.text.str.replace("<br />", " ", regex=False)          # the reviews contain HTML line breaks
+    return df
+
+train_df, test_df = load("train"), load("test").sample(frac=1, random_state=0).head(N_TEST).reset_index(drop=True)
+words = train_df.text.str.split().str.len()
+print(f"train {len(train_df):,} reviews, test {len(test_df):,} | share positive: train {train_df.label.mean():.2f}, test {test_df.label.mean():.2f}")
+print(f"words per review: median {words.median():.0f}, 90th percentile {words.quantile(0.9):.0f}, longest {words.max():,}")
+print("example:", train_df.text[3][:300], "…", "→ label", train_df.label[3])
+
+fig, ax = plt.subplots(figsize=(6.4, 3))
+ax.hist(words.clip(upper=1200), bins=60)
+ax.axvline(words.median(), color="C1", linestyle="--", label="median")
+ax.set_xlabel("words per review (clipped at 1,200)")
+ax.set_ylabel("reviews")
+ax.legend()
+plt.show()
+```
+
+- The classes are perfectly balanced, so accuracy is a fair headline metric (F1 is reported too). Lengths are very skewed: most reviews are a paragraph or two, a few are essays. Any model with a maximum input length will truncate the long tail; step 10 checks what that costs.
+
+### Step 3: A classical baseline
+
+Before any neural network: TF-IDF features of single words and word pairs, and a logistic
+regression (lessons 12 and 22):
+
+```python gpu cell
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, f1_score, confusion_matrix
+
+perm = np.random.default_rng(0).permutation(len(train_df))
+tr_idx, va_idx = perm[:22_500], perm[22_500:]                          # 2,500 reviews held out for validation
+tfidf = TfidfVectorizer(ngram_range=(1, 2), min_df=3, max_features=200_000, sublinear_tf=True)
+X_tr = tfidf.fit_transform(train_df.text[tr_idx])
+best = max(((C, LogisticRegression(C=C, max_iter=2000).fit(X_tr, train_df.label[tr_idx])) for C in [1, 4, 16]),
+           key=lambda m: m[1].score(tfidf.transform(train_df.text[va_idx]), train_df.label[va_idx]))
+baseline_pred = best[1].predict(tfidf.transform(test_df.text))
+print(f"TF-IDF + logistic regression (C = {best[0]}, chosen on validation): {X_tr.shape[1]:,} features")
+print(f"test accuracy {accuracy_score(test_df.label, baseline_pred):.2%} | F1 {f1_score(test_df.label, baseline_pred):.4f}")
+```
+
+- A bag of words and bigrams, no order beyond pairs, no pre-training: this is the bar the neural models must clear. On IMDB it's a high bar, because sentiment is carried mostly by words ("wonderful", "waste", "not worth").
+
+### Step 4: Tokenise for the LSTM
+
+```python gpu cell
+def tokenize(text):
+    return re.findall(r"[a-z0-9']+|[!?]", text.lower())
+
+train_tokens = [tokenize(t) for t in train_df.text]
+test_tokens = [tokenize(t) for t in test_df.text]
+counts = Counter(w for i in tr_idx for w in train_tokens[i])          # vocabulary from training reviews only
+itos = ["<pad>", "<unk>"] + [w for w, _ in counts.most_common(20_000)]
+stoi = {w: i for i, w in enumerate(itos)}
+MAX_LEN = 256
+
+def encode(token_lists):
+    X = torch.zeros(len(token_lists), MAX_LEN, dtype=torch.long)
+    lengths = torch.zeros(len(token_lists), dtype=torch.long)
+    for i, toks in enumerate(token_lists):
+        ids = [stoi.get(w, 1) for w in toks[:MAX_LEN]]                # keep the first 256 tokens
+        X[i, : len(ids)] = torch.tensor(ids)
+        lengths[i] = max(1, len(ids))
+    return X, lengths
+
+X_all, L_all = encode(train_tokens)
+X_test, L_test = encode(test_tokens)
+y_all, y_test = torch.tensor(train_df.label.values), torch.tensor(test_df.label.values)
+known = sum(stoi.get(w, 1) > 1 for i in va_idx for w in train_tokens[i]) / sum(len(train_tokens[i]) for i in va_idx)
+print(f"vocabulary {len(itos):,} | validation tokens covered {known:.1%} | reviews longer than {MAX_LEN} tokens: {(np.array([len(t) for t in train_tokens]) > MAX_LEN).mean():.0%}")
+print("first review as ids:", X_all[0, :12].tolist(), "→", [itos[i] for i in X_all[0, :12]])
+```
+
+- The vocabulary is built from the training reviews only (lesson 2: nothing from validation or test may shape the preprocessing). 20,000 words cover almost all running text; the rest become `<unk>`.
+
+### Step 5: Train a bidirectional LSTM from scratch
+
+```python gpu cell
+class LSTMClassifier(nn.Module):
+    def __init__(self, vocab, emb=128, hidden=128):
+        super().__init__()
+        self.emb = nn.Embedding(vocab, emb, padding_idx=0)
+        self.lstm = nn.LSTM(emb, hidden, batch_first=True, bidirectional=True)
+        for name, p in self.lstm.named_parameters():                   # forget-gate bias 1 (lesson 47)
+            if name.startswith("bias"):
+                p.data[hidden : 2 * hidden] = 0.5
+        self.drop = nn.Dropout(0.3)
+        self.head = nn.Linear(2 * hidden, 2)
+
+    def forward(self, x, lengths):
+        packed = nn.utils.rnn.pack_padded_sequence(self.emb(x), lengths.cpu(), batch_first=True, enforce_sorted=False)
+        _, (h_n, _) = self.lstm(packed)
+        return self.head(self.drop(torch.cat([h_n[0], h_n[1]], dim=1)))   # both directions' final states
+
+def predict_lstm(model, X, L, batch=512):
+    model.eval()
+    with torch.no_grad():
+        probs = torch.cat([model(X[i : i + batch].to(device), L[i : i + batch]).softmax(1)[:, 1].cpu() for i in range(0, len(X), batch)])
+    model.train()
+    return probs
+
+torch.manual_seed(0)
+lstm = LSTMClassifier(len(itos)).to(device)
+opt = torch.optim.Adam(lstm.parameters(), lr=2e-3)
+tr, va = torch.tensor(tr_idx), torch.tensor(va_idx)
+g = torch.Generator().manual_seed(0)
+for epoch in range(1, 5):
+    for idx in tr[torch.randperm(len(tr), generator=g)].split(64):
+        loss = F.cross_entropy(lstm(X_all[idx].to(device), L_all[idx]), y_all[idx].to(device))
+        opt.zero_grad()
+        loss.backward()
+        nn.utils.clip_grad_norm_(lstm.parameters(), 1.0)
+        opt.step()
+    val_acc = ((predict_lstm(lstm, X_all[va], L_all[va]) > 0.5).long() == y_all[va]).float().mean()
+    print(f"epoch {epoch}: last batch loss {loss.item():.3f} | validation accuracy {val_acc:.2%}")
+```
+
+- Everything from lessons 46 and 47 in one model: embeddings learned from scratch, a packed batch so padding is skipped, a bidirectional LSTM with a forget-gate bias, both directions' final states concatenated, gradient clipping.
+
+### Step 6: Evaluate the LSTM
+
+```python gpu cell
+lstm_prob = predict_lstm(lstm, X_test, L_test)
+lstm_pred = (lstm_prob > 0.5).long().numpy()
+print(f"LSTM test accuracy {accuracy_score(y_test, lstm_pred):.2%} | F1 {f1_score(y_test, lstm_pred):.4f}")
+print("confusion matrix (rows: true negative / positive):\n", confusion_matrix(y_test, lstm_pred))
+```
+
+- Compare with step 3: the LSTM loses to the bag of words by almost six points. Reading words in order, with 2.8 million parameters learned from 22,500 reviews, doesn't automatically beat counting them: the LSTM has to learn English and the task at once from one small dataset, and it sees only the first 256 tokens.
+
+### Step 7: Tokenise for DistilBERT
+
+```python gpu cell
+from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_linear_schedule_with_warmup
+
+NAME = "distilbert/distilbert-base-uncased"
+bert_tok = AutoTokenizer.from_pretrained(NAME)
+bert_idx = tr_idx[:BERT_TRAIN]
+enc_train = bert_tok(list(train_df.text[bert_idx]), truncation=True, max_length=BERT_LEN, padding="max_length", return_tensors="pt")
+enc_val = bert_tok(list(train_df.text[va_idx]), truncation=True, max_length=BERT_LEN, padding="max_length", return_tensors="pt")
+enc_test = bert_tok(list(test_df.text), truncation=True, max_length=BERT_LEN, padding="max_length", return_tensors="pt")
+full_len = [len(ids) for ids in bert_tok(list(test_df.text[:2000]))["input_ids"]]
+print(f"WordPiece tokens per review: median {np.median(full_len):.0f} | truncated at {BERT_LEN}: {(np.array(full_len) > BERT_LEN).mean():.0%} of reviews")
+print("start of the first review:", bert_tok.convert_ids_to_tokens(enc_train.input_ids[0, :16]))
+```
+
+- DistilBERT's own WordPiece tokeniser, with `[CLS]` in front and `[SEP]` at the end; reviews longer than the limit are cut. Pre-trained transformers have a fixed maximum length (512 for DistilBERT), and cost grows with the square of it (lesson 50), so 256 is a common compromise.
+
+### Step 8: Fine-tune DistilBERT
+
+```python gpu cell
+torch.manual_seed(0)
+bert = AutoModelForSequenceClassification.from_pretrained(NAME, num_labels=2).to(device)   # a new 2-class head on [CLS]
+EPOCHS, BATCH = 1, 32
+opt = torch.optim.AdamW(bert.parameters(), lr=5e-5, weight_decay=0.01)
+steps = EPOCHS * ((len(bert_idx) + BATCH - 1) // BATCH)
+schedule = get_linear_schedule_with_warmup(opt, num_warmup_steps=int(0.06 * steps), num_training_steps=steps)
+amp = dict(device_type=device, dtype=torch.bfloat16, enabled=device == "cuda")
+
+def predict_bert(enc, batch=128):
+    bert.eval()
+    probs = []
+    with torch.no_grad(), torch.autocast(**amp):
+        for i in range(0, len(enc.input_ids), batch):
+            logits = bert(input_ids=enc.input_ids[i : i + batch].to(device), attention_mask=enc.attention_mask[i : i + batch].to(device)).logits
+            probs.append(logits.float().softmax(1)[:, 1].cpu())
+    bert.train()
+    return torch.cat(probs)
+
+g = torch.Generator().manual_seed(0)
+y_bert = torch.tensor(train_df.label.values[bert_idx])
+for epoch in range(EPOCHS):
+    for k, idx in enumerate(torch.randperm(len(bert_idx), generator=g).split(BATCH)):
+        with torch.autocast(**amp):
+            out = bert(input_ids=enc_train.input_ids[idx].to(device), attention_mask=enc_train.attention_mask[idx].to(device), labels=y_bert[idx].to(device))
+        opt.zero_grad()
+        out.loss.backward()
+        opt.step()
+        schedule.step()
+        if k % (steps // 4) == 0:
+            print(f"step {k:>4} of {steps}: loss {out.loss.item():.3f} | learning rate {schedule.get_last_lr()[0]:.1e}")
+val_acc = ((predict_bert(enc_val) > 0.5).long() == y_all[va]).float().mean()
+print(f"after {EPOCHS} epoch: validation accuracy {val_acc:.2%}")
+```
+
+- Fine-tuning recipe from lesson 51: a small learning rate (5e-5) with a short warm-up and linear decay, AdamW with weight decay, one epoch. All 67 million weights are updated, but they start from pre-training, so one pass over the data is enough.
+- On a GPU the forward pass runs in bfloat16 (lesson 44); the weights and optimiser stay in float32.
+
+### Step 9: Compare the three models
+
+```python gpu cell
+bert_prob = predict_bert(enc_test)
+bert_pred = (bert_prob > 0.5).long().numpy()
+params = lambda m: sum(p.numel() for p in m.parameters())
+avg_bert_tokens = enc_test.attention_mask.sum(1).float().mean().item()
+avg_lstm_tokens = L_test.float().mean().item()
+avg_tfidf_nonzero = tfidf.transform(test_df.text).nnz / len(test_df)  # a sparse dot product: one multiply per non-zero feature
+rows = {
+    "TF-IDF + logistic regression": (baseline_pred, X_tr.shape[1] + 1, avg_tfidf_nonzero),
+    "BiLSTM (from scratch)": (lstm_pred, params(lstm), 2 * (params(lstm) - lstm.emb.weight.numel()) * avg_lstm_tokens),
+    "DistilBERT (fine-tuned)": (bert_pred, params(bert), 2 * (params(bert) - bert.distilbert.embeddings.word_embeddings.weight.numel()) * avg_bert_tokens),
+}
+human = lambda x: f"{x / 1e9:.1f} billion" if x >= 1e9 else f"{x / 1e6:.0f} million" if x >= 1e6 else f"{x:,.0f}"
+print(pd.DataFrame({name: {"accuracy": f"{accuracy_score(y_test, p):.2%}", "F1": f"{f1_score(y_test, p):.4f}",
+                           "parameters": f"{n / 1e6:.1f}M", "≈ multiply-adds per review": human(flops)}
+                    for name, (p, n, flops) in rows.items()}).T.to_string())
+```
+
+- DistilBERT wins, but by less than one point over the bag of words, while the LSTM trails by six. The compute column is a rough count (about two operations per weight per token for the networks, whose embedding lookups are nearly free; one per non-zero feature for the linear model): DistilBERT does tens of millions of times more arithmetic per review than the baseline.
+- Whether 0.9 points of accuracy are worth that depends on the application: on IMDB-like data with plenty of labels, the baseline is a serious contender. The gap grows when labels are scarce (try-it-yourself 3) or the text is less keyword-driven.
+
+### Step 10: Error analysis
+
+Where do the models fail? By review length, and by how confident they were:
+
+```python gpu cell
+lengths = np.array([len(t) for t in test_tokens])
+bins = pd.cut(lengths, [0, 128, 256, 512, 10_000], labels=["≤128", "129–256", "257–512", ">512"])
+by_length = pd.DataFrame({"reviews": pd.Series(bins).value_counts().sort_index()})
+for name, (pred, _, _) in rows.items():
+    by_length[name] = pd.Series(pred == y_test.numpy()).groupby(bins, observed=False).mean().map("{:.1%}".format)
+print(by_length.to_string())
+
+wrong = np.where(bert_pred != y_test.numpy())[0]
+confident = wrong[np.argsort(-np.abs(bert_prob.numpy()[wrong] - 0.5))][:3]
+for i in confident:
+    print(f"\nDistilBERT said {'positive' if bert_pred[i] else 'negative'} with p = {bert_prob[i]:.3f}; label {'positive' if y_test[i] else 'negative'}:")
+    print("  ", test_df.text[i][:260], "…")
+print(f"\nDistilBERT wrong where the LSTM was right: {((bert_pred != y_test.numpy()) & (lstm_pred == y_test.numpy())).sum()} | the reverse: {((lstm_pred != y_test.numpy()) & (bert_pred == y_test.numpy())).sum()}")
+```
+
+- Length tells the clearest story. The bag of words reads the whole review and is equally good at every length. The LSTM and DistilBERT read only the first 256 tokens, and both get worse on long reviews, where the verdict often comes at the end: on reviews over 512 words DistilBERT (83.8%) falls below the baseline (90.1%). Truncation, not the architecture, is DistilBERT's main weakness here.
+- DistilBERT's three most confident mistakes all read as enthusiastic reviews ("pure genius", "I really liked this quirky movie") labelled negative. Those look like labelling errors, not model errors: every dataset has some, and the most confident disagreements are the best place to find them.
+- The models make different mistakes: DistilBERT is wrong on about a thousand reviews the LSTM gets right, and the LSTM on about 2,700 that DistilBERT gets right. Different errors are what make ensembles work (lesson 26).
+
+### Step 11: Inference on new sentences
+
+```python gpu cell
+probes = ["This film was not good at all.", "I expected to hate it, but it was wonderful.",
+          "Oh great, another two hours of my life I will never get back.", "The acting was terrible but I loved every minute.",
+          "A masterpiece."]
+p_tfidf = best[1].predict_proba(tfidf.transform(probes))[:, 1]
+X_p, L_p = encode([tokenize(t) for t in probes])
+p_lstm = predict_lstm(lstm, X_p, L_p)
+p_bert = predict_bert(bert_tok(probes, truncation=True, max_length=BERT_LEN, padding="max_length", return_tensors="pt"))
+print(pd.DataFrame({"TF-IDF": p_tfidf.round(2), "LSTM": p_lstm.numpy().round(2), "DistilBERT": p_bert.numpy().round(2)},
+                   index=probes).to_string())
+```
+
+- Each number is the probability of "positive". All three handle the simple negation, the "expected to hate it, but" reversal and the one-word rave.
+- Sarcasm fools the best model: DistilBERT rates "Oh great, another two hours of my life I will never get back" 0.80 positive, while the LSTM gets it right and the bag of words is unsure. On "the acting was terrible but I loved every minute", DistilBERT is undecided (0.46) and the other two are confidently wrong, misled by "terrible". Five probes prove nothing statistically, but they show where each model's knowledge stops; a real evaluation would collect hundreds of such cases (a "challenge set").
+
+## Try it yourself
+
+1. In step 4, keep the _last_ 256 tokens of each review instead of the first (reviewers often give their verdict at the end). Does the LSTM's accuracy on long reviews in step 10 improve?
+2. Replace the LSTM's learned embeddings with lesson 48's skip-gram vectors (frozen, then fine-tuned). Does pre-training only the first layer help?
+3. Fine-tune DistilBERT on 2,000 reviews instead of 22,500 (`BERT_TRAIN`). How much accuracy does it lose? Compare with the LSTM trained on 2,000 reviews.
+4. Freeze DistilBERT's body and train only the classification head (lesson 51's frozen features). Where does it land between the baseline and full fine-tuning?
+5. Set `BERT_LEN = 512`. Accuracy on the longest reviews, and the cost: how much longer does an epoch take?
+
+## Checkpoint questions
+
+<Reveal kind="hint" label="Why does a TF-IDF bag of words do so well on IMDB, and when would it fail?">
+
+Review sentiment is carried mostly by individual words and short phrases ("excellent", "waste of time", "not worth"), which unigrams and bigrams capture, and 22,500 reviews are enough to weight them. It fails where meaning depends on longer structure: negation over a distance, contrast ("but"), sarcasm, and on small datasets or new domains where a pre-trained model's knowledge of language matters.
+
+</Reveal>
+
+<Reveal kind="hint" label="Why did the LSTM, which reads word order, not clearly beat the bag of words?">
+
+It must learn everything (word meanings, syntax, the task) from 22,500 reviews, and it compresses a review of hundreds of words into two hidden states, with the usual difficulty of carrying information across long sequences. The bag of words has an easier statistical problem. Pre-training (DistilBERT, or even pre-trained embeddings) is what changes the picture.
+
+</Reveal>
+
+<Reveal kind="hint" label="Why does one epoch of fine-tuning get DistilBERT so far, when the LSTM needed several from scratch?">
+
+Pre-training already taught it English: word meanings, syntax, negation, much of what makes a review positive. Fine-tuning only has to adapt that knowledge to the label, so it needs few steps; more epochs on 22,500 reviews risk overfitting a model this large. The cost moved from labelled data to pre-training compute, paid once by someone else.
+
+</Reveal>
+
+<Reveal kind="hint" label="Your production budget is 1 ms per review on a CPU. Which model do you ship, and what could you try to get closer to DistilBERT's accuracy?">
+
+Probably the TF-IDF model, which here was less than a point behind: DistilBERT's roughly 18 billion multiply-adds per review don't fit. To close the gap: distil DistilBERT into the small model (lesson 59: train it on DistilBERT's soft predictions, possibly on extra unlabelled reviews), quantise a small transformer to int8, or shorten its inputs.
+
+</Reveal>
+
+<KeyTakeaways>
+
+- Start with a strong classical baseline: on IMDB, TF-IDF + logistic regression reaches 90.5%.
+- An LSTM from scratch needs padded, packed batches and a vocabulary from training data only, and still lost to the baseline by six points.
+- Fine-tuned DistilBERT was best after one epoch, by under a point, at vastly more compute per review; truncation costs it most on long reviews.
+- Compare models on the same test set, on accuracy, F1, size and cost; then read the errors, by slice and by confidence.
+- Probe models with hand-written edge cases (negation, contrast, sarcasm) before trusting them.
+
+</KeyTakeaways>
+
+<References>
+
+- Andrew Maas et al., ["Learning Word Vectors for Sentiment Analysis"](https://aclanthology.org/P11-1015/) (the IMDB dataset), ACL (2011).
+- Sida Wang, Christopher Manning, ["Baselines and Bigrams: Simple, Good Sentiment and Topic Classification"](https://aclanthology.org/P12-2018/), ACL (2012).
+- Victor Sanh et al., ["DistilBERT, a distilled version of BERT"](https://arxiv.org/abs/1910.01108) (2019).
+- Chi Sun et al., ["How to Fine-Tune BERT for Text Classification?"](https://arxiv.org/abs/1905.05583), CCL (2019).
+- Hugging Face, [Fine-tuning a pretrained model](https://huggingface.co/docs/transformers/training) and the [stanfordnlp/imdb dataset card](https://huggingface.co/datasets/stanfordnlp/imdb).
+
+</References>

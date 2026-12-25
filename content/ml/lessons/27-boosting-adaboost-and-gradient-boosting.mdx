@@ -1,0 +1,375 @@
+---
+title: "Boosting: AdaBoost & gradient boosting"
+summary: "Weak models in sequence, each fixing what the previous ones got wrong. AdaBoost's sample weights and learner weights computed by hand, gradient boosting as gradient descent in function space (fit the residuals), shrinkage, subsampling and early stopping, both algorithms from scratch and matched to scikit-learn."
+estimatedMinutes: 30
+difficulty: medium
+section: Classical supervised algorithms
+hardware: cpu
+objectives:
+  - Run AdaBoost by hand, computing each learner's weight α and the updated sample weights
+  - Explain gradient boosting as gradient descent on the loss, with each tree fitting the pseudo-residuals
+  - Implement gradient boosting with stumps from scratch and match scikit-learn
+  - Tune the learning rate, number of trees, depth and subsampling, and stop early with validation data
+prerequisites:
+  - Gradient descent
+  - Decision trees
+  - Ensembles, bagging & random forests
+tags: [boosting, adaboost, gradient-boosting, residuals, shrinkage, early-stopping]
+---
+
+## Analogy
+
+A student revising for an exam with a stack of practice questions. After the first pass they mark
+the questions they got wrong and spend the next session on those. Each session's study is modest
+(a "weak learner"), but because each one targets the remaining mistakes, the combination becomes very
+good.
+
+Bagging (lesson 23) is a crowd of students working **independently** and voting. Boosting is **one**
+student learning **sequentially**, each round focused on what's still wrong. Bagging fights variance;
+boosting fights bias.
+
+Where it breaks down: if some answers in the answer key are themselves wrong, a student who keeps
+drilling their "mistakes" ends up memorising the errors. Boosting on noisy labels does the same,
+unless you stop in time.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Boosting**: build an additive model $F(\mathbf{x}) = \sum_m \eta\,h_m(\mathbf{x})$ sequentially, each new weak learner $h_m$ trained to fix the current model's errors.
+- **Weak learner**: a model only somewhat better than chance; usually a shallow tree (a **stump** has one split).
+- **AdaBoost**: reweights the training examples after each round (mistakes count more) and gives each learner a vote $\alpha_t$ based on its weighted error.
+- **Gradient boosting**: each new tree fits the **pseudo-residuals**, the negative gradient of the loss with respect to the current predictions. For squared error these are the ordinary residuals $y - F(\mathbf{x})$.
+- **Shrinkage** (learning rate $\eta$): scale each tree's contribution down; smaller $\eta$ needs more trees but generalises better.
+- **Stochastic gradient boosting**: each tree sees a random subsample of rows (and often columns).
+- **Early stopping**: stop adding trees when a validation score stops improving.
+
+</Callout>
+
+Gradient-boosted trees are the most successful algorithm for tabular data: they win most Kaggle
+tabular competitions and run credit, ranking and pricing systems everywhere. XGBoost, LightGBM and
+CatBoost (lesson 25) are engineered versions of the algorithm in this lesson.
+
+## See it
+
+<BoostingResidualsViz />
+
+What to notice: each stump only adds a small step, but it's placed exactly where the current model is
+most wrong. The residuals (red) shrink round by round; after 40 rounds a sum of one-split trees has
+built a smooth curve plus a jump.
+
+## The formulas
+
+<Formula title="AdaBoost: learner weight and sample-weight update">
+
+$$
+\varepsilon_t = \sum_{i:\,h_t(\mathbf{x}_i) \ne y_i} w_i,
+\qquad
+\alpha_t = \frac{1}{2}\ln\frac{1 - \varepsilon_t}{\varepsilon_t},
+\qquad
+w_i \leftarrow \frac{w_i\,e^{-\alpha_t y_i h_t(\mathbf{x}_i)}}{Z_t},
+\qquad
+H(\mathbf{x}) = \operatorname{sign}\sum_t \alpha_t h_t(\mathbf{x})
+$$
+
+<InPlainWords>
+
+- Labels and predictions are $\pm 1$. $\varepsilon_t$ is the learner's error **weighted** by the current sample weights.
+- $\alpha_t$ is its vote: large when $\varepsilon_t$ is small, 0 at $\varepsilon_t = 0.5$ (a coin flip gets no say).
+- Correct examples are multiplied by $e^{-\alpha_t}$ (down-weighted), mistakes by $e^{\alpha_t}$ (up-weighted); $Z_t$ renormalises the weights to sum to 1. The next learner is trained on the reweighted data.
+- AdaBoost turns out to be gradient boosting with the **exponential loss** $e^{-yF(\mathbf{x})}$ (Friedman, Hastie and Tibshirani, 2000).
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Gradient boosting: gradient descent in function space">
+
+$$
+r_{im} = -\left[\frac{\partial L(y_i, F(\mathbf{x}_i))}{\partial F(\mathbf{x}_i)}\right]_{F = F_{m-1}},
+\qquad
+h_m \approx \text{tree fitted to } \{(\mathbf{x}_i, r_{im})\},
+\qquad
+F_m = F_{m-1} + \eta\,h_m
+$$
+
+<InPlainWords>
+
+- Lesson 09 moved **parameters** against the gradient. Here the "parameters" are the predictions $F(\mathbf{x}_i)$ themselves: the negative gradient tells each prediction which way to move.
+- A tree can't move each training prediction separately, so we fit a tree to those desired moves (the pseudo-residuals); the tree also generalises the move to new points.
+- Squared error $L = \frac12(y - F)^2$: $r = y - F$, the plain residual. Log-loss for classification ($F$ = logit): $r = y - \sigma(F)$, label minus predicted probability (lesson 11's gradient again).
+- $\eta$ is the learning rate: small steps, as in gradient descent, are safer.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="one AdaBoost round by hand">
+
+Five examples, weights $0.2$ each. A stump gets four right and one wrong.
+
+- $\varepsilon = 0.2$, so $\alpha = \frac12\ln\frac{0.8}{0.2} = \frac12\ln 4 = 0.693$.
+- Correct examples: $0.2 \cdot e^{-0.693} = 0.2 \cdot 0.5 = 0.1$. The mistake: $0.2 \cdot e^{0.693} = 0.2 \cdot 2 = 0.4$.
+- Sum $= 4 \cdot 0.1 + 0.4 = 0.8$; normalised: correct $0.125$ each, the mistake $0.5$. The misclassified example now carries **half** of the total weight: the next stump must care about it.
+
+**Gradient boosting, first step.** Targets $(3, 5, 10)$, start at the mean $F_0 = 6$: residuals $(-3, -1, 4)$. A stump splitting the third point off predicts $-2$ (mean of $-3, -1$) and $4$; with $\eta = 0.5$, $F_1 = (5, 5, 8)$ and the MSE falls from $8.67$ to $2.67$.
+
+Cells 1 and 3 reproduce both.
+
+</WorkedExample>
+
+## Algorithm
+
+Gradient boosting (any differentiable loss):
+
+1. Start with a constant: $F_0 = \arg\min_c \sum_i L(y_i, c)$ (the mean for squared error, the log-odds of the base rate for log-loss).
+2. For $m = 1, \dots, M$:
+   1. Compute pseudo-residuals $r_i = -\partial L/\partial F$ at $F_{m-1}(\mathbf{x}_i)$.
+   2. Fit a small tree (depth 1–8) to $(\mathbf{x}_i, r_i)$, optionally on a random subsample of rows.
+   3. Set each leaf's value to the best constant step for the loss (for squared error, the mean residual in the leaf).
+   4. $F_m = F_{m-1} + \eta\,h_m$.
+   5. Stop if the validation loss hasn't improved for a while (early stopping).
+3. Predict with $F_M(\mathbf{x})$ (through the sigmoid or softmax for classification).
+
+## Code
+
+**One AdaBoost round** (the worked example):
+
+```python cell
+import numpy as np
+import matplotlib.pyplot as plt
+
+w = np.full(5, 0.2)
+correct = np.array([True, True, True, True, False])
+eps = w[~correct].sum()
+alpha = 0.5 * np.log((1 - eps) / eps)
+w = w * np.exp(np.where(correct, -alpha, alpha))
+print(f"ε = {eps:.2f}, α = {alpha:.3f}")
+print("weights before normalising:", w.round(3), "| after:", (w / w.sum()).round(3))
+```
+
+**AdaBoost from scratch with stumps**, checked against scikit-learn:
+
+```python cell
+from sklearn.datasets import make_classification
+from sklearn.ensemble import AdaBoostClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+
+X, y01 = make_classification(n_samples=1000, n_features=10, n_informative=5, random_state=0)
+X_tr, X_te, y_tr, y_te = train_test_split(X, y01, test_size=0.4, random_state=0)
+ys = np.where(y_tr == 1, 1, -1)                                   # AdaBoost uses ±1 labels
+
+def adaboost(X, y, rounds):
+    w = np.full(len(y), 1 / len(y))
+    learners = []
+    for _ in range(rounds):
+        stump = DecisionTreeClassifier(max_depth=1).fit(X, y, sample_weight=w)
+        pred = stump.predict(X)
+        eps = w[pred != y].sum()
+        alpha = 0.5 * np.log((1 - eps) / eps)
+        w = w * np.exp(-alpha * y * pred)
+        w /= w.sum()
+        learners.append((alpha, stump))
+    return learners
+
+def ada_predict(learners, X):
+    return np.sign(sum(a * s.predict(X) for a, s in learners))
+
+ours = adaboost(X_tr, ys, 200)
+sk = AdaBoostClassifier(DecisionTreeClassifier(max_depth=1), n_estimators=200, learning_rate=1.0, random_state=0).fit(X_tr, y_tr)
+print(f"one stump: {np.mean(np.where(ours[0][1].predict(X_te) == 1, 1, 0) == y_te):.3f}")
+print(f"our AdaBoost (200 stumps): {np.mean((ada_predict(ours, X_te) == 1) == y_te):.3f} | scikit-learn: {sk.score(X_te, y_te):.3f}")
+print("first five α:", np.round([a for a, _ in ours[:5]], 3), "| scikit-learn's:", sk.estimator_weights_[:5].round(3))
+```
+
+- A single stump is weak; 200 of them, each trained on reweighted data, are strong. scikit-learn's learner weights are $2\alpha$ (it uses $\ln\frac{1-\varepsilon}{\varepsilon}$ without the ½, which doesn't change the sign of the vote).
+
+**Gradient boosting from scratch** on the visual's 30 points, and the hand example:
+
+```python cell
+from sklearn.ensemble import GradientBoostingRegressor
+
+x = (np.arange(30) + 0.5) / 30
+y = np.sin(2 * np.pi * x) + (x > 0.6) * 0.8 + 0.15 * np.sin(37 * np.arange(30))
+
+def fit_stump(x, r):
+    best = None
+    for t in (x[:-1] + x[1:]) / 2:
+        left, right = r[x <= t], r[x > t]
+        sse = ((left - left.mean()) ** 2).sum() + ((right - right.mean()) ** 2).sum()
+        if best is None or sse < best[0]:
+            best = (sse, t, left.mean(), right.mean())
+    return best[1:]
+
+def gradient_boost(x, y, rounds, eta):
+    F = np.full_like(y, y.mean())
+    history = [np.mean((y - F) ** 2)]
+    for _ in range(rounds):
+        t, left, right = fit_stump(x, y - F)                     # fit the residuals
+        F = F + eta * np.where(x <= t, left, right)
+        history.append(np.mean((y - F) ** 2))
+    return F, history
+
+F, hist = gradient_boost(x, y, 40, 0.5)
+print("MSE after 0, 1, 2, 5, 40 stumps:", np.round([hist[m] for m in [0, 1, 2, 5, 40]], 3))
+sk = GradientBoostingRegressor(n_estimators=40, learning_rate=0.5, max_depth=1).fit(x.reshape(-1, 1), y)
+print("scikit-learn after 40:        ", round(float(np.mean((sk.predict(x.reshape(-1, 1)) - y) ** 2)), 3))
+
+F_small, h_small = gradient_boost(np.array([1.0, 2.0, 3.0]), np.array([3.0, 5.0, 10.0]), 1, 0.5)
+print(f"hand example: F1 = {F_small}, MSE {h_small[0]:.2f} → {h_small[1]:.2f}")
+```
+
+- These are the visual's numbers. scikit-learn's `GradientBoostingRegressor` with stumps and $\eta = 0.5$ does the same thing and lands on the same training error.
+
+**Learning rate vs number of trees**, with early stopping:
+
+```python cell
+from sklearn.datasets import make_friedman1
+
+Xf, yf = make_friedman1(n_samples=1500, noise=1.0, random_state=0)
+Xf_tr, Xf_va, yf_tr, yf_va = train_test_split(Xf, yf, test_size=0.4, random_state=0)
+fig, ax = plt.subplots(figsize=(6.4, 3.4))
+for eta in [1.0, 0.3, 0.05]:
+    gb = GradientBoostingRegressor(n_estimators=600, learning_rate=eta, max_depth=3, random_state=0).fit(Xf_tr, yf_tr)
+    val = [np.mean((p - yf_va) ** 2) for p in gb.staged_predict(Xf_va)]
+    best = int(np.argmin(val))
+    print(f"η = {eta:<4}: best validation MSE {val[best]:.3f} at {best + 1:3d} trees | after 600 trees {val[-1]:.3f}")
+    ax.plot(range(1, 601), val, label=f"η = {eta}")
+ax.set_yscale("log")
+ax.set_xlabel("number of trees")
+ax.set_ylabel("validation MSE (log)")
+ax.set_title("Small learning rates need more trees and reach lower error")
+ax.legend()
+plt.show()
+
+es = GradientBoostingRegressor(n_estimators=2000, learning_rate=0.05, max_depth=3, validation_fraction=0.2,
+                               n_iter_no_change=20, random_state=0).fit(Xf_tr, yf_tr)
+print(f"early stopping kept {es.n_estimators_} of 2000 trees | validation MSE {np.mean((es.predict(Xf_va) - yf_va) ** 2):.3f}")
+```
+
+- With $\eta = 1$ the validation error bottoms out within a few dozen trees and then rises (overfitting: unlike random forests, boosting **can** overfit with too many trees). Smaller $\eta$ takes many more trees to reach a lower minimum and degrades slowly afterwards.
+- Early stopping finds the number of trees automatically from a held-out slice of the training data: here 408 trees (validation MSE 2.12). It stopped somewhat before the best point of the curve (543 trees, 1.84) because 20 rounds without improvement looked like a plateau; `n_iter_no_change` trades compute against that risk.
+
+**Classification with gradient boosting**, against a random forest:
+
+```python cell
+from sklearn.datasets import load_breast_cancer
+from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+
+Xb, yb = load_breast_cancer(return_X_y=True)
+cv = StratifiedKFold(5, shuffle=True, random_state=0)
+for name, model in [("random forest", RandomForestClassifier(300, random_state=0)),
+                    ("gradient boosting, η 0.1, depth 3", GradientBoostingClassifier(learning_rate=0.1, max_depth=3, random_state=0)),
+                    ("+ subsample 0.7 (stochastic GB)", GradientBoostingClassifier(learning_rate=0.1, max_depth=3, subsample=0.7, random_state=0))]:
+    acc = cross_val_score(model, Xb, yb, cv=cv).mean()
+    ll = -cross_val_score(model, Xb, yb, cv=cv, scoring="neg_log_loss").mean()
+    print(f"{name:34s} accuracy {acc:.3f} | log-loss {ll:.3f}")
+```
+
+- For log-loss, each tree fits $y - p$ (label minus predicted probability) on the logit scale. On this small dataset the methods are close; on larger tabular data, tuned boosting usually leads (lesson 25's leaderboard).
+
+## Applications & trade-offs
+
+- **Where it's used**: tabular prediction of every kind (credit and fraud scoring, insurance pricing, demand forecasting, click-through rates), learning-to-rank in search engines (LambdaMART), and as the top model in most tabular competitions.
+- **Strengths**: highest accuracy on tabular data; flexible losses (regression, classification, ranking, quantiles); handles mixed features; no scaling.
+- **Weaknesses**: sequential (each tree waits for the previous), so slower to train than forests without the engineering of lesson 25; more hyperparameters; can overfit with too many trees or too high a learning rate; sensitive to label noise (especially AdaBoost).
+- **Bagging vs boosting**: bagging = deep trees in parallel, reduce variance; boosting = shallow trees in sequence, reduce bias.
+
+## Common mistakes
+
+<Callout type="warning" title="Old AdaBoost code: the removed SAMME.R algorithm">
+
+Many tutorials pass `algorithm="SAMME.R"`. That variant was deprecated and then removed from scikit-learn:
+
+</Callout>
+
+```python cell raises
+AdaBoostClassifier(n_estimators=50, algorithm="SAMME.R").fit(X_tr, y_tr)
+```
+
+Fix: drop the argument (SAMME is what remains). When a snippet fails like this, check the library's
+changelog rather than pinning an old version.
+
+<Callout type="warning" title="Boosting on noisy labels without stopping">
+
+AdaBoost's exponential loss keeps raising the weight of examples it can't fit. If those are
+**mislabelled**, it ends up chasing errors in the data:
+
+</Callout>
+
+```python cell
+y_noisy = ys.copy()
+flipped = np.random.default_rng(1).choice(len(ys), 60, replace=False)
+y_noisy[flipped] *= -1                                           # 10% of labels are wrong
+wn = np.full(len(ys), 1 / len(ys))
+for _ in range(200):
+    s = DecisionTreeClassifier(max_depth=1).fit(X_tr, y_noisy, sample_weight=wn)
+    p = s.predict(X_tr)
+    e = wn[p != y_noisy].sum()
+    a = 0.5 * np.log((1 - e) / e)
+    wn = wn * np.exp(-a * y_noisy * p)
+    wn /= wn.sum()
+top = np.argsort(wn)[-60:]
+print(f"the 60 mislabelled rows are 10% of the data but hold {wn[flipped].sum():.0%} of the weight after 200 rounds")
+print(f"of the 60 heaviest rows, {np.isin(top, flipped).sum()} are mislabelled ones")
+```
+
+Fix: stop early on validation data, use a smaller learning rate, and prefer gradient boosting with
+log-loss (which grows linearly, not exponentially, for confident mistakes); clean labels where you can.
+
+<Callout type="warning" title="Treating n_estimators like a random forest's">
+
+In a forest more trees never hurts; in boosting it can (the $\eta = 1$ curve). Tune `n_estimators`
+together with `learning_rate`, or set a large maximum and use early stopping.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: a learner with weighted error 0.1. Its α? And with error 0.5?">
+
+$\frac12\ln(0.9/0.1) = \frac12\ln 9 = 1.099$. At 0.5: $\frac12\ln 1 = 0$, no vote.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: for squared error, what does the next tree fit? For log-loss?">
+
+Squared error: the residuals $y - F(\mathbf{x})$. Log-loss: $y - \sigma(F(\mathbf{x}))$, the label minus the predicted probability.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: halving the learning rate. What usually happens to the number of trees needed and the best validation error?">
+
+Roughly twice as many trees are needed, and the best validation error is usually the same or slightly lower.
+
+</Reveal>
+
+## Say it in an interview
+
+> "Boosting builds an additive model of weak learners sequentially. AdaBoost reweights examples so each
+> new learner focuses on past mistakes and gives each learner a vote ½ln((1−ε)/ε). Gradient boosting
+> generalises this: it's gradient descent in function space, where each shallow tree fits the negative
+> gradient of the loss, the residuals for squared error, scaled by a learning rate. It reduces bias,
+> can overfit, so I tune the learning rate and number of trees with early stopping."
+
+<KeyTakeaways>
+
+- Boosting adds weak learners **sequentially**, each fixing the current model's errors; it reduces **bias**.
+- **AdaBoost**: weighted error $\varepsilon$ → vote $\alpha = \frac12\ln\frac{1-\varepsilon}{\varepsilon}$; mistakes get up-weighted.
+- **Gradient boosting**: each tree fits the **pseudo-residuals** (negative gradient of the loss); $F_m = F_{m-1} + \eta h_m$.
+- Small learning rate + many trees + **early stopping** is the reliable recipe; subsampling adds regularisation.
+- Unlike forests, boosting can overfit with too many trees, and noisy labels hurt it most.
+
+</KeyTakeaways>
+
+<References>
+
+- Yoav Freund, Robert Schapire, ["A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting"](https://doi.org/10.1006/jcss.1997.1504), Journal of Computer and System Sciences (1997): AdaBoost.
+- Jerome Friedman, ["Greedy Function Approximation: A Gradient Boosting Machine"](https://doi.org/10.1214/aos/1013203451), The Annals of Statistics (2001); and ["Stochastic Gradient Boosting"](<https://doi.org/10.1016/S0167-9473(01)00065-2>) (2002).
+- Jerome Friedman, Trevor Hastie, Robert Tibshirani, ["Additive Logistic Regression: A Statistical View of Boosting"](https://doi.org/10.1214/aos/1016218223), The Annals of Statistics (2000).
+- Terence Parr, Jeremy Howard, ["How to explain gradient boosting"](https://explained.ai/gradient-boosting/) (explained.ai): a visual walkthrough.
+- scikit-learn user guide, [AdaBoost](https://scikit-learn.org/stable/modules/ensemble.html#adaboost) and [Gradient Tree Boosting](https://scikit-learn.org/stable/modules/ensemble.html#gradient-boosting).
+
+</References>

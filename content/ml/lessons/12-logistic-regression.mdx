@@ -1,0 +1,454 @@
+---
+title: Logistic regression
+summary: Classification with a probability attached. The sigmoid, the decision boundary (straight and curved), why squared error is the wrong cost and how binary cross-entropy falls out of maximum likelihood, the gradient that looks exactly like linear regression's, and softmax regression for many classes, from scratch and in scikit-learn and PyTorch.
+estimatedMinutes: 30
+difficulty: medium
+section: Regression & regularisation
+hardware: cpu
+objectives:
+  - Turn a linear score into a probability with the sigmoid and read off the decision boundary
+  - Derive binary cross-entropy from the Bernoulli likelihood and explain why squared error is the wrong cost for classification
+  - Train logistic regression with gradient descent from scratch and match scikit-learn's coefficients
+  - Fit a curved boundary with polynomial features, and extend to many classes with softmax and cross-entropy
+prerequisites:
+  - Probability & information theory
+  - Multiple features & vectorisation
+tags: [logistic-regression, sigmoid, cross-entropy, decision-boundary, softmax, classification]
+---
+
+## Analogy
+
+A bank's credit score. The score itself is a weighted sum of facts about you (income, debt, payment
+history): a number from minus a lot to plus a lot. On its own it isn't a probability. The bank turns
+it into one with a fixed S-shaped conversion table: very low scores map to "almost certainly
+defaults", very high to "almost certainly repays", and the middle of the S, where the score is 0,
+means 50/50. **Logistic regression** is exactly that: a linear score, squashed by the sigmoid.
+
+Where it breaks down: a real bank might use a hand-made table. In logistic regression the shape of
+the S is fixed (the sigmoid) and only the weights in the score are learned.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Binary classification**: predict $y \in \{0, 1\}$ (spam or not, default or not, admitted or not).
+- **Logit** (score) $z = \mathbf{w}^\top\mathbf{x} + b$: any real number; it is the log-odds $\ln\frac{p}{1-p}$.
+- **Sigmoid** $\sigma(z) = 1/(1 + e^{-z})$: squashes the logit into a probability in $(0, 1)$. $\sigma(0) = 0.5$.
+- **Decision boundary**: the set of inputs where $p = 0.5$, i.e. $z = 0$. For logistic regression it's a straight line (a hyperplane) in feature space; polynomial features make it curved in the original space.
+- **Binary cross-entropy (log-loss)**: the cost $-[y\ln p + (1-y)\ln(1-p)]$, averaged. It's the negative log-likelihood of a Bernoulli model (lesson 05).
+- **Softmax regression** (multinomial logistic regression): one score per class, turned into a probability distribution by **softmax**, trained with **categorical cross-entropy**.
+- **Threshold**: predict class 1 when $p >$ threshold. 0.5 is only the default; lesson 15 chooses it properly.
+
+</Callout>
+
+Despite the name, logistic regression is a **classification** model: "regression" refers to fitting
+the log-odds with a linear function. It's the most widely deployed classifier in industry and the
+output layer of every neural-network classifier.
+
+## See it
+
+<DecisionBoundaryViz />
+
+What to notice: the boundary is where the shading flips. Training turns and sharpens it; the three
+mistakes on the exam data are points no straight line can fix. On the ring, the same algorithm with
+two extra features draws a closed curve.
+
+## The formulas
+
+<Formula title="The model: a linear score through a sigmoid">
+
+$$
+z = \mathbf{w}^\top\mathbf{x} + b,
+\qquad
+p = P(y = 1 \mid \mathbf{x}) = \sigma(z) = \frac{1}{1 + e^{-z}},
+\qquad
+\text{boundary: } \mathbf{w}^\top\mathbf{x} + b = 0
+$$
+
+<InPlainWords>
+
+- First the same weighted sum as linear regression. Then the sigmoid maps it to a probability: $z = 0 \to 0.5$, $z = 2 \to 0.88$, $z = -2 \to 0.12$, $z = 5 \to 0.993$.
+- Inverting it: $z = \ln\frac{p}{1-p}$, the log-odds. Each weight $w_j$ is "how much the log-odds change per unit of $x_j$"; $e^{w_j}$ is the factor the odds are multiplied by.
+- The boundary $z = 0$ is a straight line in 2D (a plane in 3D, a hyperplane in general). Points far from it get confident probabilities.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Binary cross-entropy, from maximum likelihood">
+
+$$
+P(y \mid \mathbf{x}) = p^{\,y}(1-p)^{1-y}
+\quad\Longrightarrow\quad
+J(\mathbf{w}, b) = -\frac{1}{m}\sum_{i=1}^{m}\Big[y^{(i)}\ln p^{(i)} + \big(1 - y^{(i)}\big)\ln\big(1 - p^{(i)}\big)\Big]
+$$
+
+<InPlainWords>
+
+- The model says example $i$ is a coin flip with heads-probability $p^{(i)}$. The likelihood of the observed labels is the product of $p$ (for the 1s) and $1-p$ (for the 0s).
+- Maximising that product = minimising minus its log, averaged: binary cross-entropy. (Lesson 05: MLE with Bernoulli noise gives log-loss, just as Gaussian noise gives squared error.)
+- Only one term is active per example: $-\ln p$ if $y = 1$, $-\ln(1-p)$ if $y = 0$. Confident and right costs almost nothing; confident and wrong costs a lot ($p = 0.01$ for a true 1 costs $-\ln 0.01 = 4.6$).
+- This cost is **convex** in $\mathbf{w}, b$: one bowl again. Squared error through a sigmoid is not (cell 3 shows it).
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="The gradient: the same form as linear regression">
+
+$$
+\frac{\partial J}{\partial w_j} = \frac{1}{m}\sum_{i=1}^{m}\big(p^{(i)} - y^{(i)}\big)\,x_j^{(i)},
+\qquad
+\frac{\partial J}{\partial b} = \frac{1}{m}\sum_{i=1}^{m}\big(p^{(i)} - y^{(i)}\big)
+$$
+
+<InPlainWords>
+
+- Chain rule: $\frac{\partial}{\partial z}\big[-y\ln\sigma(z) - (1-y)\ln(1-\sigma(z))\big] = \sigma(z) - y$, because $\sigma'(z) = \sigma(z)(1 - \sigma(z))$ cancels neatly. Then $\partial z/\partial w_j = x_j$.
+- "Prediction minus label, times the feature, averaged": the gradient-descent code from lesson 10 works unchanged, with $p = \sigma(X\mathbf{w} + b)$ in place of $X\mathbf{w} + b$.
+- With squared error the gradient would carry an extra factor $\sigma'(z) \le 0.25$, which is nearly 0 for confident wrong predictions: the model would learn slowest exactly when it's most wrong.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Many classes: softmax and categorical cross-entropy">
+
+$$
+p_k = \operatorname{softmax}(\mathbf{z})_k = \frac{e^{z_k}}{\sum_{j=1}^{K} e^{z_j}},
+\qquad
+\mathbf{z} = W\mathbf{x} + \mathbf{b},
+\qquad
+J = -\frac{1}{m}\sum_{i=1}^{m}\ln p^{(i)}_{y^{(i)}}
+$$
+
+<InPlainWords>
+
+- One linear score per class ($W$ has a row per class). Softmax exponentiates (making everything positive) and normalises (making them sum to 1).
+- The cost is minus the log of the probability given to the **correct** class. With $K = 2$ this is exactly binary cross-entropy with $z = z_1 - z_0$.
+- The gradient with respect to the scores is again "probabilities minus one-hot labels": $\partial J/\partial \mathbf{z} = \mathbf{p} - \mathbf{y}_{\text{one-hot}}$.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="one example, binary and multi-class">
+
+**Binary.** $x = 2$, $y = 1$, $w = 0.5$, $b = -0.5$.
+
+- $z = 0.5 \cdot 2 - 0.5 = 0.5$, so $p = \sigma(0.5) = 1/(1 + e^{-0.5}) = 0.6225$.
+- Loss $= -\ln 0.6225 = 0.474$.
+- Gradient: $\partial/\partial w = (p - y)x = (0.6225 - 1) \cdot 2 = -0.755$; $\partial/\partial b = -0.3775$. Negative: increase $w$ and $b$ to raise $p$.
+
+**Softmax.** Scores $\mathbf{z} = (2, 1, 0.1)$, true class 0.
+
+- $e^{\mathbf{z}} = (7.389, 2.718, 1.105)$, sum $11.212$, so $\mathbf{p} = (0.659, 0.242, 0.099)$.
+- Loss $= -\ln 0.659 = 0.417$; gradient w.r.t. scores $= \mathbf{p} - (1, 0, 0) = (-0.341, 0.242, 0.099)$.
+
+Cell 2 checks both.
+
+</WorkedExample>
+
+## Algorithm
+
+Training (binary):
+
+1. Standardise the features (lesson 10).
+2. Initialise $\mathbf{w} = \mathbf{0}$, $b = 0$ (every probability starts at 0.5).
+3. Repeat: $\mathbf{p} = \sigma(Z\mathbf{w} + b)$; $\mathbf{w} \leftarrow \mathbf{w} - \alpha Z^\top(\mathbf{p} - \mathbf{y})/m$; $b \leftarrow b - \alpha\,\overline{(\mathbf{p} - \mathbf{y})}$; until the log-loss stops improving.
+
+Inference:
+
+1. $p = \sigma(\mathbf{w}^\top\mathbf{z} + b)$ for the scaled input $\mathbf{z}$.
+2. Predict 1 if $p >$ threshold (0.5 by default; lesson 15 picks it from costs).
+
+## Code
+
+**The data**: two exam scores (0–10) for 18 applicants, and whether each was admitted.
+
+```python cell
+import numpy as np
+import matplotlib.pyplot as plt
+
+data = np.array([
+    [2.0, 3.0, 0], [3.0, 2.0, 0], [2.5, 5.5, 0], [4.0, 3.5, 0], [1.5, 7.0, 0], [5.0, 2.0, 0],
+    [3.5, 5.0, 0], [6.0, 3.5, 0], [4.5, 6.0, 1], [6.5, 5.0, 1], [5.5, 7.0, 1], [7.0, 6.5, 1],
+    [8.0, 4.0, 1], [6.0, 8.0, 1], [7.5, 8.0, 1], [3.5, 8.5, 1], [5.0, 4.5, 1], [4.0, 7.0, 0],
+])
+X, y = data[:, :2], data[:, 2]
+print(f"{len(y)} applicants, {int(y.sum())} admitted")
+
+fig, ax = plt.subplots(figsize=(5.0, 4.0))
+ax.scatter(*X[y == 1].T, marker="o", color="C0", label="admitted")
+ax.scatter(*X[y == 0].T, marker="s", color="C3", label="not admitted")
+ax.set_xlabel("exam 1")
+ax.set_ylabel("exam 2")
+ax.set_title("Two exams, one yes/no outcome")
+ax.legend(loc="lower right")
+plt.show()
+```
+
+**The sigmoid, the loss and the worked example:**
+
+```python cell
+def sigmoid(z):
+    return 1 / (1 + np.exp(-z))
+
+def softmax(z):
+    e = np.exp(z - z.max())            # subtracting the max doesn't change the result, avoids overflow
+    return e / e.sum()
+
+z = 0.5 * 2 - 0.5
+p = sigmoid(z)
+print(f"binary: z = {z}, p = {p:.4f}, loss = {-np.log(p):.3f}, ∂/∂w = {(p - 1) * 2:.3f}, ∂/∂b = {p - 1:.4f}")
+
+probs = softmax(np.array([2.0, 1.0, 0.1]))
+print(f"softmax: p = {probs.round(3)}, loss = {-np.log(probs[0]):.3f}, gradient = {(probs - [1, 0, 0]).round(3)}")
+print("σ(z) for z = −5, −2, 0, 2, 5:", sigmoid(np.array([-5, -2, 0, 2, 5])).round(3))
+```
+
+**Why not squared error?** Look at both costs along one weight, on a tiny 1-D dataset:
+
+```python cell
+x1 = np.array([-3.0, -2.0, -1.0, 1.0, 2.0, 3.0, 0.5])
+y1 = np.array([0, 0, 0, 1, 1, 1, 0])                  # the last point is on the "wrong" side
+ws = np.linspace(-6, 6, 601)
+P = sigmoid(ws[:, None] * x1)                          # (601, 7): probabilities for every w
+mse = np.mean((P - y1) ** 2, axis=1)
+logloss = -np.mean(y1 * np.log(P) + (1 - y1) * np.log(1 - P), axis=1)
+
+curv = lambda c: np.diff(c, 2)                        # discrete second derivative
+print("squared error: curvature negative somewhere (not convex):", bool((curv(mse) < -1e-12).any()))
+print("log-loss:      curvature negative somewhere (not convex):", bool((curv(logloss) < -1e-12).any()))
+
+fig, ax = plt.subplots(figsize=(6.4, 3.4))
+ax.plot(ws, mse / mse.max(), label="squared error (scaled)")
+ax.plot(ws, logloss / logloss.max(), label="log-loss (scaled)")
+ax.set_xlabel("weight w")
+ax.set_ylabel("cost (scaled to max 1)")
+ax.set_title("Squared error through a sigmoid flattens out; log-loss stays a bowl")
+ax.legend()
+plt.show()
+```
+
+- Squared error goes flat for large $|w|$ (the sigmoid saturates, so changing $w$ barely changes the cost) and bends the wrong way: not convex, and gradient descent can stall on the plateau.
+- Log-loss keeps growing for wrong confident predictions and is convex: one bowl.
+
+**Gradient descent from scratch**, then the same model from scikit-learn:
+
+```python cell
+from sklearn.linear_model import LogisticRegression
+
+mu, sd = X.mean(axis=0), X.std(axis=0)
+Z = (X - mu) / sd
+
+def log_loss(p, y):
+    return -np.mean(y * np.log(p) + (1 - y) * np.log(1 - p))
+
+w, b, lr, losses = np.zeros(2), 0.0, 1.0, []
+for step in range(3000):
+    p = sigmoid(Z @ w + b)
+    losses.append(log_loss(p, y))
+    w, b = w - lr * Z.T @ (p - y) / len(y), b - lr * np.mean(p - y)
+
+w_raw, b_raw = w / sd, b - np.sum(w * mu / sd)            # back to exam-score units (lesson 10)
+sk = LogisticRegression(C=np.inf).fit(X, y)                  # C = ∞: no regularisation
+print(f"loss: start {losses[0]:.4f} (= ln 2), after 10 steps {losses[10]:.4f}, final {losses[-1]:.4f}")
+print(f"from scratch: w = {w_raw.round(3)}, b = {b_raw:.3f}")
+print(f"scikit-learn: w = {sk.coef_[0].round(3)}, b = {sk.intercept_[0]:.3f}")
+print(f"odds of admission × {np.exp(w_raw[0]):.1f} per extra point on exam 1, × {np.exp(w_raw[1]):.1f} on exam 2")
+```
+
+- The loss starts at $\ln 2 = 0.693$ (every probability 0.5) and falls to 0.209. The weights match scikit-learn's to about 0.001 (its L-BFGS solver stops at its own tolerance).
+- `C` in scikit-learn is the **inverse** regularisation strength; `C=np.inf` turns it off so the comparison is exact. Its default `C=1.0` regularises (lesson 13).
+- $e^{w_j}$ is an odds ratio: one extra point on exam 1 multiplies the odds of admission by about 8.6.
+
+**The boundary and the probabilities:**
+
+```python cell
+g1, g2 = np.meshgrid(np.linspace(0, 10, 200), np.linspace(0, 10, 200))
+P_grid = sigmoid(w_raw[0] * g1 + w_raw[1] * g2 + b_raw)
+pred = (sigmoid(X @ w_raw + b_raw) > 0.5).astype(int)
+print(f"training accuracy: {np.mean(pred == y):.0%} ({int(np.sum(pred != y))} mistakes)")
+print(f"P(admitted | scores 6 and 5) = {sigmoid(w_raw @ [6, 5] + b_raw):.3f}")
+
+fig, ax = plt.subplots(figsize=(5.0, 4.0))
+cs = ax.contour(g1, g2, P_grid, levels=[0.1, 0.5, 0.9], colors=["C1", "C2", "C1"], linestyles=["--", "-", "--"])
+ax.clabel(cs, fmt="p=%.1f", fontsize=8)
+ax.scatter(*X[y == 1].T, marker="o", color="C0", label="admitted")
+ax.scatter(*X[y == 0].T, marker="s", color="C3", label="not admitted")
+ax.set_xlabel("exam 1")
+ax.set_ylabel("exam 2")
+ax.set_title("Decision boundary p = 0.5 and the 0.1 / 0.9 lines")
+ax.legend(loc="lower right")
+plt.show()
+```
+
+- The boundary $2.147x_1 + 1.444x_2 - 17.93 = 0$ is a straight line; three applicants sit on the wrong side of it. No line can do better on this data (the visual's last exam step).
+
+**A curved boundary from polynomial features.** The ring from the visual: class 1 inside, class 0 around it.
+
+```python cell
+i = np.arange(40)
+inside = i % 2 == 0
+r = np.where(inside, 0.3 + 0.5 * ((i * 0.37) % 1), 1.25 + 0.5 * ((i * 0.61) % 1))
+ring = np.column_stack([r * np.cos(i * 2.399963), r * np.sin(i * 2.399963)])
+y_ring = inside.astype(int)
+
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+
+linear = make_pipeline(StandardScaler(), LogisticRegression(C=np.inf)).fit(ring, y_ring)
+curved = make_pipeline(PolynomialFeatures(2, include_bias=False), StandardScaler(),
+                       LogisticRegression(C=np.inf, max_iter=5000)).fit(ring, y_ring)
+print(f"features x1, x2:             accuracy {linear.score(ring, y_ring):.0%}")
+print(f"+ x1², x1·x2, x2²:           accuracy {curved.score(ring, y_ring):.0%}")
+```
+
+- A straight line can't separate a disc from the ring around it. With squared terms, $w_3x_1^2 + w_5x_2^2 + \dots = \text{const}$ is an ellipse in the original plane, and it separates them perfectly.
+
+**Many classes: softmax regression** on the classic iris flowers (3 species, 4 measurements), with
+scikit-learn and with PyTorch's `CrossEntropyLoss`:
+
+```python cell
+import torch
+from torch import nn
+from sklearn.datasets import load_iris
+
+iris = load_iris()
+Xi = StandardScaler().fit_transform(iris.data)
+yi = iris.target
+sk3 = LogisticRegression(C=np.inf, max_iter=5000).fit(Xi, yi)
+
+torch.manual_seed(0)
+model = nn.Linear(4, 3)                                  # one score per class
+loss_fn = nn.CrossEntropyLoss()                          # softmax + log-loss, from raw scores
+opt = torch.optim.SGD(model.parameters(), lr=0.5)
+Xt, yt = torch.tensor(Xi, dtype=torch.float32), torch.tensor(yi)
+for epoch in range(2000):
+    loss = loss_fn(model(Xt), yt)
+    opt.zero_grad()
+    loss.backward()
+    opt.step()
+probs = torch.softmax(model(Xt[:1]), dim=1).detach().numpy().round(3)
+print(f"scikit-learn accuracy {sk3.score(Xi, yi):.3f} | PyTorch accuracy {(model(Xt).argmax(1) == yt).float().mean():.3f}, loss {loss.item():.3f}")
+print(f"first flower ({iris.target_names[yi[0]]}): class probabilities {probs[0]}")
+```
+
+- `nn.CrossEntropyLoss` takes **raw scores** (logits) and integer labels; it applies log-softmax inside. scikit-learn finds the exact optimum (98.7%, 148 of 150 flowers); PyTorch after 2,000 plain gradient steps is at 98.0%, one flower behind, and would close the gap with more steps.
+
+## Applications & trade-offs
+
+- **Where it's used**: credit scoring, fraud and churn models, click-through prediction in ads, medical risk scores, spam filters; the output layer of every neural classifier (softmax over a linear layer); the reward models and classifiers inside LLM pipelines.
+- **Strengths**: fast, convex (one answer), well-calibrated probabilities out of the box (lesson 15), interpretable coefficients (odds ratios), works with millions of sparse features.
+- **Limits**: a linear boundary in feature space. Curves need engineered or polynomial features, or a non-linear model (trees, kernels, neural nets).
+- **Regularisation**: with many features, or separable data, it's needed (cell below; lesson 13). scikit-learn regularises by default.
+
+## Common mistakes
+
+<Callout type="warning" title="log(0): computing the loss from probabilities that rounded to 0 or 1">
+
+$\sigma(40)$ is $1 - 4 \times 10^{-18}$, which rounds to exactly 1.0 in float64. A confident wrong
+prediction then gives $\ln(1 - 1) = \ln 0$:
+
+</Callout>
+
+```python cell
+z_big, y_true = np.array([40.0]), np.array([0.0])
+p_big = sigmoid(z_big)
+print("naive loss from p:", -np.mean(y_true * np.log(p_big) + (1 - y_true) * np.log(1 - p_big)))
+print("stable loss from z:", np.mean(np.logaddexp(0, z_big) - y_true * z_big))
+print("PyTorch BCEWithLogitsLoss:", nn.BCEWithLogitsLoss()(torch.tensor(z_big), torch.tensor(y_true)).item())
+```
+
+The naive version returns `inf` (with NumPy's divide-by-zero warning) and one such example makes the
+whole batch's loss and gradient useless. Fix: compute the loss from the logit,
+$\ln(1 + e^{z}) - yz$ (`np.logaddexp`), or use `BCEWithLogitsLoss` / `CrossEntropyLoss`, which take
+logits. Avoid `nn.BCELoss` on `sigmoid` outputs.
+
+<Callout type="warning" title="Applying softmax before CrossEntropyLoss">
+
+`CrossEntropyLoss` already applies log-softmax. Feeding it probabilities applies softmax twice:
+
+</Callout>
+
+```python cell
+logits = torch.tensor([[10.0, -10.0, -10.0]])          # very confident, correct (class 0)
+target = torch.tensor([0])
+print(f"logits in:        loss {loss_fn(logits, target).item():.6f}")
+print(f"softmax(logits):  loss {loss_fn(torch.softmax(logits, dim=1), target).item():.6f}")
+```
+
+With probabilities as input the loss can never go below 0.551 even for a perfect prediction, and the
+gradients are squashed, so training is slow and stalls. No error is raised. Fix: the model's last
+layer outputs logits; apply softmax only when you need probabilities for reporting.
+
+<Callout type="warning" title="Perfectly separable data without regularisation">
+
+If a line separates the classes perfectly, the log-loss keeps falling as the weights grow: making
+every probability more extreme always helps. Unregularised gradient descent never converges:
+
+</Callout>
+
+```python cell
+sep = np.array([[1.0], [2.0], [3.0], [4.0]])
+y_sep = np.array([0, 0, 1, 1])
+w_s, b_s = 0.0, 0.0
+for step in range(1, 100_001):
+    p = sigmoid(w_s * sep[:, 0] + b_s)
+    w_s, b_s = w_s - 1.0 * np.mean((p - y_sep) * sep[:, 0]), b_s - 1.0 * np.mean(p - y_sep)
+    if step in (100, 1_000, 10_000, 100_000):
+        print(f"step {step:>7,}: w = {w_s:6.2f}, loss = {log_loss(sigmoid(w_s * sep[:, 0] + b_s), y_sep):.2e}")
+```
+
+The weight keeps growing (only logarithmically, so it's easy to miss), and the probabilities become
+absurdly confident. Fix: regularise (scikit-learn's default `C=1.0`), which keeps the weights finite
+and the probabilities honest.
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: w = (2, −1), b = 0.5. What is p for x = (1, 3), and which class is predicted at threshold 0.5?">
+
+$z = 2 - 3 + 0.5 = -0.5$, $p = \sigma(-0.5) = 0.378$. Below 0.5, so class 0.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: a true 1 gets p = 0.9 from one model and p = 0.6 from another. Their log-losses on this example?">
+
+$-\ln 0.9 = 0.105$ and $-\ln 0.6 = 0.511$. Both are "correct" at threshold 0.5, but log-loss rewards the more confident correct answer.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why is the decision boundary of logistic regression linear even though the sigmoid is not?">
+
+$p > 0.5 \iff z > 0$, and $z = \mathbf{w}^\top\mathbf{x} + b$ is linear. The sigmoid is monotonic, so it changes how confident the model is, not where the boundary is.
+
+</Reveal>
+
+## Say it in an interview
+
+> "Logistic regression models the log-odds as a linear function: p = σ(wᵀx + b). It's trained by
+> maximum likelihood under a Bernoulli model, which gives binary cross-entropy, a convex cost whose
+> gradient is (p − y)x, the same form as linear regression. The decision boundary is linear in the
+> features; softmax with cross-entropy generalises it to many classes, and in practice you compute the
+> loss from logits for numerical stability."
+
+<KeyTakeaways>
+
+- $p = \sigma(\mathbf{w}^\top\mathbf{x} + b)$: a linear score (the log-odds) squashed into a probability.
+- The decision boundary $\mathbf{w}^\top\mathbf{x} + b = 0$ is linear; polynomial features make it curved in the original space.
+- **Binary cross-entropy** is the Bernoulli negative log-likelihood: convex, unlike squared error through a sigmoid.
+- The gradient is $(p - y)\,x$ averaged, the same shape as linear regression's.
+- **Softmax + cross-entropy** handles many classes; always compute losses from logits.
+
+</KeyTakeaways>
+
+<References>
+
+- David R. Cox, ["The Regression Analysis of Binary Sequences"](https://doi.org/10.1111/j.2517-6161.1958.tb00292.x), Journal of the Royal Statistical Society B (1958): the paper that introduced logistic regression.
+- Andrew Ng, [Machine Learning Specialization](https://www.coursera.org/specializations/machine-learning-introduction), course 1, week 3 (classification, logistic regression, decision boundary, cost function) and [CS229 lecture notes](https://cs229.stanford.edu/main_notes.pdf), chapter 2.
+- Daniel Jurafsky, James H. Martin, [_Speech and Language Processing_](https://web.stanford.edu/~jurafsky/slp3/), chapter 5: logistic regression, with the cross-entropy derivation.
+- scikit-learn user guide, [Logistic regression](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression).
+- PyTorch documentation, [`CrossEntropyLoss`](https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html) and [`BCEWithLogitsLoss`](https://docs.pytorch.org/docs/stable/generated/torch.nn.BCEWithLogitsLoss.html).
+
+</References>

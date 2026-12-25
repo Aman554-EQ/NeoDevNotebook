@@ -1,0 +1,374 @@
+---
+title: Regularisation for deep nets
+summary: "How to stop a big network from memorising its training set: dropout (and why it's inverted), weight decay, data augmentation, early stopping, label smoothing, and mixup/cutmix in brief, each tried on the same overfitting network so you can see what each one buys."
+estimatedMinutes: 22
+difficulty: medium
+section: Neural networks & deep learning
+hardware: cpu
+objectives:
+  - Implement inverted dropout and explain why outputs are scaled by 1/(1 − p) during training
+  - Apply weight decay, data augmentation, early stopping and label smoothing in PyTorch
+  - Compare regularisers on an overfitting network by their effect on the validation score
+  - Spot augmentations that change the label, and dropout left on at evaluation
+prerequisites:
+  - Overfitting, bias–variance & regularisation
+  - Optimizers & learning-rate schedules
+  - PyTorch essentials for this module
+tags:
+  [regularisation, dropout, weight-decay, data-augmentation, early-stopping, label-smoothing, mixup]
+---
+
+## Analogy
+
+A student preparing for an exam with only last year's paper can **memorise the answers** instead of
+learning the subject. Each regulariser is a teaching trick against that. **Dropout**: quiz them with
+some of their notes randomly hidden, so no single note becomes a crutch. **Augmentation**: rephrase the
+questions, so memorised wording doesn't help. **Weight decay**: insist on simple explanations.
+**Early stopping**: stop drilling once their score on a _practice_ paper stops improving. **Label
+smoothing**: tell them "the answer is B, but don't be 100% certain of anything".
+
+Where it breaks down: a student can be told why; a network only sees the loss, so each trick works by
+changing the data, the loss or the architecture during training.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Overfitting** (lesson 13): training loss keeps falling while validation loss rises. Deep networks have enough parameters to memorise any training set, even random labels.
+- **Dropout**: during training, zero each unit's output with probability $p$; **inverted dropout** scales the survivors by $1/(1 - p)$ so nothing changes at test time, when dropout is off.
+- **Weight decay**: shrink every weight a little each step (L2 penalty for SGD, decoupled in AdamW, lesson 36).
+- **Data augmentation**: train on randomly transformed copies of the inputs (shifts, crops, flips, colour changes, noise) that don't change the label.
+- **Early stopping**: monitor a validation metric and keep the weights from the best epoch; stop after **patience** epochs without improvement.
+- **Label smoothing**: replace one-hot targets by $1 - \varepsilon$ for the true class and $\varepsilon / K$ spread over all classes.
+- **Mixup / CutMix**: train on blends of two examples (pixel-wise average, or a pasted patch) with the labels blended in the same proportion.
+
+</Callout>
+
+All of these trade a little training-set fit for better generalisation. None of them helps a model that
+underfits; check that the training loss is low first (lesson 39).
+
+## See it
+
+<DropoutMaskViz />
+
+What to notice: each training step uses a different random sub-network, and the surviving units are
+doubled (for $p = 0.5$) so the next layer receives the same total on average. At test time every unit
+is on and nothing is rescaled.
+
+## The formulas
+
+<Formula title="Inverted dropout">
+
+$$
+\mathbf{m} \sim \operatorname{Bernoulli}(1 - p)^{d},
+\qquad
+\tilde{\mathbf{a}} = \frac{\mathbf{m} \odot \mathbf{a}}{1 - p},
+\qquad
+\mathbb{E}[\tilde{a}_j] = \frac{(1 - p)\,a_j}{1 - p} = a_j
+$$
+
+<InPlainWords>
+
+- Draw a fresh 0/1 mask for every example and every step: each unit survives with probability $1 - p$. Multiply the activations by the mask and divide by $1 - p$.
+- The division keeps each unit's **expected** output equal to its value without dropout, so at test time you simply switch dropout off (`model.eval()`) and use the full network.
+- Typical $p$: 0.1–0.3 in transformers and convolutional layers, up to 0.5 in large fully connected layers. Because units can't rely on particular partners, they learn more redundant, robust features; the trained network behaves like an average over exponentially many sub-networks.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Label smoothing">
+
+$$
+y^{\text{LS}}_k = (1 - \varepsilon)\,[k = y] + \frac{\varepsilon}{K},
+\qquad
+\mathcal{L} = -\sum_{k=1}^{K} y^{\text{LS}}_k \log p_k
+$$
+
+<InPlainWords>
+
+- With $\varepsilon = 0.1$ and $K = 10$ classes the target is $0.91$ for the true class and $0.01$ for each other class. The loss is minimised by a confident but not infinitely confident prediction, so logits stop growing without bound.
+- It improves calibration (lesson 15) and often accuracy for large classifiers and transformers. In PyTorch: `nn.CrossEntropyLoss(label_smoothing=0.1)`.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Mixup">
+
+$$
+\lambda \sim \operatorname{Beta}(\alpha, \alpha),
+\qquad
+\tilde{\mathbf{x}} = \lambda\mathbf{x}_i + (1 - \lambda)\mathbf{x}_j,
+\qquad
+\tilde{\mathbf{y}} = \lambda\mathbf{y}_i + (1 - \lambda)\mathbf{y}_j
+$$
+
+<InPlainWords>
+
+- Blend two training examples and their one-hot labels with the same weight $\lambda$. The model is trained to be linear in between examples, which smooths the decision boundaries. **CutMix** pastes a rectangle of one image into another and mixes the labels by area. Both are standard in strong image-classification recipes.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="dropout, label smoothing and mixup with numbers">
+
+- **Inverted dropout**, $p = 0.5$: activations $(2, 4, 6, 8)$, mask $(1, 0, 1, 0)$ → $(2, 0, 6, 0) / 0.5 = (4, 0, 12, 0)$. The sum is 16 in this draw; the original sum 20 is what you get on average over masks.
+- **Label smoothing**, $\varepsilon = 0.1$, $K = 10$, true class 3: target $0.91$ at index 3, $0.01$ elsewhere. If the model predicts $p_3 = 0.9$ and $0.0111$ for each other class, the smoothed loss is $-(0.91\ln 0.9 + 9 \cdot 0.01\ln 0.0111) = 0.0959 + 0.4050 = 0.5009$.
+- **Mixup**, $\lambda = 0.7$: an image of a 3 blended with an image of an 8 gets the label $0.7$ for "3" and $0.3$ for "8".
+
+Cells 1 and 4 compute these.
+
+</WorkedExample>
+
+## Algorithm
+
+A regularisation plan for a network that overfits:
+
+1. Confirm the diagnosis: training loss low, validation loss rising (or a large train/validation gap).
+2. Get more data or **augment** (usually the biggest win, and the first thing to try for images, audio and text).
+3. Add **weight decay** (AdamW, 0.01–0.1) and **dropout** in the wide layers.
+4. Use **early stopping** on the validation metric, keeping the best checkpoint.
+5. For classifiers, add **label smoothing** (0.1); for images, **mixup/CutMix**.
+6. Change one thing at a time and compare on the same validation set; tune the strengths ($p$, $\lambda$, $\varepsilon$).
+
+## Code
+
+**Inverted dropout by hand** vs `nn.Dropout`:
+
+```python cell
+import numpy as np
+import torch
+from torch import nn
+
+a = torch.tensor([2.0, 4.0, 6.0, 8.0])
+mask = torch.tensor([1.0, 0.0, 1.0, 0.0])
+print("one draw by hand:", (mask * a / 0.5).tolist())
+
+torch.manual_seed(0)
+drop = nn.Dropout(p=0.5)
+draws = torch.stack([drop(a) for _ in range(10_000)])
+print("nn.Dropout, one draw:", draws[0].tolist(), "| values are 0 or doubled:", sorted(set(draws.flatten().tolist())))
+print("average over 10,000 draws:", draws.mean(0).numpy().round(2), "| sum on average:", round(draws.sum(1).mean().item(), 2))
+drop.eval()
+print("eval mode:", drop(a).tolist())
+```
+
+- Survivors are multiplied by 2, so each unit's average output stays at its original value (about 2, 4, 6, 8 over 10,000 draws), and in eval mode the layer does nothing at all.
+
+**An overfitting network**, then one regulariser at a time:
+
+```python cell
+import pandas as pd
+from torchvision import datasets
+
+mnist = datasets.MNIST("data", train=True, download=True)     # 60,000 handwritten digits, 28×28 (Internet ON on Kaggle)
+X = mnist.data.float().div(255).reshape(-1, 784)
+y = mnist.targets
+perm = torch.randperm(len(X), generator=torch.Generator().manual_seed(0))
+X_tr, y_tr = X[perm[:1000]], y[perm[:1000]]                 # only 1,000 training images: easy to memorise
+X_va, y_va = X[perm[1000:6000]], y[perm[1000:6000]]         # 5,000 validation images
+
+def shift(xb):
+    """Augmentation: move the batch's digits by up to 2 pixels (the label doesn't change)."""
+    imgs = xb.view(-1, 28, 28)
+    dx, dy = torch.randint(-2, 3, (2,)).tolist()
+    return torch.roll(imgs, shifts=(dy, dx), dims=(1, 2)).reshape(-1, 784)
+
+def experiment(dropout=0.0, weight_decay=0.0, smoothing=0.0, augment=None, epochs=100):
+    torch.manual_seed(0)
+    model = nn.Sequential(nn.Linear(784, 512), nn.ReLU(), nn.Dropout(dropout), nn.Linear(512, 512), nn.ReLU(), nn.Dropout(dropout), nn.Linear(512, 10))
+    opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=weight_decay)
+    loss_fn = nn.CrossEntropyLoss(label_smoothing=smoothing)
+    curve = []
+    for epoch in range(epochs):
+        model.train()
+        for idx in torch.randperm(len(X_tr)).split(50):
+            xb = augment(X_tr[idx]) if augment else X_tr[idx]
+            loss = loss_fn(model(xb), y_tr[idx])
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+        model.eval()
+        with torch.no_grad():
+            curve.append(((model(X_tr).argmax(1) == y_tr).float().mean().item(), nn.functional.cross_entropy(model(X_va), y_va).item(), (model(X_va).argmax(1) == y_va).float().mean().item()))
+    best = int(np.argmin([c[1] for c in curve]))           # early stopping: epoch with the lowest validation loss
+    return {"train acc": curve[-1][0], "val acc (last epoch)": curve[-1][2], "val loss (last)": curve[-1][1],
+            "best epoch (val loss)": best + 1, "val acc at best epoch": curve[best][2]}, curve
+
+runs = {
+    "no regularisation": {},
+    "dropout 0.5": {"dropout": 0.5},
+    "weight decay 0.1": {"weight_decay": 0.1},
+    "label smoothing 0.1": {"smoothing": 0.1},
+    "augmentation (±2 px shifts)": {"augment": shift},
+    "all of the above": {"dropout": 0.5, "weight_decay": 0.1, "smoothing": 0.1, "augment": shift},
+}
+results, curves = {}, {}
+for name, kwargs in runs.items():
+    results[name], curves[name] = experiment(**kwargs)
+pd.DataFrame(results).T.round(3)
+```
+
+- Every run reaches (nearly) 100% training accuracy: 1,000 images are easy to memorise for a network with 670,000 parameters. The validation column is what changes. Unregularised: 89.5%. Dropout, weight decay and label smoothing on their own each add 0.2–2 points; **augmentation** adds 4 (93.4%), because it effectively gives the network more, varied data; **all together** reach 95.1%. That ordering (data first, then the rest) is typical.
+- Look at the unregularised row's early-stopping columns: validation **loss** is lowest at epoch 6, but validation **accuracy** at that epoch (88.6%) is below the last epoch's. After epoch 6 the model keeps getting more predictions right but becomes over-confident on the ones it gets wrong, which raises the loss. Early-stop on the metric you'll report. With all regularisers on, the best epoch moves to 84 of 100: the network keeps improving for much longer.
+
+**The learning curves** behind two rows of the table:
+
+```python cell
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(6.4, 3.4))
+for name, colour in [("no regularisation", "C3"), ("all of the above", "C0")]:
+    ax.plot([c[1] for c in curves[name]], color=colour, label=f"{name}: validation loss")
+best = results["no regularisation"]["best epoch (val loss)"]
+ax.axvline(best - 1, color="C3", ls="--", lw=1)
+ax.set_xlabel("epoch")
+ax.set_ylabel("validation cross-entropy")
+ax.legend(fontsize=8)
+ax.set_title("Unregularised validation loss turns up; early stopping keeps the minimum")
+plt.show()
+```
+
+- The dashed line marks the unregularised run's best epoch: an early-stopping callback would have kept those weights instead of the last ones.
+
+**Label smoothing and mixup**, the worked example:
+
+```python cell
+logits = torch.log(torch.tensor([[0.0111] * 3 + [0.9] + [0.0111] * 6]))
+target = torch.tensor([3])
+smooth = torch.full((1, 10), 0.01)
+smooth[0, 3] = 0.91
+by_hand = -(smooth * torch.log_softmax(logits, dim=1)).sum().item()
+print(f"smoothed target {smooth[0, 3].item():.2f} / {smooth[0, 0].item():.2f} | loss by hand {by_hand:.4f} | CrossEntropyLoss(label_smoothing=0.1) {nn.CrossEntropyLoss(label_smoothing=0.1)(logits, target).item():.4f}")
+
+lam = 0.7
+x3, x8 = X_tr[y_tr == 3][0], X_tr[y_tr == 8][0]
+mixed_x = lam * x3 + (1 - lam) * x8
+mixed_y = lam * nn.functional.one_hot(torch.tensor(3), 10) + (1 - lam) * nn.functional.one_hot(torch.tensor(8), 10)
+centre = slice(14 * 28 + 10, 14 * 28 + 18)                  # 8 pixels from the middle row
+print("mixup label:", mixed_y.numpy().round(2))
+print("middle-row pixels: the 3", x3[centre].numpy().round(2), "| the 8", x8[centre].numpy().round(2), "| mixed", mixed_x[centre].numpy().round(2))
+```
+
+- The probabilities $[0.0111 \times 9, 0.9]$ sum to almost exactly 1, so the logits are just their logs; PyTorch renormalises them, which is why its loss and ours agree to four decimals.
+
+## Applications & trade-offs
+
+- **Vision**: augmentation (random crops, flips, colour jitter, RandAugment) + weight decay + label smoothing + mixup/CutMix is the standard ImageNet recipe; dropout is used mostly in the classifier head.
+- **Transformers / LLMs**: AdamW weight decay (0.1) and dropout (0.1, often 0 for very large pre-training runs, where the dataset is so big that overfitting isn't the problem); label smoothing in translation models.
+- **Small tabular or medical datasets**: early stopping and weight decay first; augmentation only if you can define label-preserving transformations.
+- **Costs**: dropout and augmentation slow convergence (more epochs); every regulariser has a strength to tune; too much causes underfitting.
+
+## Common mistakes
+
+<Callout type="warning" title="Leaving dropout on at evaluation">
+
+Forgetting `model.eval()` means validation predictions use random sub-networks: scores are noisy and
+usually lower.
+
+</Callout>
+
+```python cell
+torch.manual_seed(0)
+net = nn.Sequential(nn.Linear(784, 512), nn.ReLU(), nn.Dropout(0.5), nn.Linear(512, 10))
+opt = torch.optim.AdamW(net.parameters(), lr=1e-3)
+for _ in range(200):
+    loss = nn.functional.cross_entropy(net(X_tr), y_tr)
+    opt.zero_grad()
+    loss.backward()
+    opt.step()
+with torch.no_grad():
+    still_training = [(net(X_va).argmax(1) == y_va).float().mean().item() for _ in range(3)]
+    net.eval()
+    evaluated = (net(X_va).argmax(1) == y_va).float().mean().item()
+print("validation accuracy, dropout still on (3 runs):", np.round(still_training, 3), "| after model.eval():", round(evaluated, 3))
+```
+
+Fix: `model.eval()` before every evaluation and `model.train()` before training resumes.
+
+<Callout type="warning" title="Dropping units without rescaling">
+
+"Plain" dropout that only multiplies by the mask makes training activations half as large (for
+$p = 0.5$) as test-time ones, so the next layer sees a different scale after `eval()`:
+
+</Callout>
+
+```python cell
+torch.manual_seed(0)
+h = torch.relu(torch.randn(1000, 512))
+plain_train = (h * (torch.rand_like(h) > 0.5)).mean().item()
+print(f"mean activation: train with plain mask {plain_train:.3f} | test (no dropout) {h.mean().item():.3f} | train with inverted dropout {nn.Dropout(0.5)(h).mean().item():.3f}")
+```
+
+Fix: use `nn.Dropout` (inverted dropout); if you implement it by hand, divide by $1 - p$.
+
+<Callout type="warning" title="An augmentation that changes the label">
+
+Mirroring a handwritten digit turns many digits into shapes that aren't digits at all (a mirrored 3, 7
+or 4): the network is then taught wrong labels:
+
+</Callout>
+
+```python cell
+def mirror(xb):
+    flip = torch.rand(len(xb)) < 0.5
+    imgs = xb.view(-1, 28, 28).clone()
+    imgs[flip] = imgs[flip].flip(dims=(2,))
+    return imgs.reshape(-1, 784)
+
+print("validation accuracy: no augmentation", round(results["no regularisation"]["val acc (last epoch)"], 3), "| ±2 px shifts", round(results["augmentation (±2 px shifts)"]["val acc (last epoch)"], 3),
+      "| random horizontal mirroring", round(experiment(augment=mirror)[0]["val acc (last epoch)"], 3))
+```
+
+Shifts help (93.4%), mirroring hurts: 87.2%, worse than no augmentation at all (89.5%). Fix: use only transformations under which the label is unchanged for _your_ data: flips are fine for
+photos of cats, wrong for digits, text and many medical images. And never augment the validation or test set.
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: with p = 0.2, what are the surviving activations multiplied by during training, and at test time?">
+
+By $1/(1 - 0.2) = 1.25$ during training; by nothing (1) at test time, when dropout is off.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: 5 classes, label smoothing ε = 0.1. What is the target vector for class 2?">
+
+$0.9 + 0.1/5 = 0.92$ for class 2 and $0.1/5 = 0.02$ for each of the other four.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: training accuracy is 72% and validation 70%. Should you add dropout?">
+
+No: the model underfits (small gap, low training score). Regularisation would make it worse; use a bigger model, train longer or improve the features first.
+
+</Reveal>
+
+## Say it in an interview
+
+> "Deep nets can memorise, so we regularise: data augmentation is usually the biggest win; weight decay, best as
+> AdamW's decoupled version; dropout, which zeroes units with probability p in training and scales the rest by
+> 1/(1−p) so inference just turns it off; early stopping on validation loss with the best checkpoint kept; and
+> label smoothing or mixup for classifiers. Each trades a little training fit for generalisation, so I add them
+> only when there's a clear train–validation gap, one at a time, measured on the same validation set."
+
+<KeyTakeaways>
+
+- Regularise only when there's a train–validation gap; never for an underfitting model.
+- Inverted dropout: zero with probability $p$, scale survivors by $1/(1 - p)$; off in `eval()`.
+- Augmentation must preserve the label, and applies to training data only.
+- Early stopping keeps the best validation checkpoint; weight decay and label smoothing are one-line additions.
+- Compare regularisers one at a time on the same validation set.
+
+</KeyTakeaways>
+
+<References>
+
+- Nitish Srivastava, Geoffrey Hinton et al., ["Dropout: A Simple Way to Prevent Neural Networks from Overfitting"](https://jmlr.org/papers/v15/srivastava14a.html), JMLR (2014).
+- Christian Szegedy et al., ["Rethinking the Inception Architecture for Computer Vision"](https://arxiv.org/abs/1512.00567) (label smoothing), CVPR (2016); Rafael Müller, Simon Kornblith, Geoffrey Hinton, ["When Does Label Smoothing Help?"](https://arxiv.org/abs/1906.02629), NeurIPS (2019).
+- Hongyi Zhang et al., ["mixup: Beyond Empirical Risk Minimization"](https://arxiv.org/abs/1710.09412), ICLR (2018); Sangdoo Yun et al., ["CutMix"](https://arxiv.org/abs/1905.04899), ICCV (2019).
+- Chiyuan Zhang et al., ["Understanding deep learning requires rethinking generalization"](https://arxiv.org/abs/1611.03530) (networks memorise random labels), ICLR (2017).
+- Ian Goodfellow, Yoshua Bengio, Aaron Courville, [_Deep Learning_, chapter 7: Regularization](https://www.deeplearningbook.org/contents/regularization.html) (2016).
+
+</References>

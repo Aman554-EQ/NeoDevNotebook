@@ -7,6 +7,9 @@ type Props = {
   title?: string
   /** Line ranges to highlight, e.g. "2,4-5" */
   highlightLines?: string
+  /** Set on ```python cell blocks; lesson pages render those with <NotebookCell> instead. */
+  cell?: string
+  cellFlags?: string
 }
 
 /**

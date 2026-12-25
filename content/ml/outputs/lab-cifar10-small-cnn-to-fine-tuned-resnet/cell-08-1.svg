@@ -1,0 +1,387 @@
+<svg role="img" aria-label="Figure: plot" style="width:100%;height:auto;max-width:545px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 408.423906 233.896781" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-figure_1">
+  <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-patch_1">
+   <path d="M 0 233.896781 
+L 408.423906 233.896781 
+L 408.423906 -0 
+L 0 -0 
+L 0 233.896781 
+z
+" style="fill: none"/>
+  </g>
+  <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-axes_1">
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-patch_2">
+    <path d="M 44.103906 195.696 
+L 401.223906 195.696 
+L 401.223906 7.2 
+L 44.103906 7.2 
+L 44.103906 195.696 
+z
+" style="fill: none"/>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-matplotlib.axis_1">
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-xtick_1">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_1">
+      <path d="M 83.526244 195.696 
+L 83.526244 7.2 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-p1ceaf31af4)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_2">
+      <defs>
+       <path id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-mb1acc0306a" x="83.526244" y="195.696" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="83.526244" y="210.293656" transform="rotate(-0 83.526244 210.293656)">2</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-xtick_2">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_3">
+      <path d="M 129.905465 195.696 
+L 129.905465 7.2 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-p1ceaf31af4)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_4">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-mb1acc0306a" x="129.905465" y="195.696" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="129.905465" y="210.293656" transform="rotate(-0 129.905465 210.293656)">4</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-xtick_3">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_5">
+      <path d="M 176.284685 195.696 
+L 176.284685 7.2 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-p1ceaf31af4)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_6">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-mb1acc0306a" x="176.284685" y="195.696" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="176.284685" y="210.293656" transform="rotate(-0 176.284685 210.293656)">6</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-xtick_4">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_7">
+      <path d="M 222.663906 195.696 
+L 222.663906 7.2 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-p1ceaf31af4)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_8">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-mb1acc0306a" x="222.663906" y="195.696" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="222.663906" y="210.293656" transform="rotate(-0 222.663906 210.293656)">8</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-xtick_5">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_9">
+      <path d="M 269.043127 195.696 
+L 269.043127 7.2 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-p1ceaf31af4)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_10">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-mb1acc0306a" x="269.043127" y="195.696" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="269.043127" y="210.293656" transform="rotate(-0 269.043127 210.293656)">10</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-xtick_6">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_11">
+      <path d="M 315.422348 195.696 
+L 315.422348 7.2 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-p1ceaf31af4)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_12">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-mb1acc0306a" x="315.422348" y="195.696" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="315.422348" y="210.293656" transform="rotate(-0 315.422348 210.293656)">12</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-xtick_7">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_13">
+      <path d="M 361.801569 195.696 
+L 361.801569 7.2 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-p1ceaf31af4)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_14">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-mb1acc0306a" x="361.801569" y="195.696" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="361.801569" y="210.293656" transform="rotate(-0 361.801569 210.293656)">14</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-text_8">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="222.663906" y="224.294437" transform="rotate(-0 222.663906 224.294437)">epoch</text>
+    </g>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-matplotlib.axis_2">
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-ytick_1">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_15">
+      <path d="M 44.103906 190.717677 
+L 401.223906 190.717677 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-p1ceaf31af4)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_16">
+      <defs>
+       <path id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-m1d6ed24c6e" x="44.103906" y="190.717677" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="194.516506" transform="rotate(-0 37.103906 194.516506)">0.4</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-ytick_2">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_17">
+      <path d="M 44.103906 159.229252 
+L 401.223906 159.229252 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-p1ceaf31af4)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_18">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-m1d6ed24c6e" x="44.103906" y="159.229252" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="163.028081" transform="rotate(-0 37.103906 163.028081)">0.5</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-ytick_3">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_19">
+      <path d="M 44.103906 127.740828 
+L 401.223906 127.740828 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-p1ceaf31af4)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_20">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-m1d6ed24c6e" x="44.103906" y="127.740828" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="131.539656" transform="rotate(-0 37.103906 131.539656)">0.6</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-ytick_4">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_21">
+      <path d="M 44.103906 96.252403 
+L 401.223906 96.252403 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-p1ceaf31af4)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_22">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-m1d6ed24c6e" x="44.103906" y="96.252403" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="100.051231" transform="rotate(-0 37.103906 100.051231)">0.7</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-ytick_5">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_23">
+      <path d="M 44.103906 64.763978 
+L 401.223906 64.763978 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-p1ceaf31af4)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_24">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-m1d6ed24c6e" x="44.103906" y="64.763978" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="68.562806" transform="rotate(-0 37.103906 68.562806)">0.8</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-ytick_6">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_25">
+      <path d="M 44.103906 33.275553 
+L 401.223906 33.275553 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-p1ceaf31af4)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_26">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-m1d6ed24c6e" x="44.103906" y="33.275553" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="37.074381" transform="rotate(-0 37.103906 37.074381)">0.9</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-text_15">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.798438" y="101.448" transform="rotate(-90 14.798438 101.448)">validation accuracy</text>
+    </g>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_27">
+    <path d="M 60.336634 187.128 
+L 83.526244 145.626248 
+L 106.715854 113.319131 
+L 129.905465 96.126451 
+L 153.095075 80.760102 
+L 176.284685 70.431893 
+L 199.474296 62.244914 
+L 222.663906 62.181926 
+L 245.853517 59.284999 
+L 269.043127 51.790749 
+L 292.232737 49.271688 
+L 315.422348 45.80795 
+L 338.611958 42.785066 
+L 361.801569 40.832779 
+L 384.991179 40.958735 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-p1ceaf31af4)" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-m428fa09ef5" d="M 0 1.5 
+C 0.397805 1.5 0.77937 1.341951 1.06066 1.06066 
+C 1.341951 0.77937 1.5 0.397805 1.5 0 
+C 1.5 -0.397805 1.341951 -0.77937 1.06066 -1.06066 
+C 0.77937 -1.341951 0.397805 -1.5 0 -1.5 
+C -0.397805 -1.5 -0.77937 -1.341951 -1.06066 -1.06066 
+C -1.341951 -0.77937 -1.5 -0.397805 -1.5 0 
+C -1.5 0.397805 -1.341951 0.77937 -1.06066 1.06066 
+C -0.77937 1.341951 -0.397805 1.5 0 1.5 
+z
+" style="stroke: var(--medium)"/>
+    </defs>
+    <g clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-p1ceaf31af4)">
+     <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-m428fa09ef5" x="60.336634" y="187.128" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-m428fa09ef5" x="83.526244" y="145.626248" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-m428fa09ef5" x="106.715854" y="113.319131" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-m428fa09ef5" x="129.905465" y="96.126451" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-m428fa09ef5" x="153.095075" y="80.760102" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-m428fa09ef5" x="176.284685" y="70.431893" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-m428fa09ef5" x="199.474296" y="62.244914" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-m428fa09ef5" x="222.663906" y="62.181926" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-m428fa09ef5" x="245.853517" y="59.284999" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-m428fa09ef5" x="269.043127" y="51.790749" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-m428fa09ef5" x="292.232737" y="49.271688" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-m428fa09ef5" x="315.422348" y="45.80795" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-m428fa09ef5" x="338.611958" y="42.785066" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-m428fa09ef5" x="361.801569" y="40.832779" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-m428fa09ef5" x="384.991179" y="40.958735" style="fill: var(--medium); stroke: var(--medium)"/>
+    </g>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_28">
+    <path d="M 60.336634 64.449094 
+L 83.526244 57.143787 
+L 106.715854 33.086636 
+L 129.905465 27.481686 
+L 153.095075 18.035167 
+L 176.284685 15.768 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-p1ceaf31af4)" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-mbb9f150027" d="M 0 1.5 
+C 0.397805 1.5 0.77937 1.341951 1.06066 1.06066 
+C 1.341951 0.77937 1.5 0.397805 1.5 0 
+C 1.5 -0.397805 1.341951 -0.77937 1.06066 -1.06066 
+C 0.77937 -1.341951 0.397805 -1.5 0 -1.5 
+C -0.397805 -1.5 -0.77937 -1.341951 -1.06066 -1.06066 
+C -1.341951 -0.77937 -1.5 -0.397805 -1.5 0 
+C -1.5 0.397805 -1.341951 0.77937 -1.06066 1.06066 
+C -0.77937 1.341951 -0.397805 1.5 0 1.5 
+z
+" style="stroke: var(--accent)"/>
+    </defs>
+    <g clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-p1ceaf31af4)">
+     <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-mbb9f150027" x="60.336634" y="64.449094" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-mbb9f150027" x="83.526244" y="57.143787" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-mbb9f150027" x="106.715854" y="33.086636" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-mbb9f150027" x="129.905465" y="27.481686" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-mbb9f150027" x="153.095075" y="18.035167" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-mbb9f150027" x="176.284685" y="15.768" style="fill: var(--accent); stroke: var(--accent)"/>
+    </g>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_29">
+    <path d="M 95.121049 195.696 
+L 95.121049 7.2 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-p1ceaf31af4)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: var(--accent)"/>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_30">
+    <path d="M 44.103906 194.93713 
+L 401.223906 194.93713 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-p1ceaf31af4)" style="fill: none; stroke-dasharray: 1.2,1.98; stroke-dashoffset: 0; stroke: var(--hard); stroke-width: 1.2"/>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-patch_3">
+    <path d="M 44.103906 195.696 
+L 44.103906 7.2 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-patch_4">
+    <path d="M 401.223906 195.696 
+L 401.223906 7.2 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-patch_5">
+    <path d="M 44.103906 195.696 
+L 401.223906 195.696 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-patch_6">
+    <path d="M 44.103906 7.2 
+L 401.223906 7.2 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-legend_1">
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_31">
+     <path d="M 235.621406 159.772875 
+L 243.621406 159.772875 
+L 251.621406 159.772875 
+" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-m428fa09ef5" x="243.621406" y="159.772875" style="fill: var(--medium); stroke: var(--medium)"/>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-text_16">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="258.021406" y="162.572875" transform="rotate(-0 258.021406 162.572875)">small CNN from scratch</text>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_32">
+     <path d="M 235.621406 171.7735 
+L 243.621406 171.7735 
+L 251.621406 171.7735 
+" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-mbb9f150027" x="243.621406" y="171.7735" style="fill: var(--accent); stroke: var(--accent)"/>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-text_17">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="258.021406" y="174.5735" transform="rotate(-0 258.021406 174.5735)">ResNet-18: head, then fine-tuning</text>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-line2d_33">
+     <path d="M 235.621406 183.774125 
+L 243.621406 183.774125 
+L 251.621406 183.774125 
+" style="fill: none; stroke-dasharray: 1.2,1.98; stroke-dashoffset: 0; stroke: var(--hard); stroke-width: 1.2"/>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-text_18">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="258.021406" y="186.574125" transform="rotate(-0 258.021406 186.574125)">linear baseline</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c8-1-p1ceaf31af4">
+   <rect x="44.103906" y="7.2" width="357.12" height="188.496"/>
+  </clipPath>
+ </defs>
+</svg>

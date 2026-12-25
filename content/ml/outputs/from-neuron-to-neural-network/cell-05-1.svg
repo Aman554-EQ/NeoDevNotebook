@@ -1,0 +1,558 @@
+<svg role="img" aria-label="Figure: One hidden ReLU layer: more units, closer fit" style="width:100%;height:auto;max-width:546px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 409.165312 249.014125" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="from-neuron-to-neural-network-c5-1-figure_1">
+  <g id="from-neuron-to-neural-network-c5-1-patch_1">
+   <path d="M 0 249.014125 
+L 409.165312 249.014125 
+L 409.165312 -0 
+L 0 -0 
+L 0 249.014125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="from-neuron-to-neural-network-c5-1-axes_1">
+   <g id="from-neuron-to-neural-network-c5-1-patch_2">
+    <path d="M 44.845313 210.814125 
+L 401.965312 210.814125 
+L 401.965312 22.318125 
+L 44.845313 22.318125 
+L 44.845313 210.814125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="from-neuron-to-neural-network-c5-1-matplotlib.axis_1">
+    <g id="from-neuron-to-neural-network-c5-1-xtick_1">
+     <g id="from-neuron-to-neural-network-c5-1-line2d_1">
+      <path d="M 68.39419 210.814125 
+L 68.39419 22.318125 
+" clip-path="url(#from-neuron-to-neural-network-c5-1-p9f84381892)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-line2d_2">
+      <defs>
+       <path id="from-neuron-to-neural-network-c5-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#from-neuron-to-neural-network-c5-1-mb1acc0306a" x="68.39419" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="68.39419" y="225.411781" transform="rotate(-0 68.39419 225.411781)">−3</text>
+     </g>
+    </g>
+    <g id="from-neuron-to-neural-network-c5-1-xtick_2">
+     <g id="from-neuron-to-neural-network-c5-1-line2d_3">
+      <path d="M 120.064564 210.814125 
+L 120.064564 22.318125 
+" clip-path="url(#from-neuron-to-neural-network-c5-1-p9f84381892)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-line2d_4">
+      <g>
+       <use xlink:href="#from-neuron-to-neural-network-c5-1-mb1acc0306a" x="120.064564" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="120.064564" y="225.411781" transform="rotate(-0 120.064564 225.411781)">−2</text>
+     </g>
+    </g>
+    <g id="from-neuron-to-neural-network-c5-1-xtick_3">
+     <g id="from-neuron-to-neural-network-c5-1-line2d_5">
+      <path d="M 171.734938 210.814125 
+L 171.734938 22.318125 
+" clip-path="url(#from-neuron-to-neural-network-c5-1-p9f84381892)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-line2d_6">
+      <g>
+       <use xlink:href="#from-neuron-to-neural-network-c5-1-mb1acc0306a" x="171.734938" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="171.734938" y="225.411781" transform="rotate(-0 171.734938 225.411781)">−1</text>
+     </g>
+    </g>
+    <g id="from-neuron-to-neural-network-c5-1-xtick_4">
+     <g id="from-neuron-to-neural-network-c5-1-line2d_7">
+      <path d="M 223.405313 210.814125 
+L 223.405313 22.318125 
+" clip-path="url(#from-neuron-to-neural-network-c5-1-p9f84381892)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-line2d_8">
+      <g>
+       <use xlink:href="#from-neuron-to-neural-network-c5-1-mb1acc0306a" x="223.405313" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="223.405313" y="225.411781" transform="rotate(-0 223.405313 225.411781)">0</text>
+     </g>
+    </g>
+    <g id="from-neuron-to-neural-network-c5-1-xtick_5">
+     <g id="from-neuron-to-neural-network-c5-1-line2d_9">
+      <path d="M 275.075687 210.814125 
+L 275.075687 22.318125 
+" clip-path="url(#from-neuron-to-neural-network-c5-1-p9f84381892)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-line2d_10">
+      <g>
+       <use xlink:href="#from-neuron-to-neural-network-c5-1-mb1acc0306a" x="275.075687" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="275.075687" y="225.411781" transform="rotate(-0 275.075687 225.411781)">1</text>
+     </g>
+    </g>
+    <g id="from-neuron-to-neural-network-c5-1-xtick_6">
+     <g id="from-neuron-to-neural-network-c5-1-line2d_11">
+      <path d="M 326.746061 210.814125 
+L 326.746061 22.318125 
+" clip-path="url(#from-neuron-to-neural-network-c5-1-p9f84381892)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-line2d_12">
+      <g>
+       <use xlink:href="#from-neuron-to-neural-network-c5-1-mb1acc0306a" x="326.746061" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="326.746061" y="225.411781" transform="rotate(-0 326.746061 225.411781)">2</text>
+     </g>
+    </g>
+    <g id="from-neuron-to-neural-network-c5-1-xtick_7">
+     <g id="from-neuron-to-neural-network-c5-1-line2d_13">
+      <path d="M 378.416435 210.814125 
+L 378.416435 22.318125 
+" clip-path="url(#from-neuron-to-neural-network-c5-1-p9f84381892)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-line2d_14">
+      <g>
+       <use xlink:href="#from-neuron-to-neural-network-c5-1-mb1acc0306a" x="378.416435" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="378.416435" y="225.411781" transform="rotate(-0 378.416435 225.411781)">3</text>
+     </g>
+    </g>
+    <g id="from-neuron-to-neural-network-c5-1-text_8">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="223.405313" y="239.411781" transform="rotate(-0 223.405313 239.411781)">x</text>
+    </g>
+   </g>
+   <g id="from-neuron-to-neural-network-c5-1-matplotlib.axis_2">
+    <g id="from-neuron-to-neural-network-c5-1-ytick_1">
+     <g id="from-neuron-to-neural-network-c5-1-line2d_15">
+      <path d="M 44.845313 202.248773 
+L 401.965312 202.248773 
+" clip-path="url(#from-neuron-to-neural-network-c5-1-p9f84381892)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-line2d_16">
+      <defs>
+       <path id="from-neuron-to-neural-network-c5-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#from-neuron-to-neural-network-c5-1-m1d6ed24c6e" x="44.845313" y="202.248773" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.845313" y="206.047601" transform="rotate(-0 37.845313 206.047601)">−1.00</text>
+     </g>
+    </g>
+    <g id="from-neuron-to-neural-network-c5-1-ytick_2">
+     <g id="from-neuron-to-neural-network-c5-1-line2d_17">
+      <path d="M 44.845313 181.016598 
+L 401.965312 181.016598 
+" clip-path="url(#from-neuron-to-neural-network-c5-1-p9f84381892)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-line2d_18">
+      <g>
+       <use xlink:href="#from-neuron-to-neural-network-c5-1-m1d6ed24c6e" x="44.845313" y="181.016598" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.845313" y="184.815426" transform="rotate(-0 37.845313 184.815426)">−0.75</text>
+     </g>
+    </g>
+    <g id="from-neuron-to-neural-network-c5-1-ytick_3">
+     <g id="from-neuron-to-neural-network-c5-1-line2d_19">
+      <path d="M 44.845313 159.784423 
+L 401.965312 159.784423 
+" clip-path="url(#from-neuron-to-neural-network-c5-1-p9f84381892)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-line2d_20">
+      <g>
+       <use xlink:href="#from-neuron-to-neural-network-c5-1-m1d6ed24c6e" x="44.845313" y="159.784423" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.845313" y="163.583251" transform="rotate(-0 37.845313 163.583251)">−0.50</text>
+     </g>
+    </g>
+    <g id="from-neuron-to-neural-network-c5-1-ytick_4">
+     <g id="from-neuron-to-neural-network-c5-1-line2d_21">
+      <path d="M 44.845313 138.552248 
+L 401.965312 138.552248 
+" clip-path="url(#from-neuron-to-neural-network-c5-1-p9f84381892)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-line2d_22">
+      <g>
+       <use xlink:href="#from-neuron-to-neural-network-c5-1-m1d6ed24c6e" x="44.845313" y="138.552248" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.845313" y="142.351076" transform="rotate(-0 37.845313 142.351076)">−0.25</text>
+     </g>
+    </g>
+    <g id="from-neuron-to-neural-network-c5-1-ytick_5">
+     <g id="from-neuron-to-neural-network-c5-1-line2d_23">
+      <path d="M 44.845313 117.320073 
+L 401.965312 117.320073 
+" clip-path="url(#from-neuron-to-neural-network-c5-1-p9f84381892)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-line2d_24">
+      <g>
+       <use xlink:href="#from-neuron-to-neural-network-c5-1-m1d6ed24c6e" x="44.845313" y="117.320073" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.845313" y="121.118901" transform="rotate(-0 37.845313 121.118901)">0.00</text>
+     </g>
+    </g>
+    <g id="from-neuron-to-neural-network-c5-1-ytick_6">
+     <g id="from-neuron-to-neural-network-c5-1-line2d_25">
+      <path d="M 44.845313 96.087898 
+L 401.965312 96.087898 
+" clip-path="url(#from-neuron-to-neural-network-c5-1-p9f84381892)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-line2d_26">
+      <g>
+       <use xlink:href="#from-neuron-to-neural-network-c5-1-m1d6ed24c6e" x="44.845313" y="96.087898" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.845313" y="99.886727" transform="rotate(-0 37.845313 99.886727)">0.25</text>
+     </g>
+    </g>
+    <g id="from-neuron-to-neural-network-c5-1-ytick_7">
+     <g id="from-neuron-to-neural-network-c5-1-line2d_27">
+      <path d="M 44.845313 74.855724 
+L 401.965312 74.855724 
+" clip-path="url(#from-neuron-to-neural-network-c5-1-p9f84381892)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-line2d_28">
+      <g>
+       <use xlink:href="#from-neuron-to-neural-network-c5-1-m1d6ed24c6e" x="44.845313" y="74.855724" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-text_15">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.845313" y="78.654552" transform="rotate(-0 37.845313 78.654552)">0.50</text>
+     </g>
+    </g>
+    <g id="from-neuron-to-neural-network-c5-1-ytick_8">
+     <g id="from-neuron-to-neural-network-c5-1-line2d_29">
+      <path d="M 44.845313 53.623549 
+L 401.965312 53.623549 
+" clip-path="url(#from-neuron-to-neural-network-c5-1-p9f84381892)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-line2d_30">
+      <g>
+       <use xlink:href="#from-neuron-to-neural-network-c5-1-m1d6ed24c6e" x="44.845313" y="53.623549" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-text_16">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.845313" y="57.422377" transform="rotate(-0 37.845313 57.422377)">0.75</text>
+     </g>
+    </g>
+    <g id="from-neuron-to-neural-network-c5-1-ytick_9">
+     <g id="from-neuron-to-neural-network-c5-1-line2d_31">
+      <path d="M 44.845313 32.391374 
+L 401.965312 32.391374 
+" clip-path="url(#from-neuron-to-neural-network-c5-1-p9f84381892)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-line2d_32">
+      <g>
+       <use xlink:href="#from-neuron-to-neural-network-c5-1-m1d6ed24c6e" x="44.845313" y="32.391374" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="from-neuron-to-neural-network-c5-1-text_17">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.845313" y="36.190202" transform="rotate(-0 37.845313 36.190202)">1.00</text>
+     </g>
+    </g>
+   </g>
+   <g id="from-neuron-to-neural-network-c5-1-line2d_33">
+    <path d="M 61.07804 117.320088 
+L 67.603754 96.09532 
+L 72.498053 80.989439 
+L 75.76091 71.609426 
+L 79.023767 62.957547 
+L 82.286624 55.171624 
+L 85.549482 48.375679 
+L 87.18091 45.383445 
+L 88.812339 42.677966 
+L 90.44378 40.270021 
+L 92.075209 38.169235 
+L 93.706637 36.383969 
+L 95.338066 34.921338 
+L 96.969494 33.787169 
+L 98.600923 32.985989 
+L 100.232352 32.520985 
+L 101.86378 32.394022 
+L 103.495221 32.605594 
+L 105.12665 33.154867 
+L 106.758079 34.039644 
+L 108.389507 35.256401 
+L 110.020936 36.800285 
+L 111.652365 38.665148 
+L 113.283793 40.843551 
+L 114.915222 43.326812 
+L 116.54665 46.105034 
+L 118.178079 49.167135 
+L 119.809508 52.500912 
+L 123.072371 59.929331 
+L 126.335235 68.271944 
+L 129.598092 77.395845 
+L 132.860949 87.155706 
+L 137.755241 102.645703 
+L 150.806676 144.963083 
+L 154.06954 154.858009 
+L 157.332397 164.154962 
+L 160.595254 172.705872 
+L 163.858118 180.374541 
+L 165.489547 183.83924 
+L 167.120975 187.038778 
+L 168.752404 189.9604 
+L 170.383832 192.592453 
+L 172.015261 194.924451 
+L 173.64669 196.947097 
+L 175.278131 198.652336 
+L 176.909559 200.033345 
+L 178.540988 201.084641 
+L 180.172417 201.802023 
+L 181.803845 202.182636 
+L 183.435274 202.22496 
+L 185.066703 201.928835 
+L 186.698131 201.295429 
+L 188.32956 200.327278 
+L 189.960988 199.028236 
+L 191.592429 197.403465 
+L 193.223858 195.459469 
+L 194.855287 193.20399 
+L 196.486715 190.646012 
+L 198.118144 187.795741 
+L 199.749573 184.664531 
+L 203.01243 177.610301 
+L 206.275287 169.595695 
+L 209.538157 160.748336 
+L 212.801014 151.209233 
+L 217.6953 135.938303 
+L 234.009611 83.430914 
+L 237.272468 73.89181 
+L 240.535338 65.044451 
+L 243.798195 57.029846 
+L 247.061052 49.975615 
+L 248.692481 46.844405 
+L 250.32391 43.994134 
+L 251.955338 41.436156 
+L 253.586767 39.180677 
+L 255.218196 37.236682 
+L 256.849637 35.611911 
+L 258.481065 34.312868 
+L 260.112494 33.344718 
+L 261.743922 32.711312 
+L 263.375351 32.415186 
+L 265.00678 32.457511 
+L 266.638208 32.838124 
+L 268.269637 33.555505 
+L 269.901066 34.606802 
+L 271.532494 35.98781 
+L 273.163935 37.69305 
+L 274.795364 39.715695 
+L 276.426793 42.047694 
+L 278.058221 44.679746 
+L 279.68965 47.601368 
+L 281.321078 50.800907 
+L 284.583936 57.981666 
+L 287.846799 66.107654 
+L 291.109656 75.049409 
+L 294.37252 84.664523 
+L 299.266806 100.012302 
+L 313.949676 147.484441 
+L 317.212533 157.244302 
+L 320.47539 166.368203 
+L 323.738254 174.710815 
+L 327.001117 182.139235 
+L 328.632546 185.473011 
+L 330.263975 188.535113 
+L 331.895403 191.313335 
+L 333.526832 193.796595 
+L 335.15826 195.974998 
+L 336.789689 197.839862 
+L 338.421118 199.383745 
+L 340.052546 200.600503 
+L 341.683975 201.48528 
+L 343.315404 202.034553 
+L 344.946845 202.246125 
+L 346.578273 202.119161 
+L 348.209702 201.654158 
+L 349.841131 200.852977 
+L 351.472559 199.718809 
+L 353.103988 198.256178 
+L 354.735416 196.470911 
+L 356.366845 194.370126 
+L 357.998286 191.96218 
+L 359.629715 189.256702 
+L 361.261143 186.264468 
+L 362.892572 182.9974 
+L 366.155429 175.691905 
+L 369.418287 167.45659 
+L 372.681144 158.422638 
+L 375.944001 148.733953 
+L 380.838299 133.313112 
+L 385.732585 117.320058 
+L 385.732585 117.320058 
+" clip-path="url(#from-neuron-to-neural-network-c5-1-p9f84381892)" style="fill: none; stroke: var(--math); stroke-width: 2.5; stroke-linecap: square"/>
+   </g>
+   <g id="from-neuron-to-neural-network-c5-1-line2d_34">
+    <path d="M 61.07804 117.31443 
+L 385.732585 117.31729 
+L 385.732585 117.31729 
+" clip-path="url(#from-neuron-to-neural-network-c5-1-p9f84381892)" style="fill: none; stroke: var(--hard); stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="from-neuron-to-neural-network-c5-1-line2d_35">
+    <path d="M 61.07804 41.830563 
+L 160.595254 117.207698 
+L 162.226689 117.344305 
+L 286.215371 117.437175 
+L 385.732585 192.769121 
+L 385.732585 192.769121 
+" clip-path="url(#from-neuron-to-neural-network-c5-1-p9f84381892)" style="fill: none; stroke: var(--medium); stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="from-neuron-to-neural-network-c5-1-line2d_36">
+    <path d="M 61.07804 115.767383 
+L 79.023767 63.1403 
+L 80.655196 59.523783 
+L 93.706637 33.735201 
+L 95.338066 30.886125 
+L 116.54665 42.116453 
+L 118.178079 44.822185 
+L 158.963826 168.603646 
+L 160.595254 172.973426 
+L 163.858118 180.43356 
+L 165.489547 183.935572 
+L 168.752404 189.997222 
+L 170.383832 192.79017 
+L 173.64669 197.104484 
+L 175.278131 198.891892 
+L 176.909559 200.270431 
+L 178.540988 201.441811 
+L 181.803845 202.165455 
+L 183.435274 202.175437 
+L 185.066703 201.933593 
+L 186.698131 201.483751 
+L 189.960988 199.140767 
+L 191.592429 197.591209 
+L 194.855287 193.251458 
+L 198.118144 188.162003 
+L 199.749573 184.920635 
+L 203.01243 177.737371 
+L 204.643859 173.849739 
+L 207.906716 165.315464 
+L 211.169585 155.98054 
+L 216.063871 140.787681 
+L 234.009611 83.578083 
+L 235.64104 78.561831 
+L 238.903909 69.395674 
+L 240.535338 65.080119 
+L 245.429624 53.336647 
+L 248.692481 46.764783 
+L 250.32391 43.827362 
+L 253.586767 39.263226 
+L 255.218196 37.259932 
+L 256.849637 35.439464 
+L 260.112494 33.425611 
+L 263.375351 32.252276 
+L 265.00678 32.169035 
+L 269.901066 34.516452 
+L 273.163935 37.631332 
+L 274.795364 39.449249 
+L 279.68965 47.537205 
+L 281.321078 50.706579 
+L 284.583936 58.024917 
+L 286.215371 62.023946 
+L 287.846799 66.492124 
+L 330.263975 194.020853 
+L 331.895403 195.173018 
+L 343.315404 200.093696 
+L 354.735416 200.383261 
+L 356.366845 198.378935 
+L 369.418287 165.713956 
+L 385.732585 120.12756 
+L 385.732585 120.12756 
+" clip-path="url(#from-neuron-to-neural-network-c5-1-p9f84381892)" style="fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="from-neuron-to-neural-network-c5-1-patch_3">
+    <path d="M 44.845313 210.814125 
+L 44.845313 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="from-neuron-to-neural-network-c5-1-patch_4">
+    <path d="M 401.965312 210.814125 
+L 401.965312 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="from-neuron-to-neural-network-c5-1-patch_5">
+    <path d="M 44.845313 210.814125 
+L 401.965312 210.814125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="from-neuron-to-neural-network-c5-1-patch_6">
+    <path d="M 44.845313 22.318125 
+L 401.965312 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="from-neuron-to-neural-network-c5-1-text_18">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="223.405313" y="16.318125" transform="rotate(-0 223.405313 16.318125)">One hidden ReLU layer: more units, closer fit</text>
+   </g>
+   <g id="from-neuron-to-neural-network-c5-1-legend_1">
+    <g id="from-neuron-to-neural-network-c5-1-line2d_37">
+     <path d="M 52.045313 162.890375 
+L 60.045313 162.890375 
+L 68.045313 162.890375 
+" style="fill: none; stroke: var(--math); stroke-width: 2.5; stroke-linecap: square"/>
+    </g>
+    <g id="from-neuron-to-neural-network-c5-1-text_19">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="74.445312" y="165.690375" transform="rotate(-0 74.445312 165.690375)">sin(2x)</text>
+    </g>
+    <g id="from-neuron-to-neural-network-c5-1-line2d_38">
+     <path d="M 52.045313 174.891 
+L 60.045313 174.891 
+L 68.045313 174.891 
+" style="fill: none; stroke: var(--hard); stroke-width: 1.8; stroke-linecap: square"/>
+    </g>
+    <g id="from-neuron-to-neural-network-c5-1-text_20">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="74.445312" y="177.691" transform="rotate(-0 74.445312 177.691)">2 units</text>
+    </g>
+    <g id="from-neuron-to-neural-network-c5-1-line2d_39">
+     <path d="M 52.045313 186.891625 
+L 60.045313 186.891625 
+L 68.045313 186.891625 
+" style="fill: none; stroke: var(--medium); stroke-width: 1.8; stroke-linecap: square"/>
+    </g>
+    <g id="from-neuron-to-neural-network-c5-1-text_21">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="74.445312" y="189.691625" transform="rotate(-0 74.445312 189.691625)">8 units</text>
+    </g>
+    <g id="from-neuron-to-neural-network-c5-1-line2d_40">
+     <path d="M 52.045313 198.89225 
+L 60.045313 198.89225 
+L 68.045313 198.89225 
+" style="fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: square"/>
+    </g>
+    <g id="from-neuron-to-neural-network-c5-1-text_22">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="74.445312" y="201.69225" transform="rotate(-0 74.445312 201.69225)">64 units</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="from-neuron-to-neural-network-c5-1-p9f84381892">
+   <rect x="44.845313" y="22.318125" width="357.12" height="188.496"/>
+  </clipPath>
+ </defs>
+</svg>

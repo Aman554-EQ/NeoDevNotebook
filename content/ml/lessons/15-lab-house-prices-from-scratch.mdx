@@ -1,0 +1,381 @@
+---
+title: "Lab B: House prices from scratch"
+summary: A complete regression notebook on 1,500 house sales. Explore, catch data-entry errors, beat a baseline, write linear regression with gradient descent in NumPy and match scikit-learn, sweep the learning rate, engineer features, model the log of the price, tune ridge and lasso on a validation set, read the residuals, and test once.
+estimatedMinutes: 55
+difficulty: medium
+section: Regression & regularisation
+kind: lab
+hardware: cpu
+objectives:
+  - Explore a regression dataset and turn what you find into cleaning and modelling decisions
+  - Implement linear regression with gradient descent in NumPy and verify it against scikit-learn
+  - Improve a model with engineered features, one-hot encoding and a log-transformed target
+  - Tune ridge and lasso on a validation set, analyse residuals and report an honest test score
+prerequisites:
+  - Gradient descent
+  - Multiple features & vectorisation
+  - Overfitting, bias–variance & regularisation
+tags:
+  [lab, regression, gradient-descent, feature-engineering, log-transform, ridge, lasso, residuals]
+---
+
+## Goal
+
+An estate agency wants an instant price estimate for houses coming onto the market. You get 1,500
+past sales with size, rooms, age, distance to the centre, neighbourhood, condition and garage. By
+the end you'll have a model built by hand and by library, tuned and checked on data it never saw,
+plus an honest statement of how far off its estimates typically are.
+
+The data is generated in the first cells (so it runs anywhere, offline). Prices follow realistic
+rules (they grow with size and fall with distance and age, by percentages rather than fixed amounts)
+and the file contains the kind of typing errors real exports have.
+
+<KaggleSettings accelerator="None" internet="Off" runtime="about 15 seconds" />
+
+## Steps
+
+### Step 1: Setup
+
+```python cell
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import sklearn
+
+SEED = 7
+rng = np.random.default_rng(SEED)
+pd.set_option("display.precision", 2)
+print("numpy", np.__version__, "| pandas", pd.__version__, "| scikit-learn", sklearn.__version__)
+```
+
+### Step 2: Get the data
+
+```python cell
+n = 1500
+area = np.clip(rng.lognormal(np.log(115), 0.35, n), 40, 400).round()
+bedrooms = np.clip(np.round(area / 38 + rng.normal(0, 0.7, n)), 1, 7).astype(int)
+age = rng.integers(0, 81, n)
+distance = np.clip(rng.exponential(7, n) + 0.5, 0.5, 35).round(1)
+hood = rng.choice(["Riverside", "Old Town", "Hillcrest", "Docklands"], n, p=[0.3, 0.2, 0.25, 0.25])
+condition = rng.choice(["poor", "fair", "good", "excellent"], n, p=[0.1, 0.3, 0.45, 0.15])
+garage = rng.random(n) < 0.45
+
+hood_premium = pd.Series(hood).map({"Riverside": 0.0, "Old Town": 0.18, "Hillcrest": 0.10, "Docklands": -0.08}).to_numpy()
+cond_premium = pd.Series(condition).map({"poor": -0.15, "fair": -0.05, "good": 0.0, "excellent": 0.08}).to_numpy()
+log_price = (np.log(2600) + 0.95 * np.log(area) - 0.22 * np.log(distance) - 0.0035 * age
+             + hood_premium + cond_premium + 0.06 * garage + rng.normal(0, 0.12, n))
+price = np.round(np.exp(log_price), -3)
+typos = rng.choice(n, 6, replace=False)
+price[typos] *= 10                                    # an extra zero typed in 6 records
+
+pd.DataFrame({"area_m2": area, "bedrooms": bedrooms, "age_years": age, "distance_km": distance,
+              "neighbourhood": hood, "condition": condition, "garage": garage, "price": price}).to_csv("houses.csv", index=False)
+df = pd.read_csv("houses.csv")
+df.head()
+```
+
+- From here on, pretend you only have `houses.csv`. The rules above are what you're trying to rediscover.
+
+### Step 3: First look
+
+```python cell
+print(df.shape, "| missing values:", int(df.isna().sum().sum()))
+print(df["neighbourhood"].value_counts().to_dict())
+df.describe()
+```
+
+- No missing values. `price` has a median of \$148k but a maximum of \$3.06 million, and its mean (\$172k) is above its median: a long right tail, plus possibly some errors. Area is skewed the same way.
+
+### Step 4: Explore with plots
+
+```python cell
+fig, axes = plt.subplots(1, 3, figsize=(10, 3.2))
+axes[0].hist(df["price"] / 1e3, bins=60, color="C0")
+axes[0].set_xlabel("price ($k)")
+axes[0].set_title("Price: long right tail")
+axes[1].scatter(df["area_m2"], df["price"] / 1e3, s=4, color="C0")
+axes[1].set_xlabel("area (m²)")
+axes[1].set_ylabel("price ($k)")
+axes[1].set_title("Price vs area")
+axes[2].scatter(df["distance_km"], df["price"] / df["area_m2"], s=4, color="C1")
+axes[2].set_xlabel("distance (km)")
+axes[2].set_ylabel("$ per m²")
+axes[2].set_title("Price per m² vs distance")
+fig.suptitle("Exploring 1,500 house sales")
+plt.show()
+
+per_m2 = df["price"] / df["area_m2"]
+print(f"price per m²: median ${per_m2.median():,.0f}, 99.5th percentile ${per_m2.quantile(0.995):,.0f}, max ${per_m2.max():,.0f}")
+```
+
+- The scatter has a handful of points far above the rest at every size: price per m² ten times the
+  typical value. That's not a luxury segment (it would cluster in one neighbourhood); it's the
+  extra-zero typo.
+- Price per m² falls with distance, steeply at first and then flattening: a curve, not a line. Note
+  it for feature engineering (step 9).
+
+### Step 5: Clean, then split
+
+```python cell
+rule = per_m2 > 5 * per_m2.median()                   # documented rule: > 5× the median price per m²
+print(f"flagged as data-entry errors: {int(rule.sum())} rows")
+print(df.loc[rule, ["area_m2", "neighbourhood", "price"]].to_string())
+clean = df.loc[~rule].reset_index(drop=True)
+
+from sklearn.model_selection import train_test_split
+train, temp = train_test_split(clean, test_size=0.4, random_state=SEED)
+val, test = train_test_split(temp, test_size=0.5, random_state=SEED)
+print(f"train {len(train)} | validation {len(val)} | test {len(test)}")
+```
+
+- The rule catches exactly the 6 records with an extra zero. It's written down, so the same check
+  can reject such records when the model is in use.
+- Sales aren't time-ordered here, so a random 60/20/20 split is fine (lesson 02). The test set is now
+  put aside until step 12.
+
+### Step 6: A baseline to beat
+
+```python cell
+def rmse(y, p):
+    return float(np.sqrt(np.mean((y - p) ** 2)))
+
+def mae(y, p):
+    return float(np.mean(np.abs(y - p)))
+
+baseline = np.full(len(val), train["price"].median())
+print(f"baseline 'predict the training median ${train['price'].median():,.0f}': "
+      f"validation RMSE ${rmse(val['price'], baseline):,.0f} | MAE ${mae(val['price'], baseline):,.0f}")
+```
+
+- Any model must beat this. RMSE punishes big misses more (lesson 16); MAE reads as "a typical miss".
+
+### Step 7: Linear regression from scratch with gradient descent
+
+Numeric features only, standardised, with the gradient-descent loop from lessons 09–10:
+
+```python cell
+numeric = ["area_m2", "bedrooms", "age_years", "distance_km", "garage"]
+X_tr = train[numeric].to_numpy(float)
+y_tr = train["price"].to_numpy(float) / 1e3          # work in $k: friendlier numbers
+mu, sd = X_tr.mean(axis=0), X_tr.std(axis=0)
+Z_tr = (X_tr - mu) / sd
+
+def gd(Z, y, lr, steps):
+    w, b, costs = np.zeros(Z.shape[1]), 0.0, []
+    for _ in range(steps):
+        e = Z @ w + b - y
+        costs.append(e @ e / (2 * len(y)))
+        w, b = w - lr * Z.T @ e / len(y), b - lr * e.mean()
+    return w, b, costs
+
+w, b, costs = gd(Z_tr, y_tr, lr=0.3, steps=500)
+
+from sklearn.linear_model import LinearRegression
+sk = LinearRegression().fit(Z_tr, y_tr)
+print("from scratch:", w.round(2), round(b, 2))
+print("scikit-learn:", sk.coef_.round(2), round(sk.intercept_, 2))
+X_va = val[numeric].to_numpy(float)
+pred_va = ((X_va - mu) / sd) @ w + b
+print(f"validation RMSE ${rmse(val['price'] / 1e3, pred_va) * 1e3:,.0f} | MAE ${mae(val['price'] / 1e3, pred_va) * 1e3:,.0f}")
+```
+
+- 500 steps of our own gradient descent land on scikit-learn's exact least-squares weights. That is the check that the loop is right.
+- The validation errors are already well below the baseline. Area dominates the standardised weights; distance and age are negative, as expected.
+
+### Step 8: Learning-rate sweep
+
+```python cell
+fig, ax = plt.subplots(figsize=(6.4, 3.4))
+for lr in [0.003, 0.03, 0.3, 1.0, 1.6]:
+    _, _, c = gd(Z_tr, y_tr, lr, 200)
+    ax.plot(c, label=f"lr = {lr}")
+    print(f"lr = {lr:<5}: cost after 200 steps = {c[-1]:.4g}")
+ax.set_yscale("log")
+ax.set_ylim(1e3, 1e7)
+ax.set_xlabel("step")
+ax.set_ylabel("cost J (log)")
+ax.set_title("Learning-rate sweep on standardised features")
+ax.legend()
+plt.show()
+```
+
+- 0.003 crawls; 0.03 is close (2% above the minimum) but not there after 200 steps; 0.3 and 1.0 converge; 1.6 is above $2/\lambda_{\max}$ for this data and diverges (lesson 09). Standardisation is why such large rates work at all (lesson 10).
+
+### Step 9: Better features
+
+Add what step 4 suggested: neighbourhood and condition (categorical), and $\log(\text{distance})$
+for the flattening curve. A `ColumnTransformer` keeps it leak-free:
+
+```python cell
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, OrdinalEncoder, StandardScaler
+
+def add_features(d):
+    d = d.copy()
+    d["log_distance"] = np.log(d["distance_km"])
+    d["log_area"] = np.log(d["area_m2"])
+    return d
+
+numeric2 = ["area_m2", "log_area", "bedrooms", "age_years", "distance_km", "log_distance", "garage"]
+prep = ColumnTransformer([
+    ("num", StandardScaler(), numeric2),
+    ("hood", OneHotEncoder(drop=["Riverside"]), ["neighbourhood"]),   # drop one (the baseline): no dummy trap, lesson 08
+    ("cond", OrdinalEncoder(categories=[["poor", "fair", "good", "excellent"]]), ["condition"]),
+])
+tr2, va2 = add_features(train), add_features(val)
+model2 = make_pipeline(prep, LinearRegression()).fit(tr2, tr2["price"])
+p2 = model2.predict(va2)
+print(f"more features: validation RMSE ${rmse(va2['price'], p2):,.0f} | MAE ${mae(va2['price'], p2):,.0f}")
+```
+
+- A clear improvement: neighbourhood alone moves prices by tens of percent.
+- `OrdinalEncoder` with an explicit order turns condition into 0–3, because it really is ordered (lesson 02).
+
+### Step 10: Model the log of the price
+
+Prices change by **percentages** (a good neighbourhood adds ~18%, not a fixed \$50k). On the raw scale
+that makes errors grow with price; on the log scale the model becomes additive:
+
+```python cell
+model_log = make_pipeline(prep, LinearRegression()).fit(tr2, np.log(tr2["price"]))
+p_log = np.exp(model_log.predict(va2))
+print(f"log target:    validation RMSE ${rmse(va2['price'], p_log):,.0f} | MAE ${mae(va2['price'], p_log):,.0f}")
+
+fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.2), sharey=True)
+for ax, p, title in [(axes[0], p2, "raw target"), (axes[1], p_log, "log target")]:
+    ax.scatter(p / 1e3, (va2["price"] - p) / va2["price"] * 100, s=5, color="C0")
+    ax.axhline(0, color="C3", lw=1)
+    ax.set_xlabel("predicted price ($k)")
+    ax.set_title(title)
+axes[0].set_ylabel("error (% of the true price)")
+fig.suptitle("Percentage errors: the raw model is biased at both ends")
+plt.show()
+```
+
+- Both error measures drop again. In the left plot the raw model's percentage errors fan out and bend at cheap and expensive houses (it adds fixed amounts where reality multiplies); with the log target they form an even band around 0.
+- Back-transforming with `exp` gives roughly the **median** price, slightly below the mean of a log-normal. For a price estimate that's the reasonable choice; if you need the mean (to sum many predictions), multiply by $e^{\sigma^2/2}$.
+
+### Step 11: Regularise with ridge and lasso, tuned on validation
+
+Add every pairwise interaction (degree-2 terms: 60+ features) so there is something to overfit, then
+let the validation set choose the penalty:
+
+```python cell
+from sklearn.linear_model import Lasso, Ridge
+from sklearn.preprocessing import PolynomialFeatures
+
+def interacted(estimator):
+    return make_pipeline(prep, PolynomialFeatures(2, include_bias=False), StandardScaler(), estimator)
+
+candidates = {"step 10: log target, no interactions": model_log}
+candidates["interactions, no penalty"] = interacted(LinearRegression())
+for alpha in [0.1, 1, 10, 100]:
+    candidates[f"interactions + ridge α={alpha}"] = interacted(Ridge(alpha=alpha))
+for alpha in [0.0003, 0.001, 0.003, 0.01]:
+    candidates[f"interactions + lasso α={alpha}"] = interacted(Lasso(alpha=alpha, max_iter=50_000))
+
+rows = []
+for name, model in candidates.items():
+    if name != "step 10: log target, no interactions":
+        model.fit(tr2, np.log(tr2["price"]))
+    last = model[-1]
+    rows.append({"model": name, "features": len(last.coef_), "non-zero": int(np.sum(last.coef_ != 0)),
+                 "validation RMSE ($)": round(rmse(va2["price"], np.exp(model.predict(va2))))})
+pd.DataFrame(rows)
+```
+
+- Adding all 77 interaction features made the model slightly **worse** than step 10's 11 features: with about 900 training rows, the extra terms mostly fit noise (variance, lesson 13).
+- Regularisation wins most of that back: ridge with a moderate α helps, a large α underfits; lasso does best of the interaction models while switching off about half of the terms. But none of them beats the simple model. The prices really are additive on the log scale, so there are no interactions to find, and a penalty can only limit the damage extra features do.
+- That is a real result, not a failure: when a more complex model doesn't beat a simpler one on validation, keep the simpler one.
+
+### Step 12: Residuals, then test once
+
+Pick the best validation model, look at its biggest misses, then score it on the test set, once:
+
+```python cell
+best = min(rows, key=lambda r: r["validation RMSE ($)"])
+print(f"chosen on validation: {best['model']} (RMSE ${best['validation RMSE ($)']:,})")
+final = candidates[best["model"]]
+
+va_err = va2.assign(pred=np.exp(final.predict(va2)))
+va_err["pct_error"] = (va_err["pred"] - va_err["price"]) / va_err["price"] * 100
+print("largest validation misses:")
+print(va_err.reindex(va_err["pct_error"].abs().sort_values(ascending=False).index)
+      [["area_m2", "age_years", "distance_km", "neighbourhood", "condition", "price", "pred", "pct_error"]].head(4).round(0).to_string())
+
+te2 = add_features(test)
+p_test = np.exp(final.predict(te2))
+pct = np.abs(p_test - te2["price"]) / te2["price"] * 100
+print(f"\nTEST (once): RMSE ${rmse(te2['price'], p_test):,.0f} | MAE ${mae(te2['price'], p_test):,.0f} | "
+      f"median error {np.median(pct):.1f}% | 90% of estimates within {np.quantile(pct, 0.9):.1f}%")
+```
+
+- The largest misses are ordinary houses, off by about a third: the random part of the price (noise $\sigma = 0.12$ on the log scale, about ±12%) that no feature explains. There is no pattern left to fix, which is what you want to see.
+- The test score matches validation: the choices (features, log target, penalty) didn't overfit the validation set. That last sentence is the one the agency needs: "typically within about 8%, and 9 out of 10 estimates within about 20%."
+
+### Step 13: Read the model
+
+On the log scale every coefficient is a percentage effect. The plain log model from step 10 (no interactions) is the easiest to read:
+
+```python cell
+coefs = pd.Series(model_log[-1].coef_, index=model_log[0].get_feature_names_out())
+effects = (np.exp(coefs[["hood__neighbourhood_Old Town", "hood__neighbourhood_Hillcrest",
+                         "hood__neighbourhood_Docklands", "cond__condition"]]) - 1) * 100
+print("vs Riverside, and per condition grade (%):")
+print(effects.round(1).to_string())
+```
+
+- Old Town about +20%, Hillcrest +10%, Docklands −7% compared with Riverside: close to the rules in step 2 (+18%, +10%, −8%), which in real life you wouldn't know. With clean data, a well-specified linear model recovers the true effects.
+- Each condition grade adds 6.4%. The true steps were uneven (poor → fair +10 points, fair → good +5, good → excellent +8); the ordinal encoding forces one equal step, and 6.4% is its best compromise. One-hot encoding condition would recover each step separately, at the cost of two more weights.
+
+## Try it yourself
+
+1. Remove the cleaning rule in step 5 and refit step 9's model. How much do 6 bad rows out of 1,500 move the validation RMSE?
+2. Replace `LinearRegression` in step 9 with `HuberRegressor` (lesson 12) and skip the cleaning. Does the robust loss make the cleaning step unnecessary?
+3. In step 7, add `log_area` and `log_distance` to the NumPy features and train on `np.log(price)` with your own gradient descent. Do you match step 10?
+4. Change the noise in step 2 from 0.12 to 0.25. How do the test percentages change, and why can't any model fix that?
+
+## Checkpoint questions
+
+<Reveal kind="hint" label="Why was the cleaning rule based on price per m² and not on price alone?">
+
+Big houses are legitimately expensive, so a price threshold would flag real mansions and miss typos on small houses. Price per m² removes the size effect, so the typos (10× the typical value) stand out at any size.
+
+</Reveal>
+
+<Reveal kind="hint" label="Why did the log target help a linear model here?">
+
+The real effects are multiplicative (percentages). $\log(\text{price})$ turns them into sums, which is exactly what a linear model represents, and it makes the error size roughly constant in percentage terms instead of growing with price.
+
+</Reveal>
+
+<Reveal kind="hint" label="The 77-feature interaction models never beat the 11-feature model from step 10. Why, and what did regularisation do?">
+
+The true price rule has no interactions on the log scale, so the extra terms could only fit noise: more variance, no less bias. Ridge and lasso shrank or removed those terms and got most of the way back, but a penalty can't create signal that isn't there. Even if one had come out slightly ahead, a gain of under 1% on a 300-row validation set may just be noise; cross-validation (lesson 17) would tell you.
+
+</Reveal>
+
+<Reveal kind="hint" label="Why is the test set only used in step 12, and only once?">
+
+Every decision (cleaning, features, log target, penalty) was made on validation data. The test set is the only data that influenced nothing, so it's the only unbiased estimate of the error on new houses. Using it repeatedly would turn it into another validation set.
+
+</Reveal>
+
+<KeyTakeaways>
+
+- Explore first: the extra-zero typos and the curved distance effect were both visible in plots before any model.
+- Your own gradient descent should reproduce the library's exact solution; that's how you know the loop is right.
+- Feature engineering (categories, logs) and a log-transformed target gave the biggest gains; extra interaction features didn't, and regularisation only limited their damage.
+- Choose everything on validation, read the residuals, test once, and report the error in the business's terms.
+
+</KeyTakeaways>
+
+<References>
+
+- Dean De Cock, ["Ames, Iowa: Alternative to the Boston Housing Data as an End of Semester Regression Project"](https://doi.org/10.1080/10691898.2011.11889627), Journal of Statistics Education (2011): the real dataset behind Kaggle's [House Prices competition](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques), which this lab is modelled on.
+- scikit-learn user guide, [ColumnTransformer for heterogeneous data](https://scikit-learn.org/stable/modules/compose.html#columntransformer-for-heterogeneous-data) and [Effect of transforming the targets in regression models](https://scikit-learn.org/stable/auto_examples/compose/plot_transformed_target.html).
+- Gareth James et al., [_An Introduction to Statistical Learning_](https://www.statlearning.com/), sections 3.3 (qualitative predictors, interactions, non-linear transformations) and 6.2 (ridge and lasso).
+- Kaggle Learn, [Intermediate Machine Learning](https://www.kaggle.com/learn/intermediate-machine-learning) (categorical variables, pipelines).
+
+</References>

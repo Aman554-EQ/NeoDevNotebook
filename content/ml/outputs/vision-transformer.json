@@ -1,0 +1,91 @@
+{
+  "module": "ml",
+  "lesson": "vision-transformer",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "e3765904d5f13772",
+      "stdout": "4×4 image:\n [[ 0  1  2  3]\n [ 4  5  6  7]\n [ 8  9 10 11]\n [12 13 14 15]]\npatchify(P=2) → tokens (one row per patch):\n [[ 0  1  4  5]\n [ 2  3  6  7]\n [ 8  9 12 13]\n [10 11 14 15]]\n224×224×3, P=16 → (1, 196, 768): N = 224²/16² = 196 tokens of 16·16·3 = 768 numbers\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "cea443a449db8869",
+      "stdout": "Linear on patches (2, 196, 768) | Conv2d(k=16, s=16) (2, 196, 768) | max difference 2.9e-06\npatch-embedding parameters: 768·768 + 768 = 590,592\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "3a0416c12643498e",
+      "stdout": "scores QKᵀ/√d:\n [[0.707 0.    0.707]\n [0.    0.707 0.707]\n [0.707 0.707 1.414]]\nattention weights (rows sum to 1):\n [[0.401 0.198 0.401]\n [0.198 0.401 0.401]\n [0.248 0.248 0.503]]\noutput A·V:\n [[1.604 1.599]\n [1.401 2.006]\n [1.759 2.007]]\nmatches F.scaled_dot_product_attention: True\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "9fb1c7e9522de7f5",
+      "stdout": "image (2, 1, 28, 28) → patch tokens (2, 16, 64) → with [CLS] (2, 17, 64) → encoder (2, 17, 64)\nlogits (2, 10) | tiny ViT parameters 139,018\nViT-B/16 (torchvision, no weights downloaded): 86,567,656 parameters\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.88,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "a83a6992589bf698",
+      "stdout": " 1,000 training images: CNN 0.944 | ViT 0.762\n 5,000 training images: CNN 0.965 | ViT 0.931\n60,000 training images: CNN 0.974 | ViT 0.978\nparameters: CNN 56,394 | ViT 139,018 | trained on cuda\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 95.85,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 6,
+      "hash": "4a0992b594be120f",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "RuntimeError: The size of tensor a (26) must match the size of tensor b (17) at non-singleton dimension 1",
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "8ee17d4d01ad5fd5",
+      "stdout": "ViT without position embeddings: largest change in logits after shuffling = 3.6e-07\ntrained ViT (with position embeddings): test accuracy 0.978 | on shuffled images 0.586\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.08,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    }
+  ]
+}

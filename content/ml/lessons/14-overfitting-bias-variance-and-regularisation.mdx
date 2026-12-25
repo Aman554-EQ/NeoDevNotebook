@@ -1,0 +1,473 @@
+---
+title: Overfitting, bias–variance & regularisation
+summary: "Why models fail on new data, measured. The bias–variance decomposition verified by simulation, learning curves that tell you whether more data will help, and the fix that every model uses, regularisation: ridge (L2) with its closed form and weight-decay gradient, lasso (L1) and its sparsity, elastic net, and choosing λ on a validation set."
+estimatedMinutes: 30
+difficulty: medium
+section: Regression & regularisation
+hardware: cpu
+objectives:
+  - Decompose expected test error into bias², variance and noise, and estimate each by simulation
+  - Diagnose under- and overfitting from training and validation errors and from learning curves, and pick the fix
+  - Write the ridge cost, its gradient (weight decay) and closed form, and match scikit-learn's Ridge
+  - Explain why lasso produces exactly-zero coefficients, and choose λ with a validation set
+prerequisites:
+  - Supervised learning, formally
+  - Multiple features & vectorisation
+tags:
+  [
+    overfitting,
+    bias-variance,
+    learning-curves,
+    regularisation,
+    ridge,
+    lasso,
+    elastic-net,
+    weight-decay,
+  ]
+---
+
+## Analogy
+
+Archery. **Bias** is aiming at the wrong spot: every arrow lands left of the bullseye, tightly grouped.
+**Variance** is a shaky hand: the arrows centre on the bullseye but scatter widely. **Noise** is the
+wind, which no archer can control. Your expected miss is the sum of all three.
+
+A rigid, simple model is the steady archer with bad aim (high bias). A very flexible model is the
+archer with perfect aim and shaky hands (high variance): each new training set (each "shot") gives
+a different fit. **Regularisation** is a brace on the arm: it costs a little aim flexibility and
+steadies the hand a lot.
+
+Where it breaks down: an archer can practise to reduce both. With a fixed amount of data, reducing one
+usually increases the other; only more (or better) data lowers both.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Underfitting**: the model is too simple; training error and validation error are both high (and close).
+- **Overfitting**: the model fits the training data's noise; training error is low, validation error much higher.
+- **Bias**: the error of the _average_ fit (over many possible training sets) against the truth. Comes from wrong assumptions.
+- **Variance**: how much the fit changes from one training set to another. Comes from sensitivity to the particular sample.
+- **Irreducible error (noise)** $\sigma^2$: the randomness in $y$ itself; no model can go below it.
+- **Learning curve**: training and validation error as a function of the training-set size.
+- **Regularisation**: adding a penalty on the size of the weights to the cost, so the model prefers simpler fits. $\lambda$ sets its strength.
+- **Ridge (L2)**: penalty $\lambda\sum w_j^2$; shrinks all weights. In neural nets it's called **weight decay**.
+- **Lasso (L1)**: penalty $\lambda\sum|w_j|$; shrinks and sets some weights **exactly to 0** (feature selection). **Elastic net**: both.
+
+</Callout>
+
+Lesson 07 showed that training error is optimistic and that capacity has to match the data. This
+lesson measures _why_ (bias and variance), shows how to tell which problem you have, and gives the
+most general fix.
+
+## See it
+
+<BiasVarianceViz />
+
+What to notice: the degree-9 polynomial's _average_ fit is good, but each individual fit is wild; that
+is variance. A small $\lambda$ removes most of it at almost no cost in bias. A large $\lambda$ pushes
+the model back into underfitting.
+
+## The formulas
+
+<Formula title="The bias–variance decomposition">
+
+$$
+\mathbb{E}\Big[\big(y - \hat{f}(x)\big)^2\Big]
+= \underbrace{\big(\mathbb{E}[\hat{f}(x)] - f(x)\big)^2}_{\text{bias}^2}
++ \underbrace{\mathbb{E}\Big[\big(\hat{f}(x) - \mathbb{E}[\hat{f}(x)]\big)^2\Big]}_{\text{variance}}
++ \underbrace{\sigma^2}_{\text{noise}}
+$$
+
+<InPlainWords>
+
+- The expectation is over **training sets** (and the noise in a new $y$). $\hat{f}$ is what you'd fit on one random training set; $\mathbb{E}[\hat{f}(x)]$ is the average of all those fits; $f$ is the true function; $y = f(x) + \varepsilon$ with noise variance $\sigma^2$.
+- Bias²: how far the average fit is from the truth. Variance: how much a single fit wanders around its average. Noise: what's left even for a perfect model.
+- More capacity usually lowers bias and raises variance; more data lowers variance; nothing lowers the noise. The decomposition holds exactly for squared error (cell 2 checks it numerically).
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Ridge: the regularised cost and its gradient">
+
+$$
+J(\mathbf{w}, b) = \frac{1}{2m}\sum_{i=1}^{m}\big(\hat{y}^{(i)} - y^{(i)}\big)^2 + \frac{\lambda}{2m}\sum_{j=1}^{d} w_j^2,
+\qquad
+w_j \leftarrow w_j\Big(1 - \alpha\frac{\lambda}{m}\Big) - \alpha\,\frac{1}{m}\sum_i e_i x_j^{(i)}
+$$
+
+<InPlainWords>
+
+- The cost is the usual squared error plus a penalty on the squared size of the weights (Andrew Ng's convention). The bias $b$ is **not** penalised: it only shifts the predictions and doesn't make the fit wiggly.
+- The update is the normal gradient step plus a shrink: every step multiplies each weight by a factor just below 1. That's why L2 regularisation is called **weight decay**.
+- Multiply the cost by $2m$ and it becomes $\sum e_i^2 + \lambda\sum w_j^2$: exactly scikit-learn's `Ridge(alpha=λ)`. So Ng's $\lambda$ and scikit-learn's `alpha` are the same number.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Ridge in closed form">
+
+$$
+\mathbf{w}^\star = \big(X_c^\top X_c + \lambda I\big)^{-1} X_c^\top \mathbf{y}_c,
+\qquad
+b^\star = \bar{y} - \bar{\mathbf{x}}^\top\mathbf{w}^\star
+$$
+
+<InPlainWords>
+
+- $X_c$ and $\mathbf{y}_c$ are centred (each column minus its mean), which separates out the unpenalised bias.
+- Adding $\lambda$ to the diagonal makes the matrix invertible even when features are duplicated or $d > m$: ridge also fixes the singular $X^\top X$ from lesson 08.
+- For one centred feature: $w^\star = \frac{\sum x_i y_i}{\sum x_i^2 + \lambda}$. The denominator grows with $\lambda$, so the slope shrinks towards 0 but never reaches it.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Lasso and elastic net">
+
+$$
+J_{\text{lasso}} = \frac{1}{2m}\lVert X\mathbf{w} + b - \mathbf{y}\rVert^2 + \lambda\sum_j |w_j|,
+\qquad
+J_{\text{EN}} = \frac{1}{2m}\lVert X\mathbf{w} + b - \mathbf{y}\rVert^2 + \lambda\Big(\rho\sum_j|w_j| + \frac{1 - \rho}{2}\sum_j w_j^2\Big)
+$$
+
+<InPlainWords>
+
+- The L1 penalty's slope is $\pm\lambda$ for any non-zero weight, however small. If the data's pull on a weight is weaker than $\lambda$, the best value is **exactly 0**. L2's slope $\lambda w$ shrinks to nothing near 0, so it never quite gets there.
+- Lasso therefore selects features: useful for many candidate features of which few matter. With correlated features it tends to pick one arbitrarily; elastic net (mix $\rho$) keeps groups together.
+- This is scikit-learn's `Lasso(alpha=λ)` and `ElasticNet(alpha=λ, l1_ratio=ρ)`: note the $\frac{1}{2m}$, which Ridge doesn't have (mistake below).
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="the decomposition at one point, and ridge on one feature">
+
+**Bias–variance.** At one $x$, the truth is $f(x) = 0.9$ and the noise variance is $0.09$. Four
+training sets give fits $0.8, 1.2, 1.0, 1.4$.
+
+- Average fit $1.1$, so bias² $= (1.1 - 0.9)^2 = 0.04$.
+- Variance $= \frac{1}{4}\big((-0.3)^2 + 0.1^2 + (-0.1)^2 + 0.3^2\big) = 0.05$.
+- Expected squared error $= 0.04 + 0.05 + 0.09 = 0.18$.
+
+**Ridge.** Houses $(1, 2), (2, 3), (3, 5)$ from lesson 08. Centred: $x_c = (-1, 0, 1)$, $y_c = (-1.333, -0.333, 1.667)$, $\sum x_c y_c = 3$, $\sum x_c^2 = 2$.
+
+- $w^\star = 3/(2 + \lambda)$: $\lambda = 0 \to 1.5$ (least squares), $\lambda = 1 \to 1.0$, $\lambda = 4 \to 0.5$.
+
+Cell 5 reproduces the ridge numbers with NumPy and scikit-learn.
+
+</WorkedExample>
+
+## Algorithm
+
+Diagnosing and fixing a model (Andrew Ng's "advice for applying machine learning"):
+
+1. Compute training and validation error, and compare both with a baseline or the noise level (human-level error, a simple model).
+2. **High training error** (high bias): add features or polynomial terms, use a bigger model, decrease $\lambda$, train longer. More data won't help.
+3. **Low training error, much higher validation error** (high variance): get more data, decrease capacity, **increase $\lambda$**, use fewer features, add dropout or early stopping for neural nets.
+4. Choose $\lambda$ from a grid on a log scale (0.0001, 0.001, …, 100): fit on the training set for each value, keep the one with the lowest **validation** error.
+5. Refit with that $\lambda$ (optionally on train + validation) and report the test error once.
+
+## Code
+
+**The setup**: noisy samples of $\sin(2\pi x)$, polynomial models of increasing degree.
+
+```python cell
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.linear_model import Ridge, Lasso, ElasticNet, LinearRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+
+rng = np.random.default_rng(0)
+NOISE = 0.3
+truth = lambda x: np.sin(2 * np.pi * x)
+
+def sample(n):
+    x = (np.arange(n) + rng.uniform(size=n)) / n          # one random x in each of n equal slots
+    return x, truth(x) + rng.normal(0, NOISE, n)
+
+def features(x, degree):
+    u = 2 * x - 1                                          # map [0, 1] to [−1, 1]: every power stays in [−1, 1]
+    return np.column_stack([u ** j for j in range(1, degree + 1)])
+
+def fit(degree, lam, x, y):
+    return Ridge(alpha=lam).fit(features(x, degree), y)    # Ridge never penalises the intercept
+
+def predict(model, degree, x):
+    return model.predict(features(x, degree))
+
+x_test = (np.arange(41) + 0.5) / 41
+print(f"truth: sin(2πx), noise σ = {NOISE} (σ² = {NOISE**2:.2f}), training sets of 15 points")
+print("degree-3 features of x = 0.75:", features(np.array([0.75]), 3).round(3))
+```
+
+**The decomposition, measured.** Fit each model on 300 different training sets, then measure bias²,
+variance and the actual test error:
+
+```python cell
+rows = []
+for degree, lam in [(1, 1e-9), (3, 1e-9), (9, 1e-9), (9, 1e-3), (9, 0.1), (9, 10)]:
+    preds = np.array([predict(fit(degree, lam, xs, ys), degree, x_test)
+                      for xs, ys in (sample(15) for _ in range(300))])          # (300 fits, 41 test x)
+    avg = preds.mean(axis=0)
+    bias2 = np.mean((avg - truth(x_test)) ** 2)
+    variance = np.mean(preds.var(axis=0))
+    y_new = truth(x_test) + rng.normal(0, NOISE, preds.shape)                  # fresh noisy test labels
+    measured = np.mean((y_new - preds) ** 2)
+    rows.append({"degree": degree, "λ": lam, "bias²": bias2, "variance": variance, "noise": NOISE**2,
+                 "sum": bias2 + variance + NOISE**2, "measured test MSE": measured})
+pd.set_option("display.precision", 3)
+pd.DataFrame(rows)
+```
+
+- Read across each row: bias² + variance + noise ≈ the test error actually measured on fresh data. The decomposition isn't just theory.
+- Degree 1: bias dominates (underfit). Degree 9 without a penalty: variance dominates (overfit). These are the same settings as the visual above, and the numbers agree closely (the visual uses 60 training sets, this cell 300).
+- A tiny penalty, $\lambda = 0.001$, cuts the degree-9 variance several-fold for almost no bias; $\lambda = 0.1$ is near the sweet spot; $\lambda = 10$ squeezes the polynomial flat and bias dominates again.
+
+**What variance looks like**: 20 fits per model, each on its own 15-point sample.
+
+```python cell
+fig, axes = plt.subplots(1, 3, figsize=(9.6, 3.0), sharey=True)
+grid = np.linspace(0, 1, 200)
+for ax, (degree, lam, title) in zip(axes, [(1, 1e-9, "degree 1"), (9, 1e-9, "degree 9"), (9, 0.1, "degree 9, λ = 0.1")]):
+    for _ in range(20):
+        xs, ys = sample(15)
+        ax.plot(grid, predict(fit(degree, lam, xs, ys), degree, grid), color="C3", alpha=0.3, lw=1)
+    ax.plot(grid, truth(grid), color="C0", lw=2, ls="--")
+    ax.set_ylim(-2, 2)
+    ax.set_title(title)
+    ax.set_xlabel("x")
+fig.suptitle("Same model, 20 training sets: bias (left) and variance (middle)")
+plt.show()
+```
+
+**Learning curves**: does more data help? Training and validation error as the training set grows.
+
+```python cell
+x_val, y_val = sample(500)
+sizes = [10, 15, 25, 40, 70, 120, 200, 400]
+fig, ax = plt.subplots(figsize=(6.4, 3.6))
+for (degree, lam, label), colour in zip([(1, 1e-9, "degree 1 (high bias)"), (9, 1e-9, "degree 9 (high variance)")], ["C1", "C3"]):
+    train_err, val_err = [], []
+    for n in sizes:
+        xs, ys = sample(n)
+        model = fit(degree, lam, xs, ys)
+        train_err.append(np.mean((predict(model, degree, xs) - ys) ** 2))
+        val_err.append(np.mean((predict(model, degree, x_val) - y_val) ** 2))
+    ax.plot(sizes, train_err, color=colour, ls="--", marker="o", ms=3, label=f"{label}: train")
+    ax.plot(sizes, val_err, color=colour, marker="o", ms=3, label=f"{label}: validation")
+    print(f"{label:25s} n=10: train {train_err[0]:.3f} / val {val_err[0]:7.3f} | n=400: train {train_err[-1]:.3f} / val {val_err[-1]:.3f}")
+ax.axhline(NOISE ** 2, color="C0", lw=1, ls=":", label="noise σ²")
+ax.set_xscale("log")
+ax.set_yscale("log")
+ax.set_xlabel("training examples")
+ax.set_ylabel("MSE (log)")
+ax.set_title("Learning curves: more data fixes variance, not bias")
+ax.legend(fontsize=7)
+plt.show()
+```
+
+- **High bias** (degree 1): train and validation errors meet quickly, far above the noise floor. More data doesn't help; more capacity does.
+- **High variance** (degree 9): a huge gap with little data that closes as data grows, down towards the noise level. More data (or regularisation) is the fix.
+
+**Ridge from scratch** (the worked example), then the closed form against scikit-learn on the polynomial model:
+
+```python cell
+xs3, ys3 = np.array([1.0, 2.0, 3.0]), np.array([2.0, 3.0, 5.0])
+xc, yc = xs3 - xs3.mean(), ys3 - ys3.mean()
+for lam in [0, 1, 4]:
+    w = np.sum(xc * yc) / (np.sum(xc ** 2) + lam)
+    sk_w = Ridge(alpha=lam).fit(xs3.reshape(-1, 1), ys3).coef_[0] if lam else LinearRegression().fit(xs3.reshape(-1, 1), ys3).coef_[0]
+    print(f"λ = {lam}: w by hand = {w:.3f} | scikit-learn = {sk_w:.3f}")
+
+def ridge_closed_form(X, y, lam):
+    mu_x, mu_y = X.mean(axis=0), y.mean()
+    Xc, yc = X - mu_x, y - mu_y
+    w = np.linalg.solve(Xc.T @ Xc + lam * np.eye(X.shape[1]), Xc.T @ yc)   # bias not penalised
+    return w, mu_y - mu_x @ w
+
+xs, ys = sample(15)
+P = features(xs, 9)
+w_ours, b_ours = ridge_closed_form(P, ys, 0.1)
+sk = Ridge(alpha=0.1).fit(P, ys)
+print("closed form = scikit-learn Ridge:", np.allclose(w_ours, sk.coef_) and np.isclose(b_ours, sk.intercept_))
+w_free, _ = ridge_closed_form(P, ys, 1e-9)
+print(f"largest |weight|: λ ≈ 0 → {np.abs(w_free).max():,.0f} | λ = 0.1 → {np.abs(w_ours).max():.2f}")
+```
+
+- With $\lambda \approx 0$ the degree-9 weights are huge, cancelling each other to thread the noise; $\lambda = 0.1$ keeps them small. Large weights are what wiggly overfitting looks like inside the model.
+
+**Weight decay**: one gradient step on the ridge cost equals "shrink, then the normal step":
+
+```python cell
+m_, lam, alpha = len(ys), 0.5, 0.1
+w0, b0 = rng.normal(size=P.shape[1]), 0.0
+e = P @ w0 + b0 - ys
+step_ridge = w0 - alpha * (P.T @ e / m_ + lam / m_ * w0)              # gradient of the regularised cost
+step_decay = w0 * (1 - alpha * lam / m_) - alpha * P.T @ e / m_       # decay, then the plain gradient
+print("identical:", np.allclose(step_ridge, step_decay), f"| decay factor per step = {1 - alpha * lam / m_:.5f}")
+```
+
+**Lasso zeroes coefficients, ridge only shrinks them.** Ten features, only three of which matter:
+
+```python cell
+rng2 = np.random.default_rng(3)
+Xf = rng2.normal(size=(100, 10))
+true_w = np.array([3.0, -2.0, 1.5, 0, 0, 0, 0, 0, 0, 0])
+yf = Xf @ true_w + rng2.normal(0, 1.0, 100)
+table = {"true": true_w}
+for name, model in [("OLS", LinearRegression()), ("ridge α=10", Ridge(alpha=10)), ("lasso α=0.1", Lasso(alpha=0.1)),
+                    ("lasso α=0.5", Lasso(alpha=0.5)), ("elastic net", ElasticNet(alpha=0.2, l1_ratio=0.5))]:
+    table[name] = model.fit(Xf, yf).coef_
+coefs = pd.DataFrame(table, index=[f"x{j}" for j in range(10)])
+print("exact zeros:", {name: int(np.sum(np.abs(c) < 1e-12)) for name, c in table.items() if name != "true"})
+coefs
+```
+
+- OLS and ridge give all seven useless features small but non-zero weights. Lasso with $\alpha = 0.1$ already sets 3 of them to exactly 0 and shrinks the others close to it; with $\alpha = 0.5$ all 7 are gone and only the three real features remain (shrunk more): automatic feature selection. Elastic net sits in between.
+
+**Choosing λ with a validation set:**
+
+```python cell
+x_tr, y_tr = sample(30)
+x_va, y_va = sample(200)
+x_te, y_te = sample(1000)
+lams = np.logspace(-6, 2, 17)
+val = [np.mean((predict(fit(9, l, x_tr, y_tr), 9, x_va) - y_va) ** 2) for l in lams]
+best = lams[int(np.argmin(val))]
+final = fit(9, best, x_tr, y_tr)
+print(f"best λ on validation = {best:.0e} (validation MSE {min(val):.3f}) | test MSE, once: {np.mean((predict(final, 9, x_te) - y_te) ** 2):.3f}")
+
+fig, ax = plt.subplots(figsize=(6.4, 3.2))
+ax.plot(lams, val, marker="o", ms=3)
+ax.axvline(best, color="C3", ls="--", lw=1)
+ax.set_xscale("log")
+ax.set_yscale("log")
+ax.set_xlabel("λ (log scale)")
+ax.set_ylabel("validation MSE")
+ax.set_title("Validation curve: too little λ overfits, too much underfits")
+plt.show()
+```
+
+- The curve is U-shaped: small $\lambda$ overfits (high variance), large $\lambda$ underfits (high bias). The test score, computed once with the chosen $\lambda$, is close to the validation score, because $\lambda$ was chosen on data the test set never touched. Lesson 17 replaces the single validation set with cross-validation.
+
+## Applications & trade-offs
+
+- **Ridge**: the default for linear models with many or correlated features (genomics, marketing mix, text); `LogisticRegression` in scikit-learn is L2-regularised by default.
+- **Lasso / elastic net**: when interpretability and sparse models matter, or to screen thousands of candidate features; elastic net when features come in correlated groups.
+- **Weight decay** is in nearly every neural network optimizer (`AdamW`'s `weight_decay`, LLM module); dropout, early stopping and data augmentation are other regularisers (lessons 06 and 38).
+- **Trade-off**: regularisation always adds some bias. Worth it whenever variance is the bigger problem, which is typical with little data or many features. With huge data and a model that's too simple, it only hurts.
+
+## Common mistakes
+
+<Callout type="warning" title="Regularising unscaled features">
+
+The penalty $\lambda\sum w_j^2$ compares weights directly, so a feature measured in small units
+(which needs a large weight) is punished far more than one in large units. Same information, two units:
+
+</Callout>
+
+```python cell
+rng3 = np.random.default_rng(4)
+dist_km = rng3.uniform(1, 20, 200)
+size_m2 = rng3.uniform(50, 250, 200)
+price = 2.0 * size_m2 / 100 - 0.15 * dist_km + rng3.normal(0, 0.3, 200)
+# the same size feature in three units; "per_100m2" = how many units 100 m² is
+for unit, size_feature, per_100m2 in [("100 m²", size_m2 / 100, 1), ("m²", size_m2, 100), ("km²", size_m2 / 1e6, 1e-4)]:
+    w = Ridge(alpha=50).fit(np.column_stack([size_feature, dist_km]), price).coef_
+    print(f"size in {unit:6s}: weight {w[0]:9.4f} → effect of +100 m² = {w[0] * per_100m2:.3f}  (true 2.000)")
+scaled = make_pipeline(StandardScaler(), Ridge(alpha=50)).fit(np.column_stack([size_m2 / 1e6, dist_km]), price)
+w_km2 = scaled[-1].coef_[0] / scaled[0].scale_[0]               # back to raw km² units (lesson 10)
+print(f"size in km², standardised first: effect of +100 m² = {w_km2 * 1e-4:.3f}")
+```
+
+The same $\lambda$ gives three different answers depending only on the unit. In m² the weight needed
+is tiny (0.02), so the penalty barely touches it; in km² it needs to be about 20,000, so the penalty
+wipes it out. Fix: standardise before any penalised model (a `Pipeline` with `StandardScaler`).
+Then the answer (1.584) is the same whatever unit you start from; the shrinkage that remains is the
+real effect of $\lambda = 50$, which you tune like any $\lambda$.
+
+<Callout type="warning" title="Same alpha, different meaning: Ridge vs Lasso vs LogisticRegression">
+
+scikit-learn's `Ridge` minimises $\lVert y - Xw\rVert^2 + \alpha\lVert w\rVert^2$, but `Lasso` minimises
+$\frac{1}{2n}\lVert y - Xw\rVert^2 + \alpha\lVert w\rVert_1$, and `LogisticRegression` uses `C`, the
+**inverse** strength. The same number means very different penalties:
+
+</Callout>
+
+```python cell
+print("Ridge(alpha=1): ", Ridge(alpha=1.0).fit(Xf, yf).coef_[:3].round(2))
+print("Lasso(alpha=1): ", Lasso(alpha=1.0).fit(Xf, yf).coef_[:3].round(2))
+print("Lasso(alpha=0.01):", Lasso(alpha=0.01).fit(Xf, yf).coef_[:3].round(2))
+```
+
+`Ridge(alpha=1)` barely changes anything on 100 examples; `Lasso(alpha=1)` shrinks hard. Fix: don't
+carry an $\alpha$ from one estimator to another; tune it for each one on a log-scale grid.
+
+<Callout type="warning" title="Choosing λ on the test set">
+
+Sweeping $\lambda$ and keeping the value with the best **test** score makes the test score part of
+training: it is then an optimistic, biased estimate. Choose $\lambda$ on a validation set or by
+cross-validation (lesson 17); look at the test set once.
+
+</Callout>
+
+<Callout type="warning" title="Penalising the bias">
+
+Adding a column of 1s to $X$ and then applying $\lambda I$ to every weight shrinks the intercept too,
+pulling all predictions towards 0. The bias doesn't cause overfitting. Centre the data (as
+`ridge_closed_form` does) or exclude it from the penalty; scikit-learn never penalises `intercept_`.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: training error 2%, validation 15%, human-level error 1%. Bias or variance problem? Two fixes?">
+
+Variance (a large train–validation gap; training error is already near human level). More data, stronger regularisation, a smaller model, or early stopping/dropout for neural nets.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: training and validation error are both 14%, human-level 2%. Will 10× more data help?">
+
+No: the learning curves have already met, far above the noise floor (high bias). Add features or capacity, or decrease λ.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: with weight decay, α = 0.1, λ = 2, m = 100, by what factor is each weight multiplied before the gradient step?">
+
+$1 - \alpha\lambda/m = 1 - 0.1 \cdot 2/100 = 0.998$.
+
+</Reveal>
+
+## Say it in an interview
+
+> "Expected test error decomposes into bias², variance and irreducible noise. I diagnose which one
+> dominates from the train–validation gap and learning curves: high bias means a more expressive model;
+> high variance means more data or regularisation. Ridge adds λ‖w‖², which is weight decay in the
+> gradient and keeps XᵀX + λI invertible; lasso's L1 penalty drives some weights exactly to zero. I tune
+> λ on validation data, on standardised features."
+
+<KeyTakeaways>
+
+- Expected test error = bias² + variance + noise; it can be measured by refitting on many training sets.
+- Underfitting: both errors high and close. Overfitting: a large train–validation gap. Learning curves tell you whether more data will help.
+- **Ridge (L2)**: shrinks weights (weight decay), closed form $(X^\top X + \lambda I)^{-1}X^\top y$; **lasso (L1)**: exact zeros, feature selection; **elastic net**: both.
+- Standardise before regularising, never penalise the bias, and choose $\lambda$ on validation data.
+- Regularisation trades a little bias for a lot less variance.
+
+</KeyTakeaways>
+
+<References>
+
+- Stuart Geman, Elie Bienenstock, René Doursat, ["Neural Networks and the Bias/Variance Dilemma"](https://doi.org/10.1162/neco.1992.4.1.1), Neural Computation (1992).
+- Arthur E. Hoerl, Robert W. Kennard, ["Ridge Regression: Biased Estimation for Nonorthogonal Problems"](https://doi.org/10.1080/00401706.1970.10488634), Technometrics (1970).
+- Robert Tibshirani, ["Regression Shrinkage and Selection via the Lasso"](https://doi.org/10.1111/j.2517-6161.1996.tb02080.x), Journal of the Royal Statistical Society B (1996); Hui Zou, Trevor Hastie, ["Regularization and Variable Selection via the Elastic Net"](https://doi.org/10.1111/j.1467-9868.2005.00503.x) (2005).
+- Andrew Ng, [Machine Learning Specialization](https://www.coursera.org/specializations/machine-learning-introduction), course 1 week 3 (overfitting, regularisation) and course 2 week 3 (advice for applying ML: bias/variance, learning curves).
+- Trevor Hastie, Robert Tibshirani, Jerome Friedman, [_The Elements of Statistical Learning_](https://hastie.su.domains/ElemStatLearn/), sections 3.4 (shrinkage) and 7.3 (bias–variance); scikit-learn, [Linear models](https://scikit-learn.org/stable/modules/linear_model.html).
+
+</References>

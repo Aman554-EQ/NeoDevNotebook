@@ -1,0 +1,131 @@
+{
+  "module": "ml",
+  "lesson": "word-embeddings",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "bde3cd564818e6a5",
+      "stdout": "dot products between one-hot vectors (every pair of different words is 0): [1.0, 0.0, 0.0, 0.0, 0.0]\nembedding lookup = one-hot × matrix: True\nnegative-sampling loss: −log σ(2) − log σ(1) = 0.1269 + 0.3133 = 0.4402 | gradient factors -0.1192 and 0.2689\nPMI(coffee, cup) = log(10 / (1000 · 0.05 · 0.04)) = 1.609\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.27,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "c044ee8f388dc17d",
+      "stdout": "17,005,207 words, 253,854 distinct; keeping the 30,000 most frequent covers 95.9% of the text\nmost frequent: ['the', 'of', 'and', 'one', 'in', 'a', 'to', 'zero', 'nine', 'two'] | rank 29,999: batavian (22 times)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 5.37,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "1d182cb5317e2711",
+      "stdout": "23,650,114 distinct co-occurring pairs, 18,309,736 with positive PMI (2.03% of the matrix)\nembeddings (30000, 100): no training loop, one sparse SVD\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 21.51,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "6061da79713ba3ef",
+      "stdout": "hand-written gradient = autograd: True\nsubsampling kept 7,988,283 of 16,315,126 words → 47,923,488 (centre, context) pairs\n11,701 steps of 4096 pairs with 5 negatives each\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 144.22,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "1e92785a13b57afd",
+      "stdout": "   france | PPMI+SVD: toulouse, provence, belgium, nantes, paris, duc\n          | skip-gram: italy, spain, netherlands, belgium, commune, portugal\n computer | PPMI+SVD: computers, hardware, computing, machines, workstation, systems\n          | skip-gram: computers, computing, hardware, supercomputer, hobbyist, firmware\n    three | PPMI+SVD: four, five, two, zero, six, pmid\n          | skip-gram: four, five, six, two, seven, one\n     good | PPMI+SVD: things, nothing, your, say, too, doing\n          | skip-gram: bad, childish, shouldn, caring, needless, pleasing\n     king | PPMI+SVD: iii, throne, prince, iv, crowned, ii\n          | skip-gram: pretender, valois, valdemar, tiglath, conqueror, rehoboam\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.08,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "f2515de929799a51",
+      "stdout": "12,268 questions with all four words in the vocabulary\n PPMI+SVD: accuracy 30.1% (semantic 27.9%, syntactic 31.2%)\nskip-gram: accuracy 20.3% (semantic 18.7%, syntactic 21.1%)\nman : king :: woman : ?  PPMI+SVD → marries    skip-gram → isabella\nfrance : paris :: italy : ?  PPMI+SVD → venice     skip-gram → bologna\njapan : tokyo :: china : ?  PPMI+SVD → shanghai   skip-gram → guangzhou\nbig : bigger :: small : ?  PPMI+SVD → larger     skip-gram → larger\nman : he :: woman : ?  PPMI+SVD → she        skip-gram → she\nwalking : walked :: swimming : ?  PPMI+SVD → thanked    skip-gram → thrill\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.5,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "040f088b8f360b0c",
+      "stdout": "variance explained by 3 components: 57%\n     man: (-0.48, +0.11, -0.02)\n   woman: (-0.57, +0.09, +0.16)\n    king: (-0.09, -0.60, -0.08)\n   queen: (-0.22, -0.44, -0.00)\n     boy: (-0.53, +0.29, -0.15)\n    girl: (-0.60, +0.09, +0.14)\n  france: (+0.44, -0.25, +0.29)\n   paris: (+0.32, +0.25, +0.02)\n   italy: (+0.48, -0.20, +0.10)\n    rome: (+0.34, -0.06, -0.69)\n germany: (+0.54, +0.20, +0.31)\n  berlin: (+0.39, +0.53, -0.09)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "fc84e53d513675d6",
+      "stdout": "    dancer: -0.163 (towards she)\n     nurse: -0.077 (towards she)\n secretary: -0.013 (towards she)\n   captain: +0.013 (towards he)\n    doctor: +0.045 (towards he)\n   soldier: +0.053 (towards he)\n    lawyer: +0.053 (towards he)\n scientist: +0.087 (towards he)\n   teacher: +0.151 (towards he)\n  engineer: +0.153 (towards he)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.03,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "2a75a78dc0a3f182",
+      "stdout": "longest skip-gram vectors: bwv, agave, finalist, gwh, est, nfc | 'the' 1.30, 'france' 2.63\nfrance: by dot product → finalist, unctad, unido, duc, bonaparte, luxembourg\n        by cosine      → italy, spain, netherlands, belgium, commune, portugal\ndog: by dot product → terrier, haliotis, hound, equus, canis, leopard\n     by cosine      → hound, dogs, squirrel, terrier, leopard, toothed\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 10,
+      "hash": "053cbf18c63d1998",
+      "stdout": " PPMI+SVD: accuracy excluding the question words 30.1% | not excluding them 12.3%\nskip-gram: accuracy excluding the question words 20.3% | not excluding them 2.7%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 2.28,
+      "device": "cpu"
+    },
+    {
+      "index": 11,
+      "hash": "a9dacfeb0416a3a6",
+      "stdout": "paris → row 1054\nparisian → row 21814\n",
+      "result": null,
+      "images": [],
+      "error": "KeyError: 'covid'",
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

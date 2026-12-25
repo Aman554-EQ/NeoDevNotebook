@@ -1,0 +1,133 @@
+{
+  "module": "ml",
+  "lesson": "lab-sentiment-lstm-vs-distilbert",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "1769c650493a7b14",
+      "stdout": "device cuda | SMALL = False | DistilBERT: 22,500 training reviews of up to 256 tokens | 25,000 test reviews\ntorch 2.11.0+cu128 | NVIDIA GeForce RTX 5060 Ti\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 2.23,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 2,
+      "hash": "787ba8876e185dbf",
+      "stdout": "train 25,000 reviews, test 25,000 | share positive: train 0.50, test 0.50\nwords per review: median 173, 90th percentile 454, longest 2,459\nexample: This film was probably inspired by Godard's Masculin, féminin and I urge you to see that film instead.  The film has two strong elements and those are, (1) the realistic acting (2) the impressive, undeservedly good, photo. Apart from that, what strikes me most is the endless stream of silliness. Len … → label 0\n",
+      "result": null,
+      "images": [
+        "cell-02-1.svg"
+      ],
+      "error": null,
+      "seconds": 1.51,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 3,
+      "hash": "26b03241623f87fb",
+      "stdout": "TF-IDF + logistic regression (C = 16, chosen on validation): 200,000 features\ntest accuracy 90.52% | F1 0.9051\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 26.82,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 4,
+      "hash": "22348caf123d0730",
+      "stdout": "vocabulary 20,002 | validation tokens covered 96.9% | reviews longer than 256 tokens: 29%\nfirst review as ids: [10, 1689, 10, 243, 1978, 4403, 36, 60, 382, 1109, 84, 5] → ['i', 'rented', 'i', 'am', 'curious', 'yellow', 'from', 'my', 'video', 'store', 'because', 'of']\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 7.33,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 5,
+      "hash": "77ddaa91a5b1e09b",
+      "stdout": "epoch 1: last batch loss 0.439 | validation accuracy 76.08%\nepoch 2: last batch loss 0.258 | validation accuracy 83.76%\nepoch 3: last batch loss 0.234 | validation accuracy 85.04%\nepoch 4: last batch loss 0.240 | validation accuracy 85.60%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 76.26,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 6,
+      "hash": "3559d7162b9872c3",
+      "stdout": "LSTM test accuracy 84.75% | F1 0.8448\nconfusion matrix (rows: true negative / positive):\n [[10811  1689]\n [ 2124 10376]]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.3,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 7,
+      "hash": "4bb5e9e948b0a8ac",
+      "stdout": "WordPiece tokens per review: median 224 | truncated at 256: 41% of reviews\nstart of the first review: ['[CLS]', 'we', 'always', 'watch', 'american', 'movies', 'with', 'their', 'particular', 'accents', 'from', 'each', 'region', '(', 'south', ',']\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 45.75,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 8,
+      "hash": "ddd8c9aba005a195",
+      "stdout": "step    0 of 704: loss 0.691 | learning rate 1.2e-06\nstep  176 of 704: loss 0.347 | learning rate 4.0e-05\nstep  352 of 704: loss 0.174 | learning rate 2.7e-05\nstep  528 of 704: loss 0.229 | learning rate 1.3e-05\nafter 1 epoch: validation accuracy 91.60%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 115.33,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 9,
+      "hash": "c12540df5430e5f5",
+      "stdout": "                             accuracy      F1 parameters ≈ multiply-adds per review\nTF-IDF + logistic regression   90.52%  0.9051       0.2M                        268\nBiLSTM (from scratch)          84.75%  0.8448       2.8M                 94 million\nDistilBERT (fine-tuned)        91.38%  0.9131      67.0M               17.6 billion\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 54.48,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 10,
+      "hash": "8a6b929cefc730a8",
+      "stdout": "         reviews TF-IDF + logistic regression BiLSTM (from scratch) DistilBERT (fine-tuned)\n≤128        6465                        90.7%                 88.2%                   93.1%\n129–256    11482                        90.6%                 87.1%                   93.3%\n257–512     5246                        90.3%                 79.0%                   87.6%\n>512        1807                        90.1%                 73.8%                   83.8%\n\nDistilBERT said positive with p = 0.994; label negative:\n   This is definitely one of the best Kung fu movies in the history of Cinema. The screenplay is really well done (which is not often the case for this type of movies) and you can see that Chuck (in one of his first role)is a great actor. The final fight with the …\n\nDistilBERT said positive with p = 0.994; label negative:\n   This movie was pure genius. John Waters is brilliant. It is hilarious and I am not sick of it even after seeing it about 20 times since I bought it a few months ago. The acting is great, although Ricki Lake could have been better. And Johnny Depp is magnificen …\n\nDistilBERT said positive with p = 0.993; label negative:\n   I really liked this quirky movie. The characters are not the bland beautiful people that show up in so many movies and on TV. It has a realistic edge, with a captivating story line. The main title sequence alone makes this movie fun to watch. …\n\nDistilBERT wrong where the LSTM was right: 1073 | the reverse: 2732\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.03,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 11,
+      "hash": "a6aa0d5bd64671eb",
+      "stdout": "                                                               TF-IDF  LSTM  DistilBERT\nThis film was not good at all.                                   0.01  0.12        0.02\nI expected to hate it, but it was wonderful.                     0.97  0.96        0.99\nOh great, another two hours of my life I will never get back.    0.48  0.17        0.80\nThe acting was terrible but I loved every minute.                0.08  0.02        0.46\nA masterpiece.                                                   1.00  1.00        0.98\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.07,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    }
+  ]
+}

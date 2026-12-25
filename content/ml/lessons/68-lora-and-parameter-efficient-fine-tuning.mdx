@@ -1,0 +1,408 @@
+---
+title: LoRA & parameter-efficient fine-tuning
+summary: "Fine-tuning without updating every weight. What full fine-tuning costs in memory, LoRA's low-rank update W' = W + (α/r)BA written from scratch, why B starts at zero, how much rank you need and why a low-rank update works at all, merging the update for zero extra latency, and swapping small adapters per task; adapters, prefix tuning and prompt tuning in brief. A network pre-trained on digits is adapted to clothing images on a CPU."
+estimatedMinutes: 35
+difficulty: hard
+section: Efficient models & metrics
+hardware: cpu
+objectives:
+  - Compute the memory and parameter cost of full fine-tuning and of LoRA for a given model
+  - Implement a LoRA layer from scratch and explain its initialisation and its α/r scaling
+  - Compare head-only, LoRA at several ranks and full fine-tuning on a real adaptation task
+  - Merge a LoRA update into the base weights and verify the merged model is identical
+prerequisites:
+  - Training, fine-tuning & transfer learning
+  - Linear algebra for ML
+  - Dimensionality reduction
+tags: [lora, peft, fine-tuning, low-rank, adapters, prefix-tuning, prompt-tuning, transfer-learning]
+---
+
+## Analogy
+
+A city wants to change how traffic flows. Rebuilding every street (full fine-tuning) works, but it's
+expensive, and you'd need a whole new city for each plan. Instead, the planners leave the streets
+alone and add a few one-way signs and new lanes at key junctions (LoRA): a small, cheap overlay on
+the existing network. Different plans are different sets of signs, swapped in overnight, and if you
+like one you can paint it permanently into the streets.
+
+Where it breaks down: a few signs can't turn a grid into a ring road. When the new task is very
+different from what the network was built for, a small low-rank change recovers most, but not all,
+of what a full rebuild would. This lesson measures how much.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Full fine-tuning**: update every weight of a pre-trained model on the new task. With Adam in 32-bit, each parameter costs 16 bytes during training (the weight, its gradient and two moment estimates), plus a full copy of the model per task.
+- **Parameter-efficient fine-tuning (PEFT)**: freeze the pre-trained weights and train a small number of new parameters: adapters, LoRA, prefix or prompt tuning.
+- **LoRA** (low-rank adaptation): for a frozen weight $W \in \mathbb{R}^{d \times k}$, learn $\Delta W = \tfrac{\alpha}{r} BA$ with $B \in \mathbb{R}^{d \times r}$, $A \in \mathbb{R}^{r \times k}$ and a small **rank** $r$; the layer computes $Wx + \tfrac{\alpha}{r} B(Ax)$.
+- **Rank** $r$: the inner size of the product; $\Delta W$ has rank at most $r$. Typical values 4–64. **α**: a scaling constant; the effective scale is $\alpha / r$.
+- **Merging**: replace $W$ by $W + \tfrac{\alpha}{r}BA$ after training, so inference costs exactly what the base model costs.
+- **Adapters**: small bottleneck MLPs inserted after layers (down-project, non-linearity, up-project, residual). They add a little latency at inference.
+- **Prefix tuning / prompt tuning**: learn a few vectors that are prepended to every layer's keys and values (prefix) or to the input embeddings (prompt), leaving the model untouched.
+- **Intrinsic dimension**: fine-tuning a large pre-trained model can be done within a surprisingly low-dimensional subspace of its weights; the observation LoRA builds on.
+
+</Callout>
+
+## See it
+
+<LowRankMatrixViz />
+
+What to notice: a $512 \times 512$ weight has 262,144 numbers; a rank-$r$ update needs only
+$r(512 + 512)$. The accuracies are this lesson's real results: rank 4 already recovers most of the
+gap between training a new head alone and fine-tuning everything.
+
+## The formulas
+
+<Formula title="The LoRA layer">
+
+$$
+h = W_0 x + \Delta W x = W_0 x + \frac{\alpha}{r}\, B A x,
+\qquad A \sim \mathcal{N}(0, \sigma^2),\quad B = 0 \text{ at the start}
+$$
+
+<InPlainWords>
+
+- $W_0$ (the pre-trained weight) is frozen; only $A$ and $B$ train. $Ax$ squeezes the input to $r$ numbers, $B$ expands them back to $d$: the update can only act within an $r$-dimensional subspace.
+- With $B = 0$, $\Delta W = 0$: the adapted model starts _exactly_ as the pre-trained one, so fine-tuning begins from the known-good point. $A$ must be random, or no gradient would ever flow (the first mistake below).
+- At the first step, $\partial L / \partial B = \tfrac{\alpha}{r}\, g\,(Ax)^\top$ is non-zero (with $g$ the gradient at $h$), while $\partial L / \partial A = \tfrac{\alpha}{r}\, B^\top g\, x^\top$ is zero; $A$ starts learning once $B$ has moved.
+- Dividing by $r$ keeps the update's scale roughly constant when you change the rank, so a learning rate tuned at one rank transfers to another.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="What it saves">
+
+$$
+\text{trainable} = r\,(d + k) \ \text{ instead of } \ d\,k, \qquad
+\text{fraction} = \frac{r\,(d + k)}{d\,k}
+$$
+
+<InPlainWords>
+
+- For a $4096 \times 4096$ attention projection (a 7-billion-parameter LLM), $r = 8$ trains $8 \cdot 8192 = 65{,}536$ numbers instead of 16.8 million: 0.39%.
+- The frozen weights still have to be in memory, but they need no gradients or optimiser states, which are the bulk of training memory with Adam. That's what lets a single GPU fine-tune models it could never fully train (QLoRA adds a 4-bit base model; the LLM module).
+- Each task's adapter is tiny, so one base model can serve many tasks by swapping adapters.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Why a low-rank update can be enough">
+
+$$
+\Delta W = U \Sigma V^\top = \sum_{i} \sigma_i u_i v_i^\top, \qquad
+\text{share of } \lVert \Delta W \rVert_F^2 \text{ in the top } r: \ \frac{\sum_{i \le r} \sigma_i^2}{\sum_i \sigma_i^2}
+$$
+
+<InPlainWords>
+
+- Any weight change can be written as a sum of rank-1 pieces, ordered by size (lesson 28's SVD). If most of its size sits in the first few, a rank-$r$ LoRA can represent nearly the same change.
+- Aghajanyan et al. (2021) and Hu et al. (2022) found that for large pre-trained language models the useful part of fine-tuning has a very low "intrinsic" rank. On small networks and big task changes it's less extreme, as cell 5 shows.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="parameter and memory arithmetic">
+
+- One $1000 \times 1000$ layer: full fine-tuning trains $10^6$ weights; LoRA with $r = 4$ trains $4 \cdot (1000 + 1000) = 8{,}000$, 0.8%.
+- A 7-billion-parameter model with Adam in float32: $7 \cdot 10^9 \cdot 16$ bytes $= 112$ GB just for weights, gradients and optimiser states, before activations. With LoRA on 0.5% of the parameters, the trainable part costs $0.035 \cdot 10^9 \cdot 16 = 0.56$ GB, and the frozen weights $7 \cdot 10^9 \cdot 2 = 14$ GB in 16-bit.
+- Scaling: with $\alpha = 8$ and $r = 4$, the update is $2\,BA$; with $r = 16$ and $\alpha = 32$, still $2\,BA$.
+- Cell 1 computes these numbers.
+
+</WorkedExample>
+
+## Algorithm
+
+Fine-tuning with LoRA:
+
+1. Load the pre-trained model; freeze all its parameters.
+2. Choose which layers to adapt (in transformers: usually the attention projections $W_Q, W_V$, often all linear layers) and a rank $r$ and $\alpha$ (a common start: $r = 8$, $\alpha = 16$).
+3. Wrap each chosen layer: $h = W_0 x + \tfrac{\alpha}{r} B A x$ with $A$ random, $B = 0$. Add a new head if the output space changed; train the head too.
+4. Train only $A$, $B$ (and the head) with a normal optimiser, often with a higher learning rate than full fine-tuning (1e-4 to 1e-3).
+5. Deploy: merge ($W \leftarrow W_0 + \tfrac{\alpha}{r}BA$) for zero overhead, or keep adapters separate and swap them per task or user.
+
+## Code
+
+**The cost arithmetic**, the worked example:
+
+```python cell
+import copy
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import torch
+import torch.nn.functional as F
+from torch import nn
+from torchvision import datasets
+
+d = k = 1000
+print(f"1000×1000 layer: full {d * k:,} | LoRA r = 4: {4 * (d + k):,} ({4 * (d + k) / (d * k):.1%})")
+print(f"4096×4096 projection, r = 8: {8 * 8192:,} of {4096**2:,} ({8 * 8192 / 4096**2:.2%})")
+n = 7e9
+print(f"7B model, Adam in float32: {n * 16 / 1e9:.0f} GB | LoRA on 0.5%: trainable part {0.005 * n * 16 / 1e9:.2f} GB + frozen weights in 16-bit {n * 2 / 1e9:.0f} GB")
+```
+
+**A LoRA layer from scratch**, and what $B = 0$ means at the start:
+
+```python cell
+class LoRALinear(nn.Module):
+    """Wraps a frozen nn.Linear: y = W0 x + (alpha / r) B A x."""
+
+    def __init__(self, base: nn.Linear, r: int, alpha: float):
+        super().__init__()
+        self.base, self.r, self.scale = base, r, alpha / r
+        for p in self.base.parameters():
+            p.requires_grad_(False)                                    # the pre-trained weight is frozen
+        self.A = nn.Parameter(torch.randn(r, base.in_features) / base.in_features**0.5)
+        self.B = nn.Parameter(torch.zeros(base.out_features, r))       # zero: the update starts at 0
+
+    def forward(self, x):
+        return self.base(x) + self.scale * (x @ self.A.T) @ self.B.T
+
+    def merged(self) -> nn.Linear:
+        """A plain nn.Linear with W0 + (alpha / r) B A: no extra cost at inference."""
+        layer = copy.deepcopy(self.base)
+        with torch.no_grad():
+            layer.weight += self.scale * self.B @ self.A
+        return layer
+
+torch.manual_seed(0)
+base_layer = nn.Linear(6, 4)
+lora = LoRALinear(base_layer, r=2, alpha=4)
+x = torch.randn(3, 6)
+print("at the start, LoRA output = base output:", torch.equal(lora(x), base_layer(x)))
+lora(x).pow(2).sum().backward()
+print(f"first gradients: |∂L/∂B| = {lora.B.grad.norm():.3f}, |∂L/∂A| = {lora.A.grad.norm():.3f} (zero until B moves)")
+print("trainable:", [name for name, p in lora.named_parameters() if p.requires_grad])
+```
+
+**The task**: a small MLP pre-trained on handwritten digits (MNIST), adapted to photos of clothing
+(Fashion-MNIST, same size, 10 classes, very different images):
+
+```python cell
+def load(cls, train):
+    ds = cls("data", train=train, download=True)
+    return ds.data.float().div(255).reshape(-1, 784), ds.targets
+
+X_digits, y_digits = load(datasets.MNIST, True)
+X_digits_test, y_digits_test = load(datasets.MNIST, False)
+X_fashion, y_fashion = load(datasets.FashionMNIST, True)
+X_fashion_test, y_fashion_test = load(datasets.FashionMNIST, False)
+
+def fit(model, X, y, epochs=3, lr=1e-3):
+    params = [p for p in model.parameters() if p.requires_grad]
+    opt = torch.optim.Adam(params, lr=lr)
+    g = torch.Generator().manual_seed(0)
+    for _ in range(epochs):
+        for idx in torch.randperm(len(X), generator=g).split(128):
+            loss = F.cross_entropy(model(X[idx]), y[idx])
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+    return model
+
+def accuracy(model, X, y):
+    with torch.no_grad():
+        return (model(X).argmax(1) == y).float().mean().item()
+
+torch.manual_seed(0)
+pretrained = nn.Sequential(nn.Linear(784, 512), nn.ReLU(), nn.Linear(512, 512), nn.ReLU(), nn.Linear(512, 10))
+fit(pretrained, X_digits, y_digits)
+print(f"pre-trained on digits: test accuracy {accuracy(pretrained, X_digits_test, y_digits_test):.2%} | {sum(p.numel() for p in pretrained.parameters()):,} parameters")
+```
+
+**Five ways to adapt it**: a new head only, LoRA (on both hidden layers, $\alpha = 2r$) at four ranks,
+and full fine-tuning. Same data, same 3 epochs:
+
+```python cell
+def adapt(kind, r=0):
+    torch.manual_seed(1)
+    model = copy.deepcopy(pretrained)
+    if kind != "full":
+        for p in model.parameters():
+            p.requires_grad_(False)
+    if kind == "lora":
+        model[0], model[2] = LoRALinear(model[0], r, 2 * r), LoRALinear(model[2], r, 2 * r)
+    model[4] = nn.Linear(512, 10)                                      # a new head for the new classes
+    return model
+
+total = sum(p.numel() for p in pretrained.parameters())
+results, adapted = [], {}
+for kind, r in [("head only", 0), ("lora", 1), ("lora", 4), ("lora", 16), ("lora", 64), ("full", 0)]:
+    model = fit(adapt(kind, r), X_fashion, y_fashion)
+    name = f"LoRA r = {r}" if kind == "lora" else kind
+    adapted[name] = model
+    trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
+    results.append({"method": name, "trainable": f"{trainable:,}", "% of the model": f"{trainable / total:.1%}",
+                    "Fashion test accuracy": f"{accuracy(model, X_fashion_test, y_fashion_test):.2%}"})
+print(pd.DataFrame(results).to_string(index=False))
+```
+
+- A new head on frozen digit features gets 77%; full fine-tuning 87%. LoRA at rank 4 closes most of that gap while training about 2% of the weights, and rank 64 is within a fraction of a point of full fine-tuning with less than a quarter of the trainable parameters.
+- The head alone has to classify clothes with features learned for digits; LoRA lets every layer bend its features a little towards the new task.
+
+**Merging**: fold the update into the weights and check nothing changed:
+
+```python cell
+lora_model = adapted["LoRA r = 4"]
+merged = nn.Sequential(lora_model[0].merged(), nn.ReLU(), lora_model[2].merged(), nn.ReLU(), lora_model[4])
+with torch.no_grad():
+    same_logits = torch.allclose(lora_model(X_fashion_test), merged(X_fashion_test), atol=1e-4)
+    same_classes = torch.equal(lora_model(X_fashion_test).argmax(1), merged(X_fashion_test).argmax(1))
+print(f"on 10,000 test images: LoRA model = merged model (logits to 1e-4) {same_logits} | same predicted class for every image {same_classes}")
+print(f"merged: {sum(p.numel() for p in merged.parameters()):,} parameters, the same layers as the base model; accuracy {accuracy(merged, X_fashion_test, y_fashion_test):.2%}")
+adapter_bytes = sum(p.numel() for n, p in lora_model.named_parameters() if p.requires_grad) * 4
+print(f"what you store per task: the adapter and head, {adapter_bytes / 1024:.0f} KB, vs {total * 4 / 1024**2:.1f} MB for a full copy")
+```
+
+**Is the full fine-tuning update low-rank?** Its singular values, layer by layer:
+
+```python cell
+full = adapted["full"]
+fig, ax = plt.subplots(figsize=(6.4, 3.2))
+for i, name in [(0, "layer 1 (784→512)"), (2, "layer 2 (512→512)")]:
+    delta = full[i].weight.detach() - pretrained[i].weight.detach()
+    s = torch.linalg.svdvals(delta)
+    energy = (s**2).cumsum(0) / (s**2).sum()
+    print(f"{name}: share of ‖ΔW‖² in the top 1 / 4 / 16 / 64 directions: "
+          + " / ".join(f"{energy[k - 1]:.0%}" for k in [1, 4, 16, 64]) + f" | rank for 90%: {int((energy < 0.9).sum()) + 1} of {len(s)}")
+    ax.plot(range(1, 129), (s / s[0])[:128], label=name)
+ax.set_xlabel("singular value index")
+ax.set_ylabel("σᵢ / σ₁")
+ax.legend()
+plt.show()
+```
+
+- The singular values fall off quickly at first, then slowly: the top 16 directions hold well over half of the change (62% and 72%), but 90% needs about 67 of 512. So the update full fine-tuning found is _not_ truly low-rank here, yet rank 4 got most of the accuracy. A low-rank update doesn't have to reproduce full fine-tuning's update, only to solve the task. In large pre-trained transformers the effect is stronger: their features are general enough that small changes suffice.
+
+## Applications & trade-offs
+
+- **Where LoRA is used**: fine-tuning LLMs on a single GPU (with QLoRA's 4-bit base model, the LLM module), per-customer or per-task adapters served from one base model, style adapters for diffusion models (Stable Diffusion LoRAs), and any setting where storing a full model copy per task is too expensive.
+- **LoRA vs full fine-tuning**: LoRA uses far less training memory, gives tiny checkpoints and swaps tasks cheaply; it can lag on tasks far from pre-training (as here, 1–3 points) and learns less new knowledge (Biderman et al., 2024: "LoRA learns less and forgets less"). Full fine-tuning remains the ceiling when you can afford it.
+- **LoRA vs adapters vs prompt tuning**: adapters add layers, so a little inference latency; prefix and prompt tuning train only a few vectors and work best on very large models; LoRA can be merged and adds nothing at inference, which made it the default.
+- **Choices**: which layers (all linear layers usually beats attention-only), rank (start at 8–16; raise it if the task is far from pre-training), $\alpha$ (often $2r$), learning rate (higher than for full fine-tuning). Variants: DoRA, LoRA+, rsLoRA, AdaLoRA.
+
+## Common mistakes
+
+<Callout type="warning" title="Initialising both A and B to zero">
+
+Zero for $B$ makes the update start at 0. Zero for $A$ as well makes every gradient zero: $\partial L / \partial B$
+contains $Ax = 0$ and $\partial L / \partial A$ contains $B = 0$, so neither ever moves:
+
+</Callout>
+
+```python cell
+def adapt_zero_init(r=4):
+    model = adapt("lora", r)
+    with torch.no_grad():
+        for layer in (model[0], model[2]):
+            layer.A.zero_()
+    return model
+
+stuck = fit(adapt_zero_init(), X_fashion, y_fashion)
+print(f"after training: |B| = {stuck[0].B.norm():.1f}, |A| = {stuck[0].A.norm():.1f} | accuracy {accuracy(stuck, X_fashion_test, y_fashion_test):.2%} "
+      f"(head only: {accuracy(adapted['head only'], X_fashion_test, y_fashion_test):.2%})")
+```
+
+The adapters never leave zero; only the new head trains, so the result is head-only training (76.87%
+against 76.90%; the tiny difference is only the head's random initialisation). There's no error
+message. Initialise $A$ randomly (Kaiming or Gaussian) and $B$ to
+zero, as the LoRA paper and the `peft` library do.
+
+<Callout type="warning" title="Forgetting to freeze the base model">
+
+Wrapping layers with LoRA doesn't freeze anything else. If the base weights keep `requires_grad`,
+the optimiser trains everything and the savings disappear:
+
+</Callout>
+
+```python cell
+torch.manual_seed(1)
+leaky = copy.deepcopy(pretrained)
+leaky[2] = LoRALinear(leaky[2], 4, 8)                                  # LoRALinear freezes its own base layer…
+leaky[4] = nn.Linear(512, 10)                                          # …but layer 1 was never frozen
+trainable = sum(p.numel() for p in leaky.parameters() if p.requires_grad)
+print(f"trainable parameters: {trainable:,} ({trainable / total:.0%} of the model)")
+fit(leaky, X_fashion, y_fashion, epochs=1)
+change = (leaky[0].weight - pretrained[0].weight).abs().max().item()
+print(f"largest change to the 'pre-trained' layer 1 after one epoch: {change:.3f}")
+print(f"the shared base, now on digits: {accuracy(nn.Sequential(leaky[0], nn.ReLU(), leaky[2].base, nn.ReLU(), pretrained[4]), X_digits_test, y_digits_test):.2%} "
+      f"(before: {accuracy(pretrained, X_digits_test, y_digits_test):.2%})")
+```
+
+61% of the model is trainable, and the layer that every task's adapter relies on has been rewritten:
+the shared base has lost much of its digit skill (97.5% → 84.7%), and any other adapter built on it
+is now broken.
+Freeze the whole model first (`for p in model.parameters(): p.requires_grad_(False)`), then add the
+adapters and the new head, and print the trainable parameter count before training. Embeddings,
+LayerNorms and biases are the usual leftovers.
+
+<Callout type="warning" title="Merging twice, or merging and keeping the adapter active">
+
+After `merge`, the update lives in $W$. If the adapter path is still applied, the update counts twice:
+
+</Callout>
+
+```python cell
+double = copy.deepcopy(lora_model)
+for i in (0, 2):
+    double[i].base = double[i].merged()                                # merged into W, adapter still active
+print(f"accuracy: LoRA {accuracy(lora_model, X_fashion_test, y_fashion_test):.2%} | merged correctly {accuracy(merged, X_fashion_test, y_fashion_test):.2%} | "
+      f"merged and still adding BA {accuracy(double, X_fashion_test, y_fashion_test):.2%}")
+```
+
+The model keeps running, at 54% instead of 84%, with no error, which makes this easy to miss. After merging, use the merged
+layer alone (or zero the adapter); libraries such as `peft` track this with `merge_and_unload()`.
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: LoRA with r = 16 on a 768×3072 feed-forward weight. How many trainable parameters, and what fraction?">
+
+$16 \cdot (768 + 3072) = 61{,}440$ of $768 \cdot 3072 = 2{,}359{,}296$: 2.6%.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why is B initialised to zero rather than A?">
+
+Either zero would make $\Delta W = BA = 0$ at the start, but one of the two must be random so gradients flow. With $B = 0$, the first gradient for $B$ is $\tfrac{\alpha}{r} g (Ax)^\top$, non-zero because $A$ is random; the reverse choice also works in principle. The convention is $A$ random, $B$ zero; both zero is the bug.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: after merging, how much slower is the LoRA model at inference than the base model?">
+
+Not at all: the merged weight $W_0 + \tfrac{\alpha}{r}BA$ has the same shape as $W_0$, so the computation is identical. Unmerged, each adapted layer adds two small matrix multiplies, which is cheap but not free.
+
+</Reveal>
+
+## Say it in an interview
+
+> "LoRA freezes the pre-trained weight W and learns a low-rank update, W plus alpha over r times B A, with A of
+> shape r by k and B of shape d by r. B starts at zero so the model starts exactly at the pre-trained one, and A
+> is random so gradients flow. It trains r times d plus k parameters per matrix instead of d times k, often well
+> under 1% of the model, and since there are no gradients or Adam states for the frozen weights, training memory
+> drops dramatically. After training you can merge BA into W, so inference costs nothing extra, or keep tiny
+> adapters per task. It works because fine-tuning updates tend to have low intrinsic rank; on tasks far from
+> pre-training it can trail full fine-tuning slightly, so I'd tune the rank and apply it to all linear layers."
+
+<KeyTakeaways>
+
+- LoRA: $h = W_0 x + \tfrac{\alpha}{r} BAx$; $W_0$ frozen, $A$ random, $B = 0$.
+- Trainable $r(d + k)$ instead of $dk$; no gradients or optimiser states for the frozen weights.
+- Low rank recovers most of full fine-tuning's gain; rank and target layers set how much.
+- Merge $BA$ into $W$ for zero inference overhead, or keep per-task adapters.
+- Freeze the base explicitly and check the trainable count; never let $A$ and $B$ both start at zero.
+
+</KeyTakeaways>
+
+<References>
+
+- Edward Hu et al., ["LoRA: Low-Rank Adaptation of Large Language Models"](https://arxiv.org/abs/2106.09685), ICLR (2022).
+- Armen Aghajanyan, Luke Zettlemoyer, Sonal Gupta, ["Intrinsic Dimensionality Explains the Effectiveness of Language Model Fine-Tuning"](https://arxiv.org/abs/2012.13255), ACL (2021).
+- Neil Houlsby et al., ["Parameter-Efficient Transfer Learning for NLP"](https://arxiv.org/abs/1902.00751) (adapters), ICML (2019); Brian Lester, Rami Al-Rfou, Noah Constant, ["The Power of Scale for Parameter-Efficient Prompt Tuning"](https://arxiv.org/abs/2104.08691), EMNLP (2021).
+- Dan Biderman et al., ["LoRA Learns Less and Forgets Less"](https://arxiv.org/abs/2405.09673), TMLR (2024).
+- Hugging Face, [PEFT documentation: LoRA](https://huggingface.co/docs/peft/main/en/conceptual_guides/lora).
+
+</References>

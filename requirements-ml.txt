@@ -1,0 +1,28 @@
+# Exact versions used to run the Machine Learning and LLM lessons' notebook cells (`pnpm notebooks`,
+# `pnpm verify:ml`). Local only: nothing here ships to the website, and GitHub CI does not install it
+# (CI only checks that the recorded outputs in content/<module>/outputs/ match the cells' code).
+# Install with `pnpm setup:py:ml` (creates .venv-ml/). PyTorch comes from the CUDA 12.8 index because
+# Blackwell GPUs (RTX 50xx, sm_120) need CUDA 12.8+ builds; on a machine without a GPU they run on CPU.
+# Packages for later sections are added when those sections are built.
+
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+numpy==2.5.4
+pandas==3.1.1
+scipy==1.18.1
+matplotlib==3.11.2
+scikit-learn==1.9.1
+nbformat==5.11.1
+optuna==5.0.0
+xgboost==3.4.1
+lightgbm==4.7.0
+catboost==1.2.10
+transformers==5.22.1
+gymnasium==1.4.0
+pyarrow==26.0.1
+sacrebleu==2.6.0
+rouge-score==0.1.2
+scikit-image==0.26.0
+pycocotools==2.0.11

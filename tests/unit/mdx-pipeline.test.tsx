@@ -67,8 +67,16 @@ describe("MDX pipeline", () => {
 
 describe("code meta & highlighting helpers", () => {
   it("parses fence meta", () => {
-    expect(parseCodeMeta('title="a b.py" {2}')).toEqual({ title: "a b.py", highlightLines: "2" })
-    expect(parseCodeMeta(undefined)).toEqual({ title: undefined, highlightLines: undefined })
+    expect(parseCodeMeta('title="a b.py" {2}')).toEqual({
+      title: "a b.py",
+      highlightLines: "2",
+      flags: [],
+    })
+    expect(parseCodeMeta(undefined)).toEqual({
+      title: undefined,
+      highlightLines: undefined,
+      flags: [],
+    })
   })
 
   it("parses line ranges", () => {

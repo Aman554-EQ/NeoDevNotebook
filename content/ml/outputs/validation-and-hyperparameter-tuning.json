@@ -1,0 +1,111 @@
+{
+  "module": "ml",
+  "lesson": "validation-and-hyperparameter-tuning",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "ba1a5b2859506a88",
+      "stdout": "569 patients, 37% malignant (label 0 in this dataset)\nKFold, no shuffle  malignant share per test fold: ['100%', '86%', '0%', '0%', '0%']\nStratifiedKFold    malignant share per test fold: ['38%', '38%', '37%', '37%', '37%']\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.75,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "0ad3a126245a1e7b",
+      "stdout": "fold accuracies: [0.956 0.974 0.982 1.    0.982]\nCV accuracy 0.979 ± 0.007 (standard error)\nworked example: 0.830 ± 0.0158 | random search, 60 trials: 0.954\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.04,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "b0571abb27483e31",
+      "stdout": "select features first, then CV: accuracy 0.96\nselection inside the Pipeline:   accuracy 0.50\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.12,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "6031cd4ff5d8df24",
+      "stdout": "random folds (a patient in train and test): 0.99\ngroup folds (new patients only):            0.53\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.03,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "77aa5290f10e2b8b",
+      "stdout": "shuffled KFold  R² per fold [1. 1. 1. 1. 1.] → mean 1.00\nTimeSeriesSplit R² per fold [-1.73 -2.66 -1.74 -1.8  -2.08] → mean -2.00\nTimeSeriesSplit test windows: ['70–135', '136–201', '202–267', '268–333', '334–399']\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "89abfc6e16a93a4a",
+      "stdout": "grid (6 × 6 = 36)  best CV accuracy 0.9807 with C = 100, gamma = 0.001\nrandom (36)        best CV accuracy 0.9807 with C = 875, gamma = 0.000324\ndistinct gamma values tried: grid 6 | random 36\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 3.37,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "b0d34a8bedde2303",
+      "stdout": "Optuna TPE: best CV accuracy 0.9824 with C = 21.5, gamma = 0.00384\nbest score after 5, 10, 20, 36 trials: [0.9684 0.9684 0.9789 0.9824]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.44,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "7ccc2460c9e79dd6",
+      "stdout": "best_score_ of one search (optimistic): 0.9824\nnested CV estimate:                     0.9737 ± 0.0118\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 8.57,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "f5d372d5aaaff031",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "ValueError: The 'groups' parameter should not be None.",
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

@@ -29,7 +29,12 @@ function classList(node: HastNode): string[] {
 export function parseCodeMeta(meta: string | null | undefined) {
   const title = /title="([^"]*)"/.exec(meta ?? "")?.[1]
   const highlightLines = /\{([\d,\s-]+)\}/.exec(meta ?? "")?.[1]?.replace(/\s/g, "")
-  return { title, highlightLines }
+  const flags = (meta ?? "")
+    .replace(/title="[^"]*"/, "")
+    .replace(/\{[^}]*\}/, "")
+    .split(/\s+/)
+    .filter(Boolean)
+  return { title, highlightLines, flags }
 }
 
 /**
@@ -39,6 +44,9 @@ export function parseCodeMeta(meta: string | null | undefined) {
  */
 export function rehypeCodeBlocks() {
   return (tree: HastNode) => {
+    // ```python cell blocks are numbered in document order (In [1], In [2] …), matching
+    // notebookCells() in lib/content/samples.ts and the recorded outputs.
+    let cellCount = 0
     const walk = (node: HastNode) => {
       node.children?.forEach((child, i) => {
         const code =
@@ -48,7 +56,8 @@ export function rehypeCodeBlocks() {
             classList(code)
               .find((c) => c.startsWith("language-"))
               ?.slice("language-".length) ?? "text"
-          const { title, highlightLines } = parseCodeMeta(code.data?.meta)
+          const { title, highlightLines, flags } = parseCodeMeta(code.data?.meta)
+          const isCell = (language === "python" || language === "py") && flags.includes("cell")
           const attr = (name: string, value: string | undefined) =>
             value === undefined ? [] : [{ type: "mdxJsxAttribute", name, value }]
           node.children![i] = {
@@ -59,6 +68,12 @@ export function rehypeCodeBlocks() {
               ...attr("language", language),
               ...attr("title", title),
               ...attr("highlightLines", highlightLines),
+              ...(isCell
+                ? [
+                    ...attr("cell", String(++cellCount)),
+                    ...attr("cellFlags", flags.filter((f) => f !== "cell").join(" ")),
+                  ]
+                : []),
             ],
             children: [],
           }

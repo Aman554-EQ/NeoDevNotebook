@@ -1,0 +1,444 @@
+---
+title: Gradient descent
+summary: How models actually learn. The update rule, its derivation for linear regression, the learning rate that decides between crawling, converging, zig-zagging and blowing up (with the exact limit 2/λ_max), a convergence check, and batch vs stochastic vs mini-batch gradient descent, all run on the cost bowl from lesson 08.
+estimatedMinutes: 30
+difficulty: simple
+section: Regression & regularisation
+hardware: cpu
+objectives:
+  - Derive the gradient of the linear-regression cost and implement gradient descent from scratch
+  - Predict from the learning rate whether gradient descent crawls, converges, zig-zags or diverges, and compute the largest stable rate
+  - Stop training with a convergence check instead of a guessed number of steps
+  - Compare batch, stochastic and mini-batch gradient descent in updates, noise and cost per epoch
+prerequisites:
+  - Calculus for ML
+  - Linear regression & the cost function
+tags: [gradient-descent, learning-rate, sgd, mini-batch, convergence, optimisation]
+---
+
+## Analogy
+
+You're on a hillside in thick fog and want to reach the valley floor. You can't see the valley, but
+you can feel the slope under your feet. So you take a step in the steepest downhill direction, feel
+again, and repeat. The length of each step is the **learning rate**: tiny steps take all day; huge
+steps make you leap across the valley and land higher on the other side.
+
+Where it breaks down: a real hillside can have dips that aren't the lowest point (local minima). The
+linear-regression cost is a perfect bowl (lesson 08), so here "always go downhill" is guaranteed to
+reach the bottom. Neural networks' landscapes aren't bowls; lesson 06's optimizers and later lessons
+deal with that.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Gradient descent (GD)**: repeat "parameters ← parameters − learning rate × gradient of the cost". Uses only first derivatives.
+- **Learning rate** $\alpha$: the step size multiplier. The most important hyperparameter of any gradient-based method.
+- **Convergence**: the cost stops decreasing meaningfully; the parameters have reached (close to) the minimum.
+- **Divergence**: each step makes the cost larger, until it overflows to `inf` or `nan`.
+- **Batch (full-batch) GD**: each step uses the gradient over **all** $m$ examples. Exact, smooth, one update per pass over the data.
+- **Stochastic GD (SGD)**: each step uses **one** example. Cheap, noisy, $m$ updates per pass.
+- **Mini-batch GD**: each step uses a **batch** of $B$ examples (typically 32–1024). The standard in deep learning; "SGD" in PyTorch means this.
+- **Epoch**: one pass over the training data (lesson 06). Batch GD: 1 update per epoch; mini-batch: $\lceil m/B \rceil$.
+
+</Callout>
+
+The normal equation (lesson 08) solves linear regression in one step, so why bother? Because it only
+exists for linear least squares. Every other model in this course (logistic regression, neural
+networks, LLMs) has no closed form and is trained with some version of exactly this loop.
+
+## See it
+
+<DescentOnSurfaceViz />
+
+What to notice: the same starting point and the same bowl, but the learning rate alone decides the
+outcome. Watch the cost curve on the right: a straight falling line on the log scale means steady
+convergence; a rising one means divergence.
+
+## The formulas
+
+<Formula title="The update rule">
+
+$$
+w \leftarrow w - \alpha\,\frac{\partial J}{\partial w},
+\qquad
+b \leftarrow b - \alpha\,\frac{\partial J}{\partial b}
+\qquad\text{(both computed from the old } w, b \text{, then updated together)}
+$$
+
+<InPlainWords>
+
+- The gradient points uphill (lesson 04), so subtracting it moves downhill.
+- $\alpha$ scales the step. Near the minimum the gradient shrinks towards zero, so the steps shrink on their own; you don't need to shrink $\alpha$ for convergence on a smooth bowl.
+- "Together" matters: compute both derivatives at the current point first, then update both. Updating $w$ and then using the new $w$ for $b$'s derivative is a different (and not the standard) algorithm.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="The gradient of the linear-regression cost">
+
+$$
+\frac{\partial J}{\partial w} = \frac{1}{m}\sum_{i=1}^{m}\big(f_{w,b}(x^{(i)}) - y^{(i)}\big)\,x^{(i)},
+\qquad
+\frac{\partial J}{\partial b} = \frac{1}{m}\sum_{i=1}^{m}\big(f_{w,b}(x^{(i)}) - y^{(i)}\big)
+$$
+
+<InPlainWords>
+
+- Chain rule on $J = \frac{1}{2m}\sum e_i^2$ with $e_i = wx_i + b - y_i$: the derivative of $\tfrac12 e^2$ is $e$, and $\partial e_i/\partial w = x_i$, $\partial e_i/\partial b = 1$. The $\tfrac12$ cancels the 2.
+- $\partial J/\partial b$ is the average residual: if predictions are too high on average, lower $b$.
+- $\partial J/\partial w$ weights each residual by its $x$: big houses with big misses pull hardest on the slope.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Which learning rates converge">
+
+$$
+\theta_{t+1} - \theta^\star = (I - \alpha H)(\theta_t - \theta^\star)
+\quad\Longrightarrow\quad
+\text{converges} \iff 0 < \alpha < \frac{2}{\lambda_{\max}(H)}
+$$
+
+<InPlainWords>
+
+- For a quadratic cost with Hessian $H = \frac{1}{m}X^\top X$, each step multiplies the distance to the minimum, along each eigen-direction $k$, by $(1 - \alpha\lambda_k)$.
+- If $|1 - \alpha\lambda_k| < 1$ for every $k$, the distance shrinks: convergence. Between $1/\lambda$ and $2/\lambda$ the factor is negative: you overshoot each time (zig-zag) but still close in. Above $2/\lambda_{\max}$ the steep direction grows every step: divergence.
+- The flat direction (small $\lambda_{\min}$) shrinks by only $1 - \alpha\lambda_{\min}$ per step. With $\alpha$ capped by $\lambda_{\max}$, the number of steps grows with the ratio $\lambda_{\max}/\lambda_{\min}$, the condition number. Lesson 10 makes that ratio small.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="The mini-batch gradient is a noisy but unbiased estimate">
+
+$$
+g_{\mathcal{B}} = \frac{1}{|\mathcal{B}|}\sum_{i \in \mathcal{B}} \nabla_\theta\,\ell_i(\theta),
+\qquad
+\mathbb{E}\big[g_{\mathcal{B}}\big] = \nabla_\theta J(\theta),
+\qquad
+\operatorname{Var}\big[g_{\mathcal{B}}\big] \propto \frac{1}{|\mathcal{B}|}
+$$
+
+<InPlainWords>
+
+- A batch $\mathcal{B}$ drawn at random gives a gradient that is right **on average** but noisy; the noise shrinks as the batch grows.
+- Four times the batch halves the noise's standard deviation but costs four times as much per step. That trade-off, plus how well a GPU parallelises a batch, is why mini-batches of 32–1024 are the standard.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="one step on three houses">
+
+Data $(1, 2), (2, 3), (3, 5)$; start at $w = 0, b = 0$; learning rate $\alpha = 0.1$.
+
+- Residuals $f - y$: $-2, -3, -5$. Cost $J = (4 + 9 + 25)/6 = 6.333$.
+- $\partial J/\partial w = \frac{1}{3}(-2 \cdot 1 - 3 \cdot 2 - 5 \cdot 3) = -23/3 = -7.667$; $\partial J/\partial b = -10/3 = -3.333$.
+- Update: $w = 0 - 0.1 \cdot (-7.667) = 0.767$, $b = 0 - 0.1 \cdot (-3.333) = 0.333$.
+- New predictions $1.100, 1.867, 2.633$; new cost $J = 1.283$. One step cut the cost by 80%.
+
+Cell 2 reproduces it.
+
+</WorkedExample>
+
+## Algorithm
+
+Batch gradient descent with a convergence check:
+
+1. Initialise $w, b$ (zeros are fine for linear models), choose $\alpha$ and a tolerance $\varepsilon$.
+2. Compute the predictions, the residuals and the cost $J$.
+3. Compute both partial derivatives from the current $w, b$.
+4. Update $w$ and $b$ together.
+5. If the cost rose: $\alpha$ is too big, stop and lower it. If it fell by less than $\varepsilon$ (relative): converged, stop. Otherwise go to 2.
+
+For mini-batch GD, shuffle the data at the start of each epoch, and run steps 2–4 on each consecutive
+batch of $B$ examples instead of on all of them.
+
+## Code
+
+**Setup**: the ten houses from lesson 08, the cost, and its gradient, checked against a numerical
+derivative (the gradient check from lesson 04):
+
+```python cell
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.array([0.6, 0.8, 1.0, 1.1, 1.3, 1.5, 1.6, 1.8, 2.0, 2.3])   # size (100 m²)
+y = np.array([1.9, 2.4, 2.6, 3.1, 3.3, 3.9, 3.8, 4.6, 4.7, 5.6])   # price ($100k)
+
+def cost(x, y, w, b):
+    return np.mean((w * x + b - y) ** 2) / 2
+
+def gradient(x, y, w, b):
+    err = w * x + b - y
+    return np.mean(err * x), np.mean(err)          # (∂J/∂w, ∂J/∂b)
+
+h = 1e-6
+numeric = ((cost(x, y, h, 0) - cost(x, y, -h, 0)) / (2 * h),
+           (cost(x, y, 0, h) - cost(x, y, 0, -h)) / (2 * h))
+print("analytic gradient at (0, 0):", np.round(gradient(x, y, 0, 0), 6))
+print("numerical gradient at (0, 0):", np.round(numeric, 6))
+```
+
+- The two agree to 6 decimals, so the derivation is right. Always check a hand-written gradient this way once.
+
+**The worked example**: one step on three houses.
+
+```python cell
+xs, ys = np.array([1.0, 2.0, 3.0]), np.array([2.0, 3.0, 5.0])
+w, b, lr = 0.0, 0.0, 0.1
+gw, gb = gradient(xs, ys, w, b)
+print(f"before: J = {cost(xs, ys, w, b):.3f} | ∂J/∂w = {gw:.3f}, ∂J/∂b = {gb:.3f}")
+w, b = w - lr * gw, b - lr * gb
+print(f"after one step: w = {w:.3f}, b = {b:.3f}, J = {cost(xs, ys, w, b):.3f}")
+```
+
+**Gradient descent from scratch**, with a convergence check instead of a fixed number of steps:
+
+```python cell
+def gradient_descent(x, y, lr, max_steps=100_000, tol=1e-10, w=0.0, b=0.0):
+    history = [cost(x, y, w, b)]
+    for step in range(1, max_steps + 1):
+        gw, gb = gradient(x, y, w, b)             # both from the current (w, b) ...
+        w, b = w - lr * gw, b - lr * gb            # ... then updated together
+        history.append(cost(x, y, w, b))
+        if history[-1] > history[-2]:
+            return w, b, history, f"cost rose at step {step}: learning rate too big"
+        if history[-2] - history[-1] < tol * history[-2]:
+            return w, b, history, f"converged after {step} steps"
+    return w, b, history, f"stopped at max_steps={max_steps}"
+
+w, b, history, status = gradient_descent(x, y, lr=0.3)
+print(status)
+print(f"w = {w:.4f}, b = {b:.4f}, J = {history[-1]:.6f}")
+print(f"normal equation (lesson 08): w = 2.1174, b = 0.6256")
+```
+
+- The relative tolerance stops when one step improves the cost by less than one part in $10^{10}$.
+- The answer matches the closed form to 4 decimals, but it took 407 steps on a 2-parameter problem: the long valley from lesson 08 (condition number 37) makes the last part slow.
+
+**The learning rate decides everything.** Four rates, 40 steps each, from the same start:
+
+```python cell
+fig, ax = plt.subplots(figsize=(6.4, 3.6))
+for lr in [0.05, 0.3, 0.6, 0.7]:
+    w, b, J = 0.0, 0.0, [cost(x, y, 0.0, 0.0)]
+    for _ in range(40):
+        gw, gb = gradient(x, y, w, b)
+        w, b = w - lr * gw, b - lr * gb
+        J.append(cost(x, y, w, b))
+    print(f"lr = {lr}: J after 40 steps = {J[-1]:.4g}")
+    ax.plot(J, label=f"lr = {lr}")
+ax.set_yscale("log")
+ax.set_ylim(5e-3, 1e8)
+ax.set_xlabel("step")
+ax.set_ylabel("cost J (log scale)")
+ax.set_title("Too small crawls, too big diverges")
+ax.legend()
+plt.show()
+```
+
+- 0.05 is still at 0.021 (2.4 times the minimum of 0.0086) after 40 steps; 0.3 and 0.6 are within 25% and 7% of it; 0.7 has exploded to 13 million, and every further step multiplies it again.
+- These are the paths in the visual above: same data, same start, same numbers.
+
+**The exact limit**, from the formula $\alpha < 2/\lambda_{\max}$:
+
+```python cell
+X = np.column_stack([x, np.ones_like(x)])
+H = X.T @ X / len(x)
+lam = np.linalg.eigvalsh(H)
+lr_max = 2 / lam.max()
+print(f"Hessian eigenvalues {lam.round(4)} → largest stable learning rate 2/λmax = {lr_max:.4f}")
+for lr in [0.63, 0.64]:
+    w, b, history, status = gradient_descent(x, y, lr, max_steps=3000)
+    print(f"lr = {lr}: {status}, J = {history[-1]:.4g}")
+print(f"steps needed at a good rate scale with λmax/λmin = {lam.max() / lam.min():.1f}")
+```
+
+- Just below the limit it still converges (slowly, zig-zagging); just above it the cost rises on the very first comparisons. The theory predicts the boundary to the second decimal.
+- In deep learning nobody computes $\lambda_{\max}$; you sweep learning rates on a log scale (0.001, 0.003, 0.01, …) and keep the largest one that trains smoothly. The theory explains why such a cliff exists.
+
+**Batch vs stochastic vs mini-batch.** On 2,000 houses, compare how far each gets per epoch (per pass
+over the data):
+
+```python cell
+rng = np.random.default_rng(0)
+x_big = rng.uniform(0.5, 2.5, 2000)
+y_big = 2.1 * x_big + 0.6 + rng.normal(0, 0.15, 2000)
+best = np.linalg.lstsq(np.column_stack([x_big, np.ones(2000)]), y_big, rcond=None)[0]
+J_best = cost(x_big, y_big, *best)
+
+def minibatch_gd(batch, lr, epochs, seed=1):
+    order_rng = np.random.default_rng(seed)
+    w = b = 0.0
+    curve, updates = [cost(x_big, y_big, w, b) - J_best], 0
+    for epoch in range(epochs):
+        order = order_rng.permutation(len(x_big))          # shuffle every epoch
+        for start in range(0, len(x_big), batch):
+            idx = order[start:start + batch]
+            gw, gb = gradient(x_big[idx], y_big[idx], w, b)
+            w, b = w - lr * gw, b - lr * gb
+            updates += 1
+        curve.append(cost(x_big, y_big, w, b) - J_best)
+    return curve, updates
+
+fig, ax = plt.subplots(figsize=(6.4, 3.6))
+for name, batch, lr in [("batch (2000)", 2000, 0.3), ("mini-batch (32)", 32, 0.1), ("stochastic (1)", 1, 0.01)]:
+    curve, updates = minibatch_gd(batch, lr, epochs=10)
+    print(f"{name:16s} lr {lr:<4}: {updates:6d} updates in 10 epochs | excess cost after 1 epoch {curve[1]:.2e}, after 10 {curve[-1]:.2e}")
+    ax.plot(curve, marker="o", label=name)
+ax.set_yscale("log")
+ax.set_xlabel("epoch")
+ax.set_ylabel("J − J_min (log scale)")
+ax.set_title("Per pass over the data, small batches learn faster")
+ax.legend()
+plt.show()
+```
+
+- **Batch** makes 1 exact update per epoch: after 10 epochs it has taken only 10 steps and its excess cost (8.7e-03) is about the size of the minimum itself.
+- **Mini-batch (32)** makes 63 updates per epoch: after 10 epochs it is 300 times closer than batch GD.
+- **Stochastic (1)** makes 2,000 updates per epoch and is the closest of all after both 1 and 10 epochs, even though its learning rate had to be 10 times smaller to tame the noise of single examples (at lr 0.1 it bounces around far more).
+- So why isn't batch size 1 the default? **Wall-clock time.** One update on one example can't use vectorised CPU instructions or a GPU's thousands of cores; a batch of 32 costs about the same time as a batch of 1 on that hardware. Per second, mini-batches win, which is why deep learning uses them. The remaining noise is why the learning rate is usually decayed late in training (lesson 06).
+
+**The library version.** scikit-learn's `SGDRegressor` runs stochastic GD; PyTorch's autograd gives
+the same gradient as our formula:
+
+```python cell
+import torch
+from sklearn.linear_model import SGDRegressor
+
+sgd = SGDRegressor(loss="squared_error", penalty=None, learning_rate="constant", eta0=0.01,
+                   max_iter=50, tol=None, random_state=0)
+sgd.fit(x_big.reshape(-1, 1), y_big)
+print(f"SGDRegressor: w = {sgd.coef_[0]:.3f}, b = {sgd.intercept_[0]:.3f} | least squares: w = {best[0]:.3f}, b = {best[1]:.3f}")
+
+w_t = torch.tensor(0.5, requires_grad=True)
+b_t = torch.tensor(0.2, requires_grad=True)
+J_t = ((w_t * torch.tensor(x) + b_t - torch.tensor(y)) ** 2).mean() / 2
+J_t.backward()
+print(f"autograd at (0.5, 0.2): ({w_t.grad.item():.6f}, {b_t.grad.item():.6f})")
+print(f"our formula at (0.5, 0.2): ({gradient(x, y, 0.5, 0.2)[0]:.6f}, {gradient(x, y, 0.5, 0.2)[1]:.6f})")
+```
+
+- `SGDRegressor` gets close to the least-squares answer; with a constant learning rate its last steps still jitter, so it isn't exact. (Its default `learning_rate="invscaling"` shrinks the rate over time for that reason.)
+- Autograd differentiates the code you wrote, so you never derive gradients by hand for big models. Here it matches the formula to every printed decimal.
+
+## Applications & trade-offs
+
+- **Everywhere**: every neural network, LLM, logistic regression, matrix factorisation and gradient-boosted tree (which does gradient descent in function space, lesson 24) is trained with gradient steps.
+- **Batch GD**: exact gradient, smooth, easy to check convergence; too slow when $m$ is large (one update per full pass).
+- **Mini-batch SGD**: the default for large data. Noisy updates also help non-convex models escape sharp minima and saddle points; batch size is chosen for GPU memory and throughput.
+- **Beyond plain GD**: momentum, RMSProp and Adam (lesson 06, and lesson 36 in depth) adapt the step per parameter and cope better with long valleys. Second-order methods (Newton, L-BFGS) use curvature and need far fewer steps, but each step costs much more; scikit-learn's `LogisticRegression` uses L-BFGS by default.
+
+## Common mistakes
+
+<Callout type="warning" title="Learning rate too big: inf, then nan">
+
+With $\alpha = 1.0$ (above the limit 0.637), the parameters grow by a factor each step until they
+overflow:
+
+</Callout>
+
+```python cell
+w, b = 0.0, 0.0
+for step in range(2000):
+    gw, gb = gradient(x, y, w, b)
+    w, b = w - 1.0 * gw, b - 1.0 * gb
+print(f"after 2000 steps with lr = 1.0: w = {w}, b = {b}, J = {cost(x, y, w, b)}")
+```
+
+NumPy only **warns** (the yellow box): `w` and `b` overflow to `inf`, then `inf − inf` gives `nan`, and
+`nan` spreads to every later computation. Training code keeps running and "finishes" with garbage. Fix: lower the learning rate
+by a factor of 3–10 and watch the cost every step; a rising cost is the first warning sign.
+
+<Callout type="warning" title="Updating one parameter before computing the other's gradient">
+
+Writing `w = w - lr * dJ_dw(w, b)` and then `b = b - lr * dJ_db(w, b)` uses the **new** $w$ for $b$'s
+derivative. It's a different algorithm with a different path; it usually still converges here, but
+it no longer matches the maths, the libraries or your gradient check. Compute all derivatives first
+(or update a parameter vector in one line: `theta = theta - lr * grad`).
+
+</Callout>
+
+<Callout type="warning" title="Running SGD on sorted data without shuffling">
+
+If the data is sorted (here by size) and every epoch visits it in the same order, the last examples of
+each epoch pull the parameters their way, and the result depends on that order:
+
+</Callout>
+
+```python cell
+order = np.argsort(x_big)                                  # smallest house first
+for name, shuffle in [("sorted, no shuffle", False), ("shuffled each epoch", True)]:
+    w = b = 0.0
+    rng_s = np.random.default_rng(2)
+    for epoch in range(5):
+        idx_all = rng_s.permutation(order) if shuffle else order
+        for start in range(0, len(idx_all), 32):
+            idx = idx_all[start:start + 32]
+            gw, gb = gradient(x_big[idx], y_big[idx], w, b)
+            w, b = w - 0.1 * gw, b - 0.1 * gb
+    print(f"{name:20s}: w = {w:.3f}, b = {b:.3f}, J − J_min = {cost(x_big, y_big, w, b) - J_best:.2e}")
+```
+
+The sorted run ends with an excess cost hundreds of times larger: every epoch finishes on the biggest
+houses. PyTorch's `DataLoader(shuffle=True)` and scikit-learn's `shuffle=True` exist for this reason.
+
+<Callout type="warning" title="A fixed number of steps instead of a convergence check">
+
+"Train for 1,000 steps" hides two failures: stopping long before convergence (lr 0.05 was still 2.4
+times above the minimum after 40 steps) and wasting time long after it. Log the cost, stop on a
+relative-improvement tolerance or a validation metric (early stopping, lesson 06), and plot the curve.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: at a point where ∂J/∂b = +0.4, which way does gradient descent move b, and what does that say about the predictions?">
+
+$b$ decreases (by $0.4\alpha$). A positive average residual means the predictions are too high on average, so the line moves down.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: the Hessian's eigenvalues are 8 and 0.5. Which learning rates converge, and which zig-zag?">
+
+Converges for $0 < \alpha < 2/8 = 0.25$. Between $1/8 = 0.125$ and $0.25$ the steep direction overshoots each step (zig-zag) but still shrinks. The flat direction never zig-zags for $\alpha < 2$, but it shrinks by only $1 - 0.5\alpha \ge 0.875$ per step: slow.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: 1,000,000 examples, batch size 500, 3 epochs. How many updates?">
+
+$\lceil 1{,}000{,}000 / 500 \rceil \times 3 = 2{,}000 \times 3 = 6{,}000$ updates. Batch GD would make 3.
+
+</Reveal>
+
+## Say it in an interview
+
+> "Gradient descent repeatedly steps against the gradient of the cost, scaled by the learning rate.
+> On a quadratic it converges only if the rate is below 2 over the largest curvature, and how fast it
+> converges depends on the condition number, which is why we scale features. In practice we use
+> mini-batch SGD: an unbiased but noisy gradient from a small random batch, so many cheap updates per
+> epoch that a GPU can parallelise."
+
+<KeyTakeaways>
+
+- Update rule: $\theta \leftarrow \theta - \alpha\nabla J(\theta)$, with all partial derivatives computed before updating.
+- For linear regression the gradient is "residual times feature, averaged"; verify hand-derived gradients numerically.
+- The learning rate must stay below $2/\lambda_{\max}$; between $1/\lambda_{\max}$ and $2/\lambda_{\max}$ it zig-zags; above, it diverges to `nan`.
+- Stop on a convergence check, not a guessed step count.
+- Mini-batch GD (shuffled every epoch) is the practical default: many cheap, noisy, GPU-friendly updates per epoch.
+
+</KeyTakeaways>
+
+<References>
+
+- Andrew Ng, [Machine Learning Specialization](https://www.coursera.org/specializations/machine-learning-introduction), course 1, week 1 (gradient descent, learning rate) and [CS229 lecture notes](https://cs229.stanford.edu/main_notes.pdf), section 1.1 (LMS).
+- Léon Bottou, Frank E. Curtis, Jorge Nocedal, ["Optimization Methods for Large-Scale Machine Learning"](https://arxiv.org/abs/1606.04838), SIAM Review (2018): batch vs stochastic methods, convergence rates.
+- Sebastian Ruder, ["An overview of gradient descent optimization algorithms"](https://arxiv.org/abs/1609.04747) (2016) and the [companion blog post](https://www.ruder.io/optimizing-gradient-descent/).
+- Gabriel Goh, ["Why Momentum Really Works"](https://distill.pub/2017/momentum/), Distill (2017): the eigenvalue view of gradient descent, interactively.
+- scikit-learn user guide, [Stochastic Gradient Descent](https://scikit-learn.org/stable/modules/sgd.html).
+
+</References>

@@ -1,0 +1,101 @@
+{
+  "module": "ml",
+  "lesson": "vision-language-models",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "4a4570c141f2a30b",
+      "stdout": "cosine similarities (rows: images, columns: captions):\n [[0.987 0.148 0.32  0.713]\n [0.15  0.98  0.449 0.782]\n [0.306 0.395 0.987 0.299]\n [0.762 0.656 0.246 0.982]]\nimage → caption probabilities at τ = 0.1 (row softmax):\n [[0.938 0.    0.001 0.061]\n [0.    0.875 0.004 0.12 ]\n [0.001 0.003 0.995 0.001]\n [0.096 0.033 0.001 0.871]]\nτ = 1.0: CLIP loss 1.0199\nτ = 0.1: CLIP loss 0.0843\nτ = 0.01: CLIP loss 0.0000\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "a6b34cf69d97a505",
+      "stdout": "final loss 3.432 (lowest possible ≈ ln(256/10) = 3.24) | learned τ = 0.066\nzero-shot test accuracy, captions 'a photo of the digit {}': 0.969\nzero-shot test accuracy, captions 'the number {}': 0.968\nzero-shot test accuracy, captions 'an image showing {}': 0.961\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 11.08,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 3,
+      "hash": "16b7ed4fa24b339a",
+      "stdout": "parameters 151,277,313 | embedding size 512 | learned 1/τ = 100.0\n        bare class names: 0.876\n        a photo of a {}.: 0.895\n ensemble of 5 templates: 0.913\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 7.58,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 4,
+      "hash": "d3ab74e157c090c6",
+      "stdout": "captions: ['a photo of a airplane.', 'a photo of a automobile.', 'a photo of a bird.', 'a photo of a cat.']\ncosine similarities (rows: images):\n [[0.236 0.207 0.234 0.185]\n [0.184 0.258 0.187 0.182]\n [0.201 0.205 0.27  0.215]\n [0.175 0.183 0.195 0.21 ]]\nrow softmax with CLIP's 1/τ = 100:\n [[0.53  0.031 0.436 0.003]\n [0.001 0.998 0.001 0.   ]\n [0.001 0.001 0.993 0.004]\n [0.022 0.052 0.169 0.756]]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.03,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 5,
+      "hash": "c38452cbf8e8ae26",
+      "stdout": "576 image tokens (1, 576, 4096) + 20 text tokens → LLM input (1, 596, 4096)\nprojector parameters 20,979,712\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.26,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "fbf06437d33ddb8f",
+      "stdout": "text embedding lengths per class: [ 9.85 10.54 10.24 10.42  9.51 10.69  9.53 10.21 10.61 10.07]\naccuracy with cosine similarity 0.895 | with raw dot products 0.791\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.02,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 7,
+      "hash": "ac23256a5f35897c",
+      "stdout": "τ fixed at 1: final loss 4.777 | zero-shot accuracy 0.948\nτ learned:    final loss 3.432 | zero-shot accuracy 0.968\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 8.76,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 8,
+      "hash": "a0afa7595e66af7d",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "RuntimeError: mat1 and mat2 shapes cannot be multiplied (196x768 and 1024x4096)",
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

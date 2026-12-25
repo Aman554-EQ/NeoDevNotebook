@@ -1,0 +1,398 @@
+---
+title: "Lab J: RL from a grid to a pole"
+summary: "Two classic control problems with gymnasium. Tabular Q-learning walks along a cliff, where you'll measure how exploration (ε) and the discount factor (γ) change both learning and behaviour. Then REINFORCE and PPO learn to balance a pole on a cart; you'll compare their learning curves, sweep PPO's clip range, and evaluate the final policy on fresh episodes. Runs on a CPU."
+estimatedMinutes: 45
+difficulty: hard
+section: Reinforcement learning
+kind: lab
+hardware: cpu
+objectives:
+  - Use the gymnasium API (reset, step, terminated vs truncated) for discrete environments
+  - Train tabular Q-learning and measure the effect of ε and γ on learning and on the learned path
+  - Train REINFORCE and PPO on CartPole and compare sample efficiency and stability
+  - Sweep PPO's clip range and evaluate a trained policy on new episodes over several seeds
+prerequisites:
+  - RL fundamentals & Q-learning
+  - Policy gradients, actor-critic & PPO
+tags:
+  [
+    lab,
+    reinforcement-learning,
+    gymnasium,
+    cliff-walking,
+    q-learning,
+    cartpole,
+    reinforce,
+    ppo,
+    hyperparameters,
+  ]
+---
+
+## Goal
+
+Two environments, two families of algorithms:
+
+- **CliffWalking** (4 × 12 grid): walk from the bottom-left corner to the bottom-right one. Every step
+  costs −1; stepping off the cliff along the bottom edge costs −100 and sends you back to the start. A
+  table of Q-values is enough here, and the interesting questions are about exploration and discounting.
+- **CartPole**: keep a pole upright by pushing a cart left or right; +1 per step, at most 500. The state
+  is continuous, so the policy is a small network, trained with REINFORCE and with PPO.
+
+Every result in RL depends on the random seed more than in supervised learning, so the last step
+evaluates on fresh episodes and repeats training with more seeds.
+
+<KaggleSettings
+  accelerator="None (CPU)"
+  internet="Off"
+  runtime="about 4 minutes on a desktop CPU"
+/>
+
+gymnasium is preinstalled on Kaggle; elsewhere, `pip install gymnasium`.
+
+## Steps
+
+### Step 1: Setup
+
+```python cell
+import time
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import torch
+import torch.nn.functional as F
+from torch import nn
+from torch.distributions import Categorical
+import gymnasium as gym
+
+SEED = 0
+torch.manual_seed(SEED)
+torch.set_num_threads(4)                         # small networks: more threads only add overhead
+print("gymnasium", gym.__version__, "| torch", torch.__version__)
+```
+
+### Step 2: Meet CliffWalking
+
+```python cell
+env = gym.make("CliffWalking-v1")
+state, info = env.reset(seed=SEED)
+ROWS, COLS, START, GOAL = 4, 12, 36, 47           # states are numbered row by row: 36 = bottom-left
+ARROWS = "↑→↓←"                                  # actions 0, 1, 2, 3
+print(f"{env.observation_space.n} states, {env.action_space.n} actions | start state {state}")
+for action in [1, 0]:
+    env.reset(seed=SEED)
+    print(f"from the start, action {ARROWS[action]} → {env.step(action)[:4]}  (next state, reward, terminated, truncated)")
+
+def run_episode(env, choose, max_steps=500):
+    """Play one episode with choose(state) → action; returns the total reward and the states visited."""
+    s, _ = env.reset()
+    total, path = 0.0, [s]
+    for _ in range(max_steps):                    # CliffWalking has no time limit of its own
+        s, r, terminated, truncated, _ = env.step(choose(s))
+        total += r
+        path.append(s)
+        if terminated or truncated:
+            break
+    return total, path
+
+rng = np.random.default_rng(SEED)
+random_returns = [run_episode(env, lambda s: int(rng.integers(4)))[0] for _ in range(20)]
+print(f"random policy over 20 episodes (capped at 500 steps): mean return {np.mean(random_returns):.0f}")
+```
+
+- Stepping right from the start walks off the cliff: −100 and back to state 36, but the episode continues. The best path runs along the cliff edge: 13 steps, return −13.
+
+### Step 3: Q-learning on the cliff
+
+```python cell
+def q_learning(env, episodes=500, alpha=0.5, eps=0.1, gamma=1.0, seed=SEED):
+    rng = np.random.default_rng(seed)
+    Q = np.zeros((env.observation_space.n, env.action_space.n))
+    returns = []
+    for episode in range(episodes):
+        s, _ = env.reset(seed=seed + episode)
+        total = 0.0
+        for _ in range(500):
+            a = int(rng.integers(4)) if rng.random() < eps else int(np.argmax(Q[s]))      # ε-greedy
+            s2, r, terminated, truncated, _ = env.step(a)
+            target = r if terminated else r + gamma * Q[s2].max()                        # no bootstrap at the goal
+            Q[s, a] += alpha * (target - Q[s, a])
+            s, total = s2, total + r
+            if terminated or truncated:
+                break
+        returns.append(total)
+    return Q, returns
+
+def greedy_path(Q, env):
+    total, path = run_episode(env, lambda s: int(np.argmax(Q[s])), max_steps=100)
+    return total, path
+
+def draw_path(path):
+    grid = [["·"] * COLS for _ in range(ROWS)]
+    for c in range(1, COLS - 1):
+        grid[3][c] = "C"                          # the cliff
+    for s in path:
+        grid[s // COLS][s % COLS] = "o"
+    grid[3][0], grid[3][11] = "S", "G"
+    return "\n".join(" ".join(row) for row in grid)
+
+Q, returns = q_learning(env)
+total, path = greedy_path(Q, env)
+print(f"after 500 episodes: mean return of the first 50 episodes {np.mean(returns[:50]):.1f}, of the last 50 {np.mean(returns[-50:]):.1f}")
+print(f"greedy policy: return {total:.0f} in {len(path) - 1} steps")
+print(draw_path(path))
+```
+
+- Q-learning learns the optimal path right along the cliff edge. But while **training** with $\varepsilon = 0.1$ the agent still takes random steps, and near the edge one random step down costs −100: its returns during training stay well below −13. Q-learning learns the values of the greedy policy (off-policy), not of the ε-greedy one it actually follows.
+
+### Step 4: The effect of exploration (ε)
+
+```python cell
+rows = []
+for eps in [0.0, 0.01, 0.1, 0.3]:
+    Q_e, returns_e = q_learning(env, eps=eps)
+    total_e, path_e = greedy_path(Q_e, env)
+    rows.append({"ε": str(eps), "training return, last 100 episodes": np.mean(returns_e[-100:]),
+                 "greedy return": total_e, "greedy path length": len(path_e) - 1})
+print(pd.DataFrame(rows).round(1).to_string(index=False))
+```
+
+- With every step costing −1, unvisited actions keep their initial 0 and look better than visited ones (optimism, lesson 56), so even $\varepsilon = 0$ finds the optimal path here. More exploration doesn't improve the learned path but costs a lot during training, mostly in cliff falls: −16 per episode with $\varepsilon = 0.01$, −175 with 0.3. In problems where initial values aren't optimistic, $\varepsilon = 0$ can get stuck for good (lesson 56's second mistake).
+
+### Step 5: The effect of the discount factor (γ)
+
+```python cell
+rows = []
+for gamma in [0.1, 0.5, 0.9, 1.0]:
+    Q_g, _ = q_learning(env, gamma=gamma, episodes=1000)
+    total_g, path_g = greedy_path(Q_g, env)
+    rows.append({"γ": str(gamma), "greedy return": total_g, "greedy path length": len(path_g) - 1, "Q(start, best)": Q_g[START].max(),
+                 "−(1 − γ¹³)/(1 − γ)": -13.0 if gamma == 1 else -(1 - gamma**13) / (1 - gamma)})
+print(pd.DataFrame(rows).round(2).to_string(index=False))
+```
+
+- Here $\gamma$ changes the values but not the path: every $\gamma$ learns the same 13-step route. $Q(\text{start})$ is exactly the discounted sum of 13 costs of −1, $-(1 - \gamma^{13})/(1 - \gamma)$: −1.11 for $\gamma = 0.1$, where the goal is nearly invisible, −13 for $\gamma = 1$. The path stays the same because nothing here trades a short route against a safe one: every step costs the same, so even a tiny value difference points towards the goal. In lesson 56's slippery gridworld, where the short route passes the pit, $\gamma$ did change the policy.
+
+### Step 6: CartPole and a random baseline
+
+```python cell
+cart = gym.make("CartPole-v1")
+obs, _ = cart.reset(seed=SEED)
+print("state:", obs.round(3), "| actions:", cart.action_space, "| max episode length:", cart.spec.max_episode_steps)
+
+def play(policy_fn, episodes=20, seed=1000):
+    """Mean and min return of policy_fn(obs) → action over fresh, seeded episodes."""
+    env_eval, scores = gym.make("CartPole-v1"), []
+    for i in range(episodes):
+        o, _ = env_eval.reset(seed=seed + i)
+        done, total = False, 0.0
+        while not done:
+            o, r, terminated, truncated, _ = env_eval.step(policy_fn(o))
+            total, done = total + r, terminated or truncated
+        scores.append(total)
+    return float(np.mean(scores)), float(np.min(scores))
+
+rng = np.random.default_rng(SEED)
+print("random policy: mean return %.1f, min %.0f" % play(lambda o: int(rng.integers(2))))
+print("'push towards the pole's lean' rule: mean return %.1f, min %.0f" % play(lambda o: int(o[2] + o[3] > 0)))
+```
+
+- A hand-written rule, push in the direction the pole is falling, already does well. RL earns its keep when no one can write the rule; it's still worth checking simple baselines first.
+
+### Step 7: REINFORCE
+
+```python cell
+def policy_net():
+    return nn.Sequential(nn.Linear(4, 64), nn.Tanh(), nn.Linear(64, 2))
+
+def reinforce(episodes=400, gamma=0.99, lr=1e-2, seed=SEED):
+    torch.manual_seed(seed)
+    env_r, policy = gym.make("CartPole-v1"), policy_net()
+    opt = torch.optim.Adam(policy.parameters(), lr=lr)
+    curve, steps = [], 0
+    for episode in range(episodes):
+        o, _ = env_r.reset(seed=seed * 10_000 + episode)
+        log_probs, rewards, done = [], [], False
+        while not done:
+            dist = Categorical(logits=policy(torch.as_tensor(o)))
+            a = dist.sample()
+            o, r, terminated, truncated, _ = env_r.step(int(a))
+            log_probs.append(dist.log_prob(a))
+            rewards.append(r)
+            done = terminated or truncated
+        G = np.zeros(len(rewards))
+        for t in reversed(range(len(rewards))):
+            G[t] = rewards[t] + gamma * (G[t + 1] if t + 1 < len(rewards) else 0.0)
+        G = torch.as_tensor((G - G.mean()) / (G.std() + 1e-8), dtype=torch.float32)
+        loss = -(torch.stack(log_probs) * G).sum()
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+        steps += len(rewards)
+        curve.append((steps, len(rewards)))
+    return policy, curve
+
+reinforce_policy, reinforce_curve = reinforce()
+lengths = [length for _, length in reinforce_curve]
+print(f"REINFORCE: {reinforce_curve[-1][0]:,} steps | mean return of the last 50 training episodes {np.mean(lengths[-50:]):.1f}")
+print("greedy REINFORCE policy on 20 new episodes: mean %.1f, min %.0f" % play(lambda o: int(reinforce_policy(torch.as_tensor(o)).argmax())))
+```
+
+### Step 8: PPO
+
+Lesson 57's PPO, returning a learning curve of (environment steps, mean return of the last 20 episodes):
+
+```python cell
+def ppo(total_steps=40_960, n_steps=2048, epochs=10, minibatch=64, clip=0.2, gamma=0.99, lam=0.95, lr=3e-4, seed=SEED):
+    torch.manual_seed(seed)
+    env_p = gym.make("CartPole-v1")
+    actor, critic = policy_net(), nn.Sequential(nn.Linear(4, 64), nn.Tanh(), nn.Linear(64, 1))
+    opt = torch.optim.Adam([*actor.parameters(), *critic.parameters()], lr=lr)
+    g = torch.Generator().manual_seed(seed)
+    o, _ = env_p.reset(seed=seed)
+    episode_return, finished, curve, steps = 0.0, [], [], 0
+    while steps < total_steps:
+        S, A, LP, R, V, END, BOOT = [], [], [], [], [], [], []
+        for _ in range(n_steps):
+            s = torch.as_tensor(o)
+            with torch.no_grad():
+                dist, v = Categorical(logits=actor(s)), critic(s).squeeze()
+                a = dist.sample()
+            o, r, terminated, truncated, _ = env_p.step(int(a))
+            S.append(s); A.append(a); LP.append(dist.log_prob(a)); R.append(r); V.append(v)
+            END.append(terminated or truncated)
+            with torch.no_grad():
+                BOOT.append(0.0 if terminated else critic(torch.as_tensor(o)).item())
+            episode_return += r
+            if terminated or truncated:
+                finished.append(episode_return)
+                episode_return, (o, _) = 0.0, env_p.reset()
+        steps += n_steps
+        S, A, LP, V = torch.stack(S), torch.stack(A), torch.stack(LP), torch.stack(V)
+        adv, running = torch.zeros(n_steps), 0.0
+        for t in reversed(range(n_steps)):
+            running = R[t] + gamma * BOOT[t] - V[t] + gamma * lam * (0.0 if END[t] else running)
+            adv[t] = running
+        target = adv + V
+        for _ in range(epochs):
+            for idx in torch.randperm(n_steps, generator=g).split(minibatch):
+                dist = Categorical(logits=actor(S[idx]))
+                ratio = (dist.log_prob(A[idx]) - LP[idx]).exp()
+                a_n = (adv[idx] - adv[idx].mean()) / (adv[idx].std() + 1e-8)
+                policy_loss = -torch.minimum(ratio * a_n, ratio.clamp(1 - clip, 1 + clip) * a_n).mean()
+                loss = policy_loss + 0.5 * F.mse_loss(critic(S[idx]).squeeze(1), target[idx]) - 0.01 * dist.entropy().mean()
+                opt.zero_grad()
+                loss.backward()
+                opt.step()
+        curve.append((steps, float(np.mean(finished[-20:]))))
+    return actor, curve
+
+ppo_actor, ppo_curve = ppo()
+print(f"PPO (clip 0.2): {ppo_curve[-1][0]:,} steps")
+print("mean return of the last 20 episodes, every 8,192 steps:", [round(r) for s, r in ppo_curve if s % 8192 == 0])
+print("greedy PPO policy on 20 new episodes: mean %.1f, min %.0f" % play(lambda o: int(ppo_actor(torch.as_tensor(o)).argmax())))
+```
+
+### Step 9: Sweep PPO's clip range
+
+```python cell
+clip_curves, rows = {}, []
+for clip in [0.05, 0.2, 0.5, 10.0]:                        # 10 = effectively no clipping
+    actor_c, curve_c = ppo(clip=clip, total_steps=30_720)
+    clip_curves[clip] = curve_c
+    rows.append({"clip ε": str(clip), "return after 30,720 steps (training)": curve_c[-1][1],
+                 "greedy eval mean": play(lambda o: int(actor_c(torch.as_tensor(o)).argmax()))[0]})
+print(pd.DataFrame(rows).round(1).to_string(index=False))
+```
+
+- A very small clip range keeps every update tiny: safe but slow (clip 0.05 is far behind). In this run, removing the clip altogether learned fastest. That's a single seed on an easy problem: clipping is insurance against updates that wreck the policy, which matters more with more epochs per batch, larger learning rates and harder tasks (try `epochs=30` with `clip=10.0`). 0.2 is the usual default.
+
+### Step 10: Compare the learning curves
+
+```python cell
+fig, ax = plt.subplots(figsize=(7, 3.8))
+steps_r = [s for s, _ in reinforce_curve]
+smooth = pd.Series([length for _, length in reinforce_curve]).rolling(20, min_periods=1).mean()
+ax.plot(steps_r, smooth, label="REINFORCE (20-episode mean)")
+for clip, curve_c in clip_curves.items():
+    ax.plot(*zip(*curve_c), marker="o", markersize=3, label=f"PPO, clip {clip:g}")
+ax.axhline(500, linestyle="--", linewidth=1, color="gray")
+ax.set_xlabel("environment steps")
+ax.set_ylabel("return")
+ax.set_xlim(0, 40_000)
+ax.legend(fontsize=8)
+ax.set_title("CartPole: learning curves")
+plt.tight_layout()
+plt.show()
+```
+
+### Step 11: More seeds, fresh episodes
+
+One run of an RL algorithm is an anecdote. Three seeds of PPO, each evaluated greedily on 20 episodes
+it never trained on:
+
+```python cell
+rows = []
+for seed in [1, 2, 3]:
+    actor_s, curve_s = ppo(seed=seed, total_steps=30_720)
+    mean_s, min_s = play(lambda o: int(actor_s(torch.as_tensor(o)).argmax()), seed=5000)
+    rows.append({"seed": seed, "training return at the end": curve_s[-1][1], "greedy eval mean": mean_s, "greedy eval min": min_s})
+table = pd.DataFrame(rows)
+print(table.round(1).to_string(index=False))
+print(f"across seeds: greedy eval mean {table['greedy eval mean'].mean():.1f} ± {table['greedy eval mean'].std():.1f}")
+```
+
+- Report the mean and spread over seeds, evaluated on fresh episodes with exploration turned off (greedy actions). A single lucky seed is how many RL results fail to reproduce.
+
+## Try it yourself
+
+1. In step 3, replace the Q-learning target with SARSA's ($r + \gamma Q(s', a')$ with the action actually taken next). Which path does SARSA learn along the cliff, and why is it different?
+2. Decay $\varepsilon$ from 0.3 to 0.01 over the 500 episodes. Do you get the best of both rows in step 4?
+3. In step 8, set `epochs=1`. How much slower does PPO learn per environment step? And with `epochs=30`?
+4. Remove the advantage normalisation (`a_n = adv[idx]`). Does PPO still learn?
+5. Give REINFORCE a learned value baseline (a critic trained on the returns) instead of normalising the returns. Does it become more stable?
+
+## Checkpoint questions
+
+<Reveal kind="hint" label="Why are Q-learning's returns during training on the cliff much worse than its greedy policy's −13?">
+
+During training it acts ε-greedily: with probability 0.1 it takes a random action, and on the optimal path along the cliff edge a random step down costs −100. Q-learning learns the values of the greedy policy (off-policy), so it happily learns the risky edge path even though its own exploratory behaviour falls off it.
+
+</Reveal>
+
+<Reveal kind="hint" label="Q-learning on the cliff learned the same path for γ = 0.1 and γ = 1. When does γ change the policy?">
+
+When rewards trade off over time: a short but risky route against a longer, safe one, or a small reward now against a larger one later. With $\gamma = 0.1$ a reward 10 steps away counts $0.1^{10}$ as much as one now, so the agent picks the immediate option; in lesson 56's gridworld, $\gamma = 1$ took the long safe way round the pit and $\gamma = 0.9$ the short way past it.
+
+</Reveal>
+
+<Reveal kind="hint" label="Why do PPO's training returns differ from its greedy evaluation returns?">
+
+Training returns come from the stochastic policy (actions sampled from its probabilities) on the training episodes; greedy evaluation takes the most likely action every time, on fresh episodes. A well-trained policy often does better greedily; a poorly trained one can be brittle.
+
+</Reveal>
+
+<Reveal kind="hint" label="Why does the lab evaluate several seeds?">
+
+RL training is very sensitive to randomness: the initial weights, the first episodes, the exploration noise. The same code can succeed with one seed and fail with another (lesson 56's DQN is a good example). Means and spreads over seeds, on fresh evaluation episodes, are the honest way to compare algorithms or settings.
+
+</Reveal>
+
+<KeyTakeaways>
+
+- gymnasium: `reset()` → `(obs, info)`, `step()` → `(obs, reward, terminated, truncated, info)`; bootstrap unless terminated.
+- Q-learning learns the greedy policy's values while exploring; exploration costs reward during training.
+- γ sets the horizon; it changes the policy when rewards trade off over time.
+- PPO learns CartPole far more reliably than REINFORCE per environment step; the clip range trades speed for safety.
+- Evaluate greedily on fresh episodes, over several seeds, against a simple baseline.
+
+</KeyTakeaways>
+
+<References>
+
+- Richard Sutton, Andrew Barto, [_Reinforcement Learning: An Introduction_](http://incompleteideas.net/book/the-book-2nd.html), example 6.6 (cliff walking), 2018.
+- Farama Foundation, [Gymnasium: CliffWalking](https://gymnasium.farama.org/environments/toy_text/cliff_walking/) and [CartPole](https://gymnasium.farama.org/environments/classic_control/cart_pole/).
+- John Schulman et al., ["Proximal Policy Optimization Algorithms"](https://arxiv.org/abs/1707.06347) (2017).
+- Peter Henderson et al., ["Deep Reinforcement Learning that Matters"](https://arxiv.org/abs/1709.06560) (seeds and reproducibility), AAAI (2018).
+- Shengyi Huang et al., ["The 37 Implementation Details of Proximal Policy Optimization"](https://iclr-blog-track.github.io/2022/03/25/ppo-implementation-details/), ICLR Blog Track (2022).
+
+</References>

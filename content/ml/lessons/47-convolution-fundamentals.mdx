@@ -1,0 +1,402 @@
+---
+title: Convolution fundamentals
+summary: "Why images need a different layer than the MLP, and how a convolution works: kernels and filters, stride and padding with the output-size formula, multi-channel convolutions, 1×1 convolutions, pooling, receptive fields and parameter counting, with a convolution written from scratch in NumPy and checked against PyTorch."
+estimatedMinutes: 35
+difficulty: medium
+section: Convolutional networks & vision
+hardware: cpu
+objectives:
+  - Explain why convolutions beat dense layers on images (parameter sharing, locality, translation equivariance)
+  - Compute a convolution by hand and implement it in NumPy, matching torch.nn.functional.conv2d
+  - Use the output-size formula with stride and padding, and count a convolutional layer's parameters
+  - Describe multi-channel and 1×1 convolutions, max and average pooling, and compute a receptive field
+prerequisites:
+  - From neuron to neural network
+  - Linear algebra for ML
+  - PyTorch essentials for this module
+tags: [cnn, convolution, kernel, stride, padding, pooling, receptive-field, 1x1-convolution]
+---
+
+## Analogy
+
+Looking for Wally in a crowded picture, you don't memorise what every pixel of the page should be.
+You slide **one small mental template** ("red-and-white stripes, round glasses") across the page and
+note where it matches. The same template works in every corner, so you only had to learn it once.
+A convolution is exactly that: a small grid of weights (the template, or **kernel**) slid across the
+image, giving a high response wherever the pattern appears. A convolutional layer learns many
+templates at once, and the next layer looks for patterns in where the templates matched.
+
+Where it breaks down: Wally's template is a whole person. A network's first templates are tiny (3×3
+pixels: an edge, a colour change); whole objects only emerge after many layers.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Kernel / filter**: a small grid of learnable weights (e.g. 3×3), with the same depth as its input (3 for an RGB image). A layer has $C_{\text{out}}$ filters, each producing one output **channel** (**feature map**).
+- **Convolution** (as deep learning uses the word): slide the kernel over the input; at each position, multiply element by element and sum, plus a bias. Mathematically this is **cross-correlation**; a true convolution flips the kernel first, which makes no difference when the kernel is learned.
+- **Stride** $s$: how many pixels the kernel moves each step. **Padding** $p$: zeros added around the border so the kernel can be centred on edge pixels.
+- **Parameter sharing**: the same kernel is used at every position. **Locality**: each output depends only on a small neighbourhood. **Translation equivariance**: shifting the input shifts the output by the same amount.
+- **1×1 convolution**: a kernel of size 1 that mixes channels at each pixel, a dense layer applied per pixel.
+- **Pooling**: downsample each channel with a fixed operation over a window: **max pooling** (strongest response) or **average pooling**.
+- **Receptive field**: the input region that can influence one output value; it grows with depth.
+
+</Callout>
+
+A 224×224 RGB image has 150,528 numbers. A dense layer from it to just 1,000 units needs 150 million
+weights, ignores that neighbouring pixels belong together, and must relearn "edge" separately at
+every location. A 3×3 convolution with 64 filters needs 1,792 weights and finds each pattern
+everywhere.
+
+## See it
+
+<ConvVolumeViz />
+
+What to notice: the kernel always spans the full depth of its input (all 3 channels) and produces one
+number per position; each filter produces one output channel. Stride shrinks the output, padding keeps
+it from shrinking, and the formula in the readout predicts every size shown.
+
+## The formulas
+
+<Formula title="One output value of a convolution">
+
+$$
+Y_{c', i, j} = b_{c'} + \sum_{c=1}^{C_{\text{in}}}\ \sum_{u=0}^{k-1}\ \sum_{v=0}^{k-1}\ W_{c', c, u, v}\ X_{c,\ s i + u,\ s j + v}
+$$
+
+<InPlainWords>
+
+- Output channel $c'$ at position $(i, j)$: place filter $c'$ with its top-left corner at input position $(si, sj)$, multiply each of its $C_{\text{in}} \times k \times k$ weights by the input value under it, sum everything, add the filter's bias.
+- The same weights $W_{c'}$ are used at every $(i, j)$: that's parameter sharing. (Indices assume the input is already padded.)
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Output size and parameter count">
+
+$$
+n_{\text{out}} = \left\lfloor \frac{n + 2p - k}{s} \right\rfloor + 1,
+\qquad
+\#\text{params} = (k \cdot k \cdot C_{\text{in}} + 1)\cdot C_{\text{out}}
+$$
+
+<InPlainWords>
+
+- For an $n \times n$ input, kernel $k$, padding $p$, stride $s$: the kernel fits $n + 2p - k$ steps past its first position, divided into strides of $s$, plus the first position. The floor drops a final partial step.
+- **"Same" padding** for stride 1 is $p = (k - 1)/2$ (1 for 3×3, 2 for 5×5): the output keeps the input's size. **"Valid"** means $p = 0$.
+- Parameters don't depend on the image size at all: each filter has $k^2 C_{\text{in}}$ weights plus one bias.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Pooling and the receptive field">
+
+$$
+\text{max pool: } Y_{c,i,j} = \max_{u, v < k} X_{c,\ s i + u,\ s j + v},
+\qquad
+r_L = 1 + \sum_{l=1}^{L}(k_l - 1)\prod_{m=1}^{l-1} s_m
+$$
+
+<InPlainWords>
+
+- Pooling summarises each $k \times k$ window of each channel separately, with no weights. A 2×2 max pool with stride 2 halves the height and width and keeps the strongest response in each window, giving a little tolerance to small shifts.
+- The receptive field $r_L$ after $L$ layers: each layer with kernel $k_l$ adds $k_l - 1$ pixels, multiplied by the product of all earlier strides (a stride-2 layer doubles the reach of everything after it). Three 3×3 convolutions with stride 1 see a 7×7 region, the same as one 7×7 kernel, with fewer weights and more non-linearities (VGG's idea, lesson 43).
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="a 5×5 input, a 3×3 kernel">
+
+$$
+X = \begin{pmatrix} 3 & 3 & 2 & 1 & 0 \\ 0 & 0 & 1 & 3 & 1 \\ 3 & 1 & 2 & 2 & 3 \\ 2 & 0 & 0 & 2 & 2 \\ 2 & 0 & 0 & 0 & 1 \end{pmatrix},
+\qquad
+K = \begin{pmatrix} 0 & 1 & 2 \\ 2 & 2 & 0 \\ 0 & 1 & 2 \end{pmatrix}
+$$
+
+- Top-left output: $3 \cdot 0 + 3 \cdot 1 + 2 \cdot 2 + 0 \cdot 2 + 0 \cdot 2 + 1 \cdot 0 + 3 \cdot 0 + 1 \cdot 1 + 2 \cdot 2 = 12$. Sliding over all positions (stride 1, no padding) gives a $3 \times 3$ output: $\lfloor(5 - 3)/1\rfloor + 1 = 3$.
+- With padding 1 and stride 2: $\lfloor(5 + 2 - 3)/2\rfloor + 1 = 3$ again, but the positions are different.
+- A layer of 64 such filters on an RGB input: $(3 \cdot 3 \cdot 3 + 1) \cdot 64 = 1{,}792$ parameters.
+- 2×2 max pooling of the top-left $\begin{pmatrix} 3 & 3 \\ 0 & 0 \end{pmatrix}$ gives 3; average pooling gives 1.5.
+- Receptive field of three stacked 3×3 convolutions, stride 1: $1 + 2 + 2 + 2 = 7$. With the second one at stride 2: $1 + 2 + 2 \cdot 1 + 2 \cdot 2 = 9$.
+
+Cells 2–6 reproduce each number.
+
+</WorkedExample>
+
+## Algorithm
+
+A convolutional layer's forward pass (what `nn.Conv2d` computes, batched):
+
+1. Pad the input $(N, C_{\text{in}}, H, W)$ with $p$ zeros on each side of $H$ and $W$.
+2. For each output channel $c'$ and each output position $(i, j)$ (with $i, j$ stepping by $s$): take the $C_{\text{in}} \times k \times k$ window, multiply by filter $c'$, sum, add $b_{c'}$.
+3. Output shape: $(N, C_{\text{out}}, H_{\text{out}}, W_{\text{out}})$ with the size formula for each spatial dimension.
+
+Libraries don't loop: they rearrange the windows into a matrix (**im2col**) and do one big matrix
+multiplication, or use FFT/Winograd tricks; on GPUs, cuDNN picks the fastest algorithm.
+
+## Code
+
+**Why not a dense layer**: parameters for the same input and output sizes:
+
+```python cell
+import numpy as np
+import torch
+import torch.nn.functional as F
+from torch import nn
+
+dense = 224 * 224 * 3 * 1000 + 1000
+conv = nn.Conv2d(3, 64, kernel_size=3, padding=1)
+print(f"dense layer, 224×224×3 image → 1,000 units: {dense:,} parameters")
+print(f"conv layer, 3 → 64 channels, 3×3: {sum(p.numel() for p in conv.parameters()):,} parameters = (3·3·3 + 1)·64")
+print(f"conv output for one image: {tuple(conv(torch.zeros(1, 3, 224, 224)).shape)}: 64 feature maps of 224×224")
+```
+
+- The convolution has 84,000 times fewer parameters and produces 64 full-size feature maps, because each weight is reused at all 50,176 positions.
+
+**A convolution from scratch**, the worked example, checked against PyTorch:
+
+```python cell
+X = np.array([[3, 3, 2, 1, 0], [0, 0, 1, 3, 1], [3, 1, 2, 2, 3], [2, 0, 0, 2, 2], [2, 0, 0, 0, 1]], dtype=float)
+K = np.array([[0, 1, 2], [2, 2, 0], [0, 1, 2]], dtype=float)
+
+def conv2d(X, K, stride=1, padding=0, bias=0.0):
+    """Single-channel cross-correlation, as in deep learning."""
+    X = np.pad(X, padding)
+    k = K.shape[0]
+    n_out = (X.shape[0] - k) // stride + 1
+    out = np.empty((n_out, n_out))
+    for i in range(n_out):
+        for j in range(n_out):
+            window = X[i * stride:i * stride + k, j * stride:j * stride + k]
+            out[i, j] = np.sum(window * K) + bias
+    return out
+
+mine = conv2d(X, K)
+torch_out = F.conv2d(torch.tensor(X)[None, None], torch.tensor(K)[None, None])[0, 0].numpy()
+print("from scratch:\n", mine)
+print("same as F.conv2d:", np.array_equal(mine, torch_out))
+print("padding 1, stride 2:\n", conv2d(X, K, stride=2, padding=1), "| F.conv2d agrees:",
+      np.array_equal(conv2d(X, K, stride=2, padding=1), F.conv2d(torch.tensor(X)[None, None], torch.tensor(K)[None, None], stride=2, padding=1)[0, 0].numpy()))
+```
+
+- `F.conv2d` wants 4-D tensors (batch, channels, height, width) for the input and (out channels, in channels, height, width) for the kernel; `[None, None]` adds the two leading axes of size 1.
+
+**The output-size formula** against PyTorch for a range of settings:
+
+```python cell
+def out_size(n, k, p, s):
+    return (n + 2 * p - k) // s + 1
+
+rows = []
+for n, k, p, s in [(5, 3, 0, 1), (5, 3, 1, 1), (5, 3, 1, 2), (28, 5, 0, 1), (28, 3, 1, 2), (224, 7, 3, 2), (224, 11, 2, 4), (32, 4, 0, 3)]:
+    actual = nn.Conv2d(1, 1, k, stride=s, padding=p)(torch.zeros(1, 1, n, n)).shape[-1]
+    rows.append({"n": n, "k": k, "p": p, "s": s, "formula": out_size(n, k, p, s), "PyTorch": actual})
+import pandas as pd
+pd.DataFrame(rows)
+```
+
+- `(224, 7, 3, 2) → 112` is ResNet's first layer; `(224, 11, 2, 4) → 55` is AlexNet's. The last row shows the floor: $(32 - 4)/3 = 9.33$, so the kernel takes 9 strides plus its first position, 10, and the last 2 columns are never covered.
+
+**Multiple channels**: an RGB input, two filters, from scratch and in PyTorch; and the 1×1 convolution:
+
+```python cell
+rng = np.random.default_rng(0)
+img = rng.normal(size=(3, 6, 6))                    # (channels, height, width)
+W = rng.normal(size=(2, 3, 3, 3))                   # (out channels, in channels, k, k)
+b = np.array([0.5, -0.5])
+
+def conv2d_multi(x, W, b):
+    c_out, c_in, k, _ = W.shape
+    n = x.shape[1] - k + 1
+    out = np.zeros((c_out, n, n))
+    for o in range(c_out):
+        for i in range(n):
+            for j in range(n):
+                out[o, i, j] = np.sum(x[:, i:i + k, j:j + k] * W[o]) + b[o]    # one sum over all 3 channels
+    return out
+
+mine = conv2d_multi(img, W, b)
+theirs = F.conv2d(torch.tensor(img)[None], torch.tensor(W), torch.tensor(b))[0].numpy()
+print(f"output {mine.shape} | max difference from F.conv2d {np.abs(mine - theirs).max():.1e} | parameters (3·3·3 + 1)·2 = {(3 * 3 * 3 + 1) * 2}")
+
+one_by_one = nn.Conv2d(64, 16, kernel_size=1)
+x = torch.randn(1, 64, 7, 7)
+as_linear = (x.permute(0, 2, 3, 1) @ one_by_one.weight[:, :, 0, 0].T + one_by_one.bias).permute(0, 3, 1, 2)
+print(f"1×1 conv 64 → 16 channels: output {tuple(one_by_one(x).shape)}, {sum(p.numel() for p in one_by_one.parameters()):,} parameters | equals a Linear layer per pixel: {torch.allclose(one_by_one(x), as_linear, atol=1e-6)}")
+```
+
+- Each filter sums over **all** input channels, so the output has one channel per filter, regardless of the input's channel count.
+- A 1×1 convolution looks at one pixel at a time and mixes its 64 channel values into 16: exactly a dense layer applied at each position. Networks use it to shrink or expand the number of channels cheaply (Inception, ResNet bottlenecks, lesson 43).
+
+**Pooling** from scratch vs PyTorch:
+
+```python cell
+def pool2d(X, k=2, s=2, op=np.max):
+    n = (X.shape[0] - k) // s + 1
+    return np.array([[op(X[i * s:i * s + k, j * s:j * s + k]) for j in range(n)] for i in range(n)])
+
+Xt = torch.tensor(X)[None, None]
+print("max pool 2×2, stride 2:\n", pool2d(X), "| F.max_pool2d agrees:", np.array_equal(pool2d(X), F.max_pool2d(Xt, 2)[0, 0].numpy()))
+print("average pool:\n", pool2d(X, op=np.mean), "| F.avg_pool2d agrees:", np.allclose(pool2d(X, op=np.mean), F.avg_pool2d(Xt, 2)[0, 0].numpy()))
+```
+
+- A 5×5 input with a 2×2 window and stride 2 gives $\lfloor (5 - 2)/2 \rfloor + 1 = 2$: the last row and column are dropped, as the formula says.
+
+**Receptive fields**, by formula and by asking autograd which input pixels affect one output:
+
+```python cell
+def receptive_field(layers):
+    r, jump = 1, 1
+    for k, s in layers:
+        r += (k - 1) * jump
+        jump *= s
+    return r
+
+def measured(layers, n=31):
+    torch.manual_seed(0)
+    x = torch.randn(1, 1, n, n, requires_grad=True)
+    out = x
+    for k, s in layers:
+        out = nn.Conv2d(1, 1, k, stride=s)(out)
+    c = out.shape[-1] // 2
+    out[0, 0, c, c].backward()                                   # gradient of one output pixel
+    rows = (x.grad[0, 0].abs().sum(dim=1) > 0).nonzero()
+    return int(rows.max() - rows.min() + 1)
+
+for layers in [[(3, 1)], [(3, 1)] * 3, [(3, 1), (3, 2), (3, 1)], [(7, 2), (3, 2), (3, 1)]]:
+    print(f"layers (k, s) = {layers}: receptive field formula {receptive_field(layers)} | measured {measured(layers)}")
+```
+
+- The gradient of one output pixel is non-zero exactly on the input pixels that influence it, so its extent is the receptive field. Three 3×3 layers see 7×7; putting a stride 2 in the middle widens it to 9; a ResNet-style stem (7×7 stride 2, then stride 2 again) reaches 19 pixels after only three layers.
+
+**Edge detectors and translation equivariance** on a real digit:
+
+```python cell
+import matplotlib.pyplot as plt
+from torchvision import datasets
+
+digit = datasets.MNIST("data", train=True, download=True).data[0].float() / 255
+sobel_x = torch.tensor([[-1.0, 0, 1], [-2, 0, 2], [-1, 0, 1]])
+kernels = torch.stack([sobel_x, sobel_x.T])[:, None]           # (2 filters, 1 channel, 3, 3)
+maps = F.conv2d(digit[None, None], kernels, padding=1)[0]
+
+shifted = torch.roll(digit, shifts=(0, 3), dims=(0, 1))         # move the digit 3 pixels right
+maps_shifted = F.conv2d(shifted[None, None], kernels, padding=1)[0]
+print("conv(shift(x)) equals shift(conv(x)):", torch.allclose(maps_shifted, torch.roll(maps, shifts=(0, 3), dims=(1, 2)), atol=1e-6))
+
+fig, axes = plt.subplots(1, 3, figsize=(7, 2.5))
+for ax, im, title in zip(axes, [digit, maps[0], maps[1]], ["input", "vertical edges (Sobel x)", "horizontal edges (Sobel y)"]):
+    ax.imshow(im, cmap="gray_r" if title == "input" else "RdBu")
+    ax.set_title(title, fontsize=9)
+    ax.axis("off")
+plt.tight_layout()
+plt.show()
+```
+
+- A hand-made 3×3 kernel responds to vertical strokes (left-to-right brightness change), its transpose to horizontal ones; red and blue are the two signs of the change. A CNN's first layer learns kernels like these by itself (lesson 42).
+- Shifting the input shifts the feature maps by exactly the same amount: the same kernel at every position makes convolution translation-equivariant. (The digit sits away from the border, so `roll`'s wrap-around doesn't matter.)
+
+## Applications & trade-offs
+
+- **Where**: every image, video and medical-scan model before transformers, and still the backbone of most real-time vision (detection, segmentation, phones). 1-D convolutions for audio and time series, 3-D for video and CT/MRI volumes.
+- **Inductive bias**: locality and weight sharing are strong assumptions that hold for images, so CNNs learn from far less data than MLPs or vision transformers (lesson 52). They're a poor fit when the relevant structure isn't local.
+- **Cost**: parameters don't grow with image size, but compute does: a $k \times k$ convolution costs $k^2 C_{\text{in}} C_{\text{out}} H_{\text{out}} W_{\text{out}}$ multiply-adds. Early high-resolution layers dominate the compute; late layers with many channels dominate the parameters.
+- **Pooling vs strided convolution**: both downsample; modern networks often use strided convolutions (learned) and global average pooling at the end (lesson 42).
+
+## Common mistakes
+
+<Callout type="warning" title="Channels-last images fed to a channels-first layer">
+
+Images loaded with PIL, OpenCV or matplotlib are $(H, W, C)$; PyTorch convolutions expect
+$(N, C, H, W)$. The error message counts the "channels" it found:
+
+</Callout>
+
+```python cell raises
+photo = torch.rand(32, 32, 3)                         # height, width, RGB
+nn.Conv2d(3, 16, 3)(photo[None])                      # treated as 32 channels of 32×3
+```
+
+Fix: `photo.permute(2, 0, 1)` to move channels first (torchvision's `ToTensor()` does this for you).
+
+<Callout type="warning" title="Asking for 'same' padding with a stride">
+
+With stride 2 the output can't be the same size as the input, so PyTorch refuses `padding="same"`:
+
+</Callout>
+
+```python cell raises
+nn.Conv2d(3, 16, kernel_size=3, stride=2, padding="same")
+```
+
+Fix: give the padding as a number (usually $(k - 1)/2$, here 1) and compute the output size with the formula: $\lfloor(n + 2 - 3)/2\rfloor + 1$, roughly half.
+
+<Callout type="warning" title="Expecting a library 'convolve' to match a CNN layer">
+
+Signal-processing functions compute a true convolution, which flips the kernel; deep-learning layers
+don't. For a symmetric kernel you won't notice; for an edge detector the sign flips:
+
+</Callout>
+
+```python cell
+from scipy.signal import convolve2d, correlate2d
+
+edge = np.array([[1.0, 0, -1], [1, 0, -1], [1, 0, -1]])
+print("scipy convolve2d (flips the kernel):\n", convolve2d(X, edge, mode="valid"))
+print("scipy correlate2d = F.conv2d:\n", correlate2d(X, edge, mode="valid"), "| equal to F.conv2d:",
+      np.array_equal(correlate2d(X, edge, mode="valid"), F.conv2d(torch.tensor(X)[None, None], torch.tensor(edge)[None, None])[0, 0].numpy()))
+```
+
+Fix: when porting kernels between libraries, check which operation each one computes (`correlate2d` matches `F.conv2d`), or flip the kernel with `np.flip(K)`.
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: input 32×32, kernel 5×5, padding 2, stride 1. Output size? And with stride 2?">
+
+$\lfloor(32 + 4 - 5)/1\rfloor + 1 = 32$ ("same"); with stride 2: $\lfloor 31/2\rfloor + 1 = 16$.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: how many parameters in a 3×3 convolution from 128 to 256 channels?">
+
+$(3 \cdot 3 \cdot 128 + 1) \cdot 256 = 295{,}168$, whatever the image size.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why use two 3×3 convolutions instead of one 5×5?">
+
+Same 5×5 receptive field, fewer weights ($2 \cdot 9 = 18$ vs $25$ per channel pair) and an extra non-linearity between them.
+
+</Reveal>
+
+## Say it in an interview
+
+> "A convolution slides a small learned kernel over the input and computes a weighted sum at every position, so
+> weights are shared across locations and each output only sees a local neighbourhood; that gives far fewer
+> parameters than a dense layer and translation equivariance. The output size is floor((n + 2p − k)/s) + 1,
+> and a layer has (k·k·C_in + 1)·C_out parameters independent of the image size. Each filter spans all input
+> channels and makes one output channel; 1×1 convolutions mix channels per pixel; pooling downsamples; stacking
+> layers grows the receptive field, faster with strides."
+
+<KeyTakeaways>
+
+- A convolution reuses one small kernel everywhere: locality, parameter sharing, translation equivariance.
+- Output size $\lfloor(n + 2p - k)/s\rfloor + 1$; parameters $(k^2 C_{\text{in}} + 1)\,C_{\text{out}}$.
+- Each filter spans all input channels and produces one output channel; 1×1 convs mix channels per pixel.
+- Pooling summarises windows without weights; strides and pooling grow the receptive field fast.
+- Deep-learning "convolution" is cross-correlation; tensors are $(N, C, H, W)$.
+
+</KeyTakeaways>
+
+<References>
+
+- Vincent Dumoulin, Francesco Visin, ["A guide to convolution arithmetic for deep learning"](https://arxiv.org/abs/1603.07285) (2016): the source of the worked example's input and kernel.
+- Yann LeCun et al., ["Backpropagation Applied to Handwritten Zip Code Recognition"](https://doi.org/10.1162/neco.1989.1.4.541), Neural Computation (1989).
+- Stanford CS231n, [Convolutional Neural Networks](https://cs231n.github.io/convolutional-networks/): layers, sizes and parameter counts.
+- Wenjie Luo et al., ["Understanding the Effective Receptive Field in Deep Convolutional Neural Networks"](https://arxiv.org/abs/1701.04128), NeurIPS (2016).
+- PyTorch, [`torch.nn.Conv2d`](https://pytorch.org/docs/stable/generated/torch.nn.Conv2d.html).
+
+</References>

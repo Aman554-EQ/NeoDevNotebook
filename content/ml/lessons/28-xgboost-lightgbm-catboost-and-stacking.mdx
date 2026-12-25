@@ -1,0 +1,408 @@
+---
+title: XGBoost, LightGBM, CatBoost & stacking
+summary: "The three libraries that win tabular problems, and what each adds to gradient boosting. XGBoost's regularised second-order objective and gain formula (checked by hand), LightGBM's histograms and leaf-wise growth, CatBoost's ordered target statistics for categories, the hyperparameters that matter, GPU training, and stacking models into one."
+estimatedMinutes: 30
+difficulty: hard
+section: Classical supervised algorithms
+hardware: cpu-gpu
+objectives:
+  - Derive XGBoost's optimal leaf weight and split gain from the second-order objective, and check them against the library
+  - Explain histogram split finding, leaf-wise growth (LightGBM) and ordered target statistics (CatBoost)
+  - Train, compare and tune XGBoost, LightGBM and CatBoost, including categorical features and GPU training
+  - Combine models with stacking using out-of-fold predictions
+prerequisites:
+  - "Boosting: AdaBoost & gradient boosting"
+  - Validation & hyperparameter tuning
+tags: [xgboost, lightgbm, catboost, gradient-boosting, categorical-features, stacking, gpu]
+---
+
+## Analogy
+
+Three car makers start from the same engine design (gradient boosting, lesson 24). One adds a better
+fuel-injection model and safety limits (XGBoost: a second-order objective with regularisation). One
+redesigns the factory for speed (LightGBM: histograms and growing where it matters most). One
+specialises in a hard terrain (CatBoost: categorical features without leaking the answer). Same
+engine, different engineering; on a given road, any of them might win.
+
+**Stacking** is hiring a driver who has watched all three on practice laps and learned when to trust
+which.
+
+Where it breaks down: the differences between the libraries are smaller than the differences made by
+good features and sensible tuning. Picking the "right" library rarely matters as much as that.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **XGBoost**: gradient boosting with an explicit penalty on tree complexity, a second-order (gradient + hessian) approximation of the loss, sparsity-aware handling of missing values, and fast parallel histogram split finding.
+- **Gradient $g_i$ and hessian $h_i$**: first and second derivatives of the loss with respect to the current prediction for example $i$. Squared error: $g = \hat{y} - y$, $h = 1$. Log-loss: $g = p - y$, $h = p(1 - p)$.
+- **Histogram split finding**: bucket each feature into ≤ 256 bins once; only test splits between bins.
+- **LightGBM**: histograms plus **leaf-wise** growth (split the leaf with the largest gain), **GOSS** (keep rows with large gradients, sample the rest) and **EFB** (bundle mutually exclusive sparse features).
+- **CatBoost**: **ordered target statistics** for categorical features and **ordered boosting**, both designed to avoid target leakage; symmetric (oblivious) trees.
+- **Target leakage in encoding**: replacing a category by the mean target computed _including the row itself_ lets the model see the label.
+- **Stacking**: train a meta-model on the **out-of-fold** predictions of several base models. **Blending**: the same with a single hold-out set.
+
+</Callout>
+
+All three implement the algorithm from lesson 24. What they add is speed (millions of rows in
+minutes, GPU support), regularisation, careful handling of missing values and categories, and good
+defaults. scikit-learn's `HistGradientBoostingClassifier` borrows most of LightGBM's ideas.
+
+## See it
+
+<GbmCompareViz />
+
+What to notice: level-wise and leaf-wise growth produce different shapes with the same number of
+leaves; histograms cut the split search to a few candidates; the gain formula uses only sums of
+gradients and hessians; CatBoost's encoding for each row only looks at rows before it.
+
+## The formulas
+
+<Formula title="XGBoost's regularised objective, second-order">
+
+$$
+\mathcal{L}^{(t)} \approx \sum_{i}\Big[g_i\,f_t(\mathbf{x}_i) + \tfrac{1}{2}h_i\,f_t(\mathbf{x}_i)^2\Big] + \gamma T + \tfrac{1}{2}\lambda\sum_{j=1}^{T}w_j^2
+$$
+
+<InPlainWords>
+
+- $f_t$ is the new tree, with $T$ leaves and leaf values $w_j$. The loss is replaced by its second-order Taylor expansion around the current predictions: gradient times step plus half the curvature times step squared (Newton's method, lesson 09's next step).
+- $\gamma$ charges each extra leaf; $\lambda$ is an L2 penalty on leaf values (lesson 13), shrinking extreme leaves.
+- Using the hessian makes every loss look like weighted squared error, so one tree-building algorithm serves regression, classification and ranking.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Optimal leaf value and split gain">
+
+$$
+w_j^\star = -\frac{G_j}{H_j + \lambda},
+\qquad
+\text{Gain} = \frac{1}{2}\left[\frac{G_L^2}{H_L + \lambda} + \frac{G_R^2}{H_R + \lambda} - \frac{(G_L + G_R)^2}{H_L + H_R + \lambda}\right] - \gamma
+$$
+
+<InPlainWords>
+
+- $G_j$ and $H_j$ are the sums of $g_i$ and $h_i$ over the examples in leaf $j$. Minimising the quadratic in $w_j$ gives $w^\star$: a Newton step, damped by $\lambda$.
+- The gain is how much the objective drops by splitting a leaf into left and right, minus the price $\gamma$ of the extra leaf. A split is made only if the gain is positive, which prunes useless splits automatically.
+- Everything is sums: once rows are bucketed into histogram bins, the gain of every split position is a running sum over bins. That's why histogram methods are so fast.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="CatBoost's ordered target statistic">
+
+$$
+\hat{x}_{i}^{\text{cat}} = \frac{\sum_{j < i,\ c_j = c_i} y_j + a\,P}{\#\{j < i : c_j = c_i\} + a}
+$$
+
+<InPlainWords>
+
+- Encode row $i$'s category $c_i$ by the mean target of the **earlier** rows (in a random permutation) with the same category, smoothed towards the prior $P$ with strength $a$.
+- Row $i$'s own label is never used for its own encoding, so the model can't "read the answer" from the feature. Rare categories stay close to the prior instead of jumping to 0 or 1.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="one split, by hand">
+
+Squared error with current prediction 0, so $g_i = -y_i$ and $h_i = 1$. Left leaf targets $1, 1, 2, 2$; right leaf $-1, -2, -2$. $\lambda = 1$, $\gamma = 0$.
+
+- Left: $G_L = -6$, $H_L = 4$, so $w_L^\star = 6/5 = 1.2$. Right: $G_R = 5$, $H_R = 3$, so $w_R^\star = -5/4 = -1.25$. (Without $\lambda$ these would be the leaf means 1.5 and −1.67: regularisation shrinks them.)
+- Gain $= \frac12\big[36/5 + 25/4 - 1/8\big] = \frac12(7.2 + 6.25 - 0.125) = 6.6625$.
+
+Ordered target statistics, prior 0.5, $a = 1$: rows A, B, A, A, B, A with targets 1, 0, 1, 0, 1, 1 encode to $0.5, 0.5, 0.75, 0.833, 0.25, 0.625$ (row 3: one earlier A with target 1, so $(1 + 0.5)/(1 + 1)$).
+
+Cell 1 computes both and cell 2 reads the same numbers out of a trained XGBoost model.
+
+</WorkedExample>
+
+## Algorithm
+
+A practical gradient-boosting workflow:
+
+1. Split off a test set; set up stratified (or grouped / time) CV on the rest (lesson 17).
+2. Start from library defaults with a moderate learning rate (0.05–0.1), a large `n_estimators` and **early stopping** on a validation fold.
+3. Tune, roughly in order of impact: tree size (`max_depth` 3–10 or `num_leaves` 15–255), `min_child_weight` / `min_data_in_leaf`, row and column subsampling (0.6–1.0), `reg_lambda`; then lower the learning rate and increase trees for the final model.
+4. Categorical features: native support (LightGBM, CatBoost, XGBoost `enable_categorical`), or ordinal encoding; never naive target encoding.
+5. Optionally stack the best diverse models; evaluate once on the test set.
+
+## Code
+
+**The worked example by hand:**
+
+```python cell
+import numpy as np
+
+def gain(GL, HL, GR, HR, lam=1.0, gamma=0.0):
+    return 0.5 * (GL**2 / (HL + lam) + GR**2 / (HR + lam) - (GL + GR) ** 2 / (HL + HR + lam)) - gamma
+
+print(f"leaf values: left {6 / (4 + 1):.3f}, right {-5 / (3 + 1):.3f} | gain {gain(-6, 4, 5, 3):.4f}")
+
+def ordered_target_stat(cats, y, prior, a=1.0):
+    sums, counts, out = {}, {}, []
+    for c, t in zip(cats, y):
+        out.append((sums.get(c, 0) + a * prior) / (counts.get(c, 0) + a))
+        sums[c] = sums.get(c, 0) + t
+        counts[c] = counts.get(c, 0) + 1
+    return np.round(out, 3)
+
+print("ordered target statistics:", ordered_target_stat(list("ABAABA"), [1, 0, 1, 0, 1, 1], prior=0.5))
+```
+
+**The same numbers from XGBoost**: one depth-1 tree on the worked example's data.
+
+```python cell
+import xgboost as xgb
+
+x = np.array([[0.0], [1.0], [2.0], [3.0], [10.0], [11.0], [12.0]])
+y = np.array([1.0, 1.0, 2.0, 2.0, -1.0, -2.0, -2.0])
+booster = xgb.train({"max_depth": 1, "eta": 1.0, "lambda": 1.0, "base_score": 0.0, "min_child_weight": 0},
+                    xgb.DMatrix(x, label=y), num_boost_round=1)
+tree = booster.trees_to_dataframe()
+print(tree[["Node", "Feature", "Split", "Gain", "Cover"]].to_string(index=False))
+```
+
+- The leaves' "Gain" column holds the leaf values: 1.2 and −1.25. The root's gain is $2 \times 6.6625 = 13.325$: XGBoost reports the gain without the ½ (same ranking of splits). "Cover" is the hessian sum $H$: 4 and 3.
+
+**One leaderboard.** A synthetic tabular problem with 20,000 rows, 30 features, interactions and noise:
+
+```python cell
+import catboost as cb
+import lightgbm as lgb
+import pandas as pd
+from sklearn.datasets import make_classification
+from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+X, y = make_classification(n_samples=20_000, n_features=30, n_informative=12, n_redundant=6,
+                           n_clusters_per_class=4, flip_y=0.05, class_sep=0.8, random_state=0)
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, stratify=y, random_state=0)
+X_fit, X_val, y_fit, y_val = train_test_split(X_tr, y_tr, test_size=0.2, stratify=y_tr, random_state=0)
+
+models = {
+    "logistic regression": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),
+    "random forest": RandomForestClassifier(300, n_jobs=-1, random_state=0),
+    "HistGradientBoosting": HistGradientBoostingClassifier(learning_rate=0.1, max_iter=1000, early_stopping=True, random_state=0),
+    "XGBoost": xgb.XGBClassifier(n_estimators=2000, learning_rate=0.05, max_depth=6, subsample=0.8, colsample_bytree=0.8,
+                                 early_stopping_rounds=50, eval_metric="logloss", random_state=0),
+    "LightGBM": lgb.LGBMClassifier(n_estimators=2000, learning_rate=0.05, num_leaves=63, subsample=0.8, subsample_freq=1,
+                                   colsample_bytree=0.8, random_state=0, verbose=-1),
+    "CatBoost": cb.CatBoostClassifier(iterations=2000, learning_rate=0.05, depth=6, random_seed=0, verbose=0,
+                                      allow_writing_files=False, early_stopping_rounds=50),
+}
+rows = []
+for name, m in models.items():
+    if name == "XGBoost":
+        m.fit(X_fit, y_fit, eval_set=[(X_val, y_val)], verbose=False)
+        trees = m.best_iteration + 1
+    elif name == "LightGBM":
+        m.fit(X_fit, y_fit, eval_X=(X_val,), eval_y=(y_val,), callbacks=[lgb.early_stopping(50, verbose=False)])
+        trees = m.best_iteration_
+    elif name == "CatBoost":
+        m.fit(X_fit, y_fit, eval_set=(X_val, y_val))
+        trees = m.get_best_iteration() + 1
+    else:
+        m.fit(X_fit, y_fit)
+        trees = getattr(m, "n_iter_", None) or getattr(m, "n_estimators", "–")
+    p = m.predict_proba(X_te)[:, 1]
+    rows.append({"model": name, "trees used": trees, "test accuracy": np.mean((p > 0.5) == y_te), "test ROC AUC": roc_auc_score(y_te, p)})
+pd.DataFrame(rows).sort_values("test ROC AUC", ascending=False).round(4)
+```
+
+- CatBoost, LightGBM and XGBoost lead, within about 0.006 AUC of each other, ahead of the random forest and far ahead of the linear model (the data has interactions a line can't express). Their order changes with the data and the tuning budget: this is one dataset, not a verdict.
+- scikit-learn's `HistGradientBoostingClassifier` finished below the forest. It wasn't given the same settings: its defaults use a learning rate of 0.1, at most 31 leaves, and its own early stopping on 10% of the data with a patience of 10, so it stopped after 231 trees. Defaults are not a fair comparison; tune each model on the same budget before ranking them.
+- Every booster used early stopping on a validation slice of the training data, never on the test set.
+
+**Categorical features**: 2,000 "cities" (about 4 training rows each), each with its own effect on the target, and the leakage trap.
+
+```python cell
+rng = np.random.default_rng(0)
+n = 12_000
+city = rng.integers(0, 2000, n)
+city_effect = rng.normal(0, 1, 2000)
+num = rng.normal(size=(n, 3))
+logit = city_effect[city] + num[:, 0] - 0.5 * num[:, 1]
+yc = (rng.random(n) < 1 / (1 + np.exp(-logit))).astype(int)
+df = pd.DataFrame({"city": pd.Categorical(city), "a": num[:, 0], "b": num[:, 1], "c": num[:, 2]})
+d_tr, d_te, yc_tr, yc_te = train_test_split(df, yc, test_size=0.3, random_state=0)
+
+def naive_target_encode(train, test, y_train):
+    means = pd.Series(y_train, index=train.index).groupby(train["city"], observed=False).mean()
+    return train.assign(city=train["city"].map(means).astype(float)), test.assign(city=test["city"].map(means).astype(float))
+
+from sklearn.model_selection import StratifiedKFold
+from sklearn.preprocessing import TargetEncoder
+
+params = dict(n_estimators=300, learning_rate=0.05, num_leaves=15, min_child_samples=50, verbose=-1, random_state=0)
+tr_enc, te_enc = naive_target_encode(d_tr, d_te, yc_tr)
+leaky = lgb.LGBMClassifier(**params).fit(tr_enc, yc_tr)
+native = lgb.LGBMClassifier(**params).fit(d_tr, yc_tr)
+te = TargetEncoder(target_type="binary", cv=StratifiedKFold(5, shuffle=True, random_state=0))   # cross-fitted
+tr_oof = d_tr.assign(city=te.fit_transform(d_tr[["city"]], yc_tr).ravel())
+te_oof = d_te.assign(city=te.transform(d_te[["city"]]).ravel())
+oof = lgb.LGBMClassifier(**params).fit(tr_oof, yc_tr)
+cat = cb.CatBoostClassifier(iterations=300, learning_rate=0.05, verbose=0, allow_writing_files=False, random_seed=0)
+cat.fit(d_tr.assign(city=d_tr["city"].astype(int)), yc_tr, cat_features=["city"])
+for name, model, tr, te in [("naive target encoding + LightGBM", leaky, tr_enc, te_enc),
+                            ("LightGBM native categorical", native, d_tr, d_te),
+                            ("out-of-fold TargetEncoder + LightGBM", oof, tr_oof, te_oof),
+                            ("CatBoost ordered target stats", cat, d_tr.assign(city=d_tr["city"].astype(int)), d_te.assign(city=d_te["city"].astype(int)))]:
+    auc_tr = roc_auc_score(yc_tr, model.predict_proba(tr)[:, 1])
+    auc_te = roc_auc_score(yc_te, model.predict_proba(te)[:, 1])
+    print(f"{name:34s} train AUC {auc_tr:.3f} | test AUC {auc_te:.3f} | gap {auc_tr - auc_te:+.3f}")
+```
+
+- Naive target encoding computes each city's mean **including the row's own label**. With about 4 rows per city, that mean is largely the row's own label: the feature contains the answer. Training AUC looks excellent and test AUC is the worst of the four, the largest gap by far.
+- LightGBM's native categorical splits don't leak, but with 2,000 categories each split may group any subset of cities, which still overfits (its `cat_smooth`, `min_data_per_group` and `max_cat_threshold` exist to rein that in).
+- The leak-free encodings do best on new data: scikit-learn's `TargetEncoder` computes each training row's encoding from the **other** folds (cross-fitting, plus smoothing towards the overall mean), and CatBoost's ordered statistics use only earlier rows. CatBoost has the best test AUC (0.755 against 0.679 for the leaky encoding), with no tuning: categorical-heavy data is where it shines. A small train–test gap alone isn't the goal (native LightGBM's is smaller); the test score is.
+
+**Training on the GPU** (XGBoost with `device="cuda"`), against the CPU on the same data:
+
+```python gpu cell
+import torch
+
+X_big, y_big = make_classification(n_samples=200_000, n_features=50, n_informative=20, random_state=1)
+Xb_tr, Xb_te, yb_tr, yb_te = train_test_split(X_big, y_big, test_size=0.2, random_state=1)
+results = {}
+for device in ["cpu", "cuda" if torch.cuda.is_available() else "cpu"]:
+    m = xgb.XGBClassifier(n_estimators=300, learning_rate=0.1, max_depth=8, tree_method="hist", device=device, random_state=0)
+    m.fit(Xb_tr, yb_tr)
+    m.set_params(device="cpu")                                    # the test data is a NumPy (CPU) array
+    results[device] = roc_auc_score(yb_te, m.predict_proba(Xb_te)[:, 1])
+print({k: round(v, 4) for k, v in results.items()})
+print("GPU used:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "none (CPU fallback)")
+```
+
+- Same algorithm, same accuracy (here identical to 4 decimals; tiny differences can appear because floating-point sums run in a different order on the GPU). Switching the trained model to `device="cpu"` before predicting on NumPy data avoids the mismatch warning shown in the mistakes below. On large data the GPU builds the histograms many times faster; on Kaggle choose the "GPU T4" accelerator, on CPU-only machines the cell falls back to the CPU.
+
+**Stacking**: a logistic-regression meta-model on out-of-fold predictions of three diverse models.
+
+```python cell
+from sklearn.ensemble import StackingClassifier
+from sklearn.model_selection import StratifiedKFold
+from sklearn.neighbors import KNeighborsClassifier
+
+base = [
+    ("lgbm", lgb.LGBMClassifier(n_estimators=400, learning_rate=0.05, num_leaves=63, verbose=-1, random_state=0)),
+    ("rf", RandomForestClassifier(300, n_jobs=-1, random_state=0)),
+    ("knn", make_pipeline(StandardScaler(), KNeighborsClassifier(25))),
+]
+stack = StackingClassifier(base, final_estimator=LogisticRegression(), cv=StratifiedKFold(5, shuffle=True, random_state=0),
+                           stack_method="predict_proba").fit(X_tr, y_tr)
+for name, m in base:
+    print(f"{name:5s} test AUC {roc_auc_score(y_te, m.fit(X_tr, y_tr).predict_proba(X_te)[:, 1]):.4f}")
+print(f"stack test AUC {roc_auc_score(y_te, stack.predict_proba(X_te)[:, 1]):.4f} | meta-model weights {stack.final_estimator_.coef_[0].round(2)}")
+```
+
+- The meta-model is trained on predictions each base model made for rows it **didn't** train on (5-fold out-of-fold), so it learns how much to trust each model on new data. Training it on in-sample predictions would make it trust the most overfitted model.
+- Stacking usually adds a little (a few thousandths of AUC here) at a large cost in complexity: worth it in competitions, rarely in production.
+
+## Applications & trade-offs
+
+- **Where they're used**: XGBoost and LightGBM run fraud, credit, insurance, ads click-through and search ranking at large companies; CatBoost is popular where data is full of categorical columns (e-commerce, Yandex); all three dominate tabular Kaggle competitions.
+- **Choosing**: LightGBM is usually fastest on large data; CatBoost needs the least tuning and handles categories best out of the box; XGBoost is the most widely deployed with the most mature ecosystem; scikit-learn's `HistGradientBoosting` avoids an extra dependency.
+- **Key hyperparameters**: learning rate + number of trees (with early stopping); tree size (`max_depth` / `num_leaves` / `depth`); minimum leaf size (`min_child_weight`, `min_data_in_leaf`); subsampling of rows and columns; L2 penalty (`reg_lambda`, `l2_leaf_reg`).
+- **Limits**: like all trees they can't extrapolate; on images, audio and text, neural networks win; deep-learning models for tabular data now compete on some benchmarks but rarely beat a tuned GBM.
+
+## Common mistakes
+
+<Callout type="warning" title="Passing text columns to LightGBM">
+
+LightGBM accepts pandas `category` columns, but not plain strings:
+
+</Callout>
+
+```python cell raises
+lgb.LGBMClassifier(verbose=-1).fit(pd.DataFrame({"city": ["Paris", "Rome"] * 50, "x": np.arange(100.0)}), np.arange(100) % 2)
+```
+
+Fix: `df["city"] = df["city"].astype("category")` (native categorical splits), or pass the column names
+to CatBoost's `cat_features`, or ordinal-encode.
+
+<Callout type="warning" title="Training on the GPU, predicting from CPU arrays">
+
+XGBoost trained with `device="cuda"` warns when given NumPy (CPU) data to predict, then silently falls
+back to a slower path:
+
+</Callout>
+
+```python gpu cell
+m_gpu = xgb.XGBClassifier(n_estimators=50, device="cuda" if torch.cuda.is_available() else "cpu").fit(Xb_tr[:20_000], yb_tr[:20_000])
+print(f"accuracy {m_gpu.score(Xb_te, yb_te):.3f}")
+```
+
+The predictions are still correct; the warning is about speed and memory. Fix: keep the data on the
+same device (pass a CuPy array or a `DMatrix`/`QuantileDMatrix` built for CUDA), or set
+`m_gpu.set_params(device="cpu")` before predicting on CPU data.
+
+<Callout type="warning" title="Target-encoding with the row's own label">
+
+The categorical cell: naive per-category target means leak the label into the feature and overstate
+training performance. Use native categorical support, CatBoost, or out-of-fold `TargetEncoder`.
+
+</Callout>
+
+<Callout type="warning" title="Early stopping on the test set">
+
+`eval_set=[(X_test, y_test)]` with early stopping tunes the number of trees on the test data, which
+makes the test score optimistic (lesson 17). Early-stop on a validation split of the training data.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: a leaf with G = −10, H = 9 and λ = 1. Its value? And with λ = 9?">
+
+$w^\star = 10/(9 + 1) = 1.0$; with $\lambda = 9$, $10/18 = 0.56$. A larger $\lambda$ shrinks leaf values towards 0.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: for log-loss, an example with predicted probability 0.9 and label 1. Its g and h?">
+
+$g = p - y = -0.1$, $h = p(1 - p) = 0.09$. Confident, nearly-right examples have small gradients and small hessians.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why does a stacking meta-model need out-of-fold predictions?">
+
+In-sample predictions of a flexible base model are near-perfect (it saw those rows), so the meta-model would learn to trust it blindly. Out-of-fold predictions look like predictions on new data.
+
+</Reveal>
+
+## Say it in an interview
+
+> "XGBoost, LightGBM and CatBoost are all gradient-boosted trees. XGBoost uses a second-order Taylor
+> expansion with L2 and leaf-count penalties, giving leaf weights −G/(H+λ) and a closed-form split gain;
+> LightGBM adds histogram binning, leaf-wise growth, GOSS and feature bundling for speed; CatBoost uses
+> ordered target statistics so categorical encodings don't leak the label. I tune tree size, learning rate
+> with early stopping, subsampling and regularisation, handle categories natively, and only stack when
+> the extra accuracy is worth the complexity."
+
+<KeyTakeaways>
+
+- All three are gradient boosting; they differ in engineering, regularisation and category handling.
+- XGBoost's second-order objective gives $w^\star = -G/(H + \lambda)$ and a closed-form **split gain** from gradient and hessian sums.
+- Histograms (LightGBM, XGBoost `hist`) make split finding fast; leaf-wise growth needs `num_leaves` limits.
+- CatBoost's **ordered target statistics** avoid leakage; naive target encoding leaks.
+- Use early stopping on validation data, GPU for large data, and stack only with out-of-fold predictions.
+
+</KeyTakeaways>
+
+<References>
+
+- Tianqi Chen, Carlos Guestrin, ["XGBoost: A Scalable Tree Boosting System"](https://arxiv.org/abs/1603.02754), KDD (2016).
+- Guolin Ke et al., ["LightGBM: A Highly Efficient Gradient Boosting Decision Tree"](https://papers.nips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html), NeurIPS (2017).
+- Liudmila Prokhorenkova et al., ["CatBoost: unbiased boosting with categorical features"](https://arxiv.org/abs/1706.09516), NeurIPS (2018).
+- David Wolpert, ["Stacked Generalization"](<https://doi.org/10.1016/S0893-6080(05)80023-1>), Neural Networks (1992).
+- Léo Grinsztajn, Edouard Oyallon, Gaël Varoquaux, ["Why do tree-based models still outperform deep learning on tabular data?"](https://arxiv.org/abs/2207.08815), NeurIPS Datasets and Benchmarks (2022).
+- Documentation: [XGBoost](https://xgboost.readthedocs.io/), [LightGBM](https://lightgbm.readthedocs.io/), [CatBoost](https://catboost.ai/docs/).
+
+</References>

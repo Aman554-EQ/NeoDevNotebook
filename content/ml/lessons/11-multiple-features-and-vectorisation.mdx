@@ -1,0 +1,432 @@
+---
+title: Multiple features & vectorisation
+summary: From one feature to many. The model as a dot product, the cost and gradient written as matrix operations (and why that is hundreds of times faster than loops), feature scaling and the condition number that decides how fast gradient descent converges, and polynomial and engineered features that let a linear model fit curves.
+estimatedMinutes: 25
+difficulty: simple
+section: Regression & regularisation
+hardware: cpu
+objectives:
+  - Write the multi-feature model, cost and gradient in vectorised NumPy and check their shapes
+  - Explain with the condition number why unscaled features slow gradient descent, and fix it by standardising
+  - Convert weights learned on standardised features back to the original units
+  - Add polynomial and engineered features so a linear model fits a non-linear relationship
+prerequisites:
+  - Linear algebra for ML
+  - Gradient descent
+tags:
+  [
+    multiple-regression,
+    vectorisation,
+    feature-scaling,
+    standardisation,
+    polynomial-features,
+    feature-engineering,
+  ]
+---
+
+## Analogy
+
+A recipe for a house price: start with a base amount ($b$), then add so much per square metre, take
+off so much per kilometre from the centre, add so much per bedroom. Each ingredient has its own
+**weight**; the price is the sum of quantity × weight over all ingredients. That sum is a dot product.
+
+Feature scaling is agreeing on sensible units before you tune the recipe. If one ingredient is
+measured in grams and another in tonnes, a "small adjustment" means wildly different things for each,
+and tuning by trial and error becomes slow and erratic.
+
+Where it breaks down: in a real recipe, ingredients interact (salt matters more with more meat). A
+linear model can't capture that on its own; you add the interaction as a new feature yourself (the
+last cell of the Code section).
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Multiple linear regression**: $f_{\mathbf{w},b}(\mathbf{x}) = w_1x_1 + \dots + w_dx_d + b = \mathbf{w}^\top\mathbf{x} + b$, with $d$ features.
+- **Design matrix** $X$: shape $(m, d)$, one row per example, one column per feature. The predictions for all examples are $X\mathbf{w} + b$, shape $(m,)$.
+- **Vectorisation**: writing the computation as array operations (`X @ w`) instead of Python loops, so NumPy runs it in optimised compiled code (and PyTorch on a GPU).
+- **Feature scaling**: putting features on comparable ranges. **Standardisation** (z-score): $z = (x - \mu)/\sigma$, giving mean 0 and standard deviation 1. **Min-max scaling**: map to $[0, 1]$.
+- **Condition number** $\kappa = \lambda_{\max}/\lambda_{\min}$ of the cost's Hessian: how stretched the bowl is. Gradient descent needs roughly $\kappa$ times more steps than on a round bowl.
+- **Polynomial features**: adding $x^2, x^3, x_1x_2, \dots$ as new columns, so a model that is linear in its **parameters** can fit curves in its **inputs**.
+- **Feature engineering**: building new features from domain knowledge (area = width × depth, hour of day from a timestamp).
+
+</Callout>
+
+Lesson 02 covered how to scale without leaking test information (fit the scaler on the training set
+only). This lesson is about **why** scaling matters for gradient descent, and what the model can and
+can't represent with more features.
+
+## See it
+
+<ContourScalingViz />
+
+What to notice: the minimum doesn't move in "model space" (the predictions are identical), but the
+**shape** of the bowl changes from a narrow trough to an almost round dish, and gradient descent
+goes from hundreds of steps to a handful.
+
+## The formulas
+
+<Formula title="The model, cost and gradient in matrix form">
+
+$$
+\hat{\mathbf{y}} = X\mathbf{w} + b,
+\qquad
+J(\mathbf{w}, b) = \frac{1}{2m}\lVert X\mathbf{w} + b - \mathbf{y}\rVert^2,
+\qquad
+\nabla_{\mathbf{w}} J = \frac{1}{m}X^\top\mathbf{e},
+\quad
+\frac{\partial J}{\partial b} = \frac{1}{m}\sum_i e_i
+$$
+
+<InPlainWords>
+
+- $X\mathbf{w}$ is "one dot product per row": every house's weighted sum at once. Adding the scalar $b$ broadcasts it to every row.
+- $\mathbf{e} = X\mathbf{w} + b - \mathbf{y}$ is the vector of residuals; the cost is half its mean squared length.
+- $X^\top\mathbf{e}$ computes, for each feature $j$, $\sum_i e_i x_{ij}$: the one-feature formula from lesson 09, for all features in one product. Shapes: $(d, m) \cdot (m,) \to (d,)$, one number per weight.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Standardisation, and how to undo it">
+
+$$
+z_j = \frac{x_j - \mu_j}{\sigma_j}
+\qquad\Longrightarrow\qquad
+\hat{y} = \sum_j v_j z_j + c = \sum_j \underbrace{\frac{v_j}{\sigma_j}}_{w_j} x_j + \underbrace{c - \sum_j \frac{v_j \mu_j}{\sigma_j}}_{b}
+$$
+
+<InPlainWords>
+
+- $\mu_j$ and $\sigma_j$ are the mean and standard deviation of feature $j$ **on the training set**.
+- A model trained on $z$ with weights $v_j$ is the same function as a model on $x$ with weights $w_j = v_j/\sigma_j$: scaling never changes what a linear model can fit, only how easy it is to train.
+- $v_j$ reads as "price change per one standard deviation of feature $j$", which makes the weights comparable with each other.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Why scaling speeds up gradient descent">
+
+$$
+\kappa = \frac{\lambda_{\max}(H)}{\lambda_{\min}(H)},
+\qquad
+H = \frac{1}{m}X_c^\top X_c,
+\qquad
+\text{steps to converge} \;\approx\; \kappa \,\ln\frac{1}{\varepsilon}
+$$
+
+<InPlainWords>
+
+- $X_c$ is $X$ with each column centred. $H$'s diagonal holds each feature's variance, so a feature with a large spread makes the bowl steep along its weight.
+- The learning rate must stay below $2/\lambda_{\max}$ (lesson 09); the flattest direction then shrinks by only about $1 - \lambda_{\min}/\lambda_{\max}$ per step. So the number of steps grows in proportion to $\kappa$.
+- Standardising sets every variance to 1. If the features are also uncorrelated, $H = I$ and $\kappa = 1$: a perfectly round bowl.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="the vectorised gradient on two houses">
+
+$X = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$, $\mathbf{y} = (1, 0)$, $\mathbf{w} = (0.5, -1)$, $b = 2$.
+
+- $X\mathbf{w} = (0.5 - 2,\; 1.5 - 4) = (-1.5, -2.5)$; add $b$: $\hat{\mathbf{y}} = (0.5, -0.5)$.
+- $\mathbf{e} = \hat{\mathbf{y}} - \mathbf{y} = (-0.5, -0.5)$, so $J = (0.25 + 0.25)/(2 \cdot 2) = 0.125$.
+- $\nabla_\mathbf{w} J = \frac{1}{2}X^\top\mathbf{e} = \frac{1}{2}(1 \cdot -0.5 + 3 \cdot -0.5,\; 2 \cdot -0.5 + 4 \cdot -0.5) = (-1, -1.5)$; $\partial J/\partial b = -0.5$.
+
+Standardising sizes $1.0, 1.5, 2.0$: $\mu = 1.5$, $\sigma = \sqrt{(0.25 + 0 + 0.25)/3} = 0.408$, so $z = (-1.225, 0, 1.225)$.
+
+Cell 2 checks both.
+
+</WorkedExample>
+
+## Algorithm
+
+Multiple linear regression with gradient descent:
+
+1. Split the data; compute $\mu_j, \sigma_j$ for every feature **on the training set**.
+2. Standardise the training features: $Z = (X - \mu)/\sigma$ (broadcast over rows).
+3. Initialise $\mathbf{w} = \mathbf{0}$, $b = 0$; pick a learning rate (on standardised data, 0.1–1 is a good start).
+4. Repeat: $\mathbf{e} = Z\mathbf{w} + b - \mathbf{y}$; $\mathbf{w} \leftarrow \mathbf{w} - \alpha Z^\top\mathbf{e}/m$; $b \leftarrow b - \alpha\,\overline{\mathbf{e}}$; stop when the cost stops improving.
+5. At prediction time, standardise new inputs with the **same** $\mu, \sigma$, or convert the weights back to raw units.
+
+## Code
+
+**The data**: twelve houses, now with two features on very different scales.
+
+```python cell
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+data = np.array([
+    [0.7, 12.0, 2.0], [0.9, 3.0, 3.6], [1.0, 8.5, 2.6], [1.2, 15.0, 2.2],
+    [1.3, 5.0, 3.9], [1.4, 10.0, 3.2], [1.5, 2.0, 4.8], [1.7, 13.0, 3.3],
+    [1.8, 6.5, 4.6], [2.0, 9.0, 4.5], [2.2, 4.0, 5.9], [2.4, 11.0, 5.0],
+])
+X, y = data[:, :2], data[:, 2]          # features: size (100 m²), distance to centre (km)
+m, d = X.shape
+df = pd.DataFrame(data, columns=["size_100m2", "distance_km", "price_100k"])
+df.describe().loc[["mean", "std", "min", "max"]]
+```
+
+- Size ranges over 1.7 units, distance over 13. Both matter for the price, but on very different scales.
+
+**The worked example**, then the vectorised model, cost and gradient for any number of features:
+
+```python cell
+Xw, yw, w, b = np.array([[1.0, 2.0], [3.0, 4.0]]), np.array([1.0, 0.0]), np.array([0.5, -1.0]), 2.0
+
+def predict(X, w, b):
+    return X @ w + b                                  # (m, d) @ (d,) → (m,)
+
+def cost(X, y, w, b):
+    e = predict(X, w, b) - y
+    return e @ e / (2 * len(y))
+
+def gradient(X, y, w, b):
+    e = predict(X, w, b) - y
+    return X.T @ e / len(y), e.mean()                # (d,) and a scalar
+
+gw, gb = gradient(Xw, yw, w, b)
+print(f"ŷ = {predict(Xw, w, b)}, J = {cost(Xw, yw, w, b)}, ∇w = {gw}, ∂b = {gb}")
+sizes = np.array([1.0, 1.5, 2.0])
+print("standardised sizes:", ((sizes - sizes.mean()) / sizes.std()).round(3))
+```
+
+- `sizes.std()` is NumPy's population standard deviation (divide by $n$), the same as scikit-learn's `StandardScaler`. pandas' `.std()` divides by $n - 1$; on large data the difference vanishes.
+
+**Why vectorise**: the same predictions with a Python loop and with one matrix product, on 100,000 houses × 20 features.
+
+```python cell
+import time
+
+rng = np.random.default_rng(0)
+X_big, w_big = rng.normal(size=(100_000, 20)), rng.normal(size=20)
+
+start = time.perf_counter()
+loop = [sum(X_big[i, j] * w_big[j] for j in range(20)) for i in range(len(X_big))]
+t_loop = time.perf_counter() - start
+
+start = time.perf_counter()
+vec = X_big @ w_big
+t_vec = time.perf_counter() - start
+
+print("same result:", np.allclose(loop, vec))
+print("vectorised is more than 100× faster:", t_loop / t_vec > 100)
+```
+
+- The loop runs 2 million Python multiplications one at a time. `X @ w` hands the whole job to compiled linear-algebra code that uses SIMD instructions and several CPU cores. (The exact speed-up depends on the machine, so the cell prints a yes/no instead of a timing.)
+- On a GPU, PyTorch's `X @ w` does the same thing with thousands of cores. Every model in this course is written this way.
+
+**Raw vs standardised features.** Gradient descent until the cost is within $10^{-6}$ of the minimum,
+for several learning rates:
+
+```python cell
+def gd_steps(X, y, lr, tol=1e-6, max_steps=20_000):
+    best = cost(X, y, *fit_exact(X, y))
+    w, b = np.zeros(X.shape[1]), 0.0
+    for step in range(max_steps):
+        if cost(X, y, w, b) - best <= tol:
+            return step
+        gw, gb = gradient(X, y, w, b)
+        w, b = w - lr * gw, b - lr * gb
+        if not np.isfinite(cost(X, y, w, b)):
+            return "diverged"
+    return f">{max_steps}"
+
+def fit_exact(X, y):
+    theta = np.linalg.lstsq(np.column_stack([X, np.ones(len(y))]), y, rcond=None)[0]
+    return theta[:-1], theta[-1]
+
+mu, sigma = X.mean(axis=0), X.std(axis=0)
+Z = (X - mu) / sigma
+for name, F in [("raw", X), ("standardised", Z)]:
+    A = np.column_stack([F, np.ones(m)])            # the bias is a parameter too
+    lam = np.linalg.eigvalsh(A.T @ A / m)           # Hessian of J over (w, b)
+    steps = {lr: gd_steps(F, y, lr) for lr in [0.01, 0.03, 0.1, 0.3, 1.0]}
+    print(f"{name:13s} condition number {lam.max() / lam.min():6.1f}, 2/λmax = {2 / lam.max():.3f} | steps: {steps}")
+```
+
+- **Raw**: distance has a mean of 8.25 km and a spread of 4, so the bowl is very steep along its weight and the bias (which interact, because the feature isn't centred): a condition number of 1,523. Only learning rates below 2/λmax = 0.023 are stable, so 0.03 and above all diverge (NumPy's overflow warning), and the one that works, 0.01, needs **9,699 steps**.
+- **Standardised**: every feature has mean 0 and spread 1, the condition number is 1.1, every learning rate up to 1.0 is stable, and at 1.0 it converges in **3 steps**.
+- The visual above centres the raw features first (so the bias drops out and the picture is 2D); centring alone takes the condition number down to 62.6. Standardising finishes the job.
+
+**Back to raw units.** The two fits are the same model:
+
+```python cell
+v, c = fit_exact(Z, y)
+w_back = v / sigma
+b_back = c - np.sum(v * mu / sigma)
+w_raw, b_raw = fit_exact(X, y)
+print(f"standardised weights v = {v.round(4)}  (price per 1 std of each feature)")
+print(f"converted back:  w = {w_back.round(4)}, b = {b_back:.4f}")
+print(f"fitted on raw:   w = {w_raw.round(4)}, b = {b_raw:.4f}")
+print(f"each 100 m² adds ${w_raw[0] * 100:.0f}k; each km from the centre takes off ${-w_raw[1] * 100:.1f}k")
+```
+
+- Standardised weights say which feature moves the price most per typical change: one standard deviation of size adds 0.91 (\$91k), one of distance takes off 0.65 (\$65k).
+- Raw weights carry the units: about \$180k per 100 m² and −\$16k per km.
+
+**The library version.** `LinearRegression` solves exactly and doesn't care about scale; gradient-based
+`SGDRegressor` does, so it goes in a pipeline with `StandardScaler`:
+
+```python cell
+from sklearn.linear_model import LinearRegression, SGDRegressor
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+lin = LinearRegression().fit(X, y)
+sgd_raw = SGDRegressor(max_iter=2000, tol=None, random_state=0).fit(X, y)
+sgd_std = make_pipeline(StandardScaler(), SGDRegressor(max_iter=2000, tol=None, random_state=0)).fit(X, y)
+for name, model in [("LinearRegression", lin), ("SGD on raw", sgd_raw), ("SGD + StandardScaler", sgd_std)]:
+    print(f"{name:21s} training MSE {np.mean((model.predict(X) - y) ** 2):.4f}")
+```
+
+- With scaling, SGD reaches the exact least-squares error (0.0158); on raw features, after the same 2,000 epochs, it's still 40% worse.
+- The pipeline stores $\mu$ and $\sigma$ from `fit` and applies them in `predict`, so new data is scaled the same way automatically.
+
+**Polynomial features: curves from a linear model.** Daily electricity use against temperature is
+U-shaped (heating when cold, cooling when hot):
+
+```python cell
+from sklearn.preprocessing import PolynomialFeatures
+
+rng = np.random.default_rng(1)
+temp = rng.uniform(-5, 35, 80)
+kwh = 20 + 0.06 * (temp - 17) ** 2 + rng.normal(0, 1.5, 80)
+
+grid = np.linspace(-5, 35, 200).reshape(-1, 1)
+fig, ax = plt.subplots(figsize=(6.4, 3.6))
+ax.scatter(temp, kwh, s=12, color="C0", label="80 days")
+for degree in [1, 2]:
+    model = make_pipeline(PolynomialFeatures(degree, include_bias=False), StandardScaler(), LinearRegression())
+    model.fit(temp.reshape(-1, 1), kwh)
+    mse = np.mean((model.predict(temp.reshape(-1, 1)) - kwh) ** 2)
+    print(f"degree {degree}: features {model[0].get_feature_names_out(['t'])} → MSE {mse:.2f}")
+    ax.plot(grid, model.predict(grid), color="C1" if degree == 1 else "C3", label=f"degree {degree}")
+print("raw ranges: t up to", temp.max().round(1), "| t² up to", (temp ** 2).max().round(0))
+ax.set_xlabel("temperature (°C)")
+ax.set_ylabel("electricity (kWh/day)")
+ax.set_title("A straight line misses the U; adding t² fits it")
+ax.legend()
+plt.show()
+```
+
+- Degree 1 can only draw a line through a U: a large error. Adding $t^2$ as a second feature makes the model $w_1t + w_2t^2 + b$, a parabola, still linear in $w$, so everything from lessons 08–09 still applies. The MSE drops to about the noise level ($1.5^2 = 2.25$).
+- $t^2$ reaches about 1,200 while $t$ stays under 35: polynomial features are where scaling stops being optional for gradient descent.
+
+**Feature engineering: give the model the right variable.** A plot of land priced by its area,
+described by frontage and depth (Ng's example):
+
+```python cell
+rng = np.random.default_rng(2)
+frontage, depth = rng.uniform(10, 30, 200), rng.uniform(20, 50, 200)
+price = 0.004 * frontage * depth + rng.normal(0, 0.15, 200)        # really depends on the area
+
+for name, F in [("frontage + depth", np.column_stack([frontage, depth])),
+                ("+ area = frontage × depth", np.column_stack([frontage, depth, frontage * depth]))]:
+    model = LinearRegression().fit(F, price)
+    print(f"{name:26s} MSE {np.mean((model.predict(F) - price) ** 2):.4f}")
+```
+
+- The two raw features can't express "multiply them" in a linear model; one engineered column does. Domain knowledge often beats a bigger model.
+
+## Applications & trade-offs
+
+- **Where it's used**: any tabular regression (pricing, demand, risk scores) starts as a multi-feature linear model; polynomial and interaction terms are the classic way to add curvature while keeping coefficients interpretable.
+- **Scaling matters for**: gradient descent, regularised models (lesson 13: the penalty compares weights, so features must be comparable), k-NN, SVMs, PCA and neural networks. **It doesn't matter for**: the normal equation and tree-based models (lesson 22), which split on one feature at a time.
+- **Standardise vs min-max**: standardisation is the default; min-max suits bounded features (pixel intensities 0–255 → 0–1). Both are sensitive to outliers; `RobustScaler` (median and IQR) isn't.
+- **Polynomial features grow fast**: degree $p$ on $d$ features gives $\binom{d+p}{p}$ columns (degree 3 on 100 features: 176,851). Beyond a few features, use models that learn interactions themselves (trees, boosting, neural nets).
+
+## Common mistakes
+
+<Callout type="warning" title="y with shape (m, 1): broadcasting silently builds an (m, m) matrix">
+
+If the target is a column vector and the predictions are a flat vector, `pred - y` broadcasts to
+every pair of rows. No error, a wrong cost, and a gradient of the wrong shape:
+
+</Callout>
+
+```python cell
+y_col = y.reshape(-1, 1)                        # (12, 1), e.g. from df[["price_100k"]].to_numpy()
+w0 = np.array([1.8, -0.16])
+e_bad = predict(X, w0, 2.42) - y_col            # (12,) − (12, 1) → (12, 12) !
+print("residual shape:", e_bad.shape, "| cost:", round(float(np.sum(e_bad ** 2) / 24), 4))
+print("correct shape: ", (predict(X, w0, 2.42) - y).shape, "| cost:", round(cost(X, y, w0, 2.42), 4))
+```
+
+Fix: keep targets 1-D (`y.ravel()`, `df["price"]` not `df[["price"]]`), and assert shapes in training
+code: `assert pred.shape == y.shape`.
+
+<Callout type="warning" title="Scaling the training data but not the new data">
+
+A model trained on standardised features expects standardised inputs. Feeding it a raw house:
+
+</Callout>
+
+```python cell
+new_house = np.array([[1.6, 7.0]])                         # 160 m², 7 km out
+print(f"raw input to the scaled model: {predict(new_house, v, c)[0]:.2f}   (nonsense)")
+print(f"scaled with the training μ, σ: {predict((new_house - mu) / sigma, v, c)[0]:.2f}")
+print(f"raw model on raw input:        {predict(new_house, w_raw, b_raw)[0]:.2f}")
+```
+
+Fix: keep the scaler with the model (a scikit-learn `Pipeline`, or save $\mu$ and $\sigma$ with the
+weights) and never recompute them on new data (that would also be leakage, lesson 02).
+
+<Callout type="warning" title="Using a learning rate tuned on scaled data for unscaled data">
+
+The table above: a learning rate of 0.3 converges in 23 steps on standardised features and
+diverges on raw ones. Learning rates are only meaningful together with the feature scales (and the
+optimizer, lesson 06). Scale first, then tune.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: X has shape (500, 8). What are the shapes of w, X @ w, the residuals e and X.T @ e?">
+
+$\mathbf{w}$: (8,). $X\mathbf{w}$: (500,). $\mathbf{e}$: (500,). $X^\top\mathbf{e}$: (8,), one gradient entry per weight.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: on standardised features the weight of 'age' is −0.3. The std of age is 12 years. What is the raw weight?">
+
+$-0.3 / 12 = -0.025$ per year: each extra year lowers the prediction by 0.025 (in the target's units).
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why doesn't LinearRegression need StandardScaler, but SGDRegressor does?">
+
+`LinearRegression` solves the least-squares problem exactly, so the shape of the bowl doesn't matter.
+`SGDRegressor` walks down the bowl, and its speed and stability depend on the condition number.
+
+</Reveal>
+
+## Say it in an interview
+
+> "With many features the model is ŷ = Xw + b, and the gradient is Xᵀ(Xw + b − y)/m, computed as matrix
+> products so it runs in optimised code or on a GPU. Gradient descent's speed depends on the condition
+> number of XᵀX; standardising the features makes the cost bowl round, so a larger learning rate is
+> stable and it converges in far fewer steps, without changing the model you end up with."
+
+<KeyTakeaways>
+
+- The multi-feature model is a dot product per row: $\hat{\mathbf{y}} = X\mathbf{w} + b$; the gradient is $X^\top\mathbf{e}/m$.
+- Vectorised code is the same maths, hundreds of times faster than Python loops, and what runs on a GPU.
+- Unscaled features stretch the cost bowl (a large condition number); gradient descent needs proportionally more steps and a smaller learning rate.
+- Standardise with training-set $\mu, \sigma$; the weights convert back with $w_j = v_j/\sigma_j$.
+- Polynomial and engineered features let a linear model fit curves and interactions.
+
+</KeyTakeaways>
+
+<References>
+
+- Andrew Ng, [Machine Learning Specialization](https://www.coursera.org/specializations/machine-learning-introduction), course 1, week 2: multiple features, vectorisation, feature scaling, feature engineering, polynomial regression.
+- Yann LeCun, Léon Bottou, Genevieve Orr, Klaus-Robert Müller, ["Efficient BackProp"](https://doi.org/10.1007/978-3-642-35289-8_3), in _Neural Networks: Tricks of the Trade_ (2012): why centred, scaled inputs speed up gradient descent (section 4.3 and the eigenvalue analysis in section 5).
+- Jonathan Shewchuk, ["An Introduction to the Conjugate Gradient Method Without the Agonizing Pain"](https://www.cs.cmu.edu/~quake-papers/painless-conjugate-gradient.pdf) (1994): condition numbers and the convergence of steepest descent, with pictures.
+- scikit-learn user guide, [Preprocessing data](https://scikit-learn.org/stable/modules/preprocessing.html) (StandardScaler, PolynomialFeatures).
+- NumPy documentation, [Broadcasting](https://numpy.org/doc/stable/user/basics.broadcasting.html).
+
+</References>

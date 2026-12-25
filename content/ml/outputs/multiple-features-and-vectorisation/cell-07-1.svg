@@ -1,0 +1,494 @@
+<svg role="img" aria-label="Figure: A straight line misses the U; adding t² fits it" style="width:100%;height:auto;max-width:540px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 405.245781 260.102125" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="multiple-features-and-vectorisation-c7-1-figure_1">
+  <g id="multiple-features-and-vectorisation-c7-1-patch_1">
+   <path d="M 0 260.102125 
+L 405.245781 260.102125 
+L 405.245781 0 
+L 0 0 
+L 0 260.102125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="multiple-features-and-vectorisation-c7-1-axes_1">
+   <g id="multiple-features-and-vectorisation-c7-1-patch_2">
+    <path d="M 40.925781 221.902125 
+L 398.045781 221.902125 
+L 398.045781 22.318125 
+L 40.925781 22.318125 
+L 40.925781 221.902125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="multiple-features-and-vectorisation-c7-1-PathCollection_1">
+    <defs>
+     <path id="multiple-features-and-vectorisation-c7-1-m3941009fdb" d="M 0 1.732051 
+C 0.459345 1.732051 0.899939 1.549551 1.224745 1.224745 
+C 1.549551 0.899939 1.732051 0.459345 1.732051 0 
+C 1.732051 -0.459345 1.549551 -0.899939 1.224745 -1.224745 
+C 0.899939 -1.549551 0.459345 -1.732051 0 -1.732051 
+C -0.459345 -1.732051 -0.899939 -1.549551 -1.224745 -1.224745 
+C -1.549551 -0.899939 -1.732051 -0.459345 -1.732051 0 
+C -1.732051 0.459345 -1.549551 0.899939 -1.224745 1.224745 
+C -0.899939 1.549551 -0.459345 1.732051 0 1.732051 
+z
+" style="stroke: var(--accent)"/>
+    </defs>
+    <g clip-path="url(#multiple-features-and-vectorisation-c7-1-pf497da0e51)">
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="223.323725" y="203.239705" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="365.730868" y="99.599518" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="103.960582" y="102.367428" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="365.141864" y="122.334881" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="158.396007" y="177.877112" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="194.593364" y="182.64847" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="325.875918" y="148.944104" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="190.006868" y="194.313801" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="235.586597" y="200.041743" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="66.1057" y="37.051774" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="301.789964" y="171.654669" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="231.869181" y="191.978451" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="164.207409" y="169.448282" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="313.125471" y="167.794147" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="155.592088" y="166.919734" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="204.38866" y="185.004764" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="100.675755" y="119.765713" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="188.030972" y="188.730888" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="123.211177" y="129.805645" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="142.319727" y="164.809454" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="300.76781" y="173.628666" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="148.194486" y="163.638726" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="214.677964" y="189.740188" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="375.559298" y="93.144178" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="369.364888" y="95.272363" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="292.464857" y="171.15418" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="232.870267" y="196.503615" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="147.052497" y="164.569132" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="109.314913" y="125.542438" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="372.049203" y="81.404603" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="224.702521" y="200.374438" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="94.774806" y="96.555288" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="259.577292" y="195.575178" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="309.312212" y="171.853788" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="256.172817" y="189.968304" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="354.963378" y="121.171295" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="70.012516" y="48.217511" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="228.767416" y="206.266572" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="206.283991" y="190.97397" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="77.400583" y="70.973404" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="265.368614" y="189.117484" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="333.969635" y="132.839689" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="249.659505" y="212.830125" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="141.600327" y="173.534081" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="329.829862" y="145.491276" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="222.568662" y="175.89644" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="223.020907" y="208.24796" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="301.633188" y="187.409235" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="105.18207" y="100.540624" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="323.254048" y="165.351105" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="278.990708" y="194.291866" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="312.693108" y="170.467297" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="119.367598" y="120.406366" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="317.649681" y="166.636444" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="119.272691" y="122.596271" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="83.634936" y="73.863866" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="334.811833" y="153.470967" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="336.77811" y="146.52183" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="341.730261" y="146.593827" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="210.366144" y="196.422303" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="146.129564" y="165.91789" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="59.460903" y="38.352419" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="266.794732" y="181.441938" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="290.880362" y="183.706565" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="328.429853" y="153.038902" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="148.671426" y="153.519449" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="127.030065" y="138.601328" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="264.720347" y="197.464946" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="318.523219" y="158.286089" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="370.018638" y="97.823176" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="106.027079" y="117.660997" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="213.710952" y="189.774991" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="347.63208" y="136.213743" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="194.395474" y="200.207122" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="248.543033" y="207.31618" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="65.109518" y="42.786405" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="275.800322" y="176.352109" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="355.544807" y="131.407019" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="325.59111" y="153.955455" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="344.646688" y="153.933972" style="fill: var(--accent); stroke: var(--accent)"/>
+    </g>
+   </g>
+   <g id="multiple-features-and-vectorisation-c7-1-matplotlib.axis_1">
+    <g id="multiple-features-and-vectorisation-c7-1-xtick_1">
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_1">
+      <path d="M 57.158509 221.902125 
+L 57.158509 22.318125 
+" clip-path="url(#multiple-features-and-vectorisation-c7-1-pf497da0e51)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_2">
+      <defs>
+       <path id="multiple-features-and-vectorisation-c7-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#multiple-features-and-vectorisation-c7-1-mb1acc0306a" x="57.158509" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="57.158509" y="236.499781" transform="rotate(-0 57.158509 236.499781)">−5</text>
+     </g>
+    </g>
+    <g id="multiple-features-and-vectorisation-c7-1-xtick_2">
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_3">
+      <path d="M 97.740327 221.902125 
+L 97.740327 22.318125 
+" clip-path="url(#multiple-features-and-vectorisation-c7-1-pf497da0e51)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_4">
+      <g>
+       <use xlink:href="#multiple-features-and-vectorisation-c7-1-mb1acc0306a" x="97.740327" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="97.740327" y="236.499781" transform="rotate(-0 97.740327 236.499781)">0</text>
+     </g>
+    </g>
+    <g id="multiple-features-and-vectorisation-c7-1-xtick_3">
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_5">
+      <path d="M 138.322145 221.902125 
+L 138.322145 22.318125 
+" clip-path="url(#multiple-features-and-vectorisation-c7-1-pf497da0e51)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_6">
+      <g>
+       <use xlink:href="#multiple-features-and-vectorisation-c7-1-mb1acc0306a" x="138.322145" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="138.322145" y="236.499781" transform="rotate(-0 138.322145 236.499781)">5</text>
+     </g>
+    </g>
+    <g id="multiple-features-and-vectorisation-c7-1-xtick_4">
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_7">
+      <path d="M 178.903963 221.902125 
+L 178.903963 22.318125 
+" clip-path="url(#multiple-features-and-vectorisation-c7-1-pf497da0e51)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_8">
+      <g>
+       <use xlink:href="#multiple-features-and-vectorisation-c7-1-mb1acc0306a" x="178.903963" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="178.903963" y="236.499781" transform="rotate(-0 178.903963 236.499781)">10</text>
+     </g>
+    </g>
+    <g id="multiple-features-and-vectorisation-c7-1-xtick_5">
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_9">
+      <path d="M 219.485781 221.902125 
+L 219.485781 22.318125 
+" clip-path="url(#multiple-features-and-vectorisation-c7-1-pf497da0e51)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_10">
+      <g>
+       <use xlink:href="#multiple-features-and-vectorisation-c7-1-mb1acc0306a" x="219.485781" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="219.485781" y="236.499781" transform="rotate(-0 219.485781 236.499781)">15</text>
+     </g>
+    </g>
+    <g id="multiple-features-and-vectorisation-c7-1-xtick_6">
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_11">
+      <path d="M 260.067599 221.902125 
+L 260.067599 22.318125 
+" clip-path="url(#multiple-features-and-vectorisation-c7-1-pf497da0e51)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_12">
+      <g>
+       <use xlink:href="#multiple-features-and-vectorisation-c7-1-mb1acc0306a" x="260.067599" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="260.067599" y="236.499781" transform="rotate(-0 260.067599 236.499781)">20</text>
+     </g>
+    </g>
+    <g id="multiple-features-and-vectorisation-c7-1-xtick_7">
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_13">
+      <path d="M 300.649418 221.902125 
+L 300.649418 22.318125 
+" clip-path="url(#multiple-features-and-vectorisation-c7-1-pf497da0e51)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_14">
+      <g>
+       <use xlink:href="#multiple-features-and-vectorisation-c7-1-mb1acc0306a" x="300.649418" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="300.649418" y="236.499781" transform="rotate(-0 300.649418 236.499781)">25</text>
+     </g>
+    </g>
+    <g id="multiple-features-and-vectorisation-c7-1-xtick_8">
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_15">
+      <path d="M 341.231236 221.902125 
+L 341.231236 22.318125 
+" clip-path="url(#multiple-features-and-vectorisation-c7-1-pf497da0e51)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_16">
+      <g>
+       <use xlink:href="#multiple-features-and-vectorisation-c7-1-mb1acc0306a" x="341.231236" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="341.231236" y="236.499781" transform="rotate(-0 341.231236 236.499781)">30</text>
+     </g>
+    </g>
+    <g id="multiple-features-and-vectorisation-c7-1-xtick_9">
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_17">
+      <path d="M 381.813054 221.902125 
+L 381.813054 22.318125 
+" clip-path="url(#multiple-features-and-vectorisation-c7-1-pf497da0e51)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_18">
+      <g>
+       <use xlink:href="#multiple-features-and-vectorisation-c7-1-mb1acc0306a" x="381.813054" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="381.813054" y="236.499781" transform="rotate(-0 381.813054 236.499781)">35</text>
+     </g>
+    </g>
+    <g id="multiple-features-and-vectorisation-c7-1-text_10">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="219.485781" y="250.499781" transform="rotate(-0 219.485781 250.499781)">temperature (°C)</text>
+    </g>
+   </g>
+   <g id="multiple-features-and-vectorisation-c7-1-matplotlib.axis_2">
+    <g id="multiple-features-and-vectorisation-c7-1-ytick_1">
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_19">
+      <path d="M 40.925781 200.032298 
+L 398.045781 200.032298 
+" clip-path="url(#multiple-features-and-vectorisation-c7-1-pf497da0e51)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_20">
+      <defs>
+       <path id="multiple-features-and-vectorisation-c7-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#multiple-features-and-vectorisation-c7-1-m1d6ed24c6e" x="40.925781" y="200.032298" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="33.925781" y="203.831126" transform="rotate(-0 33.925781 203.831126)">20</text>
+     </g>
+    </g>
+    <g id="multiple-features-and-vectorisation-c7-1-ytick_2">
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_21">
+      <path d="M 40.925781 169.70586 
+L 398.045781 169.70586 
+" clip-path="url(#multiple-features-and-vectorisation-c7-1-pf497da0e51)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_22">
+      <g>
+       <use xlink:href="#multiple-features-and-vectorisation-c7-1-m1d6ed24c6e" x="40.925781" y="169.70586" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="33.925781" y="173.504689" transform="rotate(-0 33.925781 173.504689)">25</text>
+     </g>
+    </g>
+    <g id="multiple-features-and-vectorisation-c7-1-ytick_3">
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_23">
+      <path d="M 40.925781 139.379423 
+L 398.045781 139.379423 
+" clip-path="url(#multiple-features-and-vectorisation-c7-1-pf497da0e51)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_24">
+      <g>
+       <use xlink:href="#multiple-features-and-vectorisation-c7-1-m1d6ed24c6e" x="40.925781" y="139.379423" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="33.925781" y="143.178251" transform="rotate(-0 33.925781 143.178251)">30</text>
+     </g>
+    </g>
+    <g id="multiple-features-and-vectorisation-c7-1-ytick_4">
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_25">
+      <path d="M 40.925781 109.052986 
+L 398.045781 109.052986 
+" clip-path="url(#multiple-features-and-vectorisation-c7-1-pf497da0e51)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_26">
+      <g>
+       <use xlink:href="#multiple-features-and-vectorisation-c7-1-m1d6ed24c6e" x="40.925781" y="109.052986" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="33.925781" y="112.851814" transform="rotate(-0 33.925781 112.851814)">35</text>
+     </g>
+    </g>
+    <g id="multiple-features-and-vectorisation-c7-1-ytick_5">
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_27">
+      <path d="M 40.925781 78.726549 
+L 398.045781 78.726549 
+" clip-path="url(#multiple-features-and-vectorisation-c7-1-pf497da0e51)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_28">
+      <g>
+       <use xlink:href="#multiple-features-and-vectorisation-c7-1-m1d6ed24c6e" x="40.925781" y="78.726549" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-text_15">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="33.925781" y="82.525377" transform="rotate(-0 33.925781 82.525377)">40</text>
+     </g>
+    </g>
+    <g id="multiple-features-and-vectorisation-c7-1-ytick_6">
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_29">
+      <path d="M 40.925781 48.400111 
+L 398.045781 48.400111 
+" clip-path="url(#multiple-features-and-vectorisation-c7-1-pf497da0e51)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-line2d_30">
+      <g>
+       <use xlink:href="#multiple-features-and-vectorisation-c7-1-m1d6ed24c6e" x="40.925781" y="48.400111" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="multiple-features-and-vectorisation-c7-1-text_16">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="33.925781" y="52.19894" transform="rotate(-0 33.925781 52.19894)">45</text>
+     </g>
+    </g>
+    <g id="multiple-features-and-vectorisation-c7-1-text_17">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.798438" y="122.110125" transform="rotate(-90 14.798438 122.110125)">electricity (kWh/day)</text>
+    </g>
+   </g>
+   <g id="multiple-features-and-vectorisation-c7-1-line2d_31">
+    <path d="M 57.158509 130.756435 
+L 381.813054 171.891424 
+L 381.813054 171.891424 
+" clip-path="url(#multiple-features-and-vectorisation-c7-1-pf497da0e51)" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="multiple-features-and-vectorisation-c7-1-line2d_32">
+    <path d="M 57.158509 31.390125 
+L 63.684228 43.553059 
+L 70.209948 55.2599 
+L 76.735667 66.510646 
+L 83.261387 77.305299 
+L 89.787106 87.643857 
+L 96.312826 97.526322 
+L 102.838545 106.952692 
+L 109.364265 115.922969 
+L 115.889984 124.437151 
+L 122.415704 132.49524 
+L 128.941423 140.097235 
+L 133.835713 145.499419 
+L 138.730002 150.645051 
+L 143.624292 155.53413 
+L 148.518582 160.166655 
+L 153.412871 164.542628 
+L 158.307161 168.662049 
+L 163.201451 172.524916 
+L 168.09574 176.13123 
+L 172.99003 179.480992 
+L 177.884319 182.574201 
+L 182.778609 185.410856 
+L 187.672899 187.990959 
+L 192.567188 190.31451 
+L 197.461478 192.381507 
+L 202.355768 194.191951 
+L 207.250057 195.745843 
+L 212.144347 197.043182 
+L 217.038636 198.083968 
+L 221.932926 198.868201 
+L 226.827216 199.395881 
+L 231.721505 199.667008 
+L 236.615795 199.681583 
+L 241.510085 199.439604 
+L 246.404374 198.941073 
+L 251.298664 198.185989 
+L 256.192953 197.174352 
+L 261.087243 195.906162 
+L 265.981533 194.38142 
+L 270.875822 192.600124 
+L 275.770112 190.562276 
+L 280.664402 188.267875 
+L 285.558691 185.716921 
+L 290.452981 182.909414 
+L 295.347271 179.845354 
+L 300.24156 176.524742 
+L 305.13585 172.947576 
+L 310.030139 169.113858 
+L 314.924429 165.023587 
+L 319.818719 160.676763 
+L 324.713008 156.073386 
+L 329.607298 151.213456 
+L 334.501588 146.096974 
+L 339.395877 140.723938 
+L 344.290167 135.09435 
+L 350.815886 127.18915 
+L 357.341606 118.827856 
+L 363.867325 110.010469 
+L 370.393045 100.736987 
+L 376.918764 91.007411 
+L 381.813054 83.410918 
+L 381.813054 83.410918 
+" clip-path="url(#multiple-features-and-vectorisation-c7-1-pf497da0e51)" style="fill: none; stroke: var(--hard); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="multiple-features-and-vectorisation-c7-1-patch_3">
+    <path d="M 40.925781 221.902125 
+L 40.925781 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="multiple-features-and-vectorisation-c7-1-patch_4">
+    <path d="M 398.045781 221.902125 
+L 398.045781 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="multiple-features-and-vectorisation-c7-1-patch_5">
+    <path d="M 40.925781 221.902125 
+L 398.045781 221.902125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="multiple-features-and-vectorisation-c7-1-patch_6">
+    <path d="M 40.925781 22.318125 
+L 398.045781 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="multiple-features-and-vectorisation-c7-1-text_18">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="219.485781" y="16.318125" transform="rotate(-0 219.485781 16.318125)">A straight line misses the U; adding t² fits it</text>
+   </g>
+   <g id="multiple-features-and-vectorisation-c7-1-legend_1">
+    <g id="multiple-features-and-vectorisation-c7-1-PathCollection_2">
+     <g>
+      <use xlink:href="#multiple-features-and-vectorisation-c7-1-m3941009fdb" x="326.458281" y="36.291562" style="fill: var(--accent); stroke: var(--accent)"/>
+     </g>
+    </g>
+    <g id="multiple-features-and-vectorisation-c7-1-text_19">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="344.458281" y="38.916562" transform="rotate(-0 344.458281 38.916562)">80 days</text>
+    </g>
+    <g id="multiple-features-and-vectorisation-c7-1-line2d_33">
+     <path d="M 316.458281 50.417344 
+L 326.458281 50.417344 
+L 336.458281 50.417344 
+" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="multiple-features-and-vectorisation-c7-1-text_20">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="344.458281" y="53.917344" transform="rotate(-0 344.458281 53.917344)">degree 1</text>
+    </g>
+    <g id="multiple-features-and-vectorisation-c7-1-line2d_34">
+     <path d="M 316.458281 65.418125 
+L 326.458281 65.418125 
+L 336.458281 65.418125 
+" style="fill: none; stroke: var(--hard); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="multiple-features-and-vectorisation-c7-1-text_21">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="344.458281" y="68.918125" transform="rotate(-0 344.458281 68.918125)">degree 2</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="multiple-features-and-vectorisation-c7-1-pf497da0e51">
+   <rect x="40.925781" y="22.318125" width="357.12" height="199.584"/>
+  </clipPath>
+ </defs>
+</svg>

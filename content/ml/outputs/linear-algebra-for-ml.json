@@ -1,0 +1,121 @@
+{
+  "module": "ml",
+  "lesson": "linear-algebra-for-ml",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "8e2fca0047db4f3b",
+      "stdout": "a·b = 4.0\n‖a‖₂ = 2.449 | ‖b‖₂ = 2.236\n‖a‖₁ = 4.0\ncos θ = 0.730  →  θ = 43.1°\nW a = [-1.  2.  1.] | length unchanged: 2.449\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "33a4b7a917da2d75",
+      "stdout": "X: (5, 3) | w: (3,) | X @ w: (5,)\npredictions: [ 1.576  1.411 -1.603  0.173 -3.336]\nloop and vectorised agree: True\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "a0e9b2a68331ea35",
+      "stdout": "(5, 3) @ (3, 4) -> (5, 4)\nentry [0, 2] equals row 0 of X · column 2 of W: True\n(AB)ᵀ == BᵀAᵀ: True\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "ba086c8a8fd2b611",
+      "stdout": "shapes: (5, 3) (3,) (5, 3)\ncolumn means after: [0. 0. 0.]\neach row divided by its own sum, shape: (5, 3)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "d6d7a4f1799aa977",
+      "stdout": "same result: True\nvectorised is at least 20× faster: True\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.25,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "8233f5787cfa581a",
+      "stdout": "sports    cosine = 0.657\npolitics  cosine = 0.000\nmixed     cosine = 0.632\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "810eceebe0c7cc6f",
+      "stdout": "covariance:\n [[10.74  0.81]\n [ 0.81  0.38]]\neigenvalues (spread along each direction): [ 0.32 10.8 ]\nmain direction: [-0.997 -0.078]\nC v == λ v: True\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "09acd96ba08d580d",
+      "stdout": "torch dot: 4.0 | matmul shape: torch.Size([5, 4])\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "5e059a5d591b1e24",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 4 is different from 3)",
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 10,
+      "hash": "5679dbef646a14d2",
+      "stdout": "difference shape: (3, 3)\nwrong MSE = 1.420 | right MSE = 0.020\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

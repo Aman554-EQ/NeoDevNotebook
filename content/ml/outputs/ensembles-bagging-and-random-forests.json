@@ -1,0 +1,153 @@
+{
+  "module": "ml",
+  "lesson": "ensembles-bagging-and-random-forests",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "2ddce8e45923c55d",
+      "stdout": "ρ = 0.0: variance of the average of 25 = 0.040 | formula ρ + (1 − ρ)/B = 0.040\nρ = 0.2: variance of the average of 25 = 0.232 | formula ρ + (1 − ρ)/B = 0.232\nρ = 0.5: variance of the average of 25 = 0.520 | formula ρ + (1 − ρ)/B = 0.520\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.3,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "1bf9394011462721",
+      "stdout": "logistic  test accuracy 0.822\nknn       test accuracy 0.878\ntree      test accuracy 0.854\nhard vote  test accuracy 0.864\nsoft vote  test accuracy 0.868\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.68,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "d00f6950171363c3",
+      "stdout": "one deep tree 0.828 | our bagging (100 trees) 0.878 | scikit-learn BaggingClassifier 0.880\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.27,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "890377164f1afd6c",
+      "stdout": "n =     10: share of distinct rows in a bootstrap sample 0.653 | formula 0.651\nn =    100: share of distinct rows in a bootstrap sample 0.633 | formula 0.634\nn =   1000: share of distinct rows in a bootstrap sample 0.631 | formula 0.632\nn = 100000: share of distinct rows in a bootstrap sample 0.632 | formula 0.632\nlimit 1 − 1/e = 0.632\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.68,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "67a4f3a084ba477c",
+      "stdout": "one deep tree                CV accuracy 0.927\nbagging (all features)       CV accuracy 0.933 | mean correlation between trees 0.82\nrandom forest (√d features)  CV accuracy 0.965 | mean correlation between trees 0.80\nextra trees                  CV accuracy 0.971 | mean correlation between trees 0.78\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 6.7,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "5fe95612efce8beb",
+      "stdout": "   1 trees: test accuracy 0.908\n   5 trees: test accuracy 0.934\n  10 trees: test accuracy 0.947\n  25 trees: OOB accuracy 0.950 | test accuracy 0.943\n  50 trees: OOB accuracy 0.956 | test accuracy 0.939\n 100 trees: OOB accuracy 0.959 | test accuracy 0.943\n 200 trees: OOB accuracy 0.959 | test accuracy 0.947\n 400 trees: OOB accuracy 0.959 | test accuracy 0.943\n",
+      "result": null,
+      "images": [
+        "cell-06-1.svg"
+      ],
+      "error": null,
+      "seconds": 1.11,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "39b61735203d970c",
+      "stdout": "",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "permutation (test)",
+          "impurity (train)"
+        ],
+        "index": [
+          "worst area",
+          "worst radius",
+          "worst smoothness",
+          "mean concavity",
+          "mean smoothness",
+          "mean texture"
+        ],
+        "rows": [
+          [
+            "0.007",
+            "0.104"
+          ],
+          [
+            "0.006",
+            "0.124"
+          ],
+          [
+            "0.004",
+            "0.008"
+          ],
+          [
+            "0.002",
+            "0.07"
+          ],
+          [
+            "0.002",
+            "0.008"
+          ],
+          [
+            "0.002",
+            "0.012"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 13.69,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "32a54cba6de55431",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "ValueError: Out of bag estimation only available if bootstrap=True",
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "2d599348988ef5e3",
+      "stdout": "x =  5: forest predicts  14.21 | true trend 15\nx = 10: forest predicts  29.80 | true trend 30\nx = 15: forest predicts  29.80 | true trend 45\nx = 20: forest predicts  29.80 | true trend 60\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.2,
+      "device": "cpu"
+    }
+  ]
+}

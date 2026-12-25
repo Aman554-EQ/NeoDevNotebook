@@ -4,8 +4,8 @@
  * Shared building blocks for 3D scenes. Only lazily loaded scene files import this module,
  * so three.js never reaches the initial page bundle.
  */
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react"
-import { Canvas, useThree } from "@react-three/fiber"
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
+import { Canvas, useFrame, useThree } from "@react-three/fiber"
 import type { PerspectiveCamera } from "three"
 import { Billboard, OrbitControls } from "@react-three/drei"
 import { CanvasTexture, SRGBColorSpace, setConsoleFunction } from "three"
@@ -155,6 +155,28 @@ function FitContent({ fit, dir }: { fit: SceneFit; dir: [number, number, number]
   return null
 }
 
+/** How long to keep drawing after a change: long enough for every damped animation to settle. */
+const SETTLE_MS = 2000
+
+/**
+ * With frameloop="demand", useFrame only runs on requested frames. This requests frames for
+ * SETTLE_MS after each re-render of the scene (a step change, a theme change, a resize), so
+ * damped movement plays out and then the canvas goes idle.
+ */
+function KeepRendering() {
+  const invalidate = useThree((s) => s.invalidate)
+  useThree((s) => s.size) // re-render (and so re-arm) on resize
+  const until = useRef(0)
+  useEffect(() => {
+    until.current = performance.now() + SETTLE_MS
+    invalidate()
+  })
+  useFrame(() => {
+    if (performance.now() < until.current) invalidate()
+  })
+  return null
+}
+
 /** Standard stage: the current code line above a rotatable canvas with soft lighting. */
 export function SceneStage({
   code,
@@ -184,7 +206,11 @@ export function SceneStage({
         </p>
       )}
       <div className={height}>
-        <Canvas camera={{ position: camera, fov }} dpr={[1, 2]}>
+        {/* "demand": draw only when something changes, not 60+ times a second forever. Every
+            scene settles (damped easing), so KeepRendering covers the settle time; OrbitControls
+            requests its own frames while dragging. */}
+        <Canvas camera={{ position: camera, fov }} dpr={[1, 1.5]} frameloop="demand">
+          <KeepRendering />
           <ambientLight intensity={0.8} />
           <directionalLight position={[3, 5, 4]} intensity={1.2} />
           {fit && <FitContent fit={fit} dir={camera} />}

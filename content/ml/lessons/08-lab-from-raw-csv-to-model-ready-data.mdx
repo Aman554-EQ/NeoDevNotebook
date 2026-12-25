@@ -1,0 +1,363 @@
+---
+title: "Lab A: From a raw CSV to a first model"
+summary: A complete Kaggle-style notebook on two years of daily bike rentals. Load and explore a messy CSV, fix missing values and a sensor glitch, engineer date features, split by time, build a preprocessing pipeline, beat a baseline, analyse the errors, test once, and hand the data to PyTorch.
+estimatedMinutes: 50
+difficulty: simple
+section: Foundations
+kind: lab
+hardware: cpu
+objectives:
+  - Explore a new dataset with pandas and matplotlib and write down what you find
+  - Clean missing values and impossible readings with explicit, documented rules
+  - Engineer features from dates and categories, and split time-ordered data without leakage
+  - Build a scikit-learn pipeline, compare it with a baseline, and analyse its errors
+  - Turn the prepared data into PyTorch tensors and a DataLoader
+prerequisites:
+  - Data, features & splits
+  - The training vocabulary
+  - Supervised learning, formally
+tags: [lab, pandas, eda, feature-engineering, pipeline, time-series-split, baseline]
+---
+
+## Goal
+
+A bike-sharing company wants to predict **how many bikes will be rented tomorrow**, so it can move
+bikes and staff in advance. You get two years of daily records. By the end of this notebook you'll
+have a cleaned dataset, a leakage-free split, a preprocessing pipeline, a model that beats a simple
+baseline, an honest test score, and tensors ready for a neural network in later labs.
+
+The data is generated in the first cells (so the notebook runs anywhere, offline), with the same
+problems real exports have: missing values, a broken sensor, categories stored as text.
+
+<KaggleSettings accelerator="None" internet="Off" runtime="about 10 seconds" />
+
+Work through it in order. After each cell, read the explanation and check the output before moving on.
+
+## Steps
+
+### Step 1: Setup
+
+```python cell
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import sklearn
+import torch
+
+SEED = 42
+rng = np.random.default_rng(SEED)
+torch.manual_seed(SEED)
+pd.set_option("display.precision", 2)
+print("numpy", np.__version__, "| pandas", pd.__version__, "| scikit-learn", sklearn.__version__, "| torch", torch.__version__)
+```
+
+- One seed for everything, so every number below is reproducible. Printing versions makes results comparable later.
+
+### Step 2: Get the raw data
+
+In a real project this cell is just `pd.read_csv(...)`. Here we first create the file.
+
+```python cell
+dates = pd.date_range("2023-01-01", "2024-12-31", freq="D")
+n = len(dates)
+day = np.arange(n)
+season_wave = np.sin(2 * np.pi * (dates.day_of_year - 110) / 365)
+temp = 12 + 10 * season_wave + rng.normal(0, 3, n)
+humidity = np.clip(65 - 8 * season_wave + rng.normal(0, 12, n), 20, 100)
+wind = rng.gamma(2.0, 6.0, n)
+weather = np.where(humidity > 85, "rain", np.where(humidity > 72, "mist", "clear"))
+weather = np.where((weather == "rain") & (temp < 2), "snow", weather)
+holidays = pd.to_datetime(["2023-01-01", "2023-04-07", "2023-05-01", "2023-12-25", "2023-12-26",
+                           "2024-01-01", "2024-03-29", "2024-05-01", "2024-12-25", "2024-12-26"])
+holiday = dates.isin(holidays)
+weekend = dates.day_of_week >= 5
+
+rentals = (2500 + 1.5 * day                                   # the business grows
+           + 160 * temp - 6 * np.maximum(temp - 24, 0) ** 2   # warmer is better, until it's too hot
+           - 350 * weekend - 600 * holiday                    # commuters drive weekday demand
+           - 15 * wind)
+rentals *= pd.Series(weather).map({"clear": 1.0, "mist": 0.9, "rain": 0.6, "snow": 0.35}).to_numpy()
+rentals = np.clip(rentals + rng.normal(0, 250, n), 0, None).round().astype(int)
+
+raw = pd.DataFrame({"date": dates.strftime("%Y-%m-%d"), "weather": weather, "temp_c": temp.round(1),
+                    "humidity": humidity.round(), "wind_kmh": wind.round(1), "holiday": holiday.astype(int),
+                    "rentals": rentals})
+raw.loc[rng.choice(n, 6, replace=False), "temp_c"] = np.nan             # sensor dropouts
+raw.loc[rng.choice(n, 15, replace=False), "humidity"] = np.nan
+raw.loc[[200, 201], "temp_c"] = 99.0                                     # a broken sensor
+raw.to_csv("bike_rentals.csv", index=False)
+
+df = pd.read_csv("bike_rentals.csv", parse_dates=["date"])
+print("rows, columns:", df.shape)
+df.head()
+```
+
+- `parse_dates=["date"]` turns the text dates into real timestamps, which we need for sorting, splitting and date features.
+
+### Step 3: First look
+
+```python cell
+print(df.dtypes.to_string())
+df.describe()
+```
+
+- `describe()` summarises the numeric columns. Two things to notice: `temp_c` has a **maximum of 99 °C**
+  (impossible for this city) and `count` is below 731 for `temp_c` and `humidity` (missing values).
+- Always read `min`, `max` and `count` first: they reveal broken data faster than any plot.
+
+### Step 4: Explore with plots
+
+```python cell
+fig, axes = plt.subplots(1, 3, figsize=(12, 3.4))
+axes[0].hist(df["rentals"], bins=30)
+axes[0].set_title("Distribution of daily rentals")
+axes[0].set_xlabel("rentals per day")
+
+ok = df["temp_c"] < 50
+axes[1].scatter(df.loc[ok, "temp_c"], df.loc[ok, "rentals"], s=6, alpha=0.6)
+axes[1].set_title("Warmer days, more rentals")
+axes[1].set_xlabel("temperature (°C)")
+
+by_weekday = df.groupby(df["date"].dt.day_name(), sort=False)["rentals"].mean()
+order = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+axes[2].bar([d[:3] for d in order], by_weekday[order])
+axes[2].set_title("Weekdays beat weekends")
+axes[2].set_ylabel("mean rentals")
+fig.tight_layout()
+plt.show()
+
+print("mean rentals by weather:", df.groupby("weather")["rentals"].mean().round().to_dict())
+```
+
+Write down what you see; each observation becomes a modelling decision:
+
+- Rentals rise steadily with temperature. Very hot days are rare, so whether demand drops on them is hard to tell from this plot.
+- Weekdays are busier than weekends: commuters. We need a **weekend** feature.
+- Bad weather cuts demand sharply (clear ≈ 4,960 vs snow ≈ 1,020): **weather** must be encoded.
+
+### Step 5: Clean the data
+
+Rules first, written down, then code. (1) Temperatures above 50 °C are sensor errors → treat as
+missing. (2) Missing values are filled later by the pipeline, using **training** statistics only.
+(3) Duplicated dates are removed.
+
+```python cell
+df = df.sort_values("date").drop_duplicates(subset="date").reset_index(drop=True)
+bad_temp = df["temp_c"] > 50
+print("impossible temperatures set to missing:", int(bad_temp.sum()))
+df.loc[bad_temp, "temp_c"] = np.nan
+print("missing values now:", df.isna().sum()[lambda s: s > 0].to_dict())
+```
+
+- We don't fill the gaps here with, say, the overall mean: that would use future (validation and test) rows. Filling belongs in the pipeline, after the split.
+
+### Step 6: Engineer features
+
+```python cell
+df["day_of_week"] = df["date"].dt.day_of_week          # 0 = Monday
+df["is_weekend"] = (df["day_of_week"] >= 5).astype(int)
+df["month"] = df["date"].dt.month
+df["days_since_start"] = (df["date"] - df["date"].min()).dt.days      # captures growth over time
+df[["date", "day_of_week", "is_weekend", "month", "days_since_start"]].tail(3)
+```
+
+- The model can't read a date; it can read "is it a weekend?" and "how many days since we launched?".
+- `days_since_start` lets a linear model capture the growth trend. Month could be one-hot encoded too (try it below).
+
+### Step 7: Split by time
+
+The model will always predict the future from the past, so the split must too: **train** on
+the first 18 months, **validate** on the next 3, **test** on the last 3. No shuffling.
+
+```python cell
+train = df[df["date"] < "2024-07-01"]
+val = df[(df["date"] >= "2024-07-01") & (df["date"] < "2024-10-01")]
+test = df[df["date"] >= "2024-10-01"]
+for name, part in [("train", train), ("val", val), ("test", test)]:
+    print(f"{name:5s} {len(part):3d} days  {part['date'].min():%Y-%m-%d} → {part['date'].max():%Y-%m-%d}")
+
+features = ["temp_c", "humidity", "wind_kmh", "holiday", "is_weekend", "days_since_start", "weather"]
+target = "rentals"
+X_train, y_train = train[features], train[target]
+X_val, y_val = val[features], val[target]
+X_test, y_test = test[features], test[target]
+```
+
+- A random split would let the model train on, say, 15 August 2024 and be tested on 14 August:
+  information from the "future" leaks into training, and the score is too good to be true.
+
+### Step 8: A preprocessing pipeline
+
+```python cell
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+numeric = ["temp_c", "humidity", "wind_kmh", "days_since_start"]
+binary = ["holiday", "is_weekend"]
+preprocess = ColumnTransformer([
+    ("num", Pipeline([("impute", SimpleImputer(strategy="median")), ("scale", StandardScaler())]), numeric),
+    ("weather", OneHotEncoder(handle_unknown="ignore"), ["weather"]),
+    ("bin", "passthrough", binary),
+])
+preprocess.fit(X_train)
+print("features after preprocessing:", list(preprocess.get_feature_names_out()))
+print("training matrix shape:", preprocess.transform(X_train).shape)
+```
+
+- Fitted on `X_train` only: medians, means, standard deviations and the weather categories all come from the first 18 months.
+
+### Step 9: A baseline to beat
+
+```python cell
+from sklearn.metrics import mean_absolute_error
+
+baseline_pred = np.full(len(y_val), y_train.mean())
+weekday_means = train.groupby("is_weekend")[target].mean()
+weekday_pred = val["is_weekend"].map(weekday_means)
+print(f"baseline 'always the training mean':   MAE = {mean_absolute_error(y_val, baseline_pred):6.0f} bikes/day")
+print(f"baseline 'mean of weekday or weekend': MAE = {mean_absolute_error(y_val, weekday_pred):6.0f} bikes/day")
+```
+
+- **MAE** (mean absolute error) is in bikes per day, easy to explain to the operations team.
+- Both baselines are poor, about 1,975 bikes/day off: the validation months are summer, far busier
+  than the 18-month average. Season and growth matter more than the weekday, so the model needs temperature and the trend.
+- A model is only useful if it clearly beats these one-line rules.
+
+### Step 10: Train a model
+
+```python cell
+from sklearn.linear_model import LinearRegression
+
+model = Pipeline([("prep", preprocess), ("reg", LinearRegression())])
+model.fit(X_train, y_train)
+val_pred = model.predict(X_val)
+print(f"linear model: validation MAE = {mean_absolute_error(y_val, val_pred):.0f} bikes/day")
+
+coefs = pd.Series(model.named_steps["reg"].coef_, index=model.named_steps["prep"].get_feature_names_out())
+coefs.round(0).sort_values()
+```
+
+- The pipeline re-applies the exact preprocessing to any data you pass to `predict`.
+- Validation MAE drops from about 1,975 (baselines) to about 250 bikes/day.
+- Coefficients of standardised features compare effect sizes: `num__temp_c` is "extra bikes per one
+  standard deviation of temperature", the biggest effect. Holidays and weekends are negative, as the plots suggested.
+- One-hot coefficients are only meaningful **relative to each other**: clear minus snow ≈ 976 − (−833) ≈ 1,800 bikes. Their absolute values shift with the intercept.
+
+### Step 11: Analyse the errors
+
+```python cell
+residuals = y_val.to_numpy() - val_pred
+fig, axes = plt.subplots(1, 2, figsize=(12, 3.4))
+axes[0].plot(val["date"], y_val, label="actual")
+axes[0].plot(val["date"], val_pred, label="predicted")
+axes[0].set_title("Validation period: actual vs predicted")
+axes[0].legend()
+axes[0].tick_params(axis="x", rotation=30)
+axes[1].scatter(val["temp_c"], residuals, s=10)
+axes[1].axhline(0, color="C1", linestyle="--")
+axes[1].set_title("Residuals vs temperature")
+axes[1].set_xlabel("temperature (°C)")
+axes[1].set_ylabel("actual − predicted")
+fig.tight_layout()
+plt.show()
+
+worst = val.assign(predicted=val_pred.round(), error=residuals.round()).loc[lambda t: t["error"].abs().nlargest(5).index]
+worst[["date", "weather", "temp_c", "rentals", "predicted", "error"]]
+```
+
+- The prediction follows the weekly rhythm and the weather dips.
+- **The two worst days have no temperature** (`NaN`). The pipeline filled them with the training
+  median, about 10.7 °C: a spring value, in midsummer. The model then predicted cool-day demand and
+  missed by about 2,300 and 1,900 bikes. A median is a fine default for unordered data, but for a
+  time series, yesterday's temperature is a much better guess: forward-fill by date (it uses only
+  the past, so it doesn't leak). That's exercise 1 below.
+- The residuals against temperature show no clear bend. Only 7 validation days are above 24 °C, too
+  few to tell whether very hot days need their own feature.
+- Error analysis tells you _what to try next_. Random hyperparameter fiddling doesn't.
+
+### Step 12: Test once
+
+```python cell
+test_pred = model.predict(X_test)
+print(f"test MAE = {mean_absolute_error(y_test, test_pred):.0f} bikes/day over {len(y_test)} days")
+print(f"for scale: mean daily rentals in the test period = {y_test.mean():.0f}")
+```
+
+- This is the number to report. If we now changed the model because of it, it would stop being a fair test.
+
+### Step 13: Hand the data to PyTorch
+
+Later labs train neural networks on data prepared like this. The bridge is three lines:
+
+```python cell
+from torch.utils.data import DataLoader, TensorDataset
+
+Xt = torch.tensor(preprocess.transform(X_train), dtype=torch.float32)
+yt = torch.tensor(y_train.to_numpy(), dtype=torch.float32)
+loader = DataLoader(TensorDataset(Xt, yt), batch_size=64, shuffle=True)
+xb, yb = next(iter(loader))
+print("tensors:", tuple(Xt.shape), tuple(yt.shape), "| one batch:", tuple(xb.shape), "| steps per epoch:", len(loader))
+```
+
+- `float32` is the default precision for neural-network training (lesson 39 covers float16 and bfloat16).
+- 547 training days in batches of 64 gives $\lceil 547 / 64 \rceil = 9$ steps per epoch.
+
+## Try it yourself
+
+1. In Step 5, add `df["temp_c"] = df["temp_c"].ffill()` (after sorting by date). Re-run from Step 5. How much does validation MAE drop, and what happened to the two worst days?
+2. Add a feature `hot = max(temp_c − 24, 0)²` (in Step 6, and to the `numeric` list). Does it help, given how few hot days there are? What does that tell you about data coverage?
+3. Replace the time-based split with `train_test_split(..., shuffle=True)`. Is the validation MAE lower? Why is that number misleading?
+4. One-hot encode `month` as well. Does it help once `temp_c` is already there? (Hint: temperature and month carry overlapping information.)
+5. Swap `LinearRegression` for `sklearn.ensemble.RandomForestRegressor(random_state=0)`. Trees model non-linear effects without hand-made features, but can't extrapolate the growth trend beyond the training dates. Compare MAE, and look at the last weeks of the test period.
+
+## Checkpoint questions
+
+<Reveal kind="hint" label="Why were the 99 °C readings set to missing instead of deleted rows?">
+
+The rows still have valid rentals, weather and dates. Setting only the broken value to missing keeps
+that information; the pipeline then imputes the temperature from training statistics.
+
+</Reveal>
+
+<Reveal kind="hint" label="Why is the median used to impute instead of the mean?">
+
+The median is robust to outliers (a few extreme readings barely move it). With the 99 °C values left
+in, the mean temperature would have been pulled up.
+
+</Reveal>
+
+<Reveal kind="hint" label="Validation MAE is much lower than the 'training mean' baseline. Is that enough to ship?">
+
+It's necessary, not sufficient. Check the test score (done once), the error pattern (hot days), whether
+the error size is acceptable to the business, and how the model will be retrained as demand grows.
+
+</Reveal>
+
+<Reveal kind="hint" label="Why does the pipeline need to be saved together with the model?">
+
+Predictions on new data must go through exactly the same imputation, scaling and encoding, with the
+same fitted values. Saving the whole `Pipeline` (e.g. with `joblib.dump`) keeps them together.
+
+</Reveal>
+
+<KeyTakeaways>
+
+- Read `describe()` (min, max, count) and plot before modelling; each observation becomes a decision.
+- Write cleaning rules explicitly; leave imputation to the pipeline so it learns from training data only.
+- Time-ordered data is split by time: past to train, future to validate and test.
+- Always beat a baseline, then use residuals to decide what to improve.
+- The test set is used once, at the end; the prepared data moves to PyTorch as tensors and a DataLoader.
+
+</KeyTakeaways>
+
+<References>
+
+- Hadi Fanaee-T, João Gama, ["Event labeling combining ensemble detectors and background knowledge"](https://doi.org/10.1007/s13748-013-0040-3), Progress in AI (2014): the real UCI bike-sharing dataset this lab is modelled on ([UCI page](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset)).
+- pandas documentation, [10 minutes to pandas](https://pandas.pydata.org/docs/user_guide/10min.html) and [Time series / date functionality](https://pandas.pydata.org/docs/user_guide/timeseries.html).
+- scikit-learn user guide, [Pipelines and composite estimators](https://scikit-learn.org/stable/modules/compose.html).
+- scikit-learn user guide, [Time series split](https://scikit-learn.org/stable/modules/cross_validation.html#time-series-split).
+- Kaggle Learn, [Pandas](https://www.kaggle.com/learn/pandas) and [Feature Engineering](https://www.kaggle.com/learn/feature-engineering) courses.
+
+</References>

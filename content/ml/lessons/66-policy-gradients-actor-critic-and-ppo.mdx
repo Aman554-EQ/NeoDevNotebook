@@ -1,0 +1,437 @@
+---
+title: Policy gradients, actor-critic & PPO
+summary: "Learning the policy directly: the policy-gradient theorem and the log-derivative trick, REINFORCE, baselines and advantages for lower variance, actor-critic methods and generalised advantage estimation (GAE), and PPO's clipped objective, the workhorse behind robotics, game agents and RLHF for language models. Each piece is computed by hand, then REINFORCE and PPO learn CartPole."
+estimatedMinutes: 35
+difficulty: hard
+section: Reinforcement learning
+hardware: cpu
+objectives:
+  - Derive the policy gradient with the log-derivative trick and check it numerically
+  - Explain why a baseline reduces variance without adding bias, and compute advantages with GAE
+  - Compute PPO's clipped objective and say when its gradient is zero
+  - Train REINFORCE and PPO on CartPole and compare their sample efficiency and stability
+prerequisites:
+  - RL fundamentals & Q-learning
+  - Logistic regression
+  - Optimizers & learning-rate schedules
+tags:
+  [
+    reinforcement-learning,
+    policy-gradient,
+    reinforce,
+    baseline,
+    advantage,
+    actor-critic,
+    gae,
+    ppo,
+    rlhf,
+  ]
+---
+
+## Analogy
+
+Q-learning is like a chess player who memorises a score for every position and always moves to the
+best-scored one. A policy-gradient agent is like a tennis player refining a swing: no table of scores,
+just the swing itself, nudged after every rally, "a bit more of what I did on the points I won, a bit
+less of what I did on the points I lost". A coach who knows how good each situation usually is (the
+**critic**) makes the feedback fairer: a point won from a hopeless position deserves more credit than
+one won from an easy one.
+
+Where it breaks down: a nudge that's too big can ruin a good swing in one go. PPO is the rule "never
+change the swing too much from one practice session to the next".
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Policy gradient**: parameterise the policy $\pi_\theta(a \mid s)$ (a network that outputs action probabilities) and do gradient **ascent** on the expected return $J(\theta)$. Works for continuous actions and stochastic policies, where an argmax over Q is awkward.
+- **Log-derivative trick**: $\nabla_\theta \pi_\theta(a) = \pi_\theta(a)\,\nabla_\theta \log \pi_\theta(a)$, which turns the gradient of an expectation into an expectation we can sample.
+- **REINFORCE**: the simplest policy-gradient algorithm: run an episode, then raise the log-probability of each action in proportion to the return that followed it.
+- **Baseline** $b(s)$: subtract it from the return; the gradient stays unbiased (because $\mathbb{E}[\nabla \log \pi] = 0$) and its variance can fall by orders of magnitude.
+- **Advantage** $A(s, a) = Q(s, a) - V(s)$: how much better this action was than the policy's average from that state. The natural baseline is $V(s)$.
+- **Actor-critic**: an actor (the policy) and a critic (a value network $V_\phi$) trained together; the critic supplies baselines and bootstrapped targets.
+- **GAE** (generalised advantage estimation): a $\lambda$-weighted average of multi-step advantage estimates that trades bias (small $\lambda$) against variance (large $\lambda$).
+- **PPO** (proximal policy optimisation): reuse each batch of experience for several epochs, but clip the probability ratio $r_t(\theta) = \pi_\theta(a_t \mid s_t)/\pi_{\text{old}}(a_t \mid s_t)$ to $[1 - \epsilon, 1 + \epsilon]$ so the policy can't move too far.
+- **On-policy**: REINFORCE and PPO learn from data collected by the current policy and then throw it away; DQN (lesson 56) is off-policy and keeps a replay buffer.
+
+</Callout>
+
+## See it
+
+<PpoClipViz />
+
+What to notice: for a good action ($A > 0$) the objective rises with the ratio only up to $1 + \epsilon$
+and then goes flat, so there's no reward for pushing its probability further in this update. For a bad
+action ($A < 0$) it's flat below $1 - \epsilon$. Where it's flat, the gradient is zero.
+
+## The formulas
+
+<Formula title="The policy-gradient theorem (REINFORCE form)">
+
+$$
+\nabla_\theta J(\theta) = \mathbb{E}_{\pi_\theta}\Big[\sum_{t} \nabla_\theta \log \pi_\theta(a_t \mid s_t)\,\big(G_t - b(s_t)\big)\Big]
+$$
+
+<InPlainWords>
+
+- For every action taken, $\nabla_\theta \log \pi_\theta(a_t \mid s_t)$ points in the direction that makes that action more likely. Weight it by how good the outcome was, $G_t$ minus a baseline, and average over episodes.
+- Actions followed by better-than-baseline returns become more likely, worse ones less likely. No gradient flows through the environment: we only need the log-probabilities of our own actions, which is why it works for any simulator or game.
+- Implemented as a loss to minimise: $-\sum_t \log \pi_\theta(a_t \mid s_t)\,(G_t - b)$, with $G_t - b$ treated as a constant.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Advantages: TD errors and GAE">
+
+$$
+\delta_t = r_{t+1} + \gamma V(s_{t+1}) - V(s_t),
+\qquad
+\hat{A}_t^{\text{GAE}(\gamma, \lambda)} = \sum_{k=0}^{\infty} (\gamma\lambda)^k\, \delta_{t+k}
+$$
+
+<InPlainWords>
+
+- $\delta_t$ (the TD error of lesson 56) is a one-step estimate of the advantage: what actually happened next, minus what the critic expected. It has low variance but is biased if the critic is wrong.
+- GAE adds up future TD errors, discounted by $\gamma\lambda$. With $\lambda = 0$ it's just $\delta_t$; with $\lambda = 1$ it's the Monte Carlo advantage $G_t - V(s_t)$ (unbiased, high variance). PPO usually uses $\lambda = 0.95$.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="PPO's clipped surrogate objective">
+
+$$
+L^{\text{CLIP}}(\theta) = \mathbb{E}_t\Big[\min\big(r_t(\theta)\,\hat{A}_t,\ \operatorname{clip}\big(r_t(\theta), 1 - \epsilon, 1 + \epsilon\big)\,\hat{A}_t\big)\Big],
+\qquad
+r_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_{\text{old}}}(a_t \mid s_t)}
+$$
+
+<InPlainWords>
+
+- $r_t$ measures how much more (or less) likely the new policy makes an action than the policy that collected the data. $r_t \hat{A}_t$ alone is the importance-weighted policy gradient objective; maximising it freely would let one batch push the policy arbitrarily far.
+- The min with the clipped version removes the incentive to move $r_t$ outside $[1 - \epsilon, 1 + \epsilon]$ ($\epsilon = 0.2$ is standard) in the direction the advantage favours, while still penalising moves in the wrong direction. The full PPO loss adds a value loss for the critic and an entropy bonus that keeps exploring.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="a bandit gradient, GAE by hand and four clipped objectives">
+
+- **Score function**: a 3-armed bandit with logits $(0, 0.5, -0.5)$ has $\pi = (0.307, 0.507, 0.186)$; with mean rewards $(1, 2, 0)$, $J = 1.320$. The exact gradient is $(-0.098, 0.344, -0.246)$; averaging $\nabla \log \pi(a) \cdot r$ over 100,000 sampled pulls gives almost the same (cell 1).
+- **GAE**: rewards $1, 1, 1, 1$, critic values $V = 2, 1.8, 1.5, 0.9$, then the episode ends; $\gamma = 0.99$. TD errors: $\delta_3 = 1 - 0.9 = 0.1$, $\delta_2 = 1 + 0.99 \cdot 0.9 - 1.5 = 0.391$. With $\lambda = 0.95$: $\hat{A}_3 = 0.1$, $\hat{A}_2 = 0.391 + 0.99 \cdot 0.95 \cdot 0.1 = 0.485$.
+- **Clipping**, $\epsilon = 0.2$: $r = 1.5, A = 2$: $\min(3, 1.2 \cdot 2) = 2.4$ (clipped, gradient 0). $r = 0.5, A = 2$: $\min(1, 0.8 \cdot 2) = 1$ (not clipped: the good action became less likely, keep the full gradient to push it back). $r = 0.5, A = -1$: $\min(-0.5, -0.8) = -0.8$ (clipped, gradient 0). $r = 1.5, A = -1$: $-1.5$ (not clipped: a bad action became more likely, keep the penalty).
+
+</WorkedExample>
+
+## Algorithm
+
+PPO with an actor-critic, for discrete actions:
+
+1. **Collect** $N$ steps (e.g. 2,048) with the current policy: states, actions, their log-probabilities, rewards, done flags and the critic's values.
+2. **Advantages**: compute GAE backwards through the batch (resetting at episode ends); returns for the critic are $\hat{A}_t + V(s_t)$. Normalise the advantages within each minibatch.
+3. **Optimise** for $K$ epochs (e.g. 10) over shuffled minibatches (e.g. 64): loss $= -L^{\text{CLIP}} + c_1 (V_\phi(s) - \hat{R})^2 - c_2\,\text{entropy}$.
+4. **Discard** the batch (on-policy) and repeat from step 1 with the updated policy.
+
+REINFORCE is the special case without a critic, without clipping, and with one gradient step per episode on $\sum_t \log\pi(a_t \mid s_t)\,(G_t - b)$.
+
+## Code
+
+**The log-derivative trick**, checked on a 3-armed bandit:
+
+```python cell
+import time
+import numpy as np
+import torch
+import torch.nn.functional as F
+from torch import nn
+from torch.distributions import Categorical
+
+logits = torch.tensor([0.0, 0.5, -0.5], requires_grad=True)
+mean_reward = torch.tensor([1.0, 2.0, 0.0])                       # arm 1 is the best
+pi = logits.softmax(0)
+J = (pi * mean_reward).sum()                                       # expected reward, known exactly here
+exact, = torch.autograd.grad(J, logits)
+
+torch.manual_seed(0)
+with torch.no_grad():
+    arms = Categorical(logits=logits).sample((100_000,))
+    rewards = mean_reward[arms] + torch.randn(100_000)            # noisy rewards
+estimate, = torch.autograd.grad((Categorical(logits=logits).log_prob(arms) * rewards).mean(), logits)
+print(f"π = {pi.detach().numpy().round(3)} | J = {J.item():.3f}")
+print(f"exact ∇J        {exact.numpy().round(4)}")
+print(f"score function  {estimate.numpy().round(4)}  (mean of ∇log π(a) · r over 100,000 pulls)")
+```
+
+- The estimate only used sampled arms, their rewards and the gradient of $\log \pi$: no knowledge of the reward function. That's what lets policy gradients learn in an environment we can only interact with.
+
+**Why baselines matter**: the same gradient estimate from batches of 16 pulls, with all rewards shifted up by 10:
+
+```python cell
+def gradient_spread(baseline, batches=2000, batch=16):
+    g = torch.Generator().manual_seed(0)
+    grads = []
+    for _ in range(batches):
+        a = torch.multinomial(pi.detach(), batch, replacement=True, generator=g)
+        r = mean_reward[a] + torch.randn(batch, generator=g) + 10.0         # every reward + 10: same problem, shifted
+        grad, = torch.autograd.grad((Categorical(logits=logits).log_prob(a) * (r - baseline)).mean(), logits)
+        grads.append(grad)
+    grads = torch.stack(grads)
+    return grads.mean(0), grads.var(0).sum().item()
+
+for b in [0.0, 10 + J.item()]:
+    mean, var = gradient_spread(b)
+    print(f"baseline {b:6.3f}: mean gradient {mean.numpy().round(3)} | total variance {var:.3f}")
+```
+
+- Both estimates aim at the same gradient, but without a baseline every action looks good (all rewards are about 11), and the estimate swings with which arms happened to be sampled: about 86 times more variance. Subtracting the average reward leaves only the information that matters, better or worse than usual.
+
+**GAE by hand**, the worked example:
+
+```python cell
+def gae(rewards, values, gamma=0.99, lam=0.95, last_value=0.0):
+    next_values = np.append(values[1:], last_value)                   # V(s_{t+1}); 0 after the episode ends
+    deltas = rewards + gamma * next_values - values                  # TD errors
+    advantages, running = np.zeros_like(rewards), 0.0
+    for t in reversed(range(len(rewards))):
+        running = deltas[t] + gamma * lam * running
+        advantages[t] = running
+    return deltas, advantages
+
+rewards, values = np.array([1.0, 1.0, 1.0, 1.0]), np.array([2.0, 1.8, 1.5, 0.9])
+deltas, _ = gae(rewards, values)
+returns = np.array([sum(0.99**k * rewards[t + k] for k in range(4 - t)) for t in range(4)])
+print("TD errors δ:          ", deltas.round(4))
+for lam in [0.0, 0.95, 1.0]:
+    print(f"GAE advantages, λ = {lam}:", gae(rewards, values, lam=lam)[1].round(4))
+print("Monte Carlo G − V:    ", (returns - values).round(4))
+```
+
+- $\lambda = 0$ gives the TD errors and $\lambda = 1$ the Monte Carlo advantages; 0.95 is in between, mostly trusting real rewards a few steps ahead and the critic beyond that.
+
+**PPO's clipped objective**, value and gradient for the four cases:
+
+```python cell
+def clipped_objective(ratio, advantage, eps=0.2):
+    return torch.minimum(ratio * advantage, ratio.clamp(1 - eps, 1 + eps) * advantage)
+
+for r, A in [(1.5, 2.0), (0.5, 2.0), (1.5, -1.0), (0.5, -1.0), (1.1, 2.0)]:
+    ratio = torch.tensor(r, requires_grad=True)
+    L = clipped_objective(ratio, torch.tensor(A))
+    L.backward()
+    print(f"r = {r}, A = {A:+}: r·A = {r * A:+.2f} | clipped objective {L.item():+.2f} | gradient {ratio.grad.item():+.2f}")
+```
+
+**REINFORCE on CartPole**: one gradient step per episode, returns normalised as a simple baseline:
+
+```python cell
+import gymnasium as gym
+
+def policy_net():
+    return nn.Sequential(nn.Linear(4, 64), nn.Tanh(), nn.Linear(64, 2))      # logits for left / right
+
+def reinforce(episodes=400, gamma=0.99, lr=1e-2):
+    torch.manual_seed(0)
+    env, policy = gym.make("CartPole-v1"), policy_net()
+    opt = torch.optim.Adam(policy.parameters(), lr=lr)
+    lengths = []
+    for episode in range(episodes):
+        obs, _ = env.reset(seed=episode)
+        log_probs, rewards, done = [], [], False
+        while not done:
+            dist = Categorical(logits=policy(torch.as_tensor(obs)))
+            action = dist.sample()
+            obs, r, terminated, truncated, _ = env.step(int(action))
+            log_probs.append(dist.log_prob(action))
+            rewards.append(r)
+            done = terminated or truncated
+        G, running = np.zeros(len(rewards)), 0.0
+        for t in reversed(range(len(rewards))):                              # returns from each step
+            running = rewards[t] + gamma * running
+            G[t] = running
+        G = torch.as_tensor((G - G.mean()) / (G.std() + 1e-8), dtype=torch.float32)   # baseline: the mean
+        loss = -(torch.stack(log_probs) * G).sum()
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+        lengths.append(len(rewards))
+    return policy, lengths
+
+reinforce_policy, lengths = reinforce()
+print("REINFORCE, mean return per block of 50 episodes:", [round(np.mean(lengths[i:i + 50])) for i in range(0, 400, 50)])
+print(f"{sum(lengths):,} environment steps")
+```
+
+- REINFORCE learns, but erratically: the mean return climbs from 41 to 353 over the first 350 episodes, then falls back to 230 in the last 50, because each update rests on a single episode's noisy returns and one large step can undo earlier progress.
+
+**PPO on CartPole**: an actor and a critic, GAE, 10 epochs of clipped updates per batch of 2,048 steps:
+
+```python cell
+def ppo(total_steps=51_200, n_steps=2048, epochs=10, minibatch=64, clip=0.2, gamma=0.99, lam=0.95, lr=3e-4, seed=0):
+    torch.manual_seed(seed)
+    env = gym.make("CartPole-v1")
+    actor, critic = policy_net(), nn.Sequential(nn.Linear(4, 64), nn.Tanh(), nn.Linear(64, 1))
+    opt = torch.optim.Adam([*actor.parameters(), *critic.parameters()], lr=lr)
+    g = torch.Generator().manual_seed(seed)
+    obs, _ = env.reset(seed=seed)
+    episode_return, finished, log, steps = 0.0, [], [], 0
+    while steps < total_steps:
+        S, A, LP, R, V, END, BOOT = [], [], [], [], [], [], []
+        for _ in range(n_steps):                                          # 1. collect with the current policy
+            s = torch.as_tensor(obs)
+            with torch.no_grad():
+                dist, v = Categorical(logits=actor(s)), critic(s).squeeze()
+                a = dist.sample()
+            obs, r, terminated, truncated, _ = env.step(int(a))
+            S.append(s); A.append(a); LP.append(dist.log_prob(a)); R.append(r); V.append(v)
+            END.append(terminated or truncated)
+            with torch.no_grad():                                         # value after this step (0 if the pole fell)
+                BOOT.append(0.0 if terminated else critic(torch.as_tensor(obs)).item())
+            episode_return += r
+            if terminated or truncated:
+                finished.append(episode_return)
+                episode_return, (obs, _) = 0.0, env.reset()
+        steps += n_steps
+        S, A, LP, V = torch.stack(S), torch.stack(A), torch.stack(LP), torch.stack(V)
+        adv, running = torch.zeros(n_steps), 0.0                          # 2. GAE, reset at episode ends
+        for t in reversed(range(n_steps)):
+            delta = R[t] + gamma * BOOT[t] - V[t]
+            running = delta + gamma * lam * (0.0 if END[t] else running)
+            adv[t] = running
+        target = adv + V
+        for _ in range(epochs):                                           # 3. several epochs of clipped updates
+            for idx in torch.randperm(n_steps, generator=g).split(minibatch):
+                dist = Categorical(logits=actor(S[idx]))
+                ratio = (dist.log_prob(A[idx]) - LP[idx]).exp()
+                a_n = (adv[idx] - adv[idx].mean()) / (adv[idx].std() + 1e-8)
+                policy_loss = -torch.minimum(ratio * a_n, ratio.clamp(1 - clip, 1 + clip) * a_n).mean()
+                value_loss = F.mse_loss(critic(S[idx]).squeeze(1), target[idx])
+                loss = policy_loss + 0.5 * value_loss - 0.01 * dist.entropy().mean()
+                opt.zero_grad()
+                loss.backward()
+                opt.step()
+        log.append((steps, np.mean(finished[-20:])))
+    return actor, log
+
+ppo_actor, ppo_log = ppo()
+print("PPO, mean return of the last 20 episodes after every 10,240 steps:", [round(r) for s, r in ppo_log if s % 10_240 == 0])
+print(f"{ppo_log[-1][0]:,} environment steps")
+```
+
+- A truncated episode (the 500-step limit) is cut, not lost, so its last step bootstraps from the critic's value of the next state; only a fallen pole (`terminated`) gets 0. The advantage sum is reset at both.
+- PPO climbs steadily to a mean return of 479, close to the 500-step ceiling, in 51,200 environment steps; REINFORCE used 56,656 steps to end at 230. Each PPO batch is reused for 10 epochs, the critic's advantages are far less noisy than raw returns, and clipping keeps every update small enough to be safe.
+
+## Applications & trade-offs
+
+- **PPO** is the default deep-RL algorithm for many problems: robot locomotion and manipulation (in simulation), game agents (OpenAI Five for Dota 2), and the reinforcement-learning stage of **RLHF**, where the "environment" is a reward model scoring an LLM's answers and a KL penalty keeps the model close to its supervised version (the LLM module covers it).
+- **Beyond PPO for LLMs**: **DPO** skips the reward model and RL loop and optimises preferences directly with a classification-style loss; **GRPO** (used for reasoning models) drops the critic and uses the average reward of a group of sampled answers as the baseline: the baseline idea of cell 2, at scale.
+- **Policy-based vs value-based**: policy gradients handle continuous and stochastic actions and optimise what you care about directly; value-based methods (DQN) are more sample-efficient off-policy but need an argmax over actions. Off-policy actor-critics (SAC, TD3) combine both for continuous control.
+- **Costs**: on-policy methods throw data away after each update, so they need a fast simulator; results vary with seeds and with small implementation details (advantage normalisation, value clipping, learning-rate schedules).
+
+## Common mistakes
+
+<Callout type="warning" title="Getting the sign of the policy loss wrong">
+
+Policy gradients maximise $J$; optimisers minimise. Writing the loss as $+\log\pi \cdot A$ instead of
+$-\log\pi \cdot A$ makes the agent learn to avoid its best actions. On the bandit, 300 steps each way:
+
+</Callout>
+
+```python cell
+def train_bandit(sign, steps=300, lr=0.1):
+    torch.manual_seed(0)
+    theta = torch.zeros(3, requires_grad=True)
+    opt = torch.optim.SGD([theta], lr=lr)
+    for _ in range(steps):
+        dist = Categorical(logits=theta)
+        a = dist.sample((32,))
+        r = mean_reward[a] + torch.randn(32)
+        loss = sign * (dist.log_prob(a) * (r - r.mean())).mean()
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+    return theta.softmax(0).detach().numpy().round(3)
+
+print("loss = −log π · A (correct): π =", train_bandit(-1))
+print("loss = +log π · A (wrong):   π =", train_bandit(+1))
+```
+
+Nothing crashes and the loss goes down; the policy just learns the opposite of what you want: the
+best arm ends at probability 0.007, the worst at 0.98.
+Fix: minimise $-\log\pi \cdot A$ (and check early that the return goes up, not down).
+
+<Callout type="warning" title="Letting gradients flow through the advantage or the old log-probabilities">
+
+The advantage and $\log\pi_{\text{old}}$ must be constants in the PPO loss. If the critic's value in
+$\hat{A} = G - V(s)$ keeps its gradient, the policy loss also trains the critic, in the wrong direction
+(towards making advantages large). Fix: compute advantages and old log-probabilities under
+`torch.no_grad()` (as `ppo` does when collecting) or call `.detach()`, and train the critic only through
+its own value loss.
+
+</Callout>
+
+<Callout type="warning" title="Stepping the environment with a tensor or a float">
+
+`dist.sample()` returns a tensor. CartPole checks that the action is in its action space, and a tensor
+isn't:
+
+</Callout>
+
+```python cell raises
+env = gym.make("CartPole-v1")
+env.reset(seed=0)
+env.step(Categorical(logits=torch.zeros(2)).sample())
+```
+
+Fix: `env.step(int(action))` for discrete actions, `action.numpy()` for continuous ones.
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: why doesn't subtracting a baseline b(s) bias the policy gradient?">
+
+Because $\mathbb{E}_{a \sim \pi}[\nabla_\theta \log \pi_\theta(a \mid s)] = \nabla_\theta \sum_a \pi_\theta(a \mid s) = \nabla_\theta 1 = 0$, so $\mathbb{E}[\nabla \log \pi \cdot b(s)] = 0$ for any $b$ that doesn't depend on the action. It changes the variance, not the mean.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: ε = 0.2, an action with A = −2 now has ratio r = 0.7. What is the clipped objective, and is there a gradient?">
+
+$\min(0.7 \cdot (-2), 0.8 \cdot (-2)) = \min(-1.4, -1.6) = -1.6$: the clipped term is smaller, so the objective is constant in $r$ and the gradient is 0. The bad action is already 30% less likely; PPO stops pushing it down in this update.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: GAE with λ = 0 versus λ = 1. Which is biased, which is noisy, and why?">
+
+$\lambda = 0$ uses only the one-step TD error $r + \gamma V(s') - V(s)$: low variance, but biased whenever the critic $V$ is wrong. $\lambda = 1$ uses the full Monte Carlo return minus $V(s)$: unbiased, but the sum of many random rewards is noisy.
+
+</Reveal>
+
+## Say it in an interview
+
+> "Policy-gradient methods parameterise the policy directly and do gradient ascent on expected return. The log-derivative
+> trick gives the gradient as the expected value of grad log pi of the action times the return, so we only need our
+> own action log-probabilities. REINFORCE uses full returns and is high-variance; subtracting a baseline, ideally the
+> value function, gives the advantage and cuts variance without bias. Actor-critic methods learn that value function as a
+> critic and estimate advantages with GAE. PPO collects a batch, then does several epochs of updates on the clipped
+> objective, the minimum of ratio times advantage and the clipped ratio times advantage, which removes the incentive to
+> move the policy too far from the one that collected the data. It's the standard algorithm in robotics, games, and the
+> RL step of RLHF; DPO and GRPO are newer alternatives for language models."
+
+<KeyTakeaways>
+
+- Policy gradient: $\nabla J = \mathbb{E}[\nabla \log \pi(a \mid s)\,(G - b)]$; minimise $-\log\pi \cdot A$.
+- Baselines cut variance without bias; the advantage $A = Q - V$ is the natural choice.
+- Actor-critic + GAE($\lambda$) trades bias for variance in the advantage estimate.
+- PPO clips the probability ratio to $[1 - \epsilon, 1 + \epsilon]$, so each batch can be reused safely for several epochs.
+- PPO powers robotics, game agents and RLHF; GRPO and DPO are its newer cousins for LLMs.
+
+</KeyTakeaways>
+
+<References>
+
+- Richard Sutton, Andrew Barto, [_Reinforcement Learning: An Introduction_](http://incompleteideas.net/book/the-book-2nd.html), chapter 13 (policy gradient methods), 2018.
+- Ronald Williams, ["Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning"](https://link.springer.com/article/10.1007/BF00992696) (REINFORCE), Machine Learning (1992).
+- John Schulman et al., ["High-Dimensional Continuous Control Using Generalized Advantage Estimation"](https://arxiv.org/abs/1506.02438), ICLR (2016).
+- John Schulman et al., ["Proximal Policy Optimization Algorithms"](https://arxiv.org/abs/1707.06347) (2017); and OpenAI, [Spinning Up in Deep RL](https://spinningup.openai.com/en/latest/algorithms/ppo.html).
+- Long Ouyang et al., ["Training language models to follow instructions with human feedback"](https://arxiv.org/abs/2203.02155) (RLHF with PPO), NeurIPS (2022); Rafael Rafailov et al., ["Direct Preference Optimization"](https://arxiv.org/abs/2305.18290), NeurIPS (2023).
+
+</References>

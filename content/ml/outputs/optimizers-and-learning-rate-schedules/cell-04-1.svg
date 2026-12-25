@@ -1,0 +1,814 @@
+<svg role="img" aria-label="Figure: Learning-rate schedules over 100 steps" style="width:100%;height:auto;max-width:553px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 414.786406 249.014125" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="optimizers-and-learning-rate-schedules-c4-1-figure_1">
+  <g id="optimizers-and-learning-rate-schedules-c4-1-patch_1">
+   <path d="M 0 249.014125 
+L 414.786406 249.014125 
+L 414.786406 -0 
+L 0 -0 
+L 0 249.014125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="optimizers-and-learning-rate-schedules-c4-1-axes_1">
+   <g id="optimizers-and-learning-rate-schedules-c4-1-patch_2">
+    <path d="M 50.466406 210.814125 
+L 407.586406 210.814125 
+L 407.586406 22.318125 
+L 50.466406 22.318125 
+L 50.466406 210.814125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="optimizers-and-learning-rate-schedules-c4-1-matplotlib.axis_1">
+    <g id="optimizers-and-learning-rate-schedules-c4-1-xtick_1">
+     <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_1">
+      <path d="M 66.699134 210.814125 
+L 66.699134 22.318125 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c4-1-p6d6d73f990)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_2">
+      <defs>
+       <path id="optimizers-and-learning-rate-schedules-c4-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c4-1-mb1acc0306a" x="66.699134" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c4-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="66.699134" y="225.411781" transform="rotate(-0 66.699134 225.411781)">0</text>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c4-1-xtick_2">
+     <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_3">
+      <path d="M 132.28591 210.814125 
+L 132.28591 22.318125 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c4-1-p6d6d73f990)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_4">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c4-1-mb1acc0306a" x="132.28591" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c4-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="132.28591" y="225.411781" transform="rotate(-0 132.28591 225.411781)">20</text>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c4-1-xtick_3">
+     <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_5">
+      <path d="M 197.872687 210.814125 
+L 197.872687 22.318125 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c4-1-p6d6d73f990)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_6">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c4-1-mb1acc0306a" x="197.872687" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c4-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="197.872687" y="225.411781" transform="rotate(-0 197.872687 225.411781)">40</text>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c4-1-xtick_4">
+     <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_7">
+      <path d="M 263.459464 210.814125 
+L 263.459464 22.318125 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c4-1-p6d6d73f990)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_8">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c4-1-mb1acc0306a" x="263.459464" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c4-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="263.459464" y="225.411781" transform="rotate(-0 263.459464 225.411781)">60</text>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c4-1-xtick_5">
+     <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_9">
+      <path d="M 329.046241 210.814125 
+L 329.046241 22.318125 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c4-1-p6d6d73f990)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_10">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c4-1-mb1acc0306a" x="329.046241" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c4-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="329.046241" y="225.411781" transform="rotate(-0 329.046241 225.411781)">80</text>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c4-1-xtick_6">
+     <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_11">
+      <path d="M 394.633018 210.814125 
+L 394.633018 22.318125 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c4-1-p6d6d73f990)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_12">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c4-1-mb1acc0306a" x="394.633018" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c4-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="394.633018" y="225.411781" transform="rotate(-0 394.633018 225.411781)">100</text>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c4-1-text_7">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="229.026406" y="239.411781" transform="rotate(-0 229.026406 239.411781)">step</text>
+    </g>
+   </g>
+   <g id="optimizers-and-learning-rate-schedules-c4-1-matplotlib.axis_2">
+    <g id="optimizers-and-learning-rate-schedules-c4-1-ytick_1">
+     <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_13">
+      <path d="M 50.466406 202.24681 
+L 407.586406 202.24681 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c4-1-p6d6d73f990)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_14">
+      <defs>
+       <path id="optimizers-and-learning-rate-schedules-c4-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c4-1-m1d6ed24c6e" x="50.466406" y="202.24681" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c4-1-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.466406" y="206.045639" transform="rotate(-0 43.466406 206.045639)">0.00</text>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c4-1-ytick_2">
+     <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_15">
+      <path d="M 50.466406 167.974673 
+L 407.586406 167.974673 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c4-1-p6d6d73f990)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_16">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c4-1-m1d6ed24c6e" x="50.466406" y="167.974673" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c4-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.466406" y="171.773501" transform="rotate(-0 43.466406 171.773501)">0.02</text>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c4-1-ytick_3">
+     <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_17">
+      <path d="M 50.466406 133.702536 
+L 407.586406 133.702536 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c4-1-p6d6d73f990)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_18">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c4-1-m1d6ed24c6e" x="50.466406" y="133.702536" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c4-1-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.466406" y="137.501364" transform="rotate(-0 43.466406 137.501364)">0.04</text>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c4-1-ytick_4">
+     <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_19">
+      <path d="M 50.466406 99.430399 
+L 407.586406 99.430399 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c4-1-p6d6d73f990)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_20">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c4-1-m1d6ed24c6e" x="50.466406" y="99.430399" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c4-1-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.466406" y="103.229227" transform="rotate(-0 43.466406 103.229227)">0.06</text>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c4-1-ytick_5">
+     <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_21">
+      <path d="M 50.466406 65.158262 
+L 407.586406 65.158262 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c4-1-p6d6d73f990)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_22">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c4-1-m1d6ed24c6e" x="50.466406" y="65.158262" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c4-1-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.466406" y="68.95709" transform="rotate(-0 43.466406 68.95709)">0.08</text>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c4-1-ytick_6">
+     <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_23">
+      <path d="M 50.466406 30.886125 
+L 407.586406 30.886125 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c4-1-p6d6d73f990)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_24">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c4-1-m1d6ed24c6e" x="50.466406" y="30.886125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c4-1-text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.466406" y="34.684953" transform="rotate(-0 43.466406 34.684953)">0.10</text>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c4-1-text_14">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.798438" y="116.566125" transform="rotate(-90 14.798438 116.566125)">learning rate</text>
+    </g>
+   </g>
+   <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_25">
+    <path d="M 66.699134 30.886125 
+L 69.978472 30.886125 
+L 73.257811 30.886125 
+L 76.53715 30.886125 
+L 79.816489 30.886125 
+L 83.095828 30.886125 
+L 86.375167 30.886125 
+L 89.654505 30.886125 
+L 92.933844 30.886125 
+L 96.213183 30.886125 
+L 99.492522 30.886125 
+L 102.771861 30.886125 
+L 106.0512 30.886125 
+L 109.330538 30.886125 
+L 112.609877 30.886125 
+L 115.889216 30.886125 
+L 119.168555 30.886125 
+L 122.447894 30.886125 
+L 125.727233 30.886125 
+L 129.006572 30.886125 
+L 132.28591 30.886125 
+L 135.565249 30.886125 
+L 138.844588 30.886125 
+L 142.123927 30.886125 
+L 145.403266 30.886125 
+L 148.682605 30.886125 
+L 151.961943 30.886125 
+L 155.241282 30.886125 
+L 158.520621 30.886125 
+L 161.79996 30.886125 
+L 165.079299 116.566468 
+L 168.358638 116.566468 
+L 171.637976 116.566468 
+L 174.917315 116.566468 
+L 178.196654 116.566468 
+L 181.475993 116.566468 
+L 184.755332 116.566468 
+L 188.034671 116.566468 
+L 191.31401 116.566468 
+L 194.593348 116.566468 
+L 197.872687 116.566468 
+L 201.152026 116.566468 
+L 204.431365 116.566468 
+L 207.710704 116.566468 
+L 210.990043 116.566468 
+L 214.269381 116.566468 
+L 217.54872 116.566468 
+L 220.828059 116.566468 
+L 224.107398 116.566468 
+L 227.386737 116.566468 
+L 230.666076 116.566468 
+L 233.945415 116.566468 
+L 237.224753 116.566468 
+L 240.504092 116.566468 
+L 243.783431 116.566468 
+L 247.06277 116.566468 
+L 250.342109 116.566468 
+L 253.621448 116.566468 
+L 256.900786 116.566468 
+L 260.180125 116.566468 
+L 263.459464 159.406639 
+L 266.738803 159.406639 
+L 270.018142 159.406639 
+L 273.297481 159.406639 
+L 276.576819 159.406639 
+L 279.856158 159.406639 
+L 283.135497 159.406639 
+L 286.414836 159.406639 
+L 289.694175 159.406639 
+L 292.973514 159.406639 
+L 296.252853 159.406639 
+L 299.532191 159.406639 
+L 302.81153 159.406639 
+L 306.090869 159.406639 
+L 309.370208 159.406639 
+L 312.649547 159.406639 
+L 315.928886 159.406639 
+L 319.208224 159.406639 
+L 322.487563 159.406639 
+L 325.766902 159.406639 
+L 329.046241 159.406639 
+L 332.32558 159.406639 
+L 335.604919 159.406639 
+L 338.884257 159.406639 
+L 342.163596 159.406639 
+L 345.442935 159.406639 
+L 348.722274 159.406639 
+L 352.001613 159.406639 
+L 355.280952 159.406639 
+L 358.560291 159.406639 
+L 361.839629 180.826725 
+L 365.118968 180.826725 
+L 368.398307 180.826725 
+L 371.677646 180.826725 
+L 374.956985 180.826725 
+L 378.236324 180.826725 
+L 381.515662 180.826725 
+L 384.795001 180.826725 
+L 388.07434 180.826725 
+L 391.353679 180.826725 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c4-1-p6d6d73f990)" style="fill: none; stroke: var(--hard); stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_26">
+    <path d="M 66.699134 30.886125 
+L 69.978472 36.026946 
+L 73.257811 41.013542 
+L 76.53715 45.85054 
+L 79.816489 50.542428 
+L 83.095828 55.093559 
+L 86.375167 59.508157 
+L 89.654505 63.790316 
+L 92.933844 67.944011 
+L 96.213183 71.973095 
+L 99.492522 75.881307 
+L 102.771861 79.672272 
+L 106.0512 83.349508 
+L 109.330538 86.916427 
+L 112.609877 90.376338 
+L 115.889216 93.732453 
+L 119.168555 96.987883 
+L 122.447894 100.145651 
+L 125.727233 103.208686 
+L 129.006572 106.17983 
+L 132.28591 109.061839 
+L 135.565249 111.857388 
+L 138.844588 114.569071 
+L 142.123927 117.199403 
+L 145.403266 119.750825 
+L 148.682605 122.225705 
+L 151.961943 124.626338 
+L 155.241282 126.954952 
+L 158.520621 129.213708 
+L 161.79996 131.404701 
+L 165.079299 133.529964 
+L 168.358638 135.59147 
+L 171.637976 137.59113 
+L 174.917315 139.5308 
+L 178.196654 141.412281 
+L 181.475993 143.237317 
+L 184.755332 145.007601 
+L 188.034671 146.724778 
+L 191.31401 148.390439 
+L 194.593348 150.00613 
+L 197.872687 151.57335 
+L 201.152026 153.093554 
+L 204.431365 154.568152 
+L 207.710704 155.998511 
+L 210.990043 157.38596 
+L 214.269381 158.731786 
+L 217.54872 160.037237 
+L 220.828059 161.303524 
+L 224.107398 162.531822 
+L 227.386737 163.723272 
+L 230.666076 164.878978 
+L 233.945415 166.000013 
+L 237.224753 167.087417 
+L 240.504092 168.142199 
+L 243.783431 169.165337 
+L 247.06277 170.157781 
+L 250.342109 171.120452 
+L 253.621448 172.054243 
+L 256.900786 172.96002 
+L 260.180125 173.838624 
+L 263.459464 174.690869 
+L 266.738803 175.517548 
+L 270.018142 176.319426 
+L 273.297481 177.097247 
+L 276.576819 177.851734 
+L 279.856158 178.583586 
+L 283.135497 179.293483 
+L 286.414836 179.982083 
+L 289.694175 180.650025 
+L 292.973514 181.297928 
+L 296.252853 181.926395 
+L 299.532191 182.536007 
+L 302.81153 183.127331 
+L 306.090869 183.700916 
+L 309.370208 184.257292 
+L 312.649547 184.796978 
+L 315.928886 185.320473 
+L 319.208224 185.828263 
+L 322.487563 186.32082 
+L 325.766902 186.798599 
+L 329.046241 187.262046 
+L 332.32558 187.711589 
+L 335.604919 188.147645 
+L 338.884257 188.57062 
+L 342.163596 188.980906 
+L 345.442935 189.378883 
+L 348.722274 189.764921 
+L 352.001613 190.139378 
+L 355.280952 190.502601 
+L 358.560291 190.854927 
+L 361.839629 191.196683 
+L 365.118968 191.528187 
+L 368.398307 191.849746 
+L 371.677646 192.161658 
+L 374.956985 192.464212 
+L 378.236324 192.75769 
+L 381.515662 193.042364 
+L 384.795001 193.318497 
+L 388.07434 193.586347 
+L 391.353679 193.846161 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c4-1-p6d6d73f990)" style="fill: none; stroke: var(--intuition); stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_27">
+    <path d="M 66.699134 30.886125 
+L 69.978472 30.928403 
+L 73.257811 31.055196 
+L 76.53715 31.266377 
+L 79.816489 31.56174 
+L 83.095828 31.940992 
+L 86.375167 32.403759 
+L 89.654505 32.949585 
+L 92.933844 33.577931 
+L 96.213183 34.288176 
+L 99.492522 35.079619 
+L 102.771861 35.951481 
+L 106.0512 36.9029 
+L 109.330538 37.932937 
+L 112.609877 39.040576 
+L 115.889216 40.224723 
+L 119.168555 41.484211 
+L 122.447894 42.817796 
+L 125.727233 44.224162 
+L 129.006572 45.701921 
+L 132.28591 47.249614 
+L 135.565249 48.865715 
+L 138.844588 50.548629 
+L 142.123927 52.296694 
+L 145.403266 54.108186 
+L 148.682605 55.981316 
+L 151.961943 57.914237 
+L 155.241282 59.90504 
+L 158.520621 61.951762 
+L 161.79996 64.052381 
+L 165.079299 66.204826 
+L 168.358638 68.406971 
+L 171.637976 70.656644 
+L 174.917315 72.951625 
+L 178.196654 75.289648 
+L 181.475993 77.668406 
+L 184.755332 80.085552 
+L 188.034671 82.5387 
+L 191.31401 85.02543 
+L 194.593348 87.543287 
+L 197.872687 90.089786 
+L 201.152026 92.662414 
+L 204.431365 95.258633 
+L 207.710704 97.87588 
+L 210.990043 100.511572 
+L 214.269381 103.163109 
+L 217.54872 105.827873 
+L 220.828059 108.503235 
+L 224.107398 111.186554 
+L 227.386737 113.875183 
+L 230.666076 116.566468 
+L 233.945415 119.257752 
+L 237.224753 121.946381 
+L 240.504092 124.6297 
+L 243.783431 127.305062 
+L 247.06277 129.969826 
+L 250.342109 132.621363 
+L 253.621448 135.257055 
+L 256.900786 137.874302 
+L 260.180125 140.470521 
+L 263.459464 143.04315 
+L 266.738803 145.589649 
+L 270.018142 148.107506 
+L 273.297481 150.594235 
+L 276.576819 153.047383 
+L 279.856158 155.464529 
+L 283.135497 157.843288 
+L 286.414836 160.181311 
+L 289.694175 162.476291 
+L 292.973514 164.725964 
+L 296.252853 166.92811 
+L 299.532191 169.080554 
+L 302.81153 171.181174 
+L 306.090869 173.227895 
+L 309.370208 175.218698 
+L 312.649547 177.151619 
+L 315.928886 179.02475 
+L 319.208224 180.836241 
+L 322.487563 182.584306 
+L 325.766902 184.26722 
+L 329.046241 185.883321 
+L 332.32558 187.431015 
+L 335.604919 188.908774 
+L 338.884257 190.31514 
+L 342.163596 191.648724 
+L 345.442935 192.908212 
+L 348.722274 194.09236 
+L 352.001613 195.199999 
+L 355.280952 196.230036 
+L 358.560291 197.181454 
+L 361.839629 198.053316 
+L 365.118968 198.84476 
+L 368.398307 199.555005 
+L 371.677646 200.18335 
+L 374.956985 200.729176 
+L 378.236324 201.191943 
+L 381.515662 201.571195 
+L 384.795001 201.866558 
+L 388.07434 202.07774 
+L 391.353679 202.204532 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c4-1-p6d6d73f990)" style="fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_28">
+    <path d="M 66.699134 185.110742 
+L 69.978472 169.68828 
+L 73.257811 154.265819 
+L 76.53715 138.843357 
+L 79.816489 123.420895 
+L 83.095828 107.998433 
+L 86.375167 92.575972 
+L 89.654505 77.15351 
+L 92.933844 61.731048 
+L 96.213183 46.308587 
+L 99.492522 30.886125 
+L 102.771861 30.938319 
+L 106.0512 31.094838 
+L 109.330538 31.355491 
+L 112.609877 31.71996 
+L 115.889216 32.187802 
+L 119.168555 32.758446 
+L 122.447894 33.431197 
+L 125.727233 34.205236 
+L 129.006572 35.079619 
+L 132.28591 36.053282 
+L 135.565249 37.125037 
+L 138.844588 38.29358 
+L 142.123927 39.557486 
+L 145.403266 40.915215 
+L 148.682605 42.365114 
+L 151.961943 43.905416 
+L 155.241282 45.534244 
+L 158.520621 47.249614 
+L 161.79996 49.049436 
+L 165.079299 50.931517 
+L 168.358638 52.893564 
+L 171.637976 54.933187 
+L 174.917315 57.0479 
+L 178.196654 59.235128 
+L 181.475993 61.492205 
+L 184.755332 63.816382 
+L 188.034671 66.204826 
+L 191.31401 68.654628 
+L 194.593348 71.162804 
+L 197.872687 73.726296 
+L 201.152026 76.341983 
+L 204.431365 79.006678 
+L 207.710704 81.717133 
+L 210.990043 84.470046 
+L 214.269381 87.262065 
+L 217.54872 90.089786 
+L 220.828059 92.949765 
+L 224.107398 95.838517 
+L 227.386737 98.752523 
+L 230.666076 101.688232 
+L 233.945415 104.642069 
+L 237.224753 107.610433 
+L 240.504092 110.589709 
+L 243.783431 113.576267 
+L 247.06277 116.566468 
+L 250.342109 119.556669 
+L 253.621448 122.543226 
+L 256.900786 125.522502 
+L 260.180125 128.490867 
+L 263.459464 131.444703 
+L 266.738803 134.380413 
+L 270.018142 137.294419 
+L 273.297481 140.183171 
+L 276.576819 143.04315 
+L 279.856158 145.870871 
+L 283.135497 148.662889 
+L 286.414836 151.415803 
+L 289.694175 154.126258 
+L 292.973514 156.790952 
+L 296.252853 159.406639 
+L 299.532191 161.970132 
+L 302.81153 164.478307 
+L 306.090869 166.92811 
+L 309.370208 169.316554 
+L 312.649547 171.64073 
+L 315.928886 173.897807 
+L 319.208224 176.085035 
+L 322.487563 178.199748 
+L 325.766902 180.239371 
+L 329.046241 182.201418 
+L 332.32558 184.083499 
+L 335.604919 185.883321 
+L 338.884257 187.598691 
+L 342.163596 189.227519 
+L 345.442935 190.767821 
+L 348.722274 192.21772 
+L 352.001613 193.57545 
+L 355.280952 194.839356 
+L 358.560291 196.007898 
+L 361.839629 197.079654 
+L 365.118968 198.053316 
+L 368.398307 198.927699 
+L 371.677646 199.701738 
+L 374.956985 200.374489 
+L 378.236324 200.945134 
+L 381.515662 201.412975 
+L 384.795001 201.777445 
+L 388.07434 202.038097 
+L 391.353679 202.194616 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c4-1-p6d6d73f990)" style="fill: none; stroke: var(--medium); stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_29">
+    <path d="M 66.699134 195.392383 
+L 69.978472 194.910212 
+L 73.257811 193.469351 
+L 76.53715 191.086693 
+L 79.816489 187.790172 
+L 83.095828 183.618438 
+L 86.375167 178.6204 
+L 89.654505 172.854655 
+L 92.933844 166.388802 
+L 96.213183 159.298646 
+L 99.492522 151.667314 
+L 102.771861 143.584275 
+L 106.0512 135.144297 
+L 109.330538 126.446329 
+L 112.609877 117.592349 
+L 115.889216 108.686159 
+L 119.168555 99.832179 
+L 122.447894 91.134211 
+L 125.727233 82.694233 
+L 129.006572 74.611194 
+L 132.28591 66.979862 
+L 135.565249 59.889706 
+L 138.844588 53.423853 
+L 142.123927 47.658108 
+L 145.403266 42.66007 
+L 148.682605 38.488336 
+L 151.961943 35.191815 
+L 155.241282 32.809157 
+L 158.520621 31.368296 
+L 161.79996 30.886125 
+L 165.079299 30.972399 
+L 168.358638 31.231047 
+L 171.637976 31.661549 
+L 174.917315 32.263038 
+L 178.196654 33.034301 
+L 181.475993 33.973787 
+L 184.755332 35.079603 
+L 188.034671 36.349521 
+L 191.31401 37.780985 
+L 194.593348 39.371112 
+L 197.872687 41.1167 
+L 201.152026 43.014232 
+L 204.431365 45.059889 
+L 207.710704 47.249549 
+L 210.990043 49.578804 
+L 214.269381 52.042962 
+L 217.54872 54.637061 
+L 220.828059 57.355877 
+L 224.107398 60.193935 
+L 227.386737 63.145519 
+L 230.666076 66.204685 
+L 233.945415 69.365272 
+L 237.224753 72.620915 
+L 240.504092 75.965058 
+L 243.783431 79.390966 
+L 247.06277 82.89174 
+L 250.342109 86.46033 
+L 253.621448 90.089549 
+L 256.900786 93.772088 
+L 260.180125 97.500531 
+L 263.459464 101.26737 
+L 266.738803 105.065019 
+L 270.018142 108.885829 
+L 273.297481 112.722106 
+L 276.576819 116.566125 
+L 279.856158 120.410144 
+L 283.135497 124.246421 
+L 286.414836 128.067231 
+L 289.694175 131.86488 
+L 292.973514 135.631719 
+L 296.252853 139.360162 
+L 299.532191 143.042701 
+L 302.81153 146.67192 
+L 306.090869 150.24051 
+L 309.370208 153.741284 
+L 312.649547 157.167192 
+L 315.928886 160.511335 
+L 319.208224 163.766978 
+L 322.487563 166.927565 
+L 325.766902 169.986731 
+L 329.046241 172.938315 
+L 332.32558 175.776373 
+L 335.604919 178.495189 
+L 338.884257 181.089288 
+L 342.163596 183.553446 
+L 345.442935 185.882701 
+L 348.722274 188.072361 
+L 352.001613 190.118018 
+L 355.280952 192.01555 
+L 358.560291 193.761138 
+L 361.839629 195.351265 
+L 365.118968 196.782729 
+L 368.398307 198.052647 
+L 371.677646 199.158463 
+L 374.956985 200.097949 
+L 378.236324 200.869212 
+L 381.515662 201.470701 
+L 384.795001 201.901203 
+L 388.07434 202.159851 
+L 391.353679 202.246125 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c4-1-p6d6d73f990)" style="fill: none; stroke: var(--simple); stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="optimizers-and-learning-rate-schedules-c4-1-patch_3">
+    <path d="M 50.466406 210.814125 
+L 50.466406 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="optimizers-and-learning-rate-schedules-c4-1-patch_4">
+    <path d="M 407.586406 210.814125 
+L 407.586406 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="optimizers-and-learning-rate-schedules-c4-1-patch_5">
+    <path d="M 50.466406 210.814125 
+L 407.586406 210.814125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="optimizers-and-learning-rate-schedules-c4-1-patch_6">
+    <path d="M 50.466406 22.318125 
+L 407.586406 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="optimizers-and-learning-rate-schedules-c4-1-text_15">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="229.026406" y="16.318125" transform="rotate(-0 229.026406 16.318125)">Learning-rate schedules over 100 steps</text>
+   </g>
+   <g id="optimizers-and-learning-rate-schedules-c4-1-legend_1">
+    <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_30">
+     <path d="M 294.601406 32.796875 
+L 302.601406 32.796875 
+L 310.601406 32.796875 
+" style="fill: none; stroke: var(--hard); stroke-width: 1.8; stroke-linecap: square"/>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c4-1-text_16">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="317.001406" y="35.596875" transform="rotate(-0 317.001406 35.596875)">step (×0.5 every 30)</text>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_31">
+     <path d="M 294.601406 44.7975 
+L 302.601406 44.7975 
+L 310.601406 44.7975 
+" style="fill: none; stroke: var(--intuition); stroke-width: 1.8; stroke-linecap: square"/>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c4-1-text_17">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="317.001406" y="47.5975" transform="rotate(-0 317.001406 47.5975)">exponential (×0.97)</text>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_32">
+     <path d="M 294.601406 56.798125 
+L 302.601406 56.798125 
+L 310.601406 56.798125 
+" style="fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: square"/>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c4-1-text_18">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="317.001406" y="59.598125" transform="rotate(-0 317.001406 59.598125)">cosine</text>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_33">
+     <path d="M 294.601406 68.79875 
+L 302.601406 68.79875 
+L 310.601406 68.79875 
+" style="fill: none; stroke: var(--medium); stroke-width: 1.8; stroke-linecap: square"/>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c4-1-text_19">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="317.001406" y="71.59875" transform="rotate(-0 317.001406 71.59875)">warmup 10 + cosine</text>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c4-1-line2d_34">
+     <path d="M 294.601406 80.799375 
+L 302.601406 80.799375 
+L 310.601406 80.799375 
+" style="fill: none; stroke: var(--simple); stroke-width: 1.8; stroke-linecap: square"/>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c4-1-text_20">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="317.001406" y="83.599375" transform="rotate(-0 317.001406 83.599375)">one-cycle</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="optimizers-and-learning-rate-schedules-c4-1-p6d6d73f990">
+   <rect x="50.466406" y="22.318125" width="357.12" height="188.496"/>
+  </clipPath>
+ </defs>
+</svg>

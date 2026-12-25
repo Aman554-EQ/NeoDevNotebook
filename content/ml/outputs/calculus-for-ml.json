@@ -1,0 +1,93 @@
+{
+  "module": "ml",
+  "lesson": "calculus-for-ml",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "5bbc70a79ff32ec1",
+      "stdout": "x = -2.0: analytic slope  9.000 | numerical  9.000\nx =  0.0: analytic slope -3.000 | numerical -3.000\nx =  1.0: analytic slope  0.000 | numerical  0.000\n",
+      "result": null,
+      "images": [
+        "cell-01-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "6c1246debcee60af",
+      "stdout": "f(P) = 4.48\nanalytic gradient: [3.2 4.8] | numerical: [3.2 4.8]\nrelative error: 5.4e-12\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "76d421b407e3aa7a",
+      "stdout": "lr =  0.1: after 12 steps at ( 0.1100,  0.0000), f = 0.0121\nlr =  0.3: after 12 steps at ( 0.0000,  0.0550), f = 0.0091\nlr = 0.35: after 12 steps at ( 0.0000,  2.5107), f = 18.9115\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "0c12a81b509d2492",
+      "stdout": "by hand:  dL/dw = 12.0 | dL/db = 4.0\nnumeric:  dL/dw = 12.0 | dL/db = 4.0\nautograd: dL/dw = 12.0 | dL/db = 4.0\nafter one step: w = 1.88 b = 0.96 prediction = 6.6\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "81e245b1b1067bed",
+      "stdout": "z = 1.0, σ(z) = 0.7311\ndL/dw by chain rule = 0.7864 | autograd = 0.7864\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "be4333ec4cdaf1bd",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "RuntimeError: grad can be implicitly created only for scalar outputs",
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "2f8c1314808ad81d",
+      "stdout": "after one backward: 6.0\nafter a second one: 12.0 (accumulated, not 6)\nafter zero_():      0.0\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

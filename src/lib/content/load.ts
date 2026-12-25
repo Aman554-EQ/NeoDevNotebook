@@ -37,6 +37,8 @@ export type LessonSummary = LessonFrontmatter & {
   module: string
   slug: string
   order: number
+  /** Display number: "07" for lessons (labs don't count), "Lab A" for labs. */
+  number: string
   file: string
 }
 export type Lesson = LessonSummary & { body: string }
@@ -95,18 +97,36 @@ export function loadModules(root = DEFAULT_CONTENT_DIR): ContentModule[] {
   return modules.sort((a, b) => a.part - b.part || a.order - b.order)
 }
 
-export function loadLessons(moduleSlug: string, root = DEFAULT_CONTENT_DIR): Lesson[] {
+export function loadLessons(
+  moduleSlug: string,
+  root = DEFAULT_CONTENT_DIR,
+  reserved: ModuleMeta["reserved"] = [],
+): Lesson[] {
   const dir = path.join(root, moduleSlug, "lessons")
+  let lessonCount = 0
+  let labCount = 0
+  const pending = [...reserved].sort((a, b) => a.from - b.from)
   return listFiles(dir, ".mdx").map((name) => {
     const file = path.join(dir, name)
     const match = LESSON_FILE.exec(name)
     if (!match) throw new ContentError(file, "  - file name must look like 01-my-lesson.mdx")
+    while (pending.length && Number(match[1]) >= pending[0]!.from) {
+      const gap = pending.shift()!
+      lessonCount += gap.lessons
+      labCount += gap.labs
+    }
     const { data, content } = matter(fs.readFileSync(/*turbopackIgnore: true*/ file, "utf8"))
+    const meta = parseWith(lessonFrontmatterSchema, data, file)
+    const number =
+      meta.kind === "lab"
+        ? `Lab ${String.fromCharCode(65 + labCount++)}`
+        : String(++lessonCount).padStart(2, "0")
     return {
-      ...parseWith(lessonFrontmatterSchema, data, file),
+      ...meta,
       module: moduleSlug,
       slug: match[2]!,
       order: Number(match[1]),
+      number,
       file,
       body: content,
     }
@@ -188,7 +208,7 @@ export type ContentBundle = {
 export function loadAllContent(root = DEFAULT_CONTENT_DIR): ContentBundle[] {
   const bundles = loadModules(root).map((module) => ({
     module,
-    lessons: loadLessons(module.slug, root),
+    lessons: loadLessons(module.slug, root, module.reserved),
     problems: loadProblems(module.slug, root),
     interview: loadInterviewQuestions(module.slug, root),
     projects: loadProjects(module.slug, root),

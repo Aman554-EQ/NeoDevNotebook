@@ -1,0 +1,306 @@
+{
+  "module": "ml",
+  "lesson": "overfitting-bias-variance-and-regularisation",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "7905bef5747d569c",
+      "stdout": "truth: sin(2πx), noise σ = 0.3 (σ² = 0.09), training sets of 15 points\ndegree-3 features of x = 0.75: [[0.5   0.25  0.125]]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.42,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "ff5852b8585ed6de",
+      "stdout": "",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "degree",
+          "λ",
+          "bias²",
+          "variance",
+          "noise",
+          "sum",
+          "measured test MSE"
+        ],
+        "index": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "1",
+            "1.000e-09",
+            "0.195",
+            "0.014",
+            "0.09",
+            "0.299",
+            "0.29"
+          ],
+          [
+            "3",
+            "1.000e-09",
+            "0.004",
+            "0.026",
+            "0.09",
+            "0.12",
+            "0.123"
+          ],
+          [
+            "9",
+            "1.000e-09",
+            "0.004",
+            "0.57",
+            "0.09",
+            "0.664",
+            "0.657"
+          ],
+          [
+            "9",
+            "0.001",
+            "5.860e-04",
+            "0.066",
+            "0.09",
+            "0.156",
+            "0.157"
+          ],
+          [
+            "9",
+            "0.1",
+            "0.027",
+            "0.03",
+            "0.09",
+            "0.147",
+            "0.145"
+          ],
+          [
+            "9",
+            "10.0",
+            "0.328",
+            "0.009",
+            "0.09",
+            "0.427",
+            "0.427"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 1.34,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "3e4014e46078d8bb",
+      "stdout": "",
+      "result": null,
+      "images": [
+        "cell-03-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.09,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "e730ceef81c4dc19",
+      "stdout": "degree 1 (high bias)      n=10: train 0.111 / val   0.300 | n=400: train 0.294 / val 0.293\ndegree 9 (high variance)  n=10: train 0.000 / val   3.390 | n=400: train 0.077 / val 0.093\n",
+      "result": null,
+      "images": [
+        "cell-04-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "599d33149d29ca74",
+      "stdout": "λ = 0: w by hand = 1.500 | scikit-learn = 1.500\nλ = 1: w by hand = 1.000 | scikit-learn = 1.000\nλ = 4: w by hand = 0.500 | scikit-learn = 0.500\nclosed form = scikit-learn Ridge: True\nlargest |weight|: λ ≈ 0 → 149 | λ = 0.1 → 1.64\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "cb632d9e09f757af",
+      "stdout": "identical: True | decay factor per step = 0.99667\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "0f28882aed11cd01",
+      "stdout": "exact zeros: {'OLS': 0, 'ridge α=10': 0, 'lasso α=0.1': 3, 'lasso α=0.5': 7, 'elastic net': 1}\n",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "true",
+          "OLS",
+          "ridge α=10",
+          "lasso α=0.1",
+          "lasso α=0.5",
+          "elastic net"
+        ],
+        "index": [
+          "x0",
+          "x1",
+          "x2",
+          "x3",
+          "x4",
+          "x5",
+          "x6",
+          "x7",
+          "x8",
+          "x9"
+        ],
+        "rows": [
+          [
+            "3.0",
+            "2.893",
+            "2.553",
+            "2.782",
+            "2.248",
+            "2.458"
+          ],
+          [
+            "-2.0",
+            "-1.94",
+            "-1.699",
+            "-1.814",
+            "-1.306",
+            "-1.593"
+          ],
+          [
+            "1.5",
+            "1.532",
+            "1.419",
+            "1.481",
+            "1.178",
+            "1.372"
+          ],
+          [
+            "0.0",
+            "0.166",
+            "0.164",
+            "0.065",
+            "0.0",
+            "0.072"
+          ],
+          [
+            "0.0",
+            "0.083",
+            "0.106",
+            "0.0",
+            "0.0",
+            "0.02"
+          ],
+          [
+            "0.0",
+            "0.11",
+            "0.133",
+            "0.023",
+            "0.0",
+            "0.059"
+          ],
+          [
+            "0.0",
+            "-0.008",
+            "-0.054",
+            "-0.0",
+            "-0.0",
+            "-0.003"
+          ],
+          [
+            "0.0",
+            "-0.131",
+            "-0.138",
+            "-0.027",
+            "-0.0",
+            "-0.045"
+          ],
+          [
+            "0.0",
+            "0.06",
+            "0.059",
+            "0.0",
+            "0.0",
+            "0.0"
+          ],
+          [
+            "0.0",
+            "-0.127",
+            "-0.12",
+            "-0.064",
+            "-0.0",
+            "-0.057"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "4399e65d1dfaa063",
+      "stdout": "best λ on validation = 3e-02 (validation MSE 0.137) | test MSE, once: 0.127\n",
+      "result": null,
+      "images": [
+        "cell-08-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "6531c2ceb52d6224",
+      "stdout": "size in 100 m²: weight    1.1646 → effect of +100 m² = 1.165  (true 2.000)\nsize in m²    : weight    0.0200 → effect of +100 m² = 1.996  (true 2.000)\nsize in km²   : weight    0.0003 → effect of +100 m² = 0.000  (true 2.000)\nsize in km², standardised first: effect of +100 m² = 1.584\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 10,
+      "hash": "f67eb05b54624a58",
+      "stdout": "Ridge(alpha=1):  [ 2.85 -1.91  1.52]\nLasso(alpha=1):  [ 1.57 -0.67  0.79]\nLasso(alpha=0.01): [ 2.88 -1.93  1.53]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

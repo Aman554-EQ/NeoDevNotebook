@@ -1,0 +1,403 @@
+<svg role="img" aria-label="Figure: Digits: most of the variance in few components" style="width:100%;height:auto;max-width:515px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 386.103906 226.838906" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="dimensionality-reduction-c3-1-figure_1">
+  <g id="dimensionality-reduction-c3-1-patch_1">
+   <path d="M 0 226.838906 
+L 386.103906 226.838906 
+L 386.103906 0 
+L 0 0 
+L 0 226.838906 
+z
+" style="fill: none"/>
+  </g>
+  <g id="dimensionality-reduction-c3-1-axes_1">
+   <g id="dimensionality-reduction-c3-1-patch_2">
+    <path d="M 44.103906 188.638125 
+L 378.903906 188.638125 
+L 378.903906 22.318125 
+L 44.103906 22.318125 
+L 44.103906 188.638125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="dimensionality-reduction-c3-1-matplotlib.axis_1">
+    <g id="dimensionality-reduction-c3-1-xtick_1">
+     <g id="dimensionality-reduction-c3-1-line2d_1">
+      <path d="M 54.490919 188.638125 
+L 54.490919 22.318125 
+" clip-path="url(#dimensionality-reduction-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="dimensionality-reduction-c3-1-line2d_2">
+      <defs>
+       <path id="dimensionality-reduction-c3-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#dimensionality-reduction-c3-1-mb1acc0306a" x="54.490919" y="188.638125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="dimensionality-reduction-c3-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="54.490919" y="203.235781" transform="rotate(-0 54.490919 203.235781)">0</text>
+     </g>
+    </g>
+    <g id="dimensionality-reduction-c3-1-xtick_2">
+     <g id="dimensionality-reduction-c3-1-line2d_3">
+      <path d="M 102.802608 188.638125 
+L 102.802608 22.318125 
+" clip-path="url(#dimensionality-reduction-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="dimensionality-reduction-c3-1-line2d_4">
+      <g>
+       <use xlink:href="#dimensionality-reduction-c3-1-mb1acc0306a" x="102.802608" y="188.638125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="dimensionality-reduction-c3-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="102.802608" y="203.235781" transform="rotate(-0 102.802608 203.235781)">10</text>
+     </g>
+    </g>
+    <g id="dimensionality-reduction-c3-1-xtick_3">
+     <g id="dimensionality-reduction-c3-1-line2d_5">
+      <path d="M 151.114296 188.638125 
+L 151.114296 22.318125 
+" clip-path="url(#dimensionality-reduction-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="dimensionality-reduction-c3-1-line2d_6">
+      <g>
+       <use xlink:href="#dimensionality-reduction-c3-1-mb1acc0306a" x="151.114296" y="188.638125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="dimensionality-reduction-c3-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="151.114296" y="203.235781" transform="rotate(-0 151.114296 203.235781)">20</text>
+     </g>
+    </g>
+    <g id="dimensionality-reduction-c3-1-xtick_4">
+     <g id="dimensionality-reduction-c3-1-line2d_7">
+      <path d="M 199.425984 188.638125 
+L 199.425984 22.318125 
+" clip-path="url(#dimensionality-reduction-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="dimensionality-reduction-c3-1-line2d_8">
+      <g>
+       <use xlink:href="#dimensionality-reduction-c3-1-mb1acc0306a" x="199.425984" y="188.638125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="dimensionality-reduction-c3-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="199.425984" y="203.235781" transform="rotate(-0 199.425984 203.235781)">30</text>
+     </g>
+    </g>
+    <g id="dimensionality-reduction-c3-1-xtick_5">
+     <g id="dimensionality-reduction-c3-1-line2d_9">
+      <path d="M 247.737672 188.638125 
+L 247.737672 22.318125 
+" clip-path="url(#dimensionality-reduction-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="dimensionality-reduction-c3-1-line2d_10">
+      <g>
+       <use xlink:href="#dimensionality-reduction-c3-1-mb1acc0306a" x="247.737672" y="188.638125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="dimensionality-reduction-c3-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="247.737672" y="203.235781" transform="rotate(-0 247.737672 203.235781)">40</text>
+     </g>
+    </g>
+    <g id="dimensionality-reduction-c3-1-xtick_6">
+     <g id="dimensionality-reduction-c3-1-line2d_11">
+      <path d="M 296.049361 188.638125 
+L 296.049361 22.318125 
+" clip-path="url(#dimensionality-reduction-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="dimensionality-reduction-c3-1-line2d_12">
+      <g>
+       <use xlink:href="#dimensionality-reduction-c3-1-mb1acc0306a" x="296.049361" y="188.638125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="dimensionality-reduction-c3-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="296.049361" y="203.235781" transform="rotate(-0 296.049361 203.235781)">50</text>
+     </g>
+    </g>
+    <g id="dimensionality-reduction-c3-1-xtick_7">
+     <g id="dimensionality-reduction-c3-1-line2d_13">
+      <path d="M 344.361049 188.638125 
+L 344.361049 22.318125 
+" clip-path="url(#dimensionality-reduction-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="dimensionality-reduction-c3-1-line2d_14">
+      <g>
+       <use xlink:href="#dimensionality-reduction-c3-1-mb1acc0306a" x="344.361049" y="188.638125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="dimensionality-reduction-c3-1-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="344.361049" y="203.235781" transform="rotate(-0 344.361049 203.235781)">60</text>
+     </g>
+    </g>
+    <g id="dimensionality-reduction-c3-1-text_8">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="211.503906" y="217.236563" transform="rotate(-0 211.503906 217.236563)">number of components</text>
+    </g>
+   </g>
+   <g id="dimensionality-reduction-c3-1-matplotlib.axis_2">
+    <g id="dimensionality-reduction-c3-1-ytick_1">
+     <g id="dimensionality-reduction-c3-1-line2d_15">
+      <path d="M 44.103906 172.001076 
+L 378.903906 172.001076 
+" clip-path="url(#dimensionality-reduction-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="dimensionality-reduction-c3-1-line2d_16">
+      <defs>
+       <path id="dimensionality-reduction-c3-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#dimensionality-reduction-c3-1-m1d6ed24c6e" x="44.103906" y="172.001076" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="dimensionality-reduction-c3-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="175.799904" transform="rotate(-0 37.103906 175.799904)">0.2</text>
+     </g>
+    </g>
+    <g id="dimensionality-reduction-c3-1-ytick_2">
+     <g id="dimensionality-reduction-c3-1-line2d_17">
+      <path d="M 44.103906 136.470338 
+L 378.903906 136.470338 
+" clip-path="url(#dimensionality-reduction-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="dimensionality-reduction-c3-1-line2d_18">
+      <g>
+       <use xlink:href="#dimensionality-reduction-c3-1-m1d6ed24c6e" x="44.103906" y="136.470338" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="dimensionality-reduction-c3-1-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="140.269166" transform="rotate(-0 37.103906 140.269166)">0.4</text>
+     </g>
+    </g>
+    <g id="dimensionality-reduction-c3-1-ytick_3">
+     <g id="dimensionality-reduction-c3-1-line2d_19">
+      <path d="M 44.103906 100.939601 
+L 378.903906 100.939601 
+" clip-path="url(#dimensionality-reduction-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="dimensionality-reduction-c3-1-line2d_20">
+      <g>
+       <use xlink:href="#dimensionality-reduction-c3-1-m1d6ed24c6e" x="44.103906" y="100.939601" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="dimensionality-reduction-c3-1-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="104.738429" transform="rotate(-0 37.103906 104.738429)">0.6</text>
+     </g>
+    </g>
+    <g id="dimensionality-reduction-c3-1-ytick_4">
+     <g id="dimensionality-reduction-c3-1-line2d_21">
+      <path d="M 44.103906 65.408863 
+L 378.903906 65.408863 
+" clip-path="url(#dimensionality-reduction-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="dimensionality-reduction-c3-1-line2d_22">
+      <g>
+       <use xlink:href="#dimensionality-reduction-c3-1-m1d6ed24c6e" x="44.103906" y="65.408863" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="dimensionality-reduction-c3-1-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="69.207691" transform="rotate(-0 37.103906 69.207691)">0.8</text>
+     </g>
+    </g>
+    <g id="dimensionality-reduction-c3-1-ytick_5">
+     <g id="dimensionality-reduction-c3-1-line2d_23">
+      <path d="M 44.103906 29.878125 
+L 378.903906 29.878125 
+" clip-path="url(#dimensionality-reduction-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="dimensionality-reduction-c3-1-line2d_24">
+      <g>
+       <use xlink:href="#dimensionality-reduction-c3-1-m1d6ed24c6e" x="44.103906" y="29.878125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="dimensionality-reduction-c3-1-text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="33.676953" transform="rotate(-0 37.103906 33.676953)">1.0</text>
+     </g>
+    </g>
+    <g id="dimensionality-reduction-c3-1-text_14">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.798438" y="105.478125" transform="rotate(-90 14.798438 105.478125)">cumulative explained variance</text>
+    </g>
+   </g>
+   <g id="dimensionality-reduction-c3-1-line2d_25">
+    <path d="M 59.322088 181.078125 
+L 64.153257 156.883876 
+L 68.984426 135.930345 
+L 73.815595 120.989706 
+L 78.646763 110.717033 
+L 83.477932 101.98196 
+L 88.309101 94.31445 
+L 93.14027 87.809887 
+L 97.971439 81.852718 
+L 102.802608 76.383105 
+L 107.633776 72.168554 
+L 112.464945 68.131025 
+L 117.296114 64.894417 
+L 122.127283 61.743099 
+L 126.958452 59.13674 
+L 131.789621 56.632328 
+L 136.620789 54.289805 
+L 141.451958 52.072443 
+L 146.283127 50.264429 
+L 151.114296 48.655566 
+L 155.945465 47.075268 
+L 160.776634 45.65915 
+L 165.607802 44.29567 
+L 170.438971 43.011405 
+L 175.27014 41.775133 
+L 180.101309 40.716172 
+L 184.932478 39.693571 
+L 189.763647 38.778375 
+L 194.594815 37.908689 
+L 199.425984 37.146754 
+L 204.257153 36.483029 
+L 209.088322 35.855424 
+L 213.919491 35.257293 
+L 218.750659 34.674536 
+L 223.581828 34.126792 
+L 228.412997 33.604884 
+L 233.244166 33.149044 
+L 238.075335 32.744452 
+L 242.906504 32.349567 
+L 247.737672 31.973953 
+L 252.568841 31.636572 
+L 257.40001 31.35472 
+L 262.231179 31.086178 
+L 267.062348 30.836435 
+L 271.893517 30.629251 
+L 276.724685 30.438287 
+L 281.555854 30.267019 
+L 286.387023 30.129403 
+L 291.218192 30.030413 
+L 296.049361 29.958582 
+L 300.88053 29.921289 
+L 305.711698 29.906637 
+L 310.542867 29.897307 
+L 315.374036 29.888331 
+L 320.205205 29.882469 
+L 325.036374 29.88026 
+L 329.867543 29.879008 
+L 334.698711 29.878472 
+L 339.52988 29.878284 
+L 344.361049 29.878186 
+L 349.192218 29.878125 
+L 354.023387 29.878125 
+L 358.854556 29.878125 
+L 363.685724 29.878125 
+" clip-path="url(#dimensionality-reduction-c3-1-p8542a24f1f)" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="dimensionality-reduction-c3-1-mbb9f150027" d="M 0 1.5 
+C 0.397805 1.5 0.77937 1.341951 1.06066 1.06066 
+C 1.341951 0.77937 1.5 0.397805 1.5 0 
+C 1.5 -0.397805 1.341951 -0.77937 1.06066 -1.06066 
+C 0.77937 -1.341951 0.397805 -1.5 0 -1.5 
+C -0.397805 -1.5 -0.77937 -1.341951 -1.06066 -1.06066 
+C -1.341951 -0.77937 -1.5 -0.397805 -1.5 0 
+C -1.5 0.397805 -1.341951 0.77937 -1.06066 1.06066 
+C -0.77937 1.341951 -0.397805 1.5 0 1.5 
+z
+" style="stroke: var(--accent)"/>
+    </defs>
+    <g clip-path="url(#dimensionality-reduction-c3-1-p8542a24f1f)">
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="59.322088" y="181.078125" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="64.153257" y="156.883876" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="68.984426" y="135.930345" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="73.815595" y="120.989706" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="78.646763" y="110.717033" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="83.477932" y="101.98196" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="88.309101" y="94.31445" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="93.14027" y="87.809887" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="97.971439" y="81.852718" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="102.802608" y="76.383105" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="107.633776" y="72.168554" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="112.464945" y="68.131025" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="117.296114" y="64.894417" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="122.127283" y="61.743099" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="126.958452" y="59.13674" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="131.789621" y="56.632328" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="136.620789" y="54.289805" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="141.451958" y="52.072443" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="146.283127" y="50.264429" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="151.114296" y="48.655566" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="155.945465" y="47.075268" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="160.776634" y="45.65915" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="165.607802" y="44.29567" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="170.438971" y="43.011405" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="175.27014" y="41.775133" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="180.101309" y="40.716172" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="184.932478" y="39.693571" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="189.763647" y="38.778375" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="194.594815" y="37.908689" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="199.425984" y="37.146754" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="204.257153" y="36.483029" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="209.088322" y="35.855424" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="213.919491" y="35.257293" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="218.750659" y="34.674536" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="223.581828" y="34.126792" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="228.412997" y="33.604884" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="233.244166" y="33.149044" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="238.075335" y="32.744452" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="242.906504" y="32.349567" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="247.737672" y="31.973953" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="252.568841" y="31.636572" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="257.40001" y="31.35472" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="262.231179" y="31.086178" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="267.062348" y="30.836435" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="271.893517" y="30.629251" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="276.724685" y="30.438287" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="281.555854" y="30.267019" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="286.387023" y="30.129403" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="291.218192" y="30.030413" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="296.049361" y="29.958582" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="300.88053" y="29.921289" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="305.711698" y="29.906637" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="310.542867" y="29.897307" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="315.374036" y="29.888331" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="320.205205" y="29.882469" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="325.036374" y="29.88026" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="329.867543" y="29.879008" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="334.698711" y="29.878472" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="339.52988" y="29.878284" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="344.361049" y="29.878186" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="349.192218" y="29.878125" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="354.023387" y="29.878125" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="358.854556" y="29.878125" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#dimensionality-reduction-c3-1-mbb9f150027" x="363.685724" y="29.878125" style="fill: var(--accent); stroke: var(--accent)"/>
+    </g>
+   </g>
+   <g id="dimensionality-reduction-c3-1-line2d_26">
+    <path d="M 44.103906 38.760809 
+L 378.903906 38.760809 
+" clip-path="url(#dimensionality-reduction-c3-1-p8542a24f1f)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: var(--hard); stroke-width: 1.5"/>
+   </g>
+   <g id="dimensionality-reduction-c3-1-patch_3">
+    <path d="M 44.103906 188.638125 
+L 44.103906 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="dimensionality-reduction-c3-1-patch_4">
+    <path d="M 378.903906 188.638125 
+L 378.903906 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="dimensionality-reduction-c3-1-patch_5">
+    <path d="M 44.103906 188.638125 
+L 378.903906 188.638125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="dimensionality-reduction-c3-1-patch_6">
+    <path d="M 44.103906 22.318125 
+L 378.903906 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="dimensionality-reduction-c3-1-text_15">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="211.503906" y="16.318125" transform="rotate(-0 211.503906 16.318125)">Digits: most of the variance in few components</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="dimensionality-reduction-c3-1-p8542a24f1f">
+   <rect x="44.103906" y="22.318125" width="334.8" height="166.32"/>
+  </clipPath>
+ </defs>
+</svg>

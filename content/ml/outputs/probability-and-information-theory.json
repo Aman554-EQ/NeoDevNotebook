@@ -1,0 +1,105 @@
+{
+  "module": "ml",
+  "lesson": "probability-and-information-theory",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "9ed8d142cc7596d4",
+      "stdout": "Bernoulli(0.3): mean 0.301 (E = 0.3), variance 0.210 (p(1-p) = 0.21)\nGaussian:       mean 170.04 (E = 170), std 7.94 (σ = 8)\n",
+      "result": null,
+      "images": [
+        "cell-01-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.03,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "ccf881e6871862a6",
+      "stdout": "P(disease | positive) by Bayes: 0.167\nby simulation:                  0.167  (59,209 positives, 9,886 truly sick)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "9fcde4679c41806b",
+      "stdout": "MLE by grid search: p = 0.70   (closed form: heads / n = 0.7)\n",
+      "result": null,
+      "images": [
+        "cell-03-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "71a776b099166ff9",
+      "stdout": "μ minimising the Gaussian NLL: 5.75 | mean of the data: 5.75\nμ minimising the squared error: 5.75\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "40d616307ec55c1a",
+      "stdout": "H(fair coin) = 1.000 bits\nH(biased coin) = 0.469 bits\nH(certain) = 0.000 bits\nH(fair die) = 2.585 bits\nH(p, q) = 0.795 bits | KL(p‖q) = 0.326 bits\nsame in nats: H(p, q) = 0.551 | KL = 0.226\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "a9127571c90a750e",
+      "stdout": "probabilities:\n [[0.786 0.175 0.039]\n [0.301 0.332 0.367]]\nmanual cross-entropy: 0.6216 | F.cross_entropy: 0.6216\nprobability on the true class  0.9: loss = 0.105\nprobability on the true class  0.5: loss = 0.693\nprobability on the true class  0.1: loss = 2.303\nprobability on the true class 0.01: loss = 4.605\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "5f5938e1ce1fe5d2",
+      "stdout": "log of predicted probabilities: [       -inf -0.69314718  0.        ]\nclipped: [-16.118  -0.693   0.   ]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "479ab8893e3d369b",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "RuntimeError: expected scalar type Long but found Float",
+      "seconds": 0.01,
+      "device": "cpu"
+    }
+  ]
+}

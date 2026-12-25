@@ -1,0 +1,111 @@
+{
+  "module": "ml",
+  "lesson": "initialisation-vanishing-and-exploding-gradients",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "fad2cf7fd2b6aea0",
+      "stdout": "factor 0.25: after 10 layers ×9.54e-07, after 50 layers ×7.89e-31\nfactor  0.5: after 10 layers ×0.000977, after 50 layers ×8.88e-16\nfactor  0.9: after 10 layers ×0.349, after 50 layers ×0.00515\nfactor  1.0: after 10 layers ×1, after 50 layers ×1\nfactor  1.1: after 10 layers ×2.59, after 50 layers ×117\nfactor  1.5: after 10 layers ×57.7, after 50 layers ×6.38e+08\nfactor  2.0: after 10 layers ×1.02e+03, after 50 layers ×1.13e+15\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "18790a7403315a0a",
+      "stdout": "   N(0, 1), ReLU: activation std after layer 1, 5, 10, 20 = ['9.33', '1.39e+05', '2.71e+10', '1.03e+21']\nN(0, 0.01), ReLU: activation std after layer 1, 5, 10, 20 = ['0.0939', '1.47e-05', '3.05e-10', '1e-19']\n    Xavier, tanh: activation std after layer 1, 5, 10, 20 = ['0.627', '0.32', '0.227', '0.163']\n    Xavier, ReLU: activation std after layer 1, 5, 10, 20 = ['0.584', '0.13', '0.021', '0.000593']\n        He, ReLU: activation std after layer 1, 5, 10, 20 = ['0.824', '0.823', '0.906', '0.804']\nHe std for 256 inputs: 0.0887 (formula √(2/256) = 0.0884)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.13,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "6cf32a38d0f7d5fd",
+      "stdout": " sigmoid, Xavier: gradient norm at layer 1 2.67e-14 | layer 10 6.42e-08 | layer 20 1.29e-01 | first/last 2.1e-13\n        ReLU, He: gradient norm at layer 1 4.98e-01 | layer 10 3.63e+00 | layer 20 2.02e+00 | first/last 2.5e-01\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "69631f2d74ce71de",
+      "stdout": "BatchNorm feature 1 (the worked example): [-1.069 -0.535  0.     1.604]\nBatchNorm1d: max |by hand − torch| 2.4e-07 | column means [0. 0. 0.] | row means [-1.137 -0.661  0.482  1.315]\n  LayerNorm: max |by hand − torch| 1.2e-07 | column means [-0.777  1.405 -0.628] | row means [ 0.  0. -0.  0.]\n    RMSNorm: max |by hand − torch| 1.2e-07 | column means [0.191 1.692 0.287] | row means [0.771 0.71  0.702 0.71 ]\nRMSNorm of (3, 4): [0.849 1.131]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "21eca42f6ee8d408",
+      "stdout": "50 tanh layers, residual=False: last batch loss 2.309 | validation accuracy 0.100 | gradient norm at block 1 3.29e-05\n50 tanh layers, residual= True: last batch loss 0.859 | validation accuracy 0.800 | gradient norm at block 1 1.19e+00\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 8.13,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "f05d91a25c8e214d",
+      "stdout": "norm before 5.0 → after 1.0: [0.5999999  0.79999983]\nwhole model: global gradient norm 364.7 → 1.000 after clip_grad_norm_(max_norm=1.0)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "50809dec566b33bc",
+      "stdout": "after 100 steps: max difference between the 8 hidden units' weights 0.0e+00 | validation accuracy 0.102\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.05,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "3ce538c0926ffac7",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "ValueError: Expected more than 1 value per channel when training, got input size torch.Size([1, 32])",
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "d76976c1a43e0836",
+      "stdout": "same example, train mode, two batches: logits differ by up to 0.157 | eval mode is deterministic: True\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

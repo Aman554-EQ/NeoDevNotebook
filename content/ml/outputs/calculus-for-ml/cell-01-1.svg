@@ -1,0 +1,392 @@
+<svg role="img" aria-label="Figure: A derivative is the slope of the tangent line" style="width:100%;height:auto;max-width:543px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 407.262969 271.190125" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="calculus-for-ml-c1-1-figure_1">
+  <g id="calculus-for-ml-c1-1-patch_1">
+   <path d="M -0 271.190125 
+L 407.262969 271.190125 
+L 407.262969 0 
+L -0 0 
+L -0 271.190125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="calculus-for-ml-c1-1-axes_1">
+   <g id="calculus-for-ml-c1-1-patch_2">
+    <path d="M 42.942969 232.990125 
+L 400.062969 232.990125 
+L 400.062969 22.318125 
+L 42.942969 22.318125 
+L 42.942969 232.990125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="calculus-for-ml-c1-1-matplotlib.axis_1">
+    <g id="calculus-for-ml-c1-1-xtick_1">
+     <g id="calculus-for-ml-c1-1-line2d_1">
+      <path d="M 98.929314 232.990125 
+L 98.929314 22.318125 
+" clip-path="url(#calculus-for-ml-c1-1-pc8f0897d48)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="calculus-for-ml-c1-1-line2d_2">
+      <defs>
+       <path id="calculus-for-ml-c1-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#calculus-for-ml-c1-1-mb1acc0306a" x="98.929314" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="calculus-for-ml-c1-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="98.929314" y="247.587781" transform="rotate(-0 98.929314 247.587781)">−2</text>
+     </g>
+    </g>
+    <g id="calculus-for-ml-c1-1-xtick_2">
+     <g id="calculus-for-ml-c1-1-line2d_3">
+      <path d="M 165.185344 232.990125 
+L 165.185344 22.318125 
+" clip-path="url(#calculus-for-ml-c1-1-pc8f0897d48)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="calculus-for-ml-c1-1-line2d_4">
+      <g>
+       <use xlink:href="#calculus-for-ml-c1-1-mb1acc0306a" x="165.185344" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="calculus-for-ml-c1-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="165.185344" y="247.587781" transform="rotate(-0 165.185344 247.587781)">−1</text>
+     </g>
+    </g>
+    <g id="calculus-for-ml-c1-1-xtick_3">
+     <g id="calculus-for-ml-c1-1-line2d_5">
+      <path d="M 231.441373 232.990125 
+L 231.441373 22.318125 
+" clip-path="url(#calculus-for-ml-c1-1-pc8f0897d48)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="calculus-for-ml-c1-1-line2d_6">
+      <g>
+       <use xlink:href="#calculus-for-ml-c1-1-mb1acc0306a" x="231.441373" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="calculus-for-ml-c1-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="231.441373" y="247.587781" transform="rotate(-0 231.441373 247.587781)">0</text>
+     </g>
+    </g>
+    <g id="calculus-for-ml-c1-1-xtick_4">
+     <g id="calculus-for-ml-c1-1-line2d_7">
+      <path d="M 297.697403 232.990125 
+L 297.697403 22.318125 
+" clip-path="url(#calculus-for-ml-c1-1-pc8f0897d48)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="calculus-for-ml-c1-1-line2d_8">
+      <g>
+       <use xlink:href="#calculus-for-ml-c1-1-mb1acc0306a" x="297.697403" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="calculus-for-ml-c1-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="297.697403" y="247.587781" transform="rotate(-0 297.697403 247.587781)">1</text>
+     </g>
+    </g>
+    <g id="calculus-for-ml-c1-1-xtick_5">
+     <g id="calculus-for-ml-c1-1-line2d_9">
+      <path d="M 363.953433 232.990125 
+L 363.953433 22.318125 
+" clip-path="url(#calculus-for-ml-c1-1-pc8f0897d48)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="calculus-for-ml-c1-1-line2d_10">
+      <g>
+       <use xlink:href="#calculus-for-ml-c1-1-mb1acc0306a" x="363.953433" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="calculus-for-ml-c1-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="363.953433" y="247.587781" transform="rotate(-0 363.953433 247.587781)">2</text>
+     </g>
+    </g>
+    <g id="calculus-for-ml-c1-1-text_6">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="221.502969" y="261.587781" transform="rotate(-0 221.502969 261.587781)">x</text>
+    </g>
+   </g>
+   <g id="calculus-for-ml-c1-1-matplotlib.axis_2">
+    <g id="calculus-for-ml-c1-1-ytick_1">
+     <g id="calculus-for-ml-c1-1-line2d_11">
+      <path d="M 42.942969 232.485886 
+L 400.062969 232.485886 
+" clip-path="url(#calculus-for-ml-c1-1-pc8f0897d48)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="calculus-for-ml-c1-1-line2d_12">
+      <defs>
+       <path id="calculus-for-ml-c1-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#calculus-for-ml-c1-1-m1d6ed24c6e" x="42.942969" y="232.485886" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="calculus-for-ml-c1-1-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="35.942969" y="236.284714" transform="rotate(-0 35.942969 236.284714)">−8</text>
+     </g>
+    </g>
+    <g id="calculus-for-ml-c1-1-ytick_2">
+     <g id="calculus-for-ml-c1-1-line2d_13">
+      <path d="M 42.942969 202.246682 
+L 400.062969 202.246682 
+" clip-path="url(#calculus-for-ml-c1-1-pc8f0897d48)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="calculus-for-ml-c1-1-line2d_14">
+      <g>
+       <use xlink:href="#calculus-for-ml-c1-1-m1d6ed24c6e" x="42.942969" y="202.246682" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="calculus-for-ml-c1-1-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="35.942969" y="206.04551" transform="rotate(-0 35.942969 206.04551)">−6</text>
+     </g>
+    </g>
+    <g id="calculus-for-ml-c1-1-ytick_3">
+     <g id="calculus-for-ml-c1-1-line2d_15">
+      <path d="M 42.942969 172.007478 
+L 400.062969 172.007478 
+" clip-path="url(#calculus-for-ml-c1-1-pc8f0897d48)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="calculus-for-ml-c1-1-line2d_16">
+      <g>
+       <use xlink:href="#calculus-for-ml-c1-1-m1d6ed24c6e" x="42.942969" y="172.007478" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="calculus-for-ml-c1-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="35.942969" y="175.806306" transform="rotate(-0 35.942969 175.806306)">−4</text>
+     </g>
+    </g>
+    <g id="calculus-for-ml-c1-1-ytick_4">
+     <g id="calculus-for-ml-c1-1-line2d_17">
+      <path d="M 42.942969 141.768274 
+L 400.062969 141.768274 
+" clip-path="url(#calculus-for-ml-c1-1-pc8f0897d48)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="calculus-for-ml-c1-1-line2d_18">
+      <g>
+       <use xlink:href="#calculus-for-ml-c1-1-m1d6ed24c6e" x="42.942969" y="141.768274" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="calculus-for-ml-c1-1-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="35.942969" y="145.567102" transform="rotate(-0 35.942969 145.567102)">−2</text>
+     </g>
+    </g>
+    <g id="calculus-for-ml-c1-1-ytick_5">
+     <g id="calculus-for-ml-c1-1-line2d_19">
+      <path d="M 42.942969 111.529069 
+L 400.062969 111.529069 
+" clip-path="url(#calculus-for-ml-c1-1-pc8f0897d48)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="calculus-for-ml-c1-1-line2d_20">
+      <g>
+       <use xlink:href="#calculus-for-ml-c1-1-m1d6ed24c6e" x="42.942969" y="111.529069" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="calculus-for-ml-c1-1-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="35.942969" y="115.327897" transform="rotate(-0 35.942969 115.327897)">0</text>
+     </g>
+    </g>
+    <g id="calculus-for-ml-c1-1-ytick_6">
+     <g id="calculus-for-ml-c1-1-line2d_21">
+      <path d="M 42.942969 81.289865 
+L 400.062969 81.289865 
+" clip-path="url(#calculus-for-ml-c1-1-pc8f0897d48)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="calculus-for-ml-c1-1-line2d_22">
+      <g>
+       <use xlink:href="#calculus-for-ml-c1-1-m1d6ed24c6e" x="42.942969" y="81.289865" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="calculus-for-ml-c1-1-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="35.942969" y="85.088693" transform="rotate(-0 35.942969 85.088693)">2</text>
+     </g>
+    </g>
+    <g id="calculus-for-ml-c1-1-ytick_7">
+     <g id="calculus-for-ml-c1-1-line2d_23">
+      <path d="M 42.942969 51.050661 
+L 400.062969 51.050661 
+" clip-path="url(#calculus-for-ml-c1-1-pc8f0897d48)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="calculus-for-ml-c1-1-line2d_24">
+      <g>
+       <use xlink:href="#calculus-for-ml-c1-1-m1d6ed24c6e" x="42.942969" y="51.050661" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="calculus-for-ml-c1-1-text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="35.942969" y="54.849489" transform="rotate(-0 35.942969 54.849489)">4</text>
+     </g>
+    </g>
+    <g id="calculus-for-ml-c1-1-text_14">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.798438" y="127.654125" transform="rotate(-90 14.798438 127.654125)">f(x)</text>
+    </g>
+   </g>
+   <g id="calculus-for-ml-c1-1-line2d_25">
+    <path d="M 79.052505 191.164014 
+L 83.647144 178.166538 
+L 86.710237 170.044055 
+L 89.77333 162.345115 
+L 92.836423 155.060755 
+L 95.899515 148.18201 
+L 98.962608 141.699916 
+L 102.025701 135.605511 
+L 105.088794 129.889829 
+L 108.151887 124.543907 
+L 111.21498 119.558781 
+L 114.278072 114.925487 
+L 117.341165 110.635061 
+L 120.404258 106.67854 
+L 123.467351 103.046959 
+L 126.530444 99.731355 
+L 129.593537 96.722764 
+L 132.656629 94.012222 
+L 135.719722 91.590764 
+L 138.782815 89.449428 
+L 141.845908 87.579249 
+L 144.909001 85.971264 
+L 147.972094 84.616508 
+L 151.035186 83.506017 
+L 154.098279 82.630828 
+L 157.161372 81.981978 
+L 160.224465 81.550501 
+L 163.287558 81.327434 
+L 166.350651 81.303814 
+L 169.413743 81.470676 
+L 172.476836 81.819056 
+L 175.539929 82.339992 
+L 178.603022 83.024517 
+L 183.197661 84.33843 
+L 187.7923 85.970001 
+L 192.38694 87.888975 
+L 196.981579 90.065101 
+L 201.576218 92.468125 
+L 207.702404 95.972821 
+L 213.828589 99.755396 
+L 221.486322 104.765137 
+L 235.270239 114.147389 
+L 245.991064 121.329659 
+L 253.648796 126.162924 
+L 259.774982 129.743813 
+L 264.369621 132.215746 
+L 268.96426 134.470866 
+L 273.5589 136.47892 
+L 278.153539 138.209653 
+L 282.748178 139.632813 
+L 285.811271 140.395773 
+L 288.874364 140.999624 
+L 291.937457 141.435402 
+L 295.000549 141.694144 
+L 298.063642 141.766885 
+L 301.126735 141.644662 
+L 304.189828 141.318511 
+L 307.252921 140.779468 
+L 310.316014 140.018568 
+L 313.379106 139.026849 
+L 316.442199 137.795347 
+L 319.505292 136.315096 
+L 322.568385 134.577135 
+L 325.631478 132.572497 
+L 328.694571 130.292221 
+L 331.757663 127.727342 
+L 334.820756 124.868895 
+L 337.883849 121.707918 
+L 340.946942 118.235446 
+L 344.010035 114.442516 
+L 347.073128 110.320163 
+L 350.13622 105.859424 
+L 353.199313 101.051334 
+L 356.262406 95.886931 
+L 359.325499 90.357249 
+L 362.388592 84.453326 
+L 365.451684 78.166197 
+L 368.514777 71.486898 
+L 371.57787 64.406466 
+L 374.640963 56.915936 
+L 377.704056 49.006346 
+L 380.767149 40.66873 
+L 383.830241 31.894125 
+L 383.830241 31.894125 
+" clip-path="url(#calculus-for-ml-c1-1-pc8f0897d48)" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="calculus-for-ml-c1-1-line2d_26">
+    <path d="M 59.175696 223.414125 
+L 138.682932 60.122422 
+" clip-path="url(#calculus-for-ml-c1-1-pc8f0897d48)" style="fill: none; stroke: var(--medium); stroke-width: 2.5; stroke-linecap: square"/>
+   </g>
+   <g id="calculus-for-ml-c1-1-line2d_27">
+    <path d="M 191.687755 84.313786 
+L 271.194991 138.744353 
+" clip-path="url(#calculus-for-ml-c1-1-pc8f0897d48)" style="fill: none; stroke: var(--simple); stroke-width: 2.5; stroke-linecap: square"/>
+   </g>
+   <g id="calculus-for-ml-c1-1-line2d_28">
+    <path d="M 257.943785 141.768274 
+L 337.451021 141.768274 
+" clip-path="url(#calculus-for-ml-c1-1-pc8f0897d48)" style="fill: none; stroke: var(--hard); stroke-width: 2.5; stroke-linecap: square"/>
+   </g>
+   <g id="calculus-for-ml-c1-1-patch_3">
+    <path d="M 42.942969 232.990125 
+L 42.942969 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="calculus-for-ml-c1-1-patch_4">
+    <path d="M 400.062969 232.990125 
+L 400.062969 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="calculus-for-ml-c1-1-patch_5">
+    <path d="M 42.942969 232.990125 
+L 400.062969 232.990125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="calculus-for-ml-c1-1-patch_6">
+    <path d="M 42.942969 22.318125 
+L 400.062969 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="calculus-for-ml-c1-1-text_15">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="221.502969" y="16.318125" transform="rotate(-0 221.502969 16.318125)">A derivative is the slope of the tangent line</text>
+   </g>
+   <g id="calculus-for-ml-c1-1-legend_1">
+    <g id="calculus-for-ml-c1-1-line2d_29">
+     <path d="M 229.758281 173.085437 
+L 239.758281 173.085437 
+L 249.758281 173.085437 
+" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="calculus-for-ml-c1-1-text_16">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="257.758281" y="176.585437" transform="rotate(-0 257.758281 176.585437)">f(x) = x³ − 3x</text>
+    </g>
+    <g id="calculus-for-ml-c1-1-line2d_30">
+     <path d="M 229.758281 188.086219 
+L 239.758281 188.086219 
+L 249.758281 188.086219 
+" style="fill: none; stroke: var(--medium); stroke-width: 2.5; stroke-linecap: square"/>
+    </g>
+    <g id="calculus-for-ml-c1-1-text_17">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="257.758281" y="191.586219" transform="rotate(-0 257.758281 191.586219)">tangent at x = -2 (slope 9)</text>
+    </g>
+    <g id="calculus-for-ml-c1-1-line2d_31">
+     <path d="M 229.758281 203.087 
+L 239.758281 203.087 
+L 249.758281 203.087 
+" style="fill: none; stroke: var(--simple); stroke-width: 2.5; stroke-linecap: square"/>
+    </g>
+    <g id="calculus-for-ml-c1-1-text_18">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="257.758281" y="206.587" transform="rotate(-0 257.758281 206.587)">tangent at x = 0 (slope -3)</text>
+    </g>
+    <g id="calculus-for-ml-c1-1-line2d_32">
+     <path d="M 229.758281 218.087781 
+L 239.758281 218.087781 
+L 249.758281 218.087781 
+" style="fill: none; stroke: var(--hard); stroke-width: 2.5; stroke-linecap: square"/>
+    </g>
+    <g id="calculus-for-ml-c1-1-text_19">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="257.758281" y="221.587781" transform="rotate(-0 257.758281 221.587781)">tangent at x = 1 (slope 0)</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="calculus-for-ml-c1-1-pc8f0897d48">
+   <rect x="42.942969" y="22.318125" width="357.12" height="210.672"/>
+  </clipPath>
+ </defs>
+</svg>

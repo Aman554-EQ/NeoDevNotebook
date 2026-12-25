@@ -1,0 +1,115 @@
+{
+  "module": "ml",
+  "lesson": "autoencoders-vaes-and-gans",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "a7e09e8b33affd00",
+      "stdout": "bottleneck of  2 numbers: test reconstruction MSE 0.0446\nbottleneck of 16 numbers: test reconstruction MSE 0.0126\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 19.57,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "37bf2af28a920844",
+      "stdout": "noisy test images vs clean:     MSE 0.1156\nplain autoencoder on them:      MSE 0.1178\ndenoising autoencoder on them:  MSE 0.0211\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 10.8,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "e84e84570af1f059",
+      "stdout": "KL closed form 0.8181 | Monte Carlo 0.8174 | torch 0.8181\nz = 1.40 | dz/dμ = 1.00 | dz/d(log σ²) = 0.20\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "e408e4e15813b5ad",
+      "stdout": "test: −ELBO 144.7 nats per image = reconstruction 138.4 + KL 6.38\nlatent means over the test set: mean [0.1  0.06], std [1.12 1.06] (prior: 0 and 1)\ndigit 0: mean μ = (+2.26, -0.14) | mean σ = (0.09, 0.07)\ndigit 1: mean μ = (-1.81, -0.02) | mean σ = (0.09, 0.06)\ndigit 2: mean μ = (+0.30, -0.23) | mean σ = (0.03, 0.03)\ndigit 3: mean μ = (-0.01, -1.22) | mean σ = (0.05, 0.09)\ndigit 4: mean μ = (-0.04, +0.61) | mean σ = (0.03, 0.04)\ndigit 5: mean μ = (+0.26, -0.48) | mean σ = (0.04, 0.06)\ndigit 6: mean μ = (+0.99, -0.14) | mean σ = (0.03, 0.03)\ndigit 7: mean μ = (-0.24, +1.83) | mean σ = (0.05, 0.08)\ndigit 8: mean μ = (-0.14, -0.38) | mean σ = (0.04, 0.04)\ndigit 9: mean μ = (-0.19, +0.68) | mean σ = (0.03, 0.04)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 39.49,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "335cffa3c5a2c76d",
+      "stdout": "",
+      "result": null,
+      "images": [
+        "cell-05-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.05,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "cde034fc091be255",
+      "stdout": "step 1000: D loss 1.271 | G loss 0.943 | modes covered 8/8 | samples near a mode 0.79\nstep 2000: D loss 1.340 | G loss 0.827 | modes covered 8/8 | samples near a mode 0.91\nstep 3000: D loss 1.372 | G loss 0.839 | modes covered 8/8 | samples near a mode 0.93\n",
+      "result": null,
+      "images": [
+        "cell-06-1.svg"
+      ],
+      "error": null,
+      "seconds": 9.6,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "35de6ffc7ffa3ed2",
+      "stdout": "sample():  z requires grad False | encoder gradient norm 0.0534\nrsample(): z requires grad True | encoder gradient norm 0.4898\nKL term alone:                   encoder gradient norm 0.0534\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.03,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "7182a36cb28d1e1b",
+      "stdout": "KL 0.0000 nats (the healthy VAE: 6.38) | spread of the codes μ: [0.001 0.001]\nreconstruction MSE 0.0677 | MSE of predicting the average digit 0.0675\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 8.06,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "07a57f1e78f4ed34",
+      "stdout": "step 1000: D loss 1.478 | G loss 0.653 | modes covered 0/8 | samples near a mode 0.00\nstep 2000: D loss 1.405 | G loss 0.640 | modes covered 1/8 | samples near a mode 0.22\nstep 3000: D loss 1.568 | G loss 0.547 | modes covered 1/8 | samples near a mode 0.39\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 27.24,
+      "device": "cpu"
+    }
+  ]
+}

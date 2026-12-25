@@ -1,0 +1,493 @@
+---
+title: "Deep-learning metrics: vision"
+summary: "How vision models are scored, computed from scratch and checked against the reference libraries: IoU and Dice for boxes and masks, COCO-style mAP at IoU 0.5 and 0.5:0.95 (matched exactly against pycocotools), top-1 and top-5 accuracy, PSNR and SSIM for image quality (and why they disagree), and the Fréchet Inception Distance and Inception Score for generative models, including how strongly FID depends on the number of samples."
+estimatedMinutes: 25
+difficulty: medium
+section: Efficient models & metrics
+hardware: cpu
+objectives:
+  - Compute IoU and Dice for boxes and masks, and know their relationship
+  - Run a full COCO-style detection evaluation (matching, 101-point interpolation, IoU 0.5:0.95) and reproduce pycocotools
+  - Compute top-k accuracy, PSNR and SSIM, and explain when PSNR and SSIM disagree
+  - Compute FID and Inception Score from features, and compare them only under the same protocol
+prerequisites:
+  - Object detection
+  - Segmentation & other vision tasks
+  - Autoencoders, VAEs & GANs
+tags: [metrics, iou, dice, map, coco, top-k, psnr, ssim, fid, inception-score]
+---
+
+## Analogy
+
+Judging a photographer depends on the assignment. For a wildlife survey you check that every animal
+was spotted and boxed tightly (IoU, mAP). For a passport photo you check one thing: is it the right
+person (top-1 accuracy). For restoring an old photo you compare it with the original, pixel by pixel
+(PSNR) or as a person would see it (SSIM). For a portfolio of imagined landscapes there's no
+original at all, so you compare the whole collection with a collection of real landscapes (FID).
+
+Where it breaks down: each judge has blind spots. A pixel-by-pixel judge calls a slightly brighter
+photo worse than a noisy one; a collection judge gives a different verdict depending on how many
+photos it was shown. Knowing the blind spots is most of the skill.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **IoU** (intersection over union, Jaccard index): overlap of a predicted and a true region divided by their union; 1 is perfect. **Dice** (F1 of pixels): $2|A \cap B| / (|A| + |B|)$, always $\ge$ IoU.
+- **AP** (average precision): area under one class's precision–recall curve of ranked detections at an IoU threshold (lesson 43). **mAP**: mean over classes. **COCO mAP** (mAP@[.5:.95]): also averaged over 10 IoU thresholds 0.50, 0.55, …, 0.95, with **101-point interpolation**; mAP@0.5 (the old PASCAL VOC metric) is the same at one threshold.
+- **Matching**: each detection, from the highest score down, is matched to the unmatched ground-truth box of its class with the highest IoU above the threshold; unmatched detections are false positives, unmatched ground truth are misses.
+- **Top-k accuracy**: the true class is among the $k$ highest-scoring classes. ImageNet reports top-1 and top-5.
+- **PSNR** (peak signal-to-noise ratio): $10\log_{10}(L^2/\text{MSE})$ in decibels, with $L$ the maximum pixel value; higher is better.
+- **SSIM** (structural similarity): compares local means, variances and correlation in sliding windows; closer to human judgement of structure than MSE. Range up to 1.
+- **FID** (Fréchet Inception Distance): fit a Gaussian to the features of real images and one to generated images (from Inception-v3's pool layer), and measure the distance between the two Gaussians; lower is better. **IS** (Inception Score): how confident and how varied a classifier's predictions on the generated images are; higher is better.
+
+</Callout>
+
+## See it
+
+<MapCalculatorViz />
+
+What to notice: detections are walked from the highest score down. Each one is a true positive if it
+overlaps an unmatched ground-truth box enough, otherwise a false positive; precision and recall are
+updated after each. Raising the IoU threshold turns loosely placed boxes into false positives and
+lowers the whole curve, which is why mAP@[.5:.95] is always lower than mAP@0.5.
+
+## The formulas
+
+<Formula title="IoU and Dice">
+
+$$
+\mathrm{IoU}(A, B) = \frac{|A \cap B|}{|A \cup B|}, \qquad
+\mathrm{Dice}(A, B) = \frac{2\,|A \cap B|}{|A| + |B|} = \frac{2\,\mathrm{IoU}}{1 + \mathrm{IoU}}
+$$
+
+<InPlainWords>
+
+- For boxes, $|A|$ is an area; for masks, a pixel count. Both are 0 for no overlap and 1 for identical regions.
+- They rank predictions the same way (Dice is an increasing function of IoU), but Dice is more forgiving in value: IoU 0.5 is Dice 0.67. Segmentation papers in medicine tend to report Dice, detection papers IoU.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="COCO-style AP">
+
+$$
+\mathrm{AP}_{c,\tau} = \frac{1}{101}\sum_{r \in \{0, 0.01, \dots, 1\}} \tilde{p}(r), \qquad
+\tilde{p}(r) = \max_{r' \ge r} p(r'), \qquad
+\mathrm{mAP} = \frac{1}{|C|\,|\mathcal{T}|}\sum_{c \in C}\sum_{\tau \in \mathcal{T}} \mathrm{AP}_{c,\tau}
+$$
+
+<InPlainWords>
+
+- For class $c$ and IoU threshold $\tau$: rank the detections, match them, trace precision $p$ against recall $r$. Replace each precision by the best precision at any higher recall (the envelope), read it at 101 evenly spaced recalls (0 where the recall is never reached), and average.
+- COCO averages over the 10 thresholds $\mathcal{T} = \{0.50, \dots, 0.95\}$, so tight boxes score higher; it also limits each image to its 100 best detections and reports small, medium and large objects separately.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="PSNR and SSIM">
+
+$$
+\mathrm{PSNR} = 10\log_{10}\frac{L^2}{\mathrm{MSE}}, \qquad
+\mathrm{SSIM}(x, y) = \frac{(2\mu_x\mu_y + C_1)(2\sigma_{xy} + C_2)}{(\mu_x^2 + \mu_y^2 + C_1)(\sigma_x^2 + \sigma_y^2 + C_2)}
+$$
+
+<InPlainWords>
+
+- PSNR is MSE on a log scale relative to the largest possible pixel value ($L = 255$ for 8-bit images, 1 for images in $[0, 1]$). Every 6 dB means half the error amplitude.
+- SSIM is computed in a Gaussian window around every pixel ($\sigma = 1.5$) from local means $\mu$, variances $\sigma^2$ and covariance $\sigma_{xy}$, then averaged. $C_1 = (0.01L)^2$, $C_2 = (0.03L)^2$ avoid division by zero. A uniform brightness shift changes only the $\mu$ term, a little; noise and blur destroy the variance and covariance terms.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="FID and Inception Score">
+
+$$
+\mathrm{FID} = \lVert \mu_r - \mu_g \rVert^2 + \mathrm{Tr}\Big(\Sigma_r + \Sigma_g - 2\big(\Sigma_r \Sigma_g\big)^{1/2}\Big),
+\qquad
+\mathrm{IS} = \exp\Big(\mathbb{E}_x\, \mathrm{KL}\big(p(y \mid x)\,\big\|\,p(y)\big)\Big)
+$$
+
+<InPlainWords>
+
+- FID: mean $\mu$ and covariance $\Sigma$ of the feature vectors of real ($r$) and generated ($g$) images; the Fréchet distance between the two Gaussians. The first term catches a shifted distribution, the trace term a different spread: missing variety (mode collapse) raises it.
+- IS: if every image gets a confident prediction ($p(y \mid x)$ peaked) and the images cover many classes ($p(y)$ spread out), the KL is large. It ignores the real images entirely, which is why FID replaced it.
+- The official numbers use Inception-v3 weights ported from TensorFlow on 50,000 images; any other network, resolution or sample size gives numbers on a different scale (this lesson uses ResNet-18 features, so its values are "FID-style", comparable only with each other).
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="IoU, Dice and a tiny AP">
+
+- Boxes $A = (0, 0, 10, 10)$ and $B = (5, 5, 15, 15)$, as $(x_1, y_1, x_2, y_2)$: intersection $5 \times 5 = 25$, union $100 + 100 - 25 = 175$, IoU $= 0.1429$. Dice $= 50 / 200 = 0.25 = 2 \cdot 0.1429 / 1.1429$.
+- Three ground-truth objects; four detections ranked by score are TP, FP, TP, TP. Precision and recall after each: $(1, \tfrac13)$, $(\tfrac12, \tfrac13)$, $(\tfrac23, \tfrac23)$, $(\tfrac34, 1)$. The envelope: $1$ up to recall $\tfrac13$, then $\tfrac34$ up to 1. The 101-point average: $(34 \cdot 1 + 67 \cdot 0.75)/101 = 0.8342$.
+- Cell 1 computes these.
+
+</WorkedExample>
+
+## Algorithm
+
+COCO evaluation, for each class and IoU threshold:
+
+1. Keep each image's 100 highest-scoring detections. Sort all detections of the class by score, highest first.
+2. For each detection, find the ground-truth boxes of the same class in the same image that aren't matched yet; take the one with the highest IoU; if that IoU $\ge \tau$, mark both as matched (TP), otherwise the detection is a FP.
+3. Cumulative TP and FP give precision and recall after each detection; take the envelope; average it at the 101 recall points.
+4. Average over classes that have ground truth, then over the 10 thresholds.
+
+FID:
+
+1. Embed $N$ real and $N$ generated images with a fixed pretrained network (the official: Inception-v3 pool3, 2048 numbers per image, $N = 50{,}000$).
+2. Compute both means and covariances; apply the formula with a matrix square root (`scipy.linalg.sqrtm`).
+3. Report the network, the image resolution and $N$ with the number.
+
+## Code
+
+**IoU, Dice and the tiny AP**, from scratch and with torchvision:
+
+```python cell
+import contextlib, io
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import scipy.linalg
+import torch
+import torch.nn.functional as F
+from torchvision import datasets, models
+from torchvision.ops import box_iou
+
+def iou_xyxy(a, b):
+    w = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
+    h = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    inter = w * h
+    return inter / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter)
+
+A, B = [0, 0, 10, 10], [5, 5, 15, 15]
+iou = iou_xyxy(A, B)
+print(f"IoU {iou:.4f} | torchvision {box_iou(torch.tensor([A], dtype=torch.float), torch.tensor([B], dtype=torch.float)).item():.4f} | Dice {2 * iou / (1 + iou):.4f}")
+mask_a, mask_b = np.zeros((20, 20), bool), np.zeros((20, 20), bool)
+mask_a[0:10, 0:10], mask_b[5:15, 5:15] = True, True
+print(f"as masks: IoU {(mask_a & mask_b).sum() / (mask_a | mask_b).sum():.4f} | Dice {2 * (mask_a & mask_b).sum() / (mask_a.sum() + mask_b.sum()):.4f}")
+
+def ap_101(tp, n_gt):
+    """101-point interpolated AP from TP flags of detections sorted by score."""
+    tp = np.asarray(tp, float)
+    ctp, cfp = np.cumsum(tp), np.cumsum(1 - tp)
+    recall, precision = ctp / n_gt, ctp / np.maximum(ctp + cfp, np.spacing(1))
+    for i in range(len(precision) - 1, 0, -1):                        # the envelope: best precision to the right
+        precision[i - 1] = max(precision[i - 1], precision[i])
+    idx = np.searchsorted(recall, np.linspace(0, 1, 101), side="left")
+    return np.mean([precision[i] if i < len(precision) else 0.0 for i in idx])
+
+print(f"tiny AP (TP, FP, TP, TP; 3 objects): {ap_101([1, 0, 1, 1], 3):.4f}")
+```
+
+**A full COCO evaluation**: 20 images, three classes, noisy detections of most objects plus some false
+positives. Our implementation against `pycocotools`, the reference used by every detection paper:
+
+```python cell
+rng = np.random.default_rng(0)
+images, gts, dts = [], [], []
+for img in range(1, 21):
+    images.append({"id": img, "width": 640, "height": 480})
+    for _ in range(rng.integers(1, 5)):
+        c = int(rng.integers(1, 4))
+        w, h = rng.uniform(40, 200, 2)
+        x, y = rng.uniform(0, 640 - w), rng.uniform(0, 480 - h)
+        gts.append({"id": len(gts) + 1, "image_id": img, "category_id": c, "bbox": [x, y, w, h], "area": w * h, "iscrowd": 0})
+        if rng.random() < 0.85:                                        # detected, with some localisation error
+            j = rng.normal(0, 0.08, 4) * [w, h, w, h]
+            dts.append({"image_id": img, "category_id": c, "bbox": [x + j[0], y + j[1], w + j[2], h + j[3]], "score": float(rng.uniform(0.3, 1.0))})
+    for _ in range(rng.integers(0, 3)):                                # false positives
+        w, h = rng.uniform(40, 200, 2)
+        dts.append({"image_id": img, "category_id": int(rng.integers(1, 4)), "bbox": [rng.uniform(0, 640 - w), rng.uniform(0, 480 - h), w, h],
+                    "score": float(rng.uniform(0.0, 0.7))})
+print(f"{len(gts)} ground-truth boxes, {len(dts)} detections (COCO boxes are [x, y, width, height])")
+
+xyxy = lambda b: [b[0], b[1], b[0] + b[2], b[1] + b[3]]
+
+def match(c, threshold):
+    G = [g for g in gts if g["category_id"] == c]
+    D = sorted([d for d in dts if d["category_id"] == c], key=lambda d: -d["score"])
+    matched, tp = set(), []
+    for d in D:
+        best, best_id = min(threshold, 1 - 1e-10), None
+        for g in G:
+            if g["image_id"] == d["image_id"] and g["id"] not in matched:
+                v = iou_xyxy(xyxy(d["bbox"]), xyxy(g["bbox"]))
+                if v >= best:
+                    best, best_id = v, g["id"]
+        tp.append(best_id is not None)
+        if best_id is not None:
+            matched.add(best_id)
+    return tp, len(G)
+
+thresholds = np.linspace(0.5, 0.95, 10)
+table = np.array([[ap_101(*match(c, t)) for c in (1, 2, 3)] for t in thresholds])
+print("ours:        mAP@[.5:.95] {:.4f} | mAP@.5 {:.4f} | mAP@.75 {:.4f}".format(table.mean(), table[0].mean(), table[5].mean()))
+
+from pycocotools.coco import COCO
+from pycocotools.cocoeval import COCOeval
+coco = COCO()
+coco.dataset = {"images": images, "annotations": gts, "categories": [{"id": c} for c in (1, 2, 3)]}
+with contextlib.redirect_stdout(io.StringIO()):                        # pycocotools prints progress lines
+    coco.createIndex()
+    evaluation = COCOeval(coco, coco.loadRes(dts), "bbox")
+    evaluation.evaluate()
+    evaluation.accumulate()
+    evaluation.summarize()
+print("pycocotools: mAP@[.5:.95] {:.4f} | mAP@.5 {:.4f} | mAP@.75 {:.4f}".format(*evaluation.stats[:3]))
+print(pd.DataFrame(table.T, index=["class 1", "class 2", "class 3"], columns=[f"{t:.2f}" for t in thresholds]).round(3).to_string())
+```
+
+- Our 40 lines and the reference agree to every printed digit. The table shows what the averaged number hides: at IoU 0.5 most detections count, by 0.75 the localisation noise turns many into false positives, and at 0.95 almost nothing survives. A detector that boxes everything loosely and one that boxes half the objects precisely can share a mAP@[.5:.95].
+
+**The precision–recall curve** behind one AP, class 1 at IoU 0.5:
+
+```python cell
+tp, n_gt = match(1, 0.5)
+tp = np.array(tp, float)
+ctp, cfp = np.cumsum(tp), np.cumsum(1 - tp)
+recall, precision = ctp / n_gt, ctp / (ctp + cfp)
+envelope = np.maximum.accumulate(precision[::-1])[::-1]               # best precision at this recall or higher
+fig, ax = plt.subplots(figsize=(5.4, 3.4))
+ax.step(recall, precision, where="post", label="precision after each detection")
+ax.plot(recall, envelope, label="interpolated envelope")
+ax.set_xlabel("recall")
+ax.set_ylabel("precision")
+ax.set_ylim(0, 1.05)
+ax.legend(loc="lower left")
+ax.set_title(f"class 1 at IoU 0.5: AP = {table[0, 0]:.3f}")
+plt.show()
+print(f"class 1: {n_gt} objects, {len(tp)} detections, {int(tp.sum())} true positives at IoU 0.5 | final recall {recall[-1]:.2f}")
+```
+
+- Each false positive is a drop in precision; the envelope smooths those drops away, so a false positive ranked low costs much less than one ranked high. Objects that were never detected cap the recall below 1, and the 101-point average counts every recall point beyond the cap as precision 0.
+
+**Top-1 and top-5 accuracy**: a logistic regression on frozen ResNet-18 features of CIFAR-10 (5,000
+training and 5,000 test images), checked against scikit-learn:
+
+```python cell
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import top_k_accuracy_score
+
+torch.set_grad_enabled(False)
+cifar_train, cifar_test = datasets.CIFAR10("data", train=True, download=True), datasets.CIFAR10("data", train=False, download=True)
+resnet = models.resnet18(weights=models.ResNet18_Weights.IMAGENET1K_V1).eval()
+imagenet_head, resnet.fc = resnet.fc, torch.nn.Identity()             # keep the 512 pooled features
+MEAN, STD = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1), torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
+
+def embed(images):
+    """uint8 (N, 32, 32, 3) → ResNet-18 features (N, 512), images upsampled to 112×112."""
+    out = []
+    for i in range(0, len(images), 250):
+        batch = torch.as_tensor(images[i : i + 250]).permute(0, 3, 1, 2).float() / 255
+        batch = F.interpolate(batch, size=112, mode="bilinear", align_corners=False)
+        out.append(resnet((batch - MEAN) / STD))
+    return torch.cat(out)
+
+real_a, real_b = cifar_train.data[:5000], cifar_test.data[:5000]
+feats_a, feats_b = embed(real_a), embed(real_b)
+labels_a, labels_b = np.array(cifar_train.targets[:5000]), np.array(cifar_test.targets[:5000])
+clf = LogisticRegression(max_iter=2000, C=0.5).fit(feats_a.numpy(), labels_a)
+scores = clf.predict_proba(feats_b.numpy())
+ranked = np.argsort(-scores, axis=1)
+for k in [1, 5]:
+    ours = (ranked[:, :k] == labels_b[:, None]).any(1).mean()
+    print(f"top-{k}: ours {ours:.2%} | sklearn {top_k_accuracy_score(labels_b, scores, k=k):.2%}")
+```
+
+- With 10 classes, top-5 is generous: half the classes are allowed. ImageNet's 1,000 classes, many of them near-duplicates (dozens of dog breeds), are why top-5 was reported there. Pick $k$ relative to the number of classes and to how many guesses a user will actually look at.
+
+**PSNR and SSIM from scratch**, checked against scikit-image, on three distortions of a test photo:
+
+```python cell
+from scipy.ndimage import gaussian_filter
+from skimage import data
+from skimage.metrics import peak_signal_noise_ratio, structural_similarity
+
+def psnr(x, y, L=255.0):
+    return 10 * np.log10(L**2 / np.mean((x - y) ** 2))
+
+def ssim(x, y, L=255.0, sigma=1.5):
+    blur = lambda z: gaussian_filter(z, sigma, truncate=3.5, mode="reflect")
+    mx, my = blur(x), blur(y)
+    vx, vy, cxy = blur(x * x) - mx**2, blur(y * y) - my**2, blur(x * y) - mx * my
+    C1, C2 = (0.01 * L) ** 2, (0.03 * L) ** 2
+    S = ((2 * mx * my + C1) * (2 * cxy + C2)) / ((mx**2 + my**2 + C1) * (vx + vy + C2))
+    return S[5:-5, 5:-5].mean()                                       # skimage ignores a border of half the window
+
+photo = data.camera().astype(np.float64)
+distortions = {"brighter by 30": np.clip(photo + 30, 0, 255),
+               "Gaussian noise, σ = 30": np.clip(photo + rng.normal(0, 30, photo.shape), 0, 255),
+               "blurred, σ = 2": gaussian_filter(photo, 2.0)}
+rows = []
+for name, z in distortions.items():
+    rows.append({"distortion": name, "MSE": f"{np.mean((photo - z) ** 2):.0f}", "PSNR (ours / skimage)": f"{psnr(photo, z):.2f} / {peak_signal_noise_ratio(photo, z, data_range=255):.2f}",
+                 "SSIM (ours / skimage)": f"{ssim(photo, z):.4f} / {structural_similarity(photo, z, data_range=255, gaussian_weights=True, sigma=1.5, use_sample_covariance=False):.4f}"})
+print(pd.DataFrame(rows).to_string(index=False))
+```
+
+- The brighter photo has the _largest_ MSE, so the worst PSNR, yet it looks fine, and SSIM agrees (0.90). The noisy one has a similar PSNR but is visibly damaged, and SSIM drops to 0.24. The blurred one has the best PSNR by far, while SSIM ranks it in between: blur keeps pixel values close but erases fine structure. When perceptual quality matters, report SSIM (or a learned metric like LPIPS) next to PSNR.
+
+**FID and Inception Score**, from the same ResNet-18 features: real test images against real training
+images, and against three kinds of "bad generator":
+
+```python cell
+def fid(f1, f2):
+    f1, f2 = f1.double().numpy(), f2.double().numpy()
+    mu1, mu2 = f1.mean(0), f2.mean(0)
+    s1, s2 = np.cov(f1, rowvar=False), np.cov(f2, rowvar=False)
+    covmean = scipy.linalg.sqrtm(s1 @ s2).real                        # tiny imaginary parts are numerical noise
+    return float(((mu1 - mu2) ** 2).sum() + np.trace(s1 + s2 - 2 * covmean))
+
+def inception_score(features):
+    p = imagenet_head(features).softmax(1).double()                    # ResNet-18's own 1,000-class predictions
+    marginal = p.mean(0, keepdim=True)
+    return float(torch.exp((p * (p.log() - marginal.log())).sum(1).mean()))
+
+N = 2000
+test_images, test_labels = cifar_test.data[5000:], np.array(cifar_test.targets[5000:])
+fakes = {"real test images": test_images[:N],
+         "blurred": np.stack([gaussian_filter(im.astype(float), (1, 1, 0)) for im in test_images[:N]]).clip(0, 255).astype(np.uint8),
+         "noisy": (test_images[:N] + rng.normal(0, 20, test_images[:N].shape)).clip(0, 255).astype(np.uint8),
+         "only 5 of the 10 classes": test_images[test_labels < 5][:N]}
+rows = []
+for name, imgs in fakes.items():
+    f = embed(imgs)
+    rows.append({"compared with 2,000 real training images": name, "FID-style (ResNet-18)": f"{fid(feats_a[:N], f):.1f}", "Inception-style score": f"{inception_score(f):.1f}"})
+print(pd.DataFrame(rows).to_string(index=False))
+```
+
+- Real against real is the floor (not 0: two finite samples of the same distribution differ). Blur and noise raise FID a lot, and they lower the Inception-style score, because the classifier becomes less sure. The 5-class set consists of perfect real images, yet FID is clearly worse: the variety is missing, which the covariance term detects. This is FID's main strength over pixel metrics and over IS.
+
+**How much does FID depend on the number of images?** The same two real sets, at different sizes:
+
+```python cell
+for n in [500, 1000, 2000, 5000]:
+    print(f"N = {n:>4}: FID-style, real vs real = {fid(feats_a[:n], feats_b[:n]):6.1f}")
+```
+
+- The two sets come from the same distribution, so the true distance is about 0, but the estimate falls from 137 to 14 as $N$ grows: FID is strongly biased upwards for small samples (Chong and Forsyth, 2020). Numbers computed with different $N$ are not comparable; papers use 50,000.
+
+## Applications & trade-offs
+
+- **Detection and segmentation**: COCO mAP@[.5:.95] for research benchmarks; mAP@0.5 when finding objects matters more than tight boxes; per-class AP and AP by object size for error analysis; Dice and IoU for medical and satellite segmentation (lesson 45).
+- **Classification**: top-1 accuracy, top-5 for many fine-grained classes; plus calibration and per-class metrics (lessons 16–17).
+- **Image restoration** (denoising, super-resolution, compression): PSNR and SSIM against the original, and learned perceptual metrics (LPIPS) or human ratings when looks matter.
+- **Generative models**: FID (and its kernel version KID, unbiased at small $N$), precision and recall for generative models (quality and coverage separately), CLIP score for text-to-image alignment (lesson 53), and human preference studies; IS mostly for history.
+- **Always report the protocol**: IoU thresholds and area ranges, $k$, the data range, the feature network, resolution and $N$. A metric without its protocol is a number without units.
+
+## Common mistakes
+
+<Callout type="warning" title="Passing boxes in the wrong format">
+
+COCO stores boxes as `[x, y, width, height]`; torchvision's `box_iou` and most detection code expect
+`[x1, y1, x2, y2]`. Nothing checks which one you pass:
+
+</Callout>
+
+```python cell
+from torchvision.ops import box_convert
+
+gt, det = next((g, d) for g in gts for d in dts                       # the first object with a good detection
+                if d["image_id"] == g["image_id"] and iou_xyxy(xyxy(d["bbox"]), xyxy(g["bbox"])) > 0.5)
+g = torch.tensor([gt["bbox"]], dtype=torch.float)                     # COCO format: x, y, width, height
+d = torch.tensor([det["bbox"]], dtype=torch.float)
+print("ground truth", [round(v) for v in gt["bbox"]], "| its detection", [round(v) for v in det["bbox"]])
+print(f"box_iou on the raw COCO boxes: {box_iou(d, g).item():.3f}")
+print(f"box_iou after box_convert(…, 'xywh', 'xyxy'): {box_iou(box_convert(d, 'xywh', 'xyxy'), box_convert(g, 'xywh', 'xyxy')).item():.3f}")
+```
+
+Treated as corners, a width and height become a second corner somewhere else: here (141, 120) lies
+above and to the left of (423, 286), the "boxes" have no area, and a detection that really overlaps
+its object with IoU 0.56 scores 0, a miss. With other boxes the wrong format gives other wrong
+numbers, never an error. Convert explicitly with `box_convert` at every
+boundary between libraries, and test one box by hand.
+
+<Callout type="warning" title="Comparing FID numbers computed with different sample sizes">
+
+A "model" whose images are all blurred, evaluated on 5,000 images, against perfect real images
+evaluated on 500:
+
+</Callout>
+
+```python cell
+slightly_blurred = np.stack([gaussian_filter(im.astype(float), (0.6, 0.6, 0)) for im in real_b]).clip(0, 255).astype(np.uint8)
+print(f"perfect images, N = 500:         FID-style {fid(feats_a[:500], feats_b[:500]):.1f}")
+print(f"blurred images, N = 5,000:       FID-style {fid(feats_a, embed(slightly_blurred)):.1f}")
+```
+
+Judged by these two numbers, the blurred generator is better than reality. Compare FIDs only with the
+same $N$, feature network, resolution and reference set (ideally from the same code, such as
+`torch-fidelity` or `clean-fid`), or use KID, which is unbiased at small $N$.
+
+<Callout type="warning" title="Computing PSNR with the wrong data range">
+
+PSNR depends on the assumed maximum value $L$. Images scaled to $[0, 1]$ but scored with $L = 255$
+(or the reverse) are off by $20 \log_{10} 255 \approx 48$ dB:
+
+</Callout>
+
+```python cell
+noisy01, photo01 = distortions["Gaussian noise, σ = 30"] / 255, photo / 255
+print(f"pixels in [0, 255], L = 255: {psnr(photo, distortions['Gaussian noise, σ = 30']):.2f} dB")
+print(f"pixels in [0, 1],   L = 1:   {psnr(photo01, noisy01, L=1.0):.2f} dB")
+print(f"pixels in [0, 1],   L = 255: {psnr(photo01, noisy01):.2f} dB  ← looks like a near-perfect reconstruction")
+```
+
+Always pass `data_range` explicitly (`data_range=1.0` for floats in $[0, 1]$), for PSNR and for SSIM,
+whose constants $C_1, C_2$ also depend on it.
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: a predicted box has IoU 0.6 with the true one. Is it a true positive at IoU 0.5? At 0.75? What is its Dice?">
+
+Yes at 0.5, no at 0.75 (it becomes a false positive and the object a miss). Dice $= 2 \cdot 0.6 / 1.6 = 0.75$.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: your detector's mAP@0.5 is 0.70 and its mAP@[.5:.95] is 0.35. What does the gap tell you?">
+
+It finds most objects but places boxes loosely: many matches have IoU between 0.5 and 0.75. Work on localisation (box regression loss, higher-resolution features), not recall.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: model A has FID 12 on 50,000 images, model B has FID 9 from a paper that used 10,000 images and a different implementation. Which is better?">
+
+You can't tell. Different $N$ and implementations put the numbers on different scales; small $N$ inflates FID, which would favour A here, but resizing and feature differences can go either way. Recompute both with the same code, reference set and $N$.
+
+</Reveal>
+
+## Say it in an interview
+
+> "For detection I use COCO mAP: detections sorted by score are matched greedily to unmatched ground truth by IoU,
+> precision–recall is traced per class, the precision envelope is averaged at 101 recall points, and that's
+> averaged over classes and over IoU thresholds from 0.5 to 0.95, so mAP@0.5 measures finding objects and the full
+> range also rewards tight boxes. For segmentation, IoU or Dice. For restoration, PSNR plus SSIM, because PSNR is
+> just log MSE and penalises harmless changes like brightness. For generative models, FID: the Fréchet distance
+> between Gaussians fitted to Inception features of real and generated images, which captures both quality and
+> diversity, but it's biased at small sample sizes, so I only compare FIDs computed the same way."
+
+<KeyTakeaways>
+
+- IoU and Dice measure overlap; Dice $= 2\,\mathrm{IoU}/(1 + \mathrm{IoU})$.
+- COCO mAP: greedy matching, the precision envelope at 101 recalls, averaged over classes and IoU 0.5–0.95.
+- Top-k accuracy: choose $k$ relative to the number of classes.
+- PSNR is log-MSE; SSIM tracks structure; they can rank distortions differently.
+- FID compares feature Gaussians and catches missing diversity; it is biased by $N$, so fix the protocol.
+
+</KeyTakeaways>
+
+<References>
+
+- Tsung-Yi Lin et al., ["Microsoft COCO: Common Objects in Context"](https://arxiv.org/abs/1405.0312), ECCV (2014), and the [COCO detection evaluation](https://cocodataset.org/#detection-eval) page.
+- Zhou Wang, Alan Bovik, Hamid Sheikh, Eero Simoncelli, ["Image Quality Assessment: From Error Visibility to Structural Similarity"](https://doi.org/10.1109/TIP.2003.819861), _IEEE Transactions on Image Processing_ (2004).
+- Martin Heusel et al., ["GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium"](https://arxiv.org/abs/1706.08500) (FID), NeurIPS (2017); Tim Salimans et al., ["Improved Techniques for Training GANs"](https://arxiv.org/abs/1606.03498) (Inception Score), NeurIPS (2016).
+- Min Jin Chong, David Forsyth, ["Effectively Unbiased FID and Inception Score and Where to Find Them"](https://arxiv.org/abs/1911.07023), CVPR (2020); Gaurav Parmar, Richard Zhang, Jun-Yan Zhu, ["On Aliased Resizing and Surprising Subtleties in GAN Evaluation"](https://arxiv.org/abs/2104.11222) (clean-fid), CVPR (2022).
+- scikit-image, [`skimage.metrics`](https://scikit-image.org/docs/stable/api/skimage.metrics.html); torchvision, [`torchvision.ops.box_iou`](https://docs.pytorch.org/vision/stable/generated/torchvision.ops.box_iou.html).
+
+</References>

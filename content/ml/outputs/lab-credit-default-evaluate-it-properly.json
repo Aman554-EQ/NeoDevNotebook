@@ -1,0 +1,302 @@
+{
+  "module": "ml",
+  "lesson": "lab-credit-default-evaluate-it-properly",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "96cd07e30909feeb",
+      "stdout": "scikit-learn 1.9.1 | cost ratio FN:FP = 10:1\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.31,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "ae457d33107ccf98",
+      "stdout": "",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "income",
+          "debt_ratio",
+          "utilisation",
+          "late_12m",
+          "years_employed",
+          "age",
+          "loan",
+          "purpose",
+          "home",
+          "default"
+        ],
+        "index": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "52800.0",
+            "0.25",
+            "0.761",
+            "0",
+            "8.4",
+            "35.0",
+            "4700.0",
+            "home improvement",
+            "mortgage",
+            "0"
+          ],
+          [
+            "95900.0",
+            "0.498",
+            "0.411",
+            "1",
+            "0.2",
+            "50.0",
+            "21700.0",
+            "home improvement",
+            "mortgage",
+            "0"
+          ],
+          [
+            "90200.0",
+            "0.336",
+            "0.445",
+            "2",
+            "1.1",
+            "51.0",
+            "14200.0",
+            "home improvement",
+            "own",
+            "0"
+          ],
+          [
+            "41300.0",
+            "0.275",
+            "0.445",
+            "0",
+            "6.5",
+            "63.0",
+            "23100.0",
+            "other",
+            "mortgage",
+            "0"
+          ],
+          [
+            "45500.0",
+            "0.537",
+            "0.637",
+            "1",
+            "1.2",
+            "50.0",
+            "17700.0",
+            "other",
+            "rent",
+            "0"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 0.04,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "f68b6e03a51ceee1",
+      "stdout": "(8000, 10) | missing: 0 | default rate 7.52%\n",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "income",
+          "debt_ratio",
+          "utilisation",
+          "late_12m",
+          "years_employed",
+          "age",
+          "loan",
+          "default"
+        ],
+        "index": [
+          "mean",
+          "50%",
+          "min",
+          "max"
+        ],
+        "rows": [
+          [
+            "57989.9",
+            "0.344",
+            "0.442",
+            "0.936",
+            "6.022",
+            "41.205",
+            "16161.075",
+            "0.075"
+          ],
+          [
+            "52600.0",
+            "0.318",
+            "0.427",
+            "1.0",
+            "4.1",
+            "41.0",
+            "16100.0",
+            "0.0"
+          ],
+          [
+            "11900.0",
+            "0.002",
+            "0.006",
+            "0.0",
+            "0.0",
+            "21.0",
+            "2000.0",
+            "0.0"
+          ],
+          [
+            "278800.0",
+            "1.039",
+            "1.071",
+            "6.0",
+            "40.0",
+            "75.0",
+            "30000.0",
+            "1.0"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "feac29150618b63e",
+      "stdout": "default rate by late payments in the last 12 months:\n           mean  size\nlate_12m             \n0         0.042  3242\n1         0.063  2853\n2         0.123  1280\n3         0.181   475\n4+        0.300   150\n",
+      "result": null,
+      "images": [
+        "cell-04-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.03,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "b82f3f0cc798401f",
+      "stdout": "train       4800 rows, default rate 7.52%\nvalidation  1600 rows, default rate 7.50%\ntest        1600 rows, default rate 7.56%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.07,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "eaa715265b833d17",
+      "stdout": "approve everyone: accuracy 0.925 | recall 0.00 | cost $480,000\ndecline at 2+ late: accuracy 0.769 | recall 0.56 | cost $338,800\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "ce0249f2ec221746",
+      "stdout": "roc_auc            0.804 ± 0.009\naverage_precision  0.339 ± 0.025\nneg_log_loss       -0.218 ± 0.004\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.21,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "b99128e75a3ad7bb",
+      "stdout": "threshold 0.5: TP 7, FP 6, FN 113, TN 1474\nprecision by hand 0.538 | scikit-learn 0.538\nrecall    by hand 0.058 | scikit-learn 0.058\nF1        by hand 0.105 | scikit-learn 0.105\nMCC       by hand 0.159 | scikit-learn 0.159\ncost at 0.5: $454,400\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.03,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "cf5b8742dff53a2e",
+      "stdout": "",
+      "result": null,
+      "images": [
+        "cell-09-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 10,
+      "hash": "a087898e93899653",
+      "stdout": "plain                    mean predicted 0.076 (actual 0.075) | Brier 0.0610 | AUC 0.809\nclass_weight='balanced'  mean predicted 0.381 (actual 0.075) | Brier 0.1811 | AUC 0.808\n",
+      "result": null,
+      "images": [
+        "cell-10-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.04,
+      "device": "cpu"
+    },
+    {
+      "index": 11,
+      "hash": "1902e4879daf4750",
+      "stdout": "theory: decline if P(default) ≥ 0.091 | best on validation: 0.08\ndefault 0.5 t = 0.500: decline  0.8% | defaults caught 0.06 | cost $454,400\ntheory      t = 0.091: decline 25.5% | defaults caught 0.67 | cost $291,200\nvalidation  t = 0.080: decline 27.9% | defaults caught 0.71 | cost $284,800\n",
+      "result": null,
+      "images": [
+        "cell-11-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 12,
+      "hash": "403646b30d59c1ba",
+      "stdout": "best: degree 1, C = 0.0382, CV AP 0.339\nparam_poly__degree\n1    0.339\n2    0.333\ntuned model on validation: AP 0.294 (plain 0.292) | best threshold 0.09, cost $288,400 (plain $284,800)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 3.22,
+      "device": "cpu"
+    },
+    {
+      "index": 13,
+      "hash": "37e3c6223998b7fa",
+      "stdout": "chosen: plain pipeline, threshold 0.08\nTEST: TP 84, FP 359, FN 37, TN 1120 | precision 0.190 | recall 0.694 | ROC AUC 0.803\ncost per 1,000 applicants: model $182,250 | human rule $255,500 | approve all $302,500\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    }
+  ]
+}

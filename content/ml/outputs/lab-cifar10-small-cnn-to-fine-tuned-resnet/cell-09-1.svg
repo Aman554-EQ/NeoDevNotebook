@@ -1,0 +1,559 @@
+<svg role="img" aria-label="Figure: plot" style="width:100%;height:auto;max-width:414px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 310.134004 308.34369" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-figure_1">
+  <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-patch_1">
+   <path d="M 0 308.34369 
+L 310.134004 308.34369 
+L 310.134004 0 
+L 0 0 
+L 0 308.34369 
+z
+" style="fill: none"/>
+  </g>
+  <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-axes_1">
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-patch_2">
+    <path d="M 67.695312 242.438692 
+L 302.934004 242.438692 
+L 302.934004 7.2 
+L 67.695312 7.2 
+L 67.695312 242.438692 
+z
+" style="fill: none"/>
+   </g>
+   <g clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-p0f85eb2adc)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAUcAAAFGCAYAAAD5FV3OAAAFjUlEQVR4nO3XvYpkRRiA4arudhWzWe/FSDQwMBFEb0MEI0EEwUAUQQMV9CpMTE38CQQvZWEmENFlt/vIKgbiG0xkHZjnCTupos6p93w9f3+0bWOxx+fL0vVPx8PS9YF/u3r9q7GaKgAEcQQI4ggQxBEgiCNAEEeAII4AQRwBgjgCBHEECOIIEMQRIIgjQBBHgCCOAEEcAYI4AgRxBAjiCBDEESCII0AQR4AgjgBBHAGCOAIEcQQI4ggQxBEgiCNAEEeAII4A4XS+bGO142GOu27b1j+HOT0Hxrh6+YPlx3D93furt2ByBCj+VgMEcQQI4ggQxBEgiCNAEEeAII4AQRwBgjgCBHEECOIIEMQRIIgjQBBHgCCOAEEcAcQR4HZMjgBBHAGCOAIEcQQI4ggQxBEgiCNAEEeAII4AQRwBgjgCBHEECOIIEMQRIJyOh1m/cwedL9vS9b2Lf7t66b2lz+Hm+w/Hatu29l18wuQIEMQRIIgjQBBHgCCOAEEcAYI4AgRxBAjiCCCOALdjcgQI4ggQxBEgiCNAEEeAII4AQRwBgjgCBHEECOIIEMQRIIgjQBBHgCCOAEEcAYI4AgRxBAjiCBDEESCII0AQR4AgjgDhtG3bWG3OuXoLjDGOh7XPYQ/v4v0X3129hXHz48fjrps7aILJEUAcAW7H5AgQxBEgiCNAEEeAII4AQRwBgjgCBHEECOIIEMQRIIgjQBBHgCCOAEEcAYI4AgRxBAjiCBDEESCII0AQR4AgjgBBHAGCOAIEcQQQR4DbMTkCBHEECOIIEMQRIJzmnGO1bduWrr+HM3j46LJ6C+Peae238rlXPx2rXf/w0eotjPNl7X04Htbfhz0wOQIEcQQI4ggQxBEgiCNAEEeAII4AQRwBgjgCBHEECOIIEMQRIIgjQBBHgCCOAEEcAYI4AgRxBAjiCBDEESCII0AQR4AgjgBBHAGCOAIEcQQI4ggQxBEgiCNAEEeAII4AQRwBwmnswJxz6frnyzZWe/qp9d+p+8+/tXT9m1++HKtddvAurL0N/GP9jQTYIXEECOIIEMQRIIgjQBBHgCCOAEEcAYI4AgRxBAjiCBDEESCII0AQR4AgjgBBHAGCOAIEcQQI4ggQxBEgiCNAEEeAII4AQRwBgjgCBHEECOIIEMQRIIgjQBBHgCCOAEEcAcKpfuT/d/+Nr5cf+4OfP1+6/m8PH4/Vnr13XL2FMedcuv62beOun8ETJkeAII4AQRwBgjgCBHEECOIIEMQRIIgjQBBHgCCOAEEcAYI4AgRxBAjiCBDEESCII0AQR4AgjgBBHAGCOAIEcQQI4ggQxBEgiCNAEEeAII4AQRwBgjgCBHEECOIIEMQRIMxf/zhvY7HTcW2jr177Yqz24Js3V29hHA9z3HXb8tswxvQYxtzBIZgcAYI4AgRxBAjiCBDEESCII0AQR4AgjgBBHAGCOAIEcQQI4ggQxBEgiCNAEEeAII4AQRwBgjgCBHEECOIIEMQRIIgjQBBHgCCOAEEcAYI4AgRxBAjiCBDEESCII0AQR4AgjgDhdDqu7+PVC+8sXf/mp0+Wrs9+zLl6Bzzx+HwZq60vI8AOiSNAEEeAII4AQRwBgjgCBHEECOIIEMQRIIgjQBBHgCCOAEEcAYI4AgRxBAjiCBDEESCII0AQR4AgjgBBHAGCOAIEcQQI4ggQxBEgiCNAEEeAII4AQRwBgjgCBHEECOIIEOYzr3y2jcWuv3176frb8hMY43CYq7cAf7lcdnAhdsDkCBDEESCII0AQR4AgjgBBHAGCOAIEcQQI4ggQxBEgiCNAEEeAII4AQRwBgjgCBHEECOIIEMQRIIgjQBBHgCCOAEEcAYI4AgRxBAjiCBDEESCII0AQR4AgjgBBHAGCOAKM//oTdplb1spIh6AAAAAASUVORK5CYII=" id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-image585b4d741d" transform="scale(1 -1) translate(0 -234.72)" x="67.68" y="-7.38369" width="235.44" height="234.72"/>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-matplotlib.axis_1">
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-xtick_1">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_1">
+      <path d="M 79.457247 242.438692 
+L 79.457247 7.2 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-p0f85eb2adc)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_2">
+      <defs>
+       <path id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-mb1acc0306a" x="79.457247" y="242.438692" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_1">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: var(--ink)" transform="translate(73.898792 276.809097) rotate(-60)">airplane</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-xtick_2">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_3">
+      <path d="M 102.981116 242.438692 
+L 102.981116 7.2 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-p0f85eb2adc)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_4">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-mb1acc0306a" x="102.981116" y="242.438692" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_2">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: var(--ink)" transform="translate(94.68227 286.302089) rotate(-60)">automobile</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-xtick_3">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_5">
+      <path d="M 126.504985 242.438692 
+L 126.504985 7.2 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-p0f85eb2adc)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_6">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-mb1acc0306a" x="126.504985" y="242.438692" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_3">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: var(--ink)" transform="translate(124.683054 263.8654) rotate(-60)">bird</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-xtick_4">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_7">
+      <path d="M 150.028855 242.438692 
+L 150.028855 7.2 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-p0f85eb2adc)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_8">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-mb1acc0306a" x="150.028855" y="242.438692" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_4">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: var(--ink)" transform="translate(148.882897 261.522663) rotate(-60)">cat</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-xtick_5">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_9">
+      <path d="M 173.552724 242.438692 
+L 173.552724 7.2 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-p0f85eb2adc)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_10">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-mb1acc0306a" x="173.552724" y="242.438692" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_5">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: var(--ink)" transform="translate(171.143722 265.899071) rotate(-60)">deer</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-xtick_6">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_11">
+      <path d="M 197.076593 242.438692 
+L 197.076593 7.2 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-p0f85eb2adc)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_12">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-mb1acc0306a" x="197.076593" y="242.438692" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_6">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: var(--ink)" transform="translate(195.358841 263.504511) rotate(-60)">dog</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-xtick_7">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_13">
+      <path d="M 220.600462 242.438692 
+L 220.600462 7.2 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-p0f85eb2adc)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_14">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-mb1acc0306a" x="220.600462" y="242.438692" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_7">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: var(--ink)" transform="translate(218.696772 264.148618) rotate(-60)">frog</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-xtick_8">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_15">
+      <path d="M 244.124331 242.438692 
+L 244.124331 7.2 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-p0f85eb2adc)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_16">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-mb1acc0306a" x="244.124331" y="242.438692" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_8">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: var(--ink)" transform="translate(240.811618 269.029618) rotate(-60)">horse</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-xtick_9">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_17">
+      <path d="M 267.6482 242.438692 
+L 267.6482 7.2 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-p0f85eb2adc)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_18">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-mb1acc0306a" x="267.6482" y="242.438692" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_9">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: var(--ink)" transform="translate(265.605331 264.63075) rotate(-60)">ship</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-xtick_10">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_19">
+      <path d="M 291.17207 242.438692 
+L 291.17207 7.2 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-p0f85eb2adc)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_20">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-mb1acc0306a" x="291.17207" y="242.438692" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_10">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: var(--ink)" transform="translate(288.256935 267.652367) rotate(-60)">truck</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_11">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="185.314658" y="298.741347" transform="rotate(-0 185.314658 298.741347)">predicted</text>
+    </g>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-matplotlib.axis_2">
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-ytick_1">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_21">
+      <path d="M 67.695312 18.961935 
+L 302.934004 18.961935 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-p0f85eb2adc)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_22">
+      <defs>
+       <path id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-m1d6ed24c6e" x="67.695312" y="18.961935" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_12">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="60.695312" y="21.621388" transform="rotate(-0 60.695312 21.621388)">airplane</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-ytick_2">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_23">
+      <path d="M 67.695312 42.485804 
+L 302.934004 42.485804 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-p0f85eb2adc)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_24">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-m1d6ed24c6e" x="67.695312" y="42.485804" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_13">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="60.695312" y="45.145257" transform="rotate(-0 60.695312 45.145257)">automobile</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-ytick_3">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_25">
+      <path d="M 67.695312 66.009673 
+L 302.934004 66.009673 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-p0f85eb2adc)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_26">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-m1d6ed24c6e" x="67.695312" y="66.009673" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_14">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="60.695312" y="68.669126" transform="rotate(-0 60.695312 68.669126)">bird</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-ytick_4">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_27">
+      <path d="M 67.695312 89.533542 
+L 302.934004 89.533542 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-p0f85eb2adc)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_28">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-m1d6ed24c6e" x="67.695312" y="89.533542" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_15">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="60.695312" y="92.192722" transform="rotate(-0 60.695312 92.192722)">cat</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-ytick_5">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_29">
+      <path d="M 67.695312 113.057411 
+L 302.934004 113.057411 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-p0f85eb2adc)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_30">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-m1d6ed24c6e" x="67.695312" y="113.057411" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_16">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="60.695312" y="115.716864" transform="rotate(-0 60.695312 115.716864)">deer</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-ytick_6">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_31">
+      <path d="M 67.695312 136.58128 
+L 302.934004 136.58128 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-p0f85eb2adc)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_32">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-m1d6ed24c6e" x="67.695312" y="136.58128" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_17">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="60.695312" y="139.240734" transform="rotate(-0 60.695312 139.240734)">dog</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-ytick_7">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_33">
+      <path d="M 67.695312 160.10515 
+L 302.934004 160.10515 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-p0f85eb2adc)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_34">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-m1d6ed24c6e" x="67.695312" y="160.10515" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_18">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="60.695312" y="162.764603" transform="rotate(-0 60.695312 162.764603)">frog</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-ytick_8">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_35">
+      <path d="M 67.695312 183.629019 
+L 302.934004 183.629019 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-p0f85eb2adc)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_36">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-m1d6ed24c6e" x="67.695312" y="183.629019" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_19">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="60.695312" y="186.288472" transform="rotate(-0 60.695312 186.288472)">horse</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-ytick_9">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_37">
+      <path d="M 67.695312 207.152888 
+L 302.934004 207.152888 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-p0f85eb2adc)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_38">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-m1d6ed24c6e" x="67.695312" y="207.152888" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_20">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="60.695312" y="209.812341" transform="rotate(-0 60.695312 209.812341)">ship</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-ytick_10">
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_39">
+      <path d="M 67.695312 230.676757 
+L 302.934004 230.676757 
+" clip-path="url(#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-p0f85eb2adc)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-line2d_40">
+      <g>
+       <use xlink:href="#lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-m1d6ed24c6e" x="67.695312" y="230.676757" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_21">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="60.695312" y="233.33621" transform="rotate(-0 60.695312 233.33621)">truck</text>
+     </g>
+    </g>
+    <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_22">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.797656" y="124.819346" transform="rotate(-90 14.797656 124.819346)">true</text>
+    </g>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-patch_3">
+    <path d="M 67.695312 242.438692 
+L 67.695312 7.2 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-patch_4">
+    <path d="M 302.934004 242.438692 
+L 302.934004 7.2 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-patch_5">
+    <path d="M 67.695312 242.438692 
+L 302.934004 242.438692 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-patch_6">
+    <path d="M 67.695312 7.2 
+L 302.934004 7.2 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_23">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--math)" x="79.457247" y="20.520528" transform="rotate(-0 79.457247 20.520528)">465</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_24">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="102.981116" y="20.520528" transform="rotate(-0 102.981116 20.520528)">2</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_25">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="126.504985" y="20.520528" transform="rotate(-0 126.504985 20.520528)">4</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_26">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="220.600462" y="20.520528" transform="rotate(-0 220.600462 20.520528)">1</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_27">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="267.6482" y="20.520528" transform="rotate(-0 267.6482 20.520528)">5</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_28">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="291.17207" y="20.520528" transform="rotate(-0 291.17207 20.520528)">5</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_29">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="79.457247" y="44.044397" transform="rotate(-0 79.457247 44.044397)">1</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_30">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--math)" x="102.981116" y="44.044397" transform="rotate(-0 102.981116 44.044397)">496</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_31">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="150.028855" y="44.044397" transform="rotate(-0 150.028855 44.044397)">1</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_32">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="267.6482" y="44.044397" transform="rotate(-0 267.6482 44.044397)">1</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_33">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="291.17207" y="44.044397" transform="rotate(-0 291.17207 44.044397)">9</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_34">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="79.457247" y="67.568267" transform="rotate(-0 79.457247 67.568267)">9</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_35">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--math)" x="126.504985" y="67.568267" transform="rotate(-0 126.504985 67.568267)">459</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_36">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="150.028855" y="67.568267" transform="rotate(-0 150.028855 67.568267)">10</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_37">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="173.552724" y="67.568267" transform="rotate(-0 173.552724 67.568267)">3</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_38">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="197.076593" y="67.568267" transform="rotate(-0 197.076593 67.568267)">3</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_39">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="220.600462" y="67.568267" transform="rotate(-0 220.600462 67.568267)">5</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_40">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="244.124331" y="67.568267" transform="rotate(-0 244.124331 67.568267)">3</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_41">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="267.6482" y="67.568267" transform="rotate(-0 267.6482 67.568267)">2</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_42">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="79.457247" y="91.092136" transform="rotate(-0 79.457247 91.092136)">1</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_43">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="102.981116" y="91.092136" transform="rotate(-0 102.981116 91.092136)">1</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_44">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="126.504985" y="91.092136" transform="rotate(-0 126.504985 91.092136)">6</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_45">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--math)" x="150.028855" y="91.092136" transform="rotate(-0 150.028855 91.092136)">454</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_46">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="173.552724" y="91.092136" transform="rotate(-0 173.552724 91.092136)">8</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_47">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="197.076593" y="91.092136" transform="rotate(-0 197.076593 91.092136)">27</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_48">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="220.600462" y="91.092136" transform="rotate(-0 220.600462 91.092136)">3</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_49">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="244.124331" y="91.092136" transform="rotate(-0 244.124331 91.092136)">1</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_50">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="267.6482" y="91.092136" transform="rotate(-0 267.6482 91.092136)">2</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_51">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="291.17207" y="91.092136" transform="rotate(-0 291.17207 91.092136)">1</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_52">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="126.504985" y="114.616005" transform="rotate(-0 126.504985 114.616005)">7</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_53">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="150.028855" y="114.616005" transform="rotate(-0 150.028855 114.616005)">3</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_54">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--math)" x="173.552724" y="114.616005" transform="rotate(-0 173.552724 114.616005)">512</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_55">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="197.076593" y="114.616005" transform="rotate(-0 197.076593 114.616005)">1</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_56">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="220.600462" y="114.616005" transform="rotate(-0 220.600462 114.616005)">4</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_57">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="244.124331" y="114.616005" transform="rotate(-0 244.124331 114.616005)">5</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_58">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="102.981116" y="138.139874" transform="rotate(-0 102.981116 138.139874)">2</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_59">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="126.504985" y="138.139874" transform="rotate(-0 126.504985 138.139874)">1</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_60">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="150.028855" y="138.139874" transform="rotate(-0 150.028855 138.139874)">21</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_61">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="173.552724" y="138.139874" transform="rotate(-0 173.552724 138.139874)">5</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_62">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--math)" x="197.076593" y="138.139874" transform="rotate(-0 197.076593 138.139874)">469</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_63">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="220.600462" y="138.139874" transform="rotate(-0 220.600462 138.139874)">2</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_64">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="244.124331" y="138.139874" transform="rotate(-0 244.124331 138.139874)">7</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_65">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="79.457247" y="161.663743" transform="rotate(-0 79.457247 161.663743)">2</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_66">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="126.504985" y="161.663743" transform="rotate(-0 126.504985 161.663743)">1</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_67">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="150.028855" y="161.663743" transform="rotate(-0 150.028855 161.663743)">2</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_68">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="197.076593" y="161.663743" transform="rotate(-0 197.076593 161.663743)">3</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_69">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--math)" x="220.600462" y="161.663743" transform="rotate(-0 220.600462 161.663743)">494</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_70">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="79.457247" y="185.187612" transform="rotate(-0 79.457247 185.187612)">1</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_71">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="150.028855" y="185.187612" transform="rotate(-0 150.028855 185.187612)">3</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_72">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="173.552724" y="185.187612" transform="rotate(-0 173.552724 185.187612)">7</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_73">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="197.076593" y="185.187612" transform="rotate(-0 197.076593 185.187612)">1</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_74">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--math)" x="244.124331" y="185.187612" transform="rotate(-0 244.124331 185.187612)">491</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_75">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="291.17207" y="185.187612" transform="rotate(-0 291.17207 185.187612)">3</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_76">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="79.457247" y="208.711482" transform="rotate(-0 79.457247 208.711482)">7</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_77">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="102.981116" y="208.711482" transform="rotate(-0 102.981116 208.711482)">3</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_78">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="150.028855" y="208.711482" transform="rotate(-0 150.028855 208.711482)">3</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_79">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--math)" x="267.6482" y="208.711482" transform="rotate(-0 267.6482 208.711482)">483</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_80">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="291.17207" y="208.711482" transform="rotate(-0 291.17207 208.711482)">2</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_81">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="102.981116" y="232.235351" transform="rotate(-0 102.981116 232.235351)">10</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_82">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="197.076593" y="232.235351" transform="rotate(-0 197.076593 232.235351)">1</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_83">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--hard)" x="267.6482" y="232.235351" transform="rotate(-0 267.6482 232.235351)">1</text>
+   </g>
+   <g id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-text_84">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--math)" x="291.17207" y="232.235351" transform="rotate(-0 291.17207 232.235351)">455</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="lab-cifar10-small-cnn-to-fine-tuned-resnet-c9-1-p0f85eb2adc">
+   <rect x="67.695312" y="7.2" width="235.238692" height="235.238692"/>
+  </clipPath>
+ </defs>
+</svg>

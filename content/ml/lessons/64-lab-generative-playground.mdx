@@ -1,0 +1,455 @@
+---
+title: "Lab I: A generative playground"
+summary: "Generate handwritten digits three ways and judge them fairly. Train a classifier as a judge, a convolutional VAE, and a class-conditional diffusion model with a small U-Net; sample with DDIM, steer it with classifier-free guidance, find a subtle sampler bug, compare every generator on the same scores, and let a pretrained CLIP judge the digits zero-shot. GPU recommended; a SMALL setting runs on a CPU."
+estimatedMinutes: 50
+difficulty: hard
+section: Modern architectures & generative models
+kind: lab
+hardware: gpu
+objectives:
+  - Build an automatic judge for generated digits and read its scores critically
+  - Train a convolutional VAE and a class-conditional DDPM with a U-Net denoiser
+  - Sample with DDIM and classifier-free guidance, and debug a sampler from its outputs
+  - Compare generators on quality, diversity and speed, and use CLIP as a zero-shot judge
+prerequisites:
+  - Autoencoders, VAEs & GANs
+  - Diffusion models
+  - Vision-language models (VLMs)
+  - Segmentation & other vision tasks
+tags:
+  [lab, mnist, vae, diffusion, ddpm, ddim, u-net, classifier-free-guidance, clip, generative-models]
+---
+
+## Goal
+
+Lessons 54 and 55 trained generators on toy data. Here you'll generate real images, 28×28 handwritten
+digits, with two families of models: a convolutional VAE and a class-conditional diffusion model. You
+can ask the diffusion model for "a 7", and guidance makes it try harder.
+
+Judging generated images is the hard part of generative modelling, so you'll build the judge first: a
+classifier trained on real digits, whose confidence and predicted classes give simple quality and
+diversity scores (a hand-made cousin of the Inception Score). At the end a pretrained CLIP judges the
+same digits without ever having been trained on MNIST.
+
+<KaggleSettings
+  accelerator="GPU T4 ×2"
+  internet="On"
+  runtime="about 5 minutes on our GPU, roughly 10 on a Kaggle T4; with SMALL = True, 5–15 minutes on a CPU"
+/>
+
+Internet is needed for MNIST (12 MB) and the CLIP weights (600 MB). Without a GPU, step 1 switches to
+`SMALL = True`: 10,000 training images, a narrower U-Net and far fewer training steps, so the samples
+are rougher: in our CPU check it took about 10 minutes on a desktop processor, and 88% of the guided samples
+were judged as the requested digit instead of 99.9%.
+
+## Steps
+
+### Step 1: Setup and configuration
+
+```python gpu cell
+import time
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import torch
+import torch.nn.functional as F
+from torch import nn
+from torchvision import datasets
+
+device = "cuda" if torch.cuda.is_available() else "cpu"
+SMALL = device == "cpu"                        # CPU fallback: less data, a smaller U-Net, fewer steps
+SEED = 0
+torch.manual_seed(SEED)
+torch.backends.cudnn.deterministic = True      # reproducible GPU results
+torch.backends.cudnn.benchmark = False
+
+N_TRAIN = 10_000 if SMALL else 60_000          # training images
+VAE_EPOCHS = 3 if SMALL else 10
+DDPM_STEPS = 1_500 if SMALL else 12_000        # optimiser steps for the diffusion model
+BASE = 16 if SMALL else 32                     # U-Net width
+T = 1000                                       # diffusion steps
+print(f"device {device} | SMALL = {SMALL} | {N_TRAIN:,} training images, {DDPM_STEPS:,} diffusion training steps")
+print("torch", torch.__version__, "|", torch.cuda.get_device_name(0) if device == "cuda" else "CPU")
+```
+
+### Step 2: Load the data and look at it
+
+```python gpu cell
+train_set = datasets.MNIST("data", train=True, download=True)
+test_set = datasets.MNIST("data", train=False, download=True)
+X = (train_set.data[:N_TRAIN].float() / 255)[:, None].to(device)        # (N, 1, 28, 28) in [0, 1]
+y = train_set.targets[:N_TRAIN].to(device)
+X_te, y_te = (test_set.data.float() / 255)[:, None].to(device), test_set.targets.to(device)
+g = torch.Generator(device=device).manual_seed(SEED)                     # one generator for all shuffling
+print(f"train {tuple(X.shape)} | test {tuple(X_te.shape)} | pixel range [{X.min():.0f}, {X.max():.0f}]")
+
+def show_grid(images, title, rows=2, cols=10):
+    fig, axes = plt.subplots(rows, cols, figsize=(cols * 0.8, rows * 0.85))
+    for ax, img in zip(axes.ravel(), images):
+        ax.imshow(img[0].cpu().numpy(), cmap="gray_r", vmin=0, vmax=1)
+        ax.axis("off")
+    fig.suptitle(title, fontsize=10)
+    plt.tight_layout()
+    plt.show()
+
+show_grid(X[:20], "real training digits")
+```
+
+### Step 3: A judge for generated digits
+
+A small CNN trained on real digits. For a set of generated images it reports **confidence** (do they
+look like _some_ digit?), the share judged with over 90% confidence, and the **effective number of
+classes**, $e^{H}$ of the predicted-class distribution (10 if all digits appear equally often, 1 if
+only one does).
+
+```python gpu cell
+torch.manual_seed(SEED)
+judge = nn.Sequential(nn.Conv2d(1, 32, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2), nn.Conv2d(32, 64, 3, padding=1), nn.ReLU(),
+                      nn.MaxPool2d(2), nn.Flatten(), nn.Linear(64 * 49, 128), nn.ReLU(), nn.Linear(128, 10)).to(device)
+opt = torch.optim.Adam(judge.parameters(), lr=1e-3)
+for epoch in range(2):
+    for idx in torch.randperm(len(X), device=device, generator=g).split(128):
+        loss = F.cross_entropy(judge(X[idx] * 2 - 1), y[idx])
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+judge.eval()
+
+@torch.no_grad()
+def judge_report(images):
+    probs = torch.cat([judge(images[i:i + 1000] * 2 - 1).softmax(1) for i in range(0, len(images), 1000)])
+    confidence, predicted = probs.max(1)
+    share = torch.bincount(predicted, minlength=10).float() / len(images)
+    entropy = -(share[share > 0] * share[share > 0].log()).sum().item()
+    return {"confidence": confidence.mean().item(), "share > 0.9": (confidence > 0.9).float().mean().item(),
+            "effective classes": float(np.exp(entropy)), "predicted": predicted}
+
+with torch.no_grad():
+    test_acc = (torch.cat([judge(X_te[i:i + 1000] * 2 - 1).argmax(1) for i in range(0, len(X_te), 1000)]) == y_te).float().mean().item()
+real = judge_report(X_te[:1000])
+print(f"judge test accuracy {test_acc:.4f}")
+print(f"real test digits: confidence {real['confidence']:.3f} | share > 0.9 {real['share > 0.9']:.3f} | effective classes {real['effective classes']:.2f}")
+```
+
+- The scores on real digits are the ceiling to compare against. A generator can't be judged better than real data, and a judge can be fooled (adversarial images can score high without looking like digits), so always look at the samples too.
+
+### Step 4: A convolutional VAE
+
+Lesson 54's VAE with convolutions: strided convolutions down to 7×7, a 16-number latent, transposed
+convolutions back up.
+
+```python gpu cell
+class ConvVAE(nn.Module):
+    def __init__(self, latent=16):
+        super().__init__()
+        self.enc = nn.Sequential(nn.Conv2d(1, 32, 4, 2, 1), nn.ReLU(), nn.Conv2d(32, 64, 4, 2, 1), nn.ReLU(),   # 28 → 14 → 7
+                                 nn.Flatten(), nn.Linear(64 * 49, 256), nn.ReLU())
+        self.mu, self.log_var = nn.Linear(256, latent), nn.Linear(256, latent)
+        self.dec = nn.Sequential(nn.Linear(latent, 256), nn.ReLU(), nn.Linear(256, 64 * 49), nn.ReLU(), nn.Unflatten(1, (64, 7, 7)),
+                                 nn.ConvTranspose2d(64, 32, 4, 2, 1), nn.ReLU(), nn.ConvTranspose2d(32, 1, 4, 2, 1))  # 7 → 14 → 28 logits
+
+    def forward(self, x):
+        h = self.enc(x)
+        mu, log_var = self.mu(h), self.log_var(h)
+        return self.dec(mu + torch.exp(0.5 * log_var) * torch.randn_like(mu)), mu, log_var
+
+def neg_elbo(logits, x, mu, log_var):
+    reconstruction = F.binary_cross_entropy_with_logits(logits, x, reduction="sum") / len(x)
+    kl = 0.5 * (log_var.exp() + mu**2 - 1 - log_var).sum() / len(x)
+    return reconstruction, kl
+
+torch.manual_seed(SEED)
+vae = ConvVAE().to(device)
+opt = torch.optim.Adam(vae.parameters(), lr=1e-3)
+for epoch in range(VAE_EPOCHS):
+    for idx in torch.randperm(len(X), device=device, generator=g).split(128):
+        logits, mu, log_var = vae(X[idx])
+        reconstruction, kl = neg_elbo(logits, X[idx], mu, log_var)
+        opt.zero_grad()
+        (reconstruction + kl).backward()
+        opt.step()
+vae.eval()
+with torch.no_grad():
+    logits, mu, log_var = vae(X_te)
+    reconstruction, kl = neg_elbo(logits, X_te, mu, log_var)
+print(f"VAE test −ELBO {reconstruction + kl:.1f} nats = reconstruction {reconstruction:.1f} + KL {kl:.1f}")
+```
+
+- Compare lesson 54's fully connected VAE with a 2-number latent (−ELBO 144.7): 16 latent numbers and convolutions describe a digit far more precisely, and the KL term grows because the codes now carry more information.
+
+### Step 5: Sample from the VAE
+
+```python gpu cell
+with torch.no_grad():
+    vae_samples = torch.sigmoid(vae.dec(torch.randn(1000, 16, device=device, generator=g)))
+vae_scores = judge_report(vae_samples)
+print(f"VAE samples: confidence {vae_scores['confidence']:.3f} | share > 0.9 {vae_scores['share > 0.9']:.3f} | effective classes {vae_scores['effective classes']:.2f} | 1 decoder call per sample")
+show_grid(vae_samples[:20], "VAE: decoded samples from the prior N(0, I)")
+```
+
+- All ten digits appear, but the judge is confident about only about half of the samples: VAE samples are blurry averages, and some fall between digits. One decoder pass per sample makes them almost free.
+
+### Step 6: A U-Net that predicts noise
+
+The denoiser $\epsilon_\theta(x_t, t, c)$: a small U-Net (lesson 45) with residual blocks. The step
+$t$ (as a sinusoidal embedding) and the class $c$ (one of 10 digits, or 10 for "no class") are mapped to
+one vector that is added inside every block.
+
+```python gpu cell
+def time_embedding(t, dim):
+    freqs = torch.exp(-np.log(1000) * torch.arange(dim // 2, device=t.device) / (dim // 2))
+    angles = t.float()[:, None] * freqs[None]
+    return torch.cat([angles.sin(), angles.cos()], 1)
+
+class Block(nn.Module):
+    """Two 3×3 convolutions with GroupNorm and SiLU; the step/class embedding is added in between."""
+    def __init__(self, c_in, c_out, emb):
+        super().__init__()
+        self.conv1, self.conv2 = nn.Conv2d(c_in, c_out, 3, padding=1), nn.Conv2d(c_out, c_out, 3, padding=1)
+        self.norm1, self.norm2 = nn.GroupNorm(8, c_out), nn.GroupNorm(8, c_out)
+        self.emb = nn.Linear(emb, c_out)
+        self.skip = nn.Conv2d(c_in, c_out, 1) if c_in != c_out else nn.Identity()
+
+    def forward(self, x, e):
+        h = F.silu(self.norm1(self.conv1(x))) + self.emb(e)[:, :, None, None]
+        return F.silu(self.norm2(self.conv2(h))) + self.skip(x)
+
+NULL = 10                                                       # the "no class" label for guidance
+class UNet(nn.Module):
+    def __init__(self, base=32):
+        super().__init__()
+        e = 4 * base
+        self.base = base
+        self.t_mlp = nn.Sequential(nn.Linear(base, e), nn.SiLU(), nn.Linear(e, e))
+        self.c_emb = nn.Linear(11, e, bias=False)               # one-hot class (or NULL) → embedding
+        self.inc = nn.Conv2d(1, base, 3, padding=1)
+        self.d1, self.d2 = Block(base, base, e), Block(base, 2 * base, e)
+        self.down1, self.down2 = nn.Conv2d(base, base, 4, 2, 1), nn.Conv2d(2 * base, 2 * base, 4, 2, 1)
+        self.mid = Block(2 * base, 2 * base, e)
+        self.up2, self.up1 = nn.ConvTranspose2d(2 * base, 2 * base, 4, 2, 1), nn.ConvTranspose2d(2 * base, base, 4, 2, 1)
+        self.u2, self.u1 = Block(4 * base, 2 * base, e), Block(2 * base, base, e)
+        self.out = nn.Conv2d(base, 1, 3, padding=1)
+
+    def forward(self, x, t, c):
+        e = self.t_mlp(time_embedding(t, self.base)) + self.c_emb(F.one_hot(c, 11).float())
+        h1 = self.d1(self.inc(x), e)                                  # 28×28
+        h2 = self.d2(self.down1(h1), e)                               # 14×14
+        m = self.mid(self.down2(h2), e)                               # 7×7
+        u2 = self.u2(torch.cat([self.up2(m), h2], 1), e)              # 14×14, with the skip connection
+        u1 = self.u1(torch.cat([self.up1(u2), h1], 1), e)             # 28×28
+        return self.out(u1)                                           # predicted noise, same shape as x
+
+torch.manual_seed(SEED)
+unet = UNet(BASE).to(device)
+probe = unet(torch.zeros(2, 1, 28, 28, device=device), torch.tensor([0, 999], device=device), torch.tensor([3, NULL], device=device))
+print(f"U-Net output {tuple(probe.shape)} | parameters {sum(p.numel() for p in unet.parameters()):,}")
+```
+
+- The output has the input's shape: one predicted noise value per pixel, which is why diffusion models use U-Nets.
+
+### Step 7: Train the diffusion model
+
+The DDPM loss of lesson 55 on images scaled to $[-1, 1]$, with the class dropped (set to `NULL`) for
+10% of the examples so the same network also learns to generate without a class.
+
+```python gpu cell
+betas = torch.linspace(1e-4, 0.02, T, device=device)
+alpha_bar = torch.cumprod(1 - betas, 0)
+X_scaled = X * 2 - 1
+opt = torch.optim.AdamW(unet.parameters(), lr=1e-3)
+sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=2e-3 if SMALL else 1e-3, total_steps=DDPM_STEPS, pct_start=0.05)
+history = []
+for step in range(DDPM_STEPS):
+    idx = torch.randint(0, len(X), (128,), device=device, generator=g)
+    x0, c = X_scaled[idx], y[idx].clone()
+    c[torch.rand(128, device=device, generator=g) < 0.1] = NULL                  # condition dropout
+    t = torch.randint(0, T, (128,), device=device, generator=g)
+    eps = torch.randn(x0.shape, device=device, generator=g)
+    a = alpha_bar[t][:, None, None, None]
+    loss = F.mse_loss(unet(a.sqrt() * x0 + (1 - a).sqrt() * eps, t, c), eps)
+    opt.zero_grad()
+    loss.backward()
+    opt.step()
+    sched.step()
+    history.append(loss.item())
+    if step % (DDPM_STEPS // 4) == 0 or step == DDPM_STEPS - 1:
+        print(f"step {step:>6,}: loss {np.mean(history[-200:]):.4f} (mean of the last 200 steps)")
+unet.eval()
+```
+
+### Step 8: Sample with DDIM
+
+50 deterministic DDIM steps instead of 1,000 (lesson 55). The estimate $\hat{x}_0$ is clipped to the
+valid pixel range $[-1, 1]$, and the noise is then **recomputed** from the clipped estimate so the two
+stay consistent; step 9 shows why that line matters.
+
+```python gpu cell
+@torch.no_grad()
+def ddim(n, steps=50, c=None, w=0.0, seed=1, recompute=True):
+    gen = torch.Generator(device=device).manual_seed(seed)
+    x = torch.randn(n, 1, 28, 28, device=device, generator=gen)
+    null = torch.full((n,), NULL, device=device)
+    cond = null if c is None else c
+    ts = torch.linspace(T - 1, 0, steps).round().long().tolist()
+    for i, t in enumerate(ts):
+        tb = torch.full((n,), t, device=device)
+        eps = unet(x, tb, cond)
+        if w:
+            eps = (1 + w) * eps - w * unet(x, tb, null)                         # classifier-free guidance
+        x0 = ((x - (1 - alpha_bar[t]).sqrt() * eps) / alpha_bar[t].sqrt()).clamp(-1, 1)
+        if recompute:
+            eps = (x - alpha_bar[t].sqrt() * x0) / (1 - alpha_bar[t]).sqrt()    # the noise that matches the clipped x̂₀
+        a_next = alpha_bar[ts[i + 1]] if i + 1 < len(ts) else torch.tensor(1.0, device=device)
+        x = a_next.sqrt() * x0 + (1 - a_next).sqrt() * eps
+    return (x.clamp(-1, 1) + 1) / 2                                              # back to [0, 1]
+
+uncond_samples = ddim(1000)
+uncond_scores = judge_report(uncond_samples)
+print(f"unconditional DDIM samples: confidence {uncond_scores['confidence']:.3f} | share > 0.9 {uncond_scores['share > 0.9']:.3f} | effective classes {uncond_scores['effective classes']:.2f} | 50 U-Net calls per sample")
+show_grid(uncond_samples[:20], "diffusion model, no class (50 DDIM steps)")
+```
+
+- Without a class, the samples are sharp but many are not quite digits: the "no class" mode was trained on only 10% of the examples. The next step asks for specific digits.
+
+### Step 9: Ask for a digit, and turn up the guidance
+
+100 samples of each digit, from the same starting noise, at three guidance scales; then the same with
+the noise recomputation switched off.
+
+```python gpu cell
+wanted = torch.arange(10, device=device).repeat_interleave(100)
+
+@torch.no_grad()
+def within_digit_spread(images, digits):
+    """Diversity: mean cosine distance between the judge's features of images of the same digit."""
+    feats = F.normalize(judge[:-1](images * 2 - 1), dim=1)                     # 128 features before the last layer
+    return float(np.mean([(1 - feats[digits == d] @ feats[digits == d].T).mean().item() for d in range(10)]))
+
+print(f"real test digits: within-digit spread {within_digit_spread(X_te[:1000], y_te[:1000]):.3f}")
+rows, guided = [], {}
+for w in [0.0, 1.0, 3.0]:
+    samples = ddim(1000, c=wanted, w=w)
+    calls = 50 if w == 0 else 100                                               # guidance runs the U-Net twice per step
+    scores = judge_report(samples)
+    guided[w] = (samples, scores, calls)
+    rows.append({"guidance w": w, "judged as requested": (scores["predicted"] == wanted).float().mean().item(),
+                 "confidence": scores["confidence"], "share > 0.9": scores["share > 0.9"],
+                 "within-digit spread": within_digit_spread(samples, wanted)})
+print(pd.DataFrame(rows).round(3).to_string(index=False))
+
+broken = judge_report(ddim(1000, c=wanted, w=3.0, recompute=False))
+print(f"\nw = 3 without recomputing the noise after clipping: judged as requested {(broken['predicted'] == wanted).float().mean():.3f}")
+show_grid(guided[3.0][0][::100], "guided samples, w = 3: one per requested digit 0–9", rows=1)
+```
+
+- With the class alone, 92.5% of the samples are judged as the requested digit; $w = 1$ lifts that to 99.7% and the judge's confidence to 0.995. The price is variety: the within-digit spread falls from 0.146 to 0.052 at $w = 3$, less than half that of real test digits (0.125). Guided 7s all look like the same tidy 7.
+- Switching off one line, the recomputation of $\epsilon$, wrecks guided sampling. At the first steps $\bar\alpha_t$ is tiny, so $\hat{x}_0$ is clipped almost everywhere; the update then mixes a clipped $\hat{x}_0$ with a noise estimate that no longer matches it, and guidance (which enlarges $\epsilon$) makes the mismatch worse. Bugs like this don't raise errors: only the samples, or a judge, reveal them.
+
+### Step 10: Compare the generators
+
+```python gpu cell
+table = pd.DataFrame([
+    {"generator": "real test digits", "confidence": real["confidence"], "share > 0.9": real["share > 0.9"], "effective classes": real["effective classes"], "network calls per sample": np.nan},
+    {"generator": "VAE (prior samples)", "confidence": vae_scores["confidence"], "share > 0.9": vae_scores["share > 0.9"], "effective classes": vae_scores["effective classes"], "network calls per sample": 1},
+    {"generator": "diffusion, no class", "confidence": uncond_scores["confidence"], "share > 0.9": uncond_scores["share > 0.9"], "effective classes": uncond_scores["effective classes"], "network calls per sample": 50},
+    *[{"generator": f"diffusion, class, w = {w:g}", "confidence": s["confidence"], "share > 0.9": s["share > 0.9"], "effective classes": s["effective classes"], "network calls per sample": calls}
+      for w, (_, s, calls) in guided.items()],
+])
+print(table.round(3).to_string(index=False))
+```
+
+- Read the trade-offs: the VAE needs one network call per sample against the diffusion model's 50 (in our run, 2 ms against 2.2 s for 1,000 digits on the GPU) but blurs; guidance doubles the diffusion model's cost, since each step runs the U-Net twice; the diffusion model with a class and guidance produces digits the judge is more confident about than about real test digits, which says as much about the judge as about the samples (guided digits are prototypical, real handwriting is messier). The effective number of classes stays near 10 for the class-conditional samples by construction: we asked for 100 of each.
+
+### Step 11: CLIP as a zero-shot judge
+
+CLIP (lesson 53) was never trained on MNIST. One caption per digit turns it into a classifier; two
+wordings, the CLIP paper's template for MNIST and a natural-sounding alternative:
+
+```python gpu cell
+import transformers
+from PIL import Image
+from transformers import CLIPModel, CLIPProcessor
+
+transformers.utils.logging.disable_progress_bar()
+clip = CLIPModel.from_pretrained("openai/clip-vit-base-patch32").to(device).eval()
+processor = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")
+WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
+CAPTIONS = {"paper template": [f'a photo of the number: "{d}".' for d in range(10)],
+            "spelled out": [f"a photo of the number {w}." for w in WORDS]}
+
+@torch.no_grad()
+def clip_embed_images(images):
+    pil = [Image.fromarray((img[0].cpu().numpy() * 255).astype(np.uint8)).convert("RGB") for img in images]   # white on black, as MNIST
+    pixels = processor(images=pil, return_tensors="pt")["pixel_values"].to(device)
+    return F.normalize(torch.cat([clip.get_image_features(pixel_values=pixels[i:i + 250]).pooler_output for i in range(0, len(pixels), 250)]), dim=1)
+
+@torch.no_grad()
+def clip_embed_text(captions):
+    tokens = processor(text=captions, return_tensors="pt", padding=True).to(device)
+    return F.normalize(clip.get_text_features(**tokens).pooler_output, dim=1)
+
+real_emb, guided_emb = clip_embed_images(X_te[:1000]), clip_embed_images(guided[3.0][0])
+for name, captions in CAPTIONS.items():
+    text = clip_embed_text(captions)
+    real_acc = ((real_emb @ text.T).argmax(1) == y_te[:1000]).float().mean().item()
+    guided_acc = ((guided_emb @ text.T).argmax(1) == wanted).float().mean().item()
+    print(f"CLIP, {name:>14} ({captions[7]!r}): real test digits {real_acc:.3f} | guided samples (w = 3) {guided_acc:.3f}")
+print(f"our judge on real test digits: {test_acc:.3f}")
+```
+
+- With the CLIP paper's template, CLIP gets about half of the real digits right (51.3%, close to the 48% the paper reports for this model): far above chance (10%), far below our judge (98.2%). It knows digits from photos of house numbers, signs and documents on the web, not from white-on-black handwriting.
+- The wording is worth more than anything else here: spelling the number out ("seven") drops CLIP to 8.8%, below chance, because web images of numerals are captioned with numerals. Zero-shot models are a starting point, and their prompts need testing like any other hyperparameter.
+
+## Try it yourself
+
+1. Change the guidance scale to $w = 8$ in step 9. What happens to the within-digit spread and to how the digits look?
+2. Sample with 10 and with 200 DDIM steps (`steps=` in `ddim`). How do the judge's scores and the time change?
+3. Raise the condition dropout from 10% to 30% in step 7 and retrain. Does the unconditional model in step 8 improve? What happens to the class-conditional samples?
+4. Give the VAE a 2-number latent (`ConvVAE(latent=2)`, and sample `torch.randn(1000, 2, ...)`). How do its scores compare?
+5. Try other CLIP captions in step 11 (`f"a handwritten digit {w}"`, `f"the digit {d}"`). How much does the zero-shot accuracy move?
+
+## Checkpoint questions
+
+<Reveal kind="hint" label="Why does the judge's confidence alone not prove that a generator is good?">
+
+A generator that outputs the same perfect "1" every time would get maximum confidence. Confidence measures quality; diversity needs its own measure (here, the effective number of classes, and in practice FID or precision/recall, which compare whole distributions of features).
+
+</Reveal>
+
+<Reveal kind="hint" label="Why does the U-Net receive the step t as an input, and how is it given?">
+
+The same network denoises at every noise level, and the right amount of noise to remove depends on $t$: at $t = 999$ the input is almost all noise, at $t = 10$ almost clean. $t$ is turned into a sinusoidal embedding, passed through an MLP and added to the features inside every block.
+
+</Reveal>
+
+<Reveal kind="hint" label="What does dropping the class for 10% of training examples buy, and what does it cost?">
+
+It trains the unconditional model $\epsilon_\theta(x_t, t, \varnothing)$ in the same network, which classifier-free guidance needs. The cost: the unconditional mode gets only 10% of the training, which is why step 8's unconditional samples are weaker than the class-conditional ones.
+
+</Reveal>
+
+<Reveal kind="hint" label="The diffusion samples beat real digits on the judge's confidence. Does that mean they are better than real handwriting?">
+
+No: guidance pushes samples towards what the class looks like most typically, which is exactly what a classifier is most sure about. Real handwriting includes unusual, ambiguous digits. Higher confidence with less variety is the classic signature of strong guidance.
+
+</Reveal>
+
+<KeyTakeaways>
+
+- Build the evaluation first: a judge for quality (confidence) and diversity (effective classes), and look at samples.
+- VAEs sample in one decoder pass but blur; diffusion samples are sharp but cost one network call per step.
+- A class-conditional U-Net with condition dropout gives both conditional and unconditional generation; guidance trades variety for typicality.
+- Sampler bugs fail silently: measure the samples after every change.
+- CLIP gives a zero-shot judge with no MNIST training; a task-specific model is much better at its one task.
+
+</KeyTakeaways>
+
+<References>
+
+- Jonathan Ho, Ajay Jain, Pieter Abbeel, ["Denoising Diffusion Probabilistic Models"](https://arxiv.org/abs/2006.11239), NeurIPS (2020), and Jiaming Song et al., ["Denoising Diffusion Implicit Models"](https://arxiv.org/abs/2010.02502), ICLR (2021).
+- Jonathan Ho, Tim Salimans, ["Classifier-Free Diffusion Guidance"](https://arxiv.org/abs/2207.12598) (2022).
+- Diederik Kingma, Max Welling, ["Auto-Encoding Variational Bayes"](https://arxiv.org/abs/1312.6114), ICLR (2014).
+- Tim Salimans et al., ["Improved Techniques for Training GANs"](https://arxiv.org/abs/1606.03498) (the Inception Score), NeurIPS (2016).
+- Hugging Face, [The Annotated Diffusion Model](https://huggingface.co/blog/annotated-diffusion).
+
+</References>

@@ -1,0 +1,429 @@
+---
+title: Segmentation & other vision tasks
+summary: "Labelling every pixel: semantic vs instance vs panoptic segmentation, upsampling and transposed convolutions, the U-Net encoder–decoder with skip connections, Dice and IoU as losses and metrics, Mask R-CNN in overview, and face verification with siamese networks and the triplet loss, with a small U-Net trained on synthetic scenes and a triplet embedding trained on digits."
+estimatedMinutes: 25
+difficulty: hard
+section: Convolutional networks & vision
+hardware: cpu-gpu
+objectives:
+  - Distinguish semantic, instance and panoptic segmentation
+  - Compute the output size of a transposed convolution and explain how a decoder upsamples
+  - Build a small U-Net, train it with a Dice + cross-entropy loss and evaluate it with IoU and Dice
+  - Explain verification with siamese networks and compute the triplet loss
+prerequisites:
+  - Building & training a CNN
+  - Object detection
+  - Semi- & self-supervised learning
+tags:
+  [
+    segmentation,
+    u-net,
+    transposed-convolution,
+    dice,
+    mask-rcnn,
+    siamese,
+    triplet-loss,
+    face-verification,
+  ]
+---
+
+## Analogy
+
+Classification is captioning a photo; detection is drawing rectangles round things; segmentation is
+**colouring in** the photo, every pixel, with one crayon per class. To colour well you need two views
+at once: from far away to know _what_ each region is (a road, a person) and from up close to follow
+_exactly where_ its edge runs. A U-Net is a network that keeps both views: it shrinks the image to
+understand it, then grows it back to full size, copying the close-up details across at every scale.
+
+Where it breaks down: colouring by class ("person") doesn't separate two people standing together;
+that's instance segmentation, which needs a different design.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Semantic segmentation**: a class for every pixel (road, car, sky); two touching cars are one region. **Instance segmentation**: a separate mask per object (car 1, car 2). **Panoptic segmentation**: both: every pixel gets a class, and countable "things" also get an instance id.
+- **Encoder–decoder**: the encoder (a CNN backbone) downsamples to a small, semantically rich map; the decoder upsamples back to the input resolution.
+- **Upsampling**: nearest-neighbour or bilinear interpolation (no weights), or a **transposed convolution** (learned): each input value stamps a scaled copy of the kernel onto a larger output.
+- **U-Net**: an encoder–decoder with **skip connections** that concatenate encoder feature maps onto the decoder at the same resolution, restoring the fine detail lost by downsampling.
+- **Dice coefficient** $2|A \cap B| / (|A| + |B|)$ and **IoU** (Jaccard): overlap measures for masks, used both as metrics and (in soft form) as losses that ignore the large, easy background.
+- **Mask R-CNN**: Faster R-CNN (lesson 44) plus a small mask head per detected box: instance segmentation.
+- **Siamese network**: one network applied to two inputs, comparing their embeddings. **Triplet loss**: pull an anchor towards a positive (same identity) and push it from a negative by at least a margin. **Verification**: "same person or not?" by thresholding an embedding distance.
+
+</Callout>
+
+## See it
+
+<UNetDiagramViz />
+
+What to notice: the encoder halves the resolution and doubles the channels at each level, the
+decoder does the reverse, and the grey skip arrows carry each encoder level's full-resolution maps
+straight across. Without them the decoder would have to reinvent edges from the 4×4 bottleneck.
+
+## The formulas
+
+<Formula title="Transposed convolution output size">
+
+$$
+n_{\text{out}} = (n - 1)\,s - 2p + k
+$$
+
+<InPlainWords>
+
+- The inverse of lesson 41's size formula: each of the $n$ input positions places a $k \times k$ copy of the kernel (scaled by the input value) onto the output, $s$ pixels apart, and overlapping copies add up. With $k = 2$, $s = 2$, $p = 0$ the copies tile the output exactly: $n_{\text{out}} = 2n$, the usual U-Net upsampling.
+- With $k = 3$, $s = 2$ the copies overlap unevenly, which causes the **checkerboard artefacts** seen in some generated images; $k$ divisible by $s$, or interpolation followed by a normal convolution, avoids them.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Dice and IoU for masks, and the soft Dice loss">
+
+$$
+\text{Dice} = \frac{2\,|P \cap G|}{|P| + |G|},
+\qquad
+\text{IoU} = \frac{|P \cap G|}{|P \cup G|} = \frac{\text{Dice}}{2 - \text{Dice}},
+\qquad
+\mathcal{L}_{\text{Dice}} = 1 - \frac{2\sum_i p_i g_i + \epsilon}{\sum_i p_i + \sum_i g_i + \epsilon}
+$$
+
+<InPlainWords>
+
+- $P$ is the set of pixels predicted as the class, $G$ the ground truth. Both scores only count the object's pixels, so a model can't score well by predicting "background" everywhere, unlike pixel accuracy.
+- The soft Dice loss uses predicted probabilities $p_i$ instead of a hard mask, so it's differentiable; $\epsilon$ (e.g. 1) keeps it defined when both masks are empty. It's usually added to the pixel-wise cross-entropy.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Triplet loss">
+
+$$
+\mathcal{L}(a, p, n) = \max\big(0,\ \lVert f(a) - f(p)\rVert_2 - \lVert f(a) - f(n)\rVert_2 + m\big)
+$$
+
+<InPlainWords>
+
+- $f$ maps an image to an embedding. The loss is zero once the negative is at least the margin $m$ further from the anchor than the positive; otherwise it pushes the positive closer and the negative away. (FaceNet used squared distances; PyTorch's `TripletMarginLoss` uses plain ones, as here.)
+- After training, verification is a threshold on distance: same identity if $\lVert f(x_1) - f(x_2)\rVert < \tau$. New identities need no retraining, only one reference embedding each: this is how face unlock works with a single enrolment photo.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="sizes, overlaps and one triplet">
+
+- **Transposed conv** $k = 2$, $s = 2$, $p = 0$ on an $8 \times 8$ map: $(8 - 1) \cdot 2 + 2 = 16$. With $k = 3$, $s = 2$, $p = 1$: $(8 - 1) \cdot 2 - 2 + 3 = 15$ (PyTorch's `output_padding=1` adds the missing row to get 16).
+- **Dice and IoU**: predicted mask 60 pixels, true mask 50, overlap 40. Dice $= 80/110 = 0.727$; IoU $= 40/70 = 0.571$; and $0.727/(2 - 0.727) = 0.571$.
+- **Pixel accuracy trap**: a 64×64 image (4,096 pixels) whose object covers 200: predicting "background" everywhere gets $3{,}896/4{,}096 = 95.1\%$ pixel accuracy and Dice 0.
+- **Triplet**, margin $m = 1$: distances $d(a, p) = 0.8$, $d(a, n) = 1.2$. Loss $= \max(0, 0.8 - 1.2 + 1) = 0.6$. If $d(a, n)$ grows to 2.0, the loss is 0.
+
+Cells 1, 4 and 6 compute these.
+
+</WorkedExample>
+
+## Algorithm
+
+Training a U-Net for semantic segmentation:
+
+1. **Data**: image and mask pairs; augment both with the **same** geometric transform (crop, flip, rotate), the image alone with colour changes.
+2. **Model**: encoder levels (two 3×3 conv + BatchNorm + ReLU, then 2×2 max pool); a bottleneck; decoder levels (2×2 transposed conv to upsample, concatenate the matching encoder map, two 3×3 convs); a final 1×1 conv to $K$ class logits per pixel.
+3. **Loss**: per-pixel cross-entropy + soft Dice (helps with small objects and class imbalance).
+4. **Evaluate**: IoU and Dice per class on held-out images, averaged over classes (mIoU), never pixel accuracy alone.
+5. **Predict**: argmax over classes at each pixel (or a threshold for one class).
+
+## Code
+
+**Upsampling**: interpolation and transposed convolutions, and their sizes:
+
+```python cell
+import numpy as np
+import torch
+import torch.nn.functional as F
+from torch import nn
+
+x = torch.arange(1.0, 5.0).reshape(1, 1, 2, 2)
+print("nearest ×2:\n", F.interpolate(x, scale_factor=2, mode="nearest")[0, 0].numpy())
+print("bilinear ×2:\n", F.interpolate(x, scale_factor=2, mode="bilinear", align_corners=False)[0, 0].numpy().round(2))
+
+up = nn.ConvTranspose2d(1, 1, kernel_size=2, stride=2, bias=False)
+with torch.no_grad():
+    up.weight.copy_(torch.tensor([[[[1.0, 2.0], [3.0, 4.0]]]]))
+print("transposed conv k=2, s=2 (each input stamps the kernel × its value):\n", up(x)[0, 0].detach().numpy())
+for k, s, p, op in [(2, 2, 0, 0), (3, 2, 1, 0), (3, 2, 1, 1), (4, 2, 1, 0)]:
+    t = nn.ConvTranspose2d(1, 1, k, stride=s, padding=p, output_padding=op)
+    print(f"8×8 → k={k}, s={s}, p={p}, output_padding={op}: {t(torch.zeros(1, 1, 8, 8)).shape[-1]} (formula (8 − 1)·{s} − 2·{p} + {k} + {op} = {(8 - 1) * s - 2 * p + k + op})")
+```
+
+- The transposed convolution's output is four non-overlapping 2×2 blocks: the top-left one is $1 \times$ the kernel, the bottom-right one $4 \times$ the kernel. With learned weights the decoder chooses how to paint each upsampled region.
+
+**Checkerboard artefacts**: how many kernel copies land on each output pixel:
+
+```python cell
+for k in [2, 3, 4]:
+    stamp = nn.ConvTranspose2d(1, 1, k, stride=2, bias=False)
+    nn.init.ones_(stamp.weight)
+    coverage = stamp(torch.ones(1, 1, 6, 6))[0, 0, 2:8, 2:8].detach().int().numpy()   # an interior patch
+    print(f"k={k}, s=2: overlap counts in the interior\n{coverage}")
+```
+
+- With $k = 2$ every interior pixel receives exactly one copy; with $k = 4$, exactly four. With $k = 3$ some pixels get one, some two, some four: an uneven grid that the network has to fight, visible as a checkerboard pattern in outputs.
+
+**A small U-Net**, with the shape at every level:
+
+```python cell
+def double_conv(c_in, c_out):
+    return nn.Sequential(nn.Conv2d(c_in, c_out, 3, padding=1), nn.BatchNorm2d(c_out), nn.ReLU(),
+                         nn.Conv2d(c_out, c_out, 3, padding=1), nn.BatchNorm2d(c_out), nn.ReLU())
+
+class UNet(nn.Module):
+    def __init__(self, c_in=1, n_classes=3, base=16):
+        super().__init__()
+        self.enc1, self.enc2, self.enc3 = double_conv(c_in, base), double_conv(base, 2 * base), double_conv(2 * base, 4 * base)
+        self.bottleneck = double_conv(4 * base, 8 * base)
+        self.up3, self.dec3 = nn.ConvTranspose2d(8 * base, 4 * base, 2, stride=2), double_conv(8 * base, 4 * base)
+        self.up2, self.dec2 = nn.ConvTranspose2d(4 * base, 2 * base, 2, stride=2), double_conv(4 * base, 2 * base)
+        self.up1, self.dec1 = nn.ConvTranspose2d(2 * base, base, 2, stride=2), double_conv(2 * base, base)
+        self.head = nn.Conv2d(base, n_classes, 1)                                # per-pixel logits
+
+    def forward(self, x, verbose=False):
+        e1 = self.enc1(x)
+        e2 = self.enc2(F.max_pool2d(e1, 2))
+        e3 = self.enc3(F.max_pool2d(e2, 2))
+        b = self.bottleneck(F.max_pool2d(e3, 2))
+        d3 = self.dec3(torch.cat([self.up3(b), e3], dim=1))                      # skip connection: concatenate
+        d2 = self.dec2(torch.cat([self.up2(d3), e2], dim=1))
+        d1 = self.dec1(torch.cat([self.up1(d2), e1], dim=1))
+        if verbose:
+            for name, t in [("enc1", e1), ("enc2", e2), ("enc3", e3), ("bottleneck", b), ("dec3", d3), ("dec2", d2), ("dec1", d1)]:
+                print(f"{name:>10}: {tuple(t.shape)}")
+        return self.head(d1)
+
+torch.manual_seed(0)
+out = UNet()(torch.zeros(2, 1, 64, 64), verbose=True)
+print(f"output logits: {tuple(out.shape)} = (batch, classes, height, width) | parameters {sum(p.numel() for p in UNet().parameters()):,}")
+```
+
+- 64 → 32 → 16 → 8 on the way down, back to 64 on the way up; each decoder level receives the upsampled maps **and** the encoder maps of the same size, which is why its first convolution takes twice the channels.
+
+**Dice, IoU and the pixel-accuracy trap**, the worked example:
+
+```python cell
+def dice_iou(pred, truth):
+    inter = (pred & truth).sum()
+    return 2 * inter / (pred.sum() + truth.sum()), inter / (pred | truth).sum()
+
+pred = np.zeros(200, bool); pred[:60] = True                                     # 60 predicted pixels
+truth = np.zeros(200, bool); truth[20:70] = True                                 # 50 true pixels, 40 shared
+d, j = dice_iou(pred, truth)
+print(f"Dice {d:.3f} | IoU {j:.3f} | IoU from Dice {d / (2 - d):.3f}")
+
+mask = np.zeros((64, 64), bool); mask[20:30, 10:30] = True                       # a 200-pixel object
+lazy = np.zeros_like(mask)                                                        # predict background everywhere
+print(f"all-background prediction: pixel accuracy {(lazy == mask).mean():.3f} | Dice {2 * (lazy & mask).sum() / (lazy.sum() + mask.sum()):.3f}")
+```
+
+**Training the U-Net** on synthetic scenes: squares (class 1) and discs (class 2) on a noisy background:
+
+```python gpu cell
+device = "cuda" if torch.cuda.is_available() else "cpu"
+torch.backends.cudnn.deterministic = True
+torch.backends.cudnn.benchmark = False
+
+def scenes(n, seed):
+    g = torch.Generator().manual_seed(seed)
+    yy, xx = torch.meshgrid(torch.arange(64.0), torch.arange(64.0), indexing="ij")
+    images, masks = torch.zeros(n, 1, 64, 64), torch.zeros(n, 64, 64, dtype=torch.long)
+    for i in range(n):
+        for _ in range(torch.randint(1, 4, (1,), generator=g).item()):            # 1–3 objects per image
+            cls = torch.randint(1, 3, (1,), generator=g).item()
+            size = torch.randint(8, 22, (1,), generator=g).item()
+            x0, y0 = torch.randint(0, 64 - size, (2,), generator=g).tolist()
+            if cls == 1:
+                region = (xx >= x0) & (xx < x0 + size) & (yy >= y0) & (yy < y0 + size)
+            else:
+                r = size / 2
+                region = (xx + 0.5 - x0 - r) ** 2 + (yy + 0.5 - y0 - r) ** 2 <= r * r
+            masks[i][region] = cls
+        images[i, 0] = (masks[i] > 0).float() + 0.35 * torch.randn(64, 64, generator=g)
+    return images.to(device), masks.to(device)
+
+X_tr, M_tr = scenes(3000, seed=0)
+X_te, M_te = scenes(500, seed=1)
+
+def soft_dice_loss(logits, target, eps=1.0):
+    probs = logits.softmax(1)[:, 1:]                                              # object classes only
+    onehot = F.one_hot(target, 3).permute(0, 3, 1, 2)[:, 1:].float()
+    inter = (probs * onehot).sum((0, 2, 3))
+    return 1 - ((2 * inter + eps) / (probs.sum((0, 2, 3)) + onehot.sum((0, 2, 3)) + eps)).mean()
+
+torch.manual_seed(0)
+unet = UNet().to(device)
+opt = torch.optim.AdamW(unet.parameters(), lr=2e-3)
+gen = torch.Generator(device=device).manual_seed(0)
+for epoch in range(8):
+    unet.train()
+    for idx in torch.randperm(len(X_tr), device=device, generator=gen).split(32):
+        logits = unet(X_tr[idx])
+        loss = F.cross_entropy(logits, M_tr[idx]) + soft_dice_loss(logits, M_tr[idx])
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+
+unet.eval()
+with torch.no_grad():
+    pred = torch.cat([unet(X_te[i:i + 100]).argmax(1) for i in range(0, len(X_te), 100)])
+for cls, name in [(1, "squares"), (2, "discs")]:
+    p, t = (pred == cls), (M_te == cls)
+    inter = (p & t).sum().item()
+    print(f"{name:>8}: IoU {inter / (p | t).sum().item():.3f} | Dice {2 * inter / (p.sum() + t.sum()).item():.3f}")
+print(f"pixel accuracy {(pred == M_te).float().mean():.3f} | background share of pixels {(M_te == 0).float().mean():.3f}")
+```
+
+- After 8 epochs: IoU 0.975 for squares and 0.954 for discs on new scenes. Discs are harder because their curved edges fall between pixels. Pixel accuracy is 99.8%, but 90.3% of all pixels are background, so "predict background everywhere" would already score 90.3%: the per-class IoU is the number that says how well the objects are drawn.
+- The network has to decide, for every pixel, whether it belongs to a square, a disc or the background, which needs both local evidence (the edge) and context (the shape of the whole object: a disc's edge pixel looks like a square's).
+
+**Verification with a siamese network**: a triplet embedding for digits, then "same digit or not?":
+
+```python gpu cell
+from torchvision import datasets
+
+mnist, mnist_test = datasets.MNIST("data", train=True, download=True), datasets.MNIST("data", train=False, download=True)
+prep = lambda d: ((d.data.float() / 255 - 0.1307) / 0.3081)[:, None].to(device)
+Xd, yd, Xd_te, yd_te = prep(mnist), mnist.targets.to(device), prep(mnist_test), mnist_test.targets.to(device)
+
+torch.manual_seed(0)
+embed = nn.Sequential(nn.Conv2d(1, 16, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2), nn.Conv2d(16, 32, 3, padding=1), nn.ReLU(),
+                      nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Linear(32, 16)).to(device)
+triplet = nn.TripletMarginLoss(margin=1.0)
+opt = torch.optim.AdamW(embed.parameters(), lr=1e-3)
+g = torch.Generator(device=device).manual_seed(0)
+counts = torch.bincount(yd, minlength=10)
+by_class = torch.stack([F.pad(torch.where(yd == c)[0], (0, int(counts.max() - counts[c]))) for c in range(10)])   # (10, max count)
+
+def sample_of(classes):
+    """One random training index of each requested class."""
+    offset = (torch.rand(len(classes), device=device, generator=g) * counts[classes]).long()
+    return by_class[classes, offset]
+
+for step in range(1500):
+    a_idx = torch.randint(0, len(Xd), (128,), device=device, generator=g)
+    labels = yd[a_idx]
+    p_idx = sample_of(labels)                                                       # same digit
+    n_idx = sample_of((labels + torch.randint(1, 10, (128,), device=device, generator=g)) % 10)   # a different digit
+    loss = triplet(embed(Xd[a_idx]), embed(Xd[p_idx]), embed(Xd[n_idx]))
+    opt.zero_grad()
+    loss.backward()
+    opt.step()
+
+embed.eval()
+with torch.no_grad():
+    e1, e2 = embed(Xd_te[:2000]), embed(Xd_te[2000:4000])
+dist, same = (e1 - e2).norm(dim=1), (yd_te[:2000] == yd_te[2000:4000])
+best = max((((dist < t) == same).float().mean().item(), t) for t in np.linspace(0.2, 3, 57).tolist())
+print(f"final triplet loss {loss.item():.3f} | test pairs: mean distance same digit {dist[same].mean():.2f}, different {dist[~same].mean():.2f}")
+print(f"verification accuracy at the best threshold τ = {best[1]:.2f}: {best[0]:.3f} ({same.sum().item()} same-digit pairs out of 2,000)")
+
+a, p_, n_ = torch.zeros(1, 2), torch.tensor([[0.8, 0.0]]), torch.tensor([[1.2, 0.0]])
+print(f"worked example: triplet loss {triplet(a, p_, n_).item():.2f} (d(a,p) = 0.8, d(a,n) = 1.2, margin 1)")
+```
+
+- Same-digit pairs end up at an average distance of 1.46, different-digit pairs at 3.48. But read the 92.6% verification accuracy with care: only 213 of the 2,000 random pairs show the same digit, so always answering "different" would already score 89.4%. For imbalanced pairs, report precision and recall of "same" (lesson 14) or evaluate on balanced pairs.
+- The network was never trained to classify: it only learned to put two images of the same digit closer together than images of different digits. On new pairs of test images a single distance threshold then decides "same or different". (We picked the threshold on the test pairs to keep the cell short; in practice it's chosen on a validation set.)
+- Face verification works the same way with faces instead of digits and millions of identities: FaceNet, ArcFace and their successors.
+
+## Applications & trade-offs
+
+- **Semantic segmentation**: autonomous driving (drivable area, lanes), satellite imagery (land use, buildings), agriculture, **medical imaging**, where U-Net (designed for cell microscopy in 2015) and its 3-D variants are still the standard.
+- **Instance / panoptic**: counting and measuring individual objects (cells, people, products); Mask R-CNN and transformer-based models (Mask2Former, SAM for promptable segmentation).
+- **U-Net beyond segmentation**: the denoising network inside diffusion models (lesson 55) is a U-Net, because it must output an image the size of its input.
+- **Costs**: masks are the most expensive labels in vision (minutes per image); start from pretrained encoders, use the Dice loss for small structures, and evaluate per class with IoU/Dice.
+- **Siamese/triplet**: open-set problems (new faces, new products, signatures) where classes appear after training; mining hard negatives speeds up training a lot.
+
+## Common mistakes
+
+<Callout type="warning" title="Skip connections with an odd input size">
+
+Each 2×2 pooling floors odd sizes ($65 \to 32$), and the transposed convolution then doubles back to an
+even size, so the encoder and decoder maps no longer match:
+
+</Callout>
+
+```python cell raises
+UNet()(torch.zeros(1, 1, 65, 65))
+```
+
+Fix: use input sizes divisible by $2^{\text{levels}}$ (pad the image, crop the output), or resize the upsampled map to the skip's size (`F.interpolate(..., size=skip.shape[-2:])`) before concatenating.
+
+<Callout type="warning" title="Reporting pixel accuracy">
+
+In the trained U-Net above, pixel accuracy (99.8%) is dominated by the background, which covers 90.3% of the pixels;
+cell 4 showed a model that predicts nothing at all scoring 95%. Fix: report IoU or Dice per class and
+their mean (mIoU), as the training cell does.
+
+</Callout>
+
+<Callout type="warning" title="A Dice score without a smoothing term">
+
+When an image contains no object and the model correctly predicts none, Dice is $0/0$:
+
+</Callout>
+
+```python cell
+empty_pred, empty_truth = torch.zeros(64, 64), torch.zeros(64, 64)
+raw = 2 * (empty_pred * empty_truth).sum() / (empty_pred.sum() + empty_truth.sum())
+smooth = (2 * (empty_pred * empty_truth).sum() + 1) / (empty_pred.sum() + empty_truth.sum() + 1)
+print(f"Dice without smoothing: {raw.item()} | with ε = 1: {smooth.item()}")
+```
+
+A NaN in the loss propagates into every weight at the next step. Fix: add $\epsilon$ to numerator and denominator (as `soft_dice_loss` does), or compute Dice over the whole batch rather than per image.
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: a street photo with three pedestrians. What does semantic segmentation output for them, and what does instance segmentation output?">
+
+Semantic: one "person" region covering all three (merged where they touch). Instance: three separate masks, person 1, 2 and 3.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: a 16×16 map goes through ConvTranspose2d(k=2, s=2). What size comes out, and how many kernel copies land on each pixel?">
+
+$(16 - 1) \cdot 2 + 2 = 32$; exactly one copy per output pixel, since $k = s$.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why can a verification system recognise a person it never saw during training?">
+
+It learned an embedding where distance means similarity, not a fixed list of classes. Enrolling a new person just stores one embedding; verification compares new embeddings to it with a distance threshold.
+
+</Reveal>
+
+## Say it in an interview
+
+> "Semantic segmentation labels every pixel with a class, instance segmentation separates individual objects, and
+> panoptic does both. The standard architecture is an encoder–decoder like U-Net: a CNN encoder downsamples for
+> context, a decoder upsamples with transposed convolutions or interpolation, and skip connections concatenate
+> encoder features at each resolution to recover boundaries. I train with cross-entropy plus a soft Dice loss
+> and evaluate with per-class IoU, because pixel accuracy is dominated by background. For open-set recognition
+> like faces, a siamese network trained with a triplet loss learns an embedding, and verification is a distance
+> threshold."
+
+<KeyTakeaways>
+
+- Semantic = class per pixel; instance = mask per object; panoptic = both.
+- Transposed convolution: $n_{\text{out}} = (n - 1)s - 2p + k$; $k = s = 2$ doubles the size without checkerboards.
+- U-Net = encoder + decoder + skip connections at every resolution.
+- Measure masks with IoU/Dice per class; train with cross-entropy + smoothed soft Dice.
+- Siamese + triplet loss learn embeddings for verification of identities never seen in training.
+
+</KeyTakeaways>
+
+<References>
+
+- Olaf Ronneberger, Philipp Fischer, Thomas Brox, ["U-Net: Convolutional Networks for Biomedical Image Segmentation"](https://arxiv.org/abs/1505.04597), MICCAI (2015).
+- Jonathan Long, Evan Shelhamer, Trevor Darrell, ["Fully Convolutional Networks for Semantic Segmentation"](https://arxiv.org/abs/1411.4038), CVPR (2015).
+- Kaiming He, Georgia Gkioxari, Piotr Dollár, Ross Girshick, ["Mask R-CNN"](https://arxiv.org/abs/1703.06870), ICCV (2017); Alexander Kirillov et al., ["Panoptic Segmentation"](https://arxiv.org/abs/1801.00868), CVPR (2019).
+- Augustus Odena, Vincent Dumoulin, Chris Olah, ["Deconvolution and Checkerboard Artifacts"](https://distill.pub/2016/deconv-checkerboard/), Distill (2016).
+- Florian Schroff, Dmitry Kalenichenko, James Philbin, ["FaceNet: A Unified Embedding for Face Recognition and Clustering"](https://arxiv.org/abs/1503.03832), CVPR (2015).
+
+</References>
