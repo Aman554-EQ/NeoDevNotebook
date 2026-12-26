@@ -1,0 +1,160 @@
+{
+  "module": "ml",
+  "lesson": "decision-trees",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "52facd48e3715a22",
+      "stdout": "Gini: parent 0.480, left 0.320, right 0.480 → decrease 0.080\nentropy: parent 0.971, left 0.722, right 0.971 → information gain 0.125 bits\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "9648f23043d6e8b2",
+      "stdout": "from scratch: feature 1, threshold 0.3817, Gini decrease 0.2346\nscikit-learn: feature 1, threshold 0.3817\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.64,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "b448678e9622b096",
+      "stdout": "max_depth    1: leaves   2 | train 0.727 | test 0.683\nmax_depth    2: leaves   4 | train 0.780 | test 0.717\nmax_depth    3: leaves   8 | train 0.807 | test 0.657\nmax_depth    4: leaves  15 | train 0.813 | test 0.660\nmax_depth    6: leaves  34 | train 0.903 | test 0.713\nmax_depth    8: leaves  51 | train 0.963 | test 0.680\nmax_depth   12: leaves  63 | train 1.000 | test 0.677\nmax_depth None: leaves  63 | train 1.000 | test 0.677\n",
+      "result": null,
+      "images": [
+        "cell-03-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.08,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "6ac7e44e3535a5fe",
+      "stdout": "|--- x2 <= 0.14\n|   |--- x2 <= -0.29\n|   |   |--- weights: [5.00, 47.00] class: 1\n|   |--- x2 >  -0.29\n|   |   |--- weights: [26.00, 39.00] class: 1\n|--- x2 >  0.14\n|   |--- x1 <= 1.31\n|   |   |--- weights: [129.00, 32.00] class: 0\n|   |--- x1 >  1.31\n|   |   |--- weights: [3.00, 19.00] class: 1\n\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "0e4d4bd6676d617e",
+      "stdout": "depth 2: training MSE 0.0776\ndepth 8: training MSE 0.0041\n",
+      "result": null,
+      "images": [
+        "cell-05-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "d1bfdb309ea7cacd",
+      "stdout": "full tree: 63 leaves, test 0.677\npruned (ccp_alpha = 0.0067): 14 leaves, test 0.710\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.1,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "c3c51ce66b65672b",
+      "stdout": "share of impurity importance given to the 4 useless columns: 36%\n",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "impurity importance",
+          "permutation importance (test)"
+        ],
+        "index": [
+          "signal_0",
+          "signal_1",
+          "signal_2",
+          "noise_3",
+          "noise_4",
+          "noise_5",
+          "random_column"
+        ],
+        "rows": [
+          [
+            "0.28",
+            "0.089"
+          ],
+          [
+            "0.189",
+            "0.143"
+          ],
+          [
+            "0.174",
+            "0.12"
+          ],
+          [
+            "0.072",
+            "0.006"
+          ],
+          [
+            "0.12",
+            "-0.009"
+          ],
+          [
+            "0.082",
+            "-0.01"
+          ],
+          [
+            "0.083",
+            "-0.003"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 0.12,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "b13955044b224dbb",
+      "stdout": "breast cancer, root split on 8 bootstrap samples: ['worst perimeter', 'worst concave points', 'worst concave points', 'worst perimeter', 'worst concave points', 'mean concave points', 'mean concave points', 'mean concave points']\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.03,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "b224dbf7e8a05765",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "ValueError: could not convert string to float: 'Paris'",
+      "seconds": 0.02,
+      "device": "cpu"
+    }
+  ]
+}

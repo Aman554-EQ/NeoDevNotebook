@@ -1,0 +1,328 @@
+---
+title: Forward propagation & computation graphs
+summary: "The forward pass of a neural network, layer by layer in matrix form, with the shape of every array; why each layer's inputs and outputs are cached for the backward pass; and the computation graph that autograd builds from it, followed node by node, all on a small 2-2-1 network whose numbers lesson 35 reuses."
+estimatedMinutes: 20
+difficulty: medium
+section: Neural networks & deep learning
+hardware: cpu
+objectives:
+  - Run a forward pass by hand on a small network and in vectorised NumPy for a batch
+  - State the shape of every weight, pre-activation and activation in an MLP
+  - Explain what is cached during the forward pass and why it dominates training memory
+  - Read the computation graph PyTorch records and relate each node to an operation
+prerequisites:
+  - From neuron to neural network
+  - PyTorch essentials for this module
+tags: [forward-propagation, computation-graph, mlp, shapes, activations, memory]
+---
+
+## Analogy
+
+A forward pass is an **assembly line**. Raw material (the input) enters at one end; each station (a
+layer) does a fixed operation (multiply by its weights, add its bias, bend with its activation) and
+passes the part on. A careful factory also **keeps a photo of the part at every station**: if the
+finished product is faulty, the inspector walking back up the line (backpropagation) needs to know
+what each station received to work out how much it was to blame.
+
+Where it breaks down: a factory processes one part at a time; a network processes a whole batch per
+pass, as one matrix per station.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Forward pass (forward propagation)**: computing the network's output, and the loss, from an input, layer by layer.
+- **Pre-activation** $Z^{[l]}$ and **activation** $A^{[l]}$: a layer's linear output and its output after the non-linearity. $A^{[0]} = X$ is the input; $A^{[L]}$ is the prediction.
+- **Cache**: the values a layer saves during the forward pass because its backward pass needs them ($A^{[l-1]}$ for the weight gradient, $Z^{[l]}$ for the activation's derivative).
+- **Computation graph**: a directed graph whose nodes are operations (multiply, add, ReLU, …) and whose edges carry tensors. The forward pass evaluates it from inputs to loss; the backward pass traverses it in reverse.
+- **Activation memory**: the memory taken by cached activations. It grows with batch size and depth and is usually larger than the memory for the weights.
+
+</Callout>
+
+## See it
+
+<ForwardPassStepperViz />
+
+What to notice: the batch dimension (4 rows, one per example) never changes; each layer only changes
+the number of columns. Every matrix product needs the inner sizes to agree: $(4, 2) \cdot (2, 2)$, then
+$(4, 2) \cdot (2, 1)$.
+
+## The formulas
+
+<Formula title="Forward pass of layer l, for a batch">
+
+$$
+\underbrace{Z^{[l]}}_{(n,\ d_l)} = \underbrace{A^{[l-1]}}_{(n,\ d_{l-1})}\,\underbrace{W^{[l]}}_{(d_{l-1},\ d_l)} + \underbrace{\mathbf{b}^{[l]}}_{(1,\ d_l)},
+\qquad
+A^{[l]} = g^{[l]}\big(Z^{[l]}\big),
+\qquad
+\mathcal{L} = \frac{1}{n}\sum_{i=1}^{n}\ell\big(A^{[L]}_i, y_i\big)
+$$
+
+<InPlainWords>
+
+- Each layer multiplies the previous layer's activations by its weight matrix, adds its bias (broadcast down the $n$ rows), and applies its activation function element by element.
+- The last layer's activation is the prediction; the loss averages a per-example loss $\ell$ (binary cross-entropy here, lesson 11) over the batch.
+- Some texts (and Andrew Ng's course) write the transposed version $Z = WA + b$ with examples as columns. The maths is the same; PyTorch and NumPy code put examples in rows, so this module does too.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="What the forward pass must cache">
+
+$$
+\text{cache}^{[l]} = \big(A^{[l-1]},\ Z^{[l]}\big),
+\qquad
+\text{activation memory} \approx \text{batch size} \times \sum_{l}\big(d_{l-1} + d_l\big) \times \text{bytes per number}
+$$
+
+<InPlainWords>
+
+- Backpropagation needs, for every layer, the input it received ($A^{[l-1]}$, to compute $\partial\mathcal{L}/\partial W^{[l]}$) and its pre-activation ($Z^{[l]}$, to compute $g'(Z^{[l]})$). The forward pass keeps them until `backward()` has used them.
+- That memory scales with the batch size, unlike the weights. It's why halving the batch size is the first fix for "CUDA out of memory" during training, and why inference (no backward pass) needs much less memory.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="a 2-2-1 network, every number">
+
+Input $\mathbf{x} = (1, 2)$, label $y = 1$. Hidden layer (ReLU) with $W^{[1]} = \begin{pmatrix} 0.1 & 0.3 \\ 0.2 & -0.1 \end{pmatrix}$ (row $i$ = input $i$, column $j$ = hidden unit $j$), $\mathbf{b}^{[1]} = (0, 0.1)$. Output (sigmoid) with $W^{[2]} = \begin{pmatrix} 0.6 \\ -0.4 \end{pmatrix}$, $b^{[2]} = 0.05$.
+
+1. $\mathbf{z}^{[1]} = (1 \cdot 0.1 + 2 \cdot 0.2 + 0,\ \ 1 \cdot 0.3 + 2 \cdot (-0.1) + 0.1) = (0.5,\ 0.2)$.
+2. $\mathbf{a}^{[1]} = \mathrm{ReLU}(\mathbf{z}^{[1]}) = (0.5,\ 0.2)$ (both positive, so unchanged).
+3. $z^{[2]} = 0.5 \cdot 0.6 + 0.2 \cdot (-0.4) + 0.05 = 0.30 - 0.08 + 0.05 = 0.27$.
+4. $\hat y = \sigma(0.27) = 1/(1 + e^{-0.27}) = 0.5671$.
+5. Loss: $\mathcal{L} = -\ln 0.5671 = 0.5672$.
+
+Cached for backprop: $\mathbf{x}$, $\mathbf{z}^{[1]}$, $\mathbf{a}^{[1]}$, $z^{[2]}$, $\hat y$. Lesson 35 runs the backward pass on exactly these numbers.
+
+</WorkedExample>
+
+## Algorithm
+
+Forward pass with caching, for an $L$-layer MLP:
+
+1. $A \leftarrow X$; caches $\leftarrow [\,]$.
+2. For $l = 1, \dots, L$:
+   1. $Z \leftarrow A\,W^{[l]} + \mathbf{b}^{[l]}$.
+   2. Append $(A, Z)$ to caches.
+   3. $A \leftarrow g^{[l]}(Z)$.
+3. Compute the loss from $A$ and $y$; return the loss and the caches.
+
+In PyTorch you write only the operations; autograd builds the graph and keeps exactly the tensors each
+operation's backward needs.
+
+## Code
+
+**The worked example**, step by step in NumPy:
+
+```python cell
+import numpy as np
+
+x = np.array([1.0, 2.0])
+y = 1.0
+W1 = np.array([[0.1, 0.3], [0.2, -0.1]])     # (inputs, hidden units)
+b1 = np.array([0.0, 0.1])
+W2 = np.array([[0.6], [-0.4]])               # (hidden units, outputs)
+b2 = np.array([0.05])
+
+sigmoid = lambda z: 1 / (1 + np.exp(-z))
+z1 = x @ W1 + b1
+a1 = np.maximum(0, z1)
+z2 = a1 @ W2 + b2
+y_hat = sigmoid(z2)
+loss = -(y * np.log(y_hat) + (1 - y) * np.log(1 - y_hat))
+for name, v in [("z1", z1), ("a1", a1), ("z2", z2), ("y_hat", y_hat), ("loss", loss)]:
+    print(f"{name:>5} = {np.round(v, 4)}")
+```
+
+- The same five numbers as the worked example. Nothing here is specific to two units: the same three lines handle any width.
+
+**A batch at once**, with a cache per layer and the shape of everything:
+
+```python cell
+X = np.array([[1.0, 2.0], [0.5, -1.0], [-1.0, 0.3], [2.0, 0.0]])   # 4 examples
+Y = np.array([[1.0], [0.0], [0.0], [1.0]])
+
+def forward(X, params):
+    A, caches = X, []
+    for l, (W, b, g) in enumerate(params, start=1):
+        Z = A @ W + b
+        caches.append({"A_prev": A, "Z": Z})
+        A = g(Z)
+        print(f"layer {l}: A_prev {caches[-1]['A_prev'].shape} @ W {W.shape} + b {b.shape} → Z {Z.shape} → A {A.shape}")
+    return A, caches
+
+relu = lambda z: np.maximum(0, z)
+params = [(W1, b1, relu), (W2, b2, sigmoid)]
+Y_hat, caches = forward(X, params)
+bce = -np.mean(Y * np.log(Y_hat) + (1 - Y) * np.log(1 - Y_hat))
+print("predictions:", Y_hat.ravel().round(4), "| mean BCE:", round(bce, 4))
+print("first row matches the single example:", np.isclose(Y_hat[0, 0], y_hat[0]))
+```
+
+- Row 1 of the batch is the worked example, so its prediction is $0.5671$ again. The other rows are computed by the same matrix products at no extra code: that's vectorisation (lesson 10) applied to a network.
+- Example 3's hidden pre-activations are both negative, so ReLU zeroes them and the output is $\sigma(b^{[2]})$ whatever the input; in backprop that example will send no gradient to the first layer.
+
+**The same network in PyTorch**, and the graph autograd records:
+
+```python cell
+import torch
+from torch import nn
+
+net = nn.Sequential(nn.Linear(2, 2), nn.ReLU(), nn.Linear(2, 1), nn.Sigmoid())
+with torch.no_grad():                        # copy our weights in; PyTorch stores W as (out, in)
+    net[0].weight.copy_(torch.tensor(W1.T))
+    net[0].bias.copy_(torch.tensor(b1))
+    net[2].weight.copy_(torch.tensor(W2.T))
+    net[2].bias.copy_(torch.tensor(b2))
+
+Xt, Yt = torch.tensor(X, dtype=torch.float32), torch.tensor(Y, dtype=torch.float32)
+loss_t = nn.functional.binary_cross_entropy(net(Xt), Yt)
+print(f"PyTorch loss {loss_t.item():.4f} | NumPy loss {bce:.4f}")
+
+def walk(fn, depth=0):
+    """Print the graph from the loss back to the parameters (the order backward() visits it)."""
+    print("  " * depth + fn.__class__.__name__)
+    for child, _ in fn.next_functions:
+        if child is not None:
+            walk(child, depth + 1)
+
+walk(loss_t.grad_fn)
+```
+
+- Read the tree from the top: the loss came from `BinaryCrossEntropyBackward0`, which came from a sigmoid, which came from an `AddmmBackward0` (a fused "matrix multiply and add bias": one `nn.Linear`), and so on down to `AccumulateGrad`: the leaves, where gradients for each weight and bias will be stored. `TBackward0` is the transpose PyTorch applies to its $(d_{\text{out}}, d_{\text{in}})$ weights.
+- Each node knows how to compute its own local derivative; `backward()` visits them in this order.
+
+**What the forward pass keeps for backward**, measured:
+
+```python cell
+def saved_bytes(model, batch, grad=True):
+    """Bytes of activations autograd keeps for backward (saved weights are not counted: they exist anyway)."""
+    weights = {p.untyped_storage().data_ptr() for p in model.parameters()}
+    total = []
+    def pack(t):
+        if t.untyped_storage().data_ptr() not in weights:
+            total.append(t.numel() * t.element_size())
+        return t
+    with torch.autograd.graph.saved_tensors_hooks(pack, lambda t: t), torch.set_grad_enabled(grad):
+        model(batch).sum()
+    return sum(total)
+
+torch.manual_seed(0)
+mlp = nn.Sequential(nn.Linear(784, 512), nn.ReLU(), nn.Linear(512, 512), nn.ReLU(), nn.Linear(512, 10))
+weights = sum(p.numel() * p.element_size() for p in mlp.parameters())
+for batch_size in [32, 256, 2048]:
+    b = torch.randn(batch_size, 784)
+    print(f"batch {batch_size:>4}: activations saved for backward {saved_bytes(mlp, b) / 2**20:6.2f} MiB | under no_grad {saved_bytes(mlp, b, grad=False) / 2**20:.2f} MiB | weights {weights / 2**20:.2f} MiB")
+```
+
+- The weights take the same memory whatever the batch; the saved activations grow in proportion to the batch (0.35, 2.77, 22.12 MiB: ×8, ×8). At batch 256 they already outweigh the weights, and at 2048 they take 9 times as much memory, even for this small MLP. In big convolutional networks and transformers, activations dominate training memory long before that.
+- Under `torch.no_grad()` nothing is saved: inference needs memory only for the weights and the current layer's output.
+
+## Applications & trade-offs
+
+- **Inference is just the forward pass**: serving a model means running this computation fast (batched, on a GPU, often in lower precision, lesson 59). Training is roughly three times the cost of a forward pass (forward + a backward that does about twice the work).
+- **Memory vs recomputation**: **activation (gradient) checkpointing** discards some cached activations and recomputes them during backward, trading about 30% more compute for much less memory. It's standard when training large models.
+- **Static vs dynamic graphs**: PyTorch builds the graph fresh on every forward pass (define-by-run), so Python control flow just works. Compilers (`torch.compile`, XLA) capture the graph once and optimise it.
+
+## Common mistakes
+
+<Callout type="warning" title="Copying weights between NumPy and PyTorch without transposing">
+
+PyTorch's `nn.Linear` stores its weight as $(d_{\text{out}}, d_{\text{in}})$; our NumPy convention is
+$(d_{\text{in}}, d_{\text{out}})$. For a square layer the copy fits without any error, and the network
+silently computes something else:
+
+</Callout>
+
+```python cell
+wrong = nn.Linear(2, 2)
+with torch.no_grad():
+    wrong.weight.copy_(torch.tensor(W1))         # forgot the .T
+    wrong.bias.copy_(torch.tensor(b1))
+print("NumPy z1:", (X[:1] @ W1 + b1).round(4), "| PyTorch z1 without transpose:", wrong(Xt[:1]).detach().numpy().round(4))
+```
+
+Fix: `weight.copy_(torch.tensor(W.T))`, and compare one forward pass against a hand calculation (cell 1) whenever you port weights.
+
+<Callout type="warning" title="A bias with the wrong shape broadcasts silently">
+
+A bias stored as a column `(d, 1)` instead of a row `(d,)` broadcasts against a `(n, d)` batch into an
+`(n, d)`-by-`(d, 1)` grid; when $n = d$ there is no error, just wrong numbers:
+
+</Callout>
+
+```python cell
+b1_column = b1.reshape(2, 1)
+right, wrong_b = X[:2] @ W1 + b1, X[:2] @ W1 + b1_column
+print("bias as a row:\n", right.round(2), "\nbias as a column:\n", wrong_b.round(2))
+```
+
+Fix: keep biases 1-D, and assert shapes in the forward pass (`assert Z.shape == (n, d_out)`) while
+developing; with a batch of 4 the same mistake would fail loudly, which is a reason to debug with a
+batch size different from every layer width.
+
+<Callout type="warning" title="Evaluating with the graph switched on">
+
+Running validation batches without `torch.no_grad()` records a graph for each one; if you also keep
+the outputs (say, appending `loss` rather than `loss.item()` to a list), every graph stays alive and
+memory grows until the GPU runs out:
+
+</Callout>
+
+```python cell
+kept = [mlp(torch.randn(256, 784)).sum() for _ in range(3)]
+print("each kept output still holds its graph:", all(k.grad_fn is not None for k in kept), "|", round(3 * saved_bytes(mlp, torch.randn(256, 784)) / 2**20, 2), "MiB pinned for 3 batches")
+```
+
+Fix: evaluate under `torch.no_grad()` (or `torch.inference_mode()`) and store `loss.item()`, a Python number.
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: X is (64, 784), W1 is (784, 256), W2 is (256, 10). What are the shapes of Z1, A1 and Z2?">
+
+$Z^{[1]}$ and $A^{[1]}$: $(64, 256)$; $Z^{[2]}$: $(64, 10)$, one row of 10 logits per example.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why does the backward pass need A[l−1], the input of layer l?">
+
+The gradient of the loss with respect to $W^{[l]}$ is $A^{[l-1]\top}\,\delta^{[l]}$: how much each weight matters depends on the value it was multiplied by during the forward pass (lesson 35).
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: training runs out of GPU memory but inference on the same batch doesn't. Why?">
+
+Training keeps every layer's activations for the backward pass, and their size scales with the batch. Inference discards each activation as soon as the next layer has used it.
+
+</Reveal>
+
+## Say it in an interview
+
+> "The forward pass computes each layer as $Z = A_{\text{prev}}W + b$, $A = g(Z)$, batched as matrix products,
+> and ends with the loss. Along the way it caches each layer's input and pre-activation, because backprop needs
+> them; autograd does this automatically by recording a computation graph of operations. Those cached activations
+> scale with batch size and usually dominate training memory, which is why we reduce batch size or use
+> activation checkpointing when we run out of memory, and why inference under no-grad is much lighter."
+
+<KeyTakeaways>
+
+- Layer $l$: $Z^{[l]} = A^{[l-1]}W^{[l]} + \mathbf{b}^{[l]}$, $A^{[l]} = g(Z^{[l]})$; the batch dimension never changes.
+- The forward pass caches $A^{[l-1]}$ and $Z^{[l]}$ for every layer; backprop consumes them.
+- Autograd's computation graph is the same pass, recorded as operation nodes (`AddmmBackward0`, `ReluBackward0`, …).
+- Cached activations grow with batch size; under `no_grad()` none are kept.
+- Port weights carefully: PyTorch's `nn.Linear.weight` is $(d_{\text{out}}, d_{\text{in}})$.
+
+</KeyTakeaways>
+
+<References>
+
+- David Rumelhart, Geoffrey Hinton, Ronald Williams, ["Learning representations by back-propagating errors"](https://doi.org/10.1038/323533a0), Nature (1986).
+- Christopher Olah, ["Calculus on Computational Graphs: Backpropagation"](https://colah.github.io/posts/2015-08-Backprop/) (2015).
+- Stanford CS231n, [Backpropagation, intuitions](https://cs231n.github.io/optimization-2/): computation graphs and staged computation.
+- PyTorch, [Autograd mechanics: saved tensors](https://pytorch.org/docs/stable/notes/autograd.html#saved-tensors) and [`torch.utils.checkpoint`](https://pytorch.org/docs/stable/checkpoint.html).
+
+</References>

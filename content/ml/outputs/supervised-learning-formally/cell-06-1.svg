@@ -1,0 +1,549 @@
+<svg role="img" aria-label="Figure: Too little capacity underfits, too much overfits" style="width:100%;height:auto;max-width:556px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 416.802812 271.190125" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="supervised-learning-formally-c6-1-figure_1">
+  <g id="supervised-learning-formally-c6-1-patch_1">
+   <path d="M 0 271.190125 
+L 416.802812 271.190125 
+L 416.802812 0 
+L 0 0 
+L 0 271.190125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="supervised-learning-formally-c6-1-axes_1">
+   <g id="supervised-learning-formally-c6-1-patch_2">
+    <path d="M 52.482813 232.990125 
+L 409.602813 232.990125 
+L 409.602813 22.318125 
+L 52.482813 22.318125 
+L 52.482813 232.990125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="supervised-learning-formally-c6-1-matplotlib.axis_1">
+    <g id="supervised-learning-formally-c6-1-xtick_1">
+     <g id="supervised-learning-formally-c6-1-line2d_1">
+      <path d="M 68.71554 232.990125 
+L 68.71554 22.318125 
+" clip-path="url(#supervised-learning-formally-c6-1-p9ff3d1fb2a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="supervised-learning-formally-c6-1-line2d_2">
+      <defs>
+       <path id="supervised-learning-formally-c6-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#supervised-learning-formally-c6-1-mb1acc0306a" x="68.71554" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="supervised-learning-formally-c6-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="68.71554" y="247.587781" transform="rotate(-0 68.71554 247.587781)">0.0</text>
+     </g>
+    </g>
+    <g id="supervised-learning-formally-c6-1-xtick_2">
+     <g id="supervised-learning-formally-c6-1-line2d_3">
+      <path d="M 133.646449 232.990125 
+L 133.646449 22.318125 
+" clip-path="url(#supervised-learning-formally-c6-1-p9ff3d1fb2a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="supervised-learning-formally-c6-1-line2d_4">
+      <g>
+       <use xlink:href="#supervised-learning-formally-c6-1-mb1acc0306a" x="133.646449" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="supervised-learning-formally-c6-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="133.646449" y="247.587781" transform="rotate(-0 133.646449 247.587781)">0.2</text>
+     </g>
+    </g>
+    <g id="supervised-learning-formally-c6-1-xtick_3">
+     <g id="supervised-learning-formally-c6-1-line2d_5">
+      <path d="M 198.577358 232.990125 
+L 198.577358 22.318125 
+" clip-path="url(#supervised-learning-formally-c6-1-p9ff3d1fb2a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="supervised-learning-formally-c6-1-line2d_6">
+      <g>
+       <use xlink:href="#supervised-learning-formally-c6-1-mb1acc0306a" x="198.577358" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="supervised-learning-formally-c6-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="198.577358" y="247.587781" transform="rotate(-0 198.577358 247.587781)">0.4</text>
+     </g>
+    </g>
+    <g id="supervised-learning-formally-c6-1-xtick_4">
+     <g id="supervised-learning-formally-c6-1-line2d_7">
+      <path d="M 263.508267 232.990125 
+L 263.508267 22.318125 
+" clip-path="url(#supervised-learning-formally-c6-1-p9ff3d1fb2a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="supervised-learning-formally-c6-1-line2d_8">
+      <g>
+       <use xlink:href="#supervised-learning-formally-c6-1-mb1acc0306a" x="263.508267" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="supervised-learning-formally-c6-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="263.508267" y="247.587781" transform="rotate(-0 263.508267 247.587781)">0.6</text>
+     </g>
+    </g>
+    <g id="supervised-learning-formally-c6-1-xtick_5">
+     <g id="supervised-learning-formally-c6-1-line2d_9">
+      <path d="M 328.439176 232.990125 
+L 328.439176 22.318125 
+" clip-path="url(#supervised-learning-formally-c6-1-p9ff3d1fb2a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="supervised-learning-formally-c6-1-line2d_10">
+      <g>
+       <use xlink:href="#supervised-learning-formally-c6-1-mb1acc0306a" x="328.439176" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="supervised-learning-formally-c6-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="328.439176" y="247.587781" transform="rotate(-0 328.439176 247.587781)">0.8</text>
+     </g>
+    </g>
+    <g id="supervised-learning-formally-c6-1-xtick_6">
+     <g id="supervised-learning-formally-c6-1-line2d_11">
+      <path d="M 393.370085 232.990125 
+L 393.370085 22.318125 
+" clip-path="url(#supervised-learning-formally-c6-1-p9ff3d1fb2a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="supervised-learning-formally-c6-1-line2d_12">
+      <g>
+       <use xlink:href="#supervised-learning-formally-c6-1-mb1acc0306a" x="393.370085" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="supervised-learning-formally-c6-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="393.370085" y="247.587781" transform="rotate(-0 393.370085 247.587781)">1.0</text>
+     </g>
+    </g>
+    <g id="supervised-learning-formally-c6-1-text_7">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="231.042812" y="261.587781" transform="rotate(-0 231.042812 261.587781)">x</text>
+    </g>
+   </g>
+   <g id="supervised-learning-formally-c6-1-matplotlib.axis_2">
+    <g id="supervised-learning-formally-c6-1-ytick_1">
+     <g id="supervised-learning-formally-c6-1-line2d_13">
+      <path d="M 52.482813 232.990125 
+L 409.602813 232.990125 
+" clip-path="url(#supervised-learning-formally-c6-1-p9ff3d1fb2a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="supervised-learning-formally-c6-1-line2d_14">
+      <defs>
+       <path id="supervised-learning-formally-c6-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#supervised-learning-formally-c6-1-m1d6ed24c6e" x="52.482813" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="supervised-learning-formally-c6-1-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="45.482813" y="236.788953" transform="rotate(-0 45.482813 236.788953)">−2.0</text>
+     </g>
+    </g>
+    <g id="supervised-learning-formally-c6-1-ytick_2">
+     <g id="supervised-learning-formally-c6-1-line2d_15">
+      <path d="M 52.482813 206.656125 
+L 409.602813 206.656125 
+" clip-path="url(#supervised-learning-formally-c6-1-p9ff3d1fb2a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="supervised-learning-formally-c6-1-line2d_16">
+      <g>
+       <use xlink:href="#supervised-learning-formally-c6-1-m1d6ed24c6e" x="52.482813" y="206.656125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="supervised-learning-formally-c6-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="45.482813" y="210.454953" transform="rotate(-0 45.482813 210.454953)">−1.5</text>
+     </g>
+    </g>
+    <g id="supervised-learning-formally-c6-1-ytick_3">
+     <g id="supervised-learning-formally-c6-1-line2d_17">
+      <path d="M 52.482813 180.322125 
+L 409.602813 180.322125 
+" clip-path="url(#supervised-learning-formally-c6-1-p9ff3d1fb2a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="supervised-learning-formally-c6-1-line2d_18">
+      <g>
+       <use xlink:href="#supervised-learning-formally-c6-1-m1d6ed24c6e" x="52.482813" y="180.322125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="supervised-learning-formally-c6-1-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="45.482813" y="184.120953" transform="rotate(-0 45.482813 184.120953)">−1.0</text>
+     </g>
+    </g>
+    <g id="supervised-learning-formally-c6-1-ytick_4">
+     <g id="supervised-learning-formally-c6-1-line2d_19">
+      <path d="M 52.482813 153.988125 
+L 409.602813 153.988125 
+" clip-path="url(#supervised-learning-formally-c6-1-p9ff3d1fb2a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="supervised-learning-formally-c6-1-line2d_20">
+      <g>
+       <use xlink:href="#supervised-learning-formally-c6-1-m1d6ed24c6e" x="52.482813" y="153.988125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="supervised-learning-formally-c6-1-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="45.482813" y="157.786953" transform="rotate(-0 45.482813 157.786953)">−0.5</text>
+     </g>
+    </g>
+    <g id="supervised-learning-formally-c6-1-ytick_5">
+     <g id="supervised-learning-formally-c6-1-line2d_21">
+      <path d="M 52.482813 127.654125 
+L 409.602813 127.654125 
+" clip-path="url(#supervised-learning-formally-c6-1-p9ff3d1fb2a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="supervised-learning-formally-c6-1-line2d_22">
+      <g>
+       <use xlink:href="#supervised-learning-formally-c6-1-m1d6ed24c6e" x="52.482813" y="127.654125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="supervised-learning-formally-c6-1-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="45.482813" y="131.452953" transform="rotate(-0 45.482813 131.452953)">0.0</text>
+     </g>
+    </g>
+    <g id="supervised-learning-formally-c6-1-ytick_6">
+     <g id="supervised-learning-formally-c6-1-line2d_23">
+      <path d="M 52.482813 101.320125 
+L 409.602813 101.320125 
+" clip-path="url(#supervised-learning-formally-c6-1-p9ff3d1fb2a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="supervised-learning-formally-c6-1-line2d_24">
+      <g>
+       <use xlink:href="#supervised-learning-formally-c6-1-m1d6ed24c6e" x="52.482813" y="101.320125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="supervised-learning-formally-c6-1-text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="45.482813" y="105.118953" transform="rotate(-0 45.482813 105.118953)">0.5</text>
+     </g>
+    </g>
+    <g id="supervised-learning-formally-c6-1-ytick_7">
+     <g id="supervised-learning-formally-c6-1-line2d_25">
+      <path d="M 52.482813 74.986125 
+L 409.602813 74.986125 
+" clip-path="url(#supervised-learning-formally-c6-1-p9ff3d1fb2a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="supervised-learning-formally-c6-1-line2d_26">
+      <g>
+       <use xlink:href="#supervised-learning-formally-c6-1-m1d6ed24c6e" x="52.482813" y="74.986125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="supervised-learning-formally-c6-1-text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="45.482813" y="78.784953" transform="rotate(-0 45.482813 78.784953)">1.0</text>
+     </g>
+    </g>
+    <g id="supervised-learning-formally-c6-1-ytick_8">
+     <g id="supervised-learning-formally-c6-1-line2d_27">
+      <path d="M 52.482813 48.652125 
+L 409.602813 48.652125 
+" clip-path="url(#supervised-learning-formally-c6-1-p9ff3d1fb2a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="supervised-learning-formally-c6-1-line2d_28">
+      <g>
+       <use xlink:href="#supervised-learning-formally-c6-1-m1d6ed24c6e" x="52.482813" y="48.652125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="supervised-learning-formally-c6-1-text_15">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="45.482813" y="52.450953" transform="rotate(-0 45.482813 52.450953)">1.5</text>
+     </g>
+    </g>
+    <g id="supervised-learning-formally-c6-1-ytick_9">
+     <g id="supervised-learning-formally-c6-1-line2d_29">
+      <path d="M 52.482813 22.318125 
+L 409.602813 22.318125 
+" clip-path="url(#supervised-learning-formally-c6-1-p9ff3d1fb2a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="supervised-learning-formally-c6-1-line2d_30">
+      <g>
+       <use xlink:href="#supervised-learning-formally-c6-1-m1d6ed24c6e" x="52.482813" y="22.318125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="supervised-learning-formally-c6-1-text_16">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="45.482813" y="26.116953" transform="rotate(-0 45.482813 26.116953)">2.0</text>
+     </g>
+    </g>
+    <g id="supervised-learning-formally-c6-1-text_17">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.797656" y="127.654125" transform="rotate(-90 14.797656 127.654125)">y</text>
+    </g>
+   </g>
+   <g id="supervised-learning-formally-c6-1-line2d_31">
+    <path d="M 68.71554 94.081777 
+L 393.370085 159.083523 
+L 393.370085 159.083523 
+" clip-path="url(#supervised-learning-formally-c6-1-p9ff3d1fb2a)" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="supervised-learning-formally-c6-1-line2d_32">
+    <path d="M 68.71554 147.767878 
+L 71.972943 140.668559 
+L 75.230347 133.981884 
+L 78.48775 127.699286 
+L 81.745154 121.812198 
+L 85.002557 116.312052 
+L 88.259961 111.190282 
+L 91.517364 106.438321 
+L 94.774768 102.047602 
+L 98.032171 98.009557 
+L 101.289574 94.315619 
+L 104.546978 90.957221 
+L 107.804381 87.925797 
+L 111.061785 85.212779 
+L 114.319188 82.809599 
+L 117.576592 80.707692 
+L 120.833995 78.898489 
+L 124.091399 77.373424 
+L 127.348802 76.12393 
+L 130.606206 75.141439 
+L 133.863609 74.417385 
+L 137.121013 73.9432 
+L 140.378416 73.710317 
+L 143.635819 73.71017 
+L 146.893223 73.93419 
+L 150.150626 74.373811 
+L 153.40803 75.020467 
+L 156.665433 75.865589 
+L 159.922837 76.900611 
+L 164.266041 78.561232 
+L 168.609246 80.523916 
+L 172.952451 82.768354 
+L 177.295655 85.27424 
+L 181.63886 88.021266 
+L 187.067866 91.763215 
+L 192.496871 95.810554 
+L 197.925877 100.12362 
+L 204.440684 105.594214 
+L 212.041292 112.296577 
+L 221.813503 121.252742 
+L 246.786929 144.354624 
+L 254.387537 151.01355 
+L 260.902344 156.434502 
+L 266.33135 160.697449 
+L 271.760356 164.686714 
+L 277.189362 168.362634 
+L 281.532566 171.051108 
+L 285.875771 173.49335 
+L 290.218975 175.669054 
+L 294.56218 177.557911 
+L 298.905385 179.139615 
+L 302.162788 180.112107 
+L 305.420192 180.891836 
+L 308.677595 181.470234 
+L 311.934999 181.838734 
+L 315.192402 181.98877 
+L 318.449806 181.911773 
+L 321.707209 181.599177 
+L 324.964612 181.042415 
+L 328.222016 180.232919 
+L 331.479419 179.162124 
+L 334.736823 177.82146 
+L 337.994226 176.202363 
+L 341.25163 174.296263 
+L 344.509033 172.094595 
+L 347.766437 169.588791 
+L 351.02384 166.770284 
+L 354.281244 163.630507 
+L 357.538647 160.160893 
+L 360.796051 156.352875 
+L 364.053454 152.197885 
+L 367.310857 147.687357 
+L 370.568261 142.812724 
+L 373.825664 137.565418 
+L 377.083068 131.936872 
+L 380.340471 125.91852 
+L 383.597875 119.501793 
+L 386.855278 112.678126 
+L 390.112682 105.438951 
+L 393.370085 97.775701 
+L 393.370085 97.775701 
+" clip-path="url(#supervised-learning-formally-c6-1-p9ff3d1fb2a)" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="supervised-learning-formally-c6-1-line2d_33">
+    <path d="M 68.71554 158.25543 
+L 70.887142 149.059444 
+L 73.058744 140.843273 
+L 75.230347 133.528316 
+L 77.401949 127.039853 
+L 79.573551 121.30699 
+L 81.745154 116.262603 
+L 83.916756 111.843272 
+L 86.088358 107.989215 
+L 88.259961 104.64422 
+L 90.431563 101.755565 
+L 92.603165 99.273946 
+L 94.774768 97.153391 
+L 96.94637 95.351178 
+L 99.117972 93.827747 
+L 101.289574 92.546607 
+L 103.461177 91.474245 
+L 106.71858 90.190915 
+L 109.975984 89.217312 
+L 113.233387 88.474997 
+L 117.576592 87.732797 
+L 124.091399 86.910783 
+L 158.837036 83.134311 
+L 163.18024 82.974557 
+L 167.523445 83.038722 
+L 170.780848 83.267046 
+L 174.038252 83.674577 
+L 177.295655 84.281972 
+L 180.553059 85.107894 
+L 183.810462 86.168588 
+L 187.067866 87.477512 
+L 190.325269 89.045021 
+L 193.582673 90.878106 
+L 196.840076 92.980193 
+L 200.09748 95.350989 
+L 203.354883 97.9864 
+L 206.612287 100.878495 
+L 209.86969 104.015535 
+L 214.212895 108.552033 
+L 218.556099 113.449605 
+L 223.985105 119.991714 
+L 230.499912 128.282633 
+L 247.87273 150.757878 
+L 253.301736 157.261371 
+L 257.644941 162.092913 
+L 260.902344 165.452384 
+L 264.159748 168.55549 
+L 267.417151 171.379207 
+L 270.674555 173.904658 
+L 273.931958 176.117581 
+L 277.189362 178.008727 
+L 280.446765 179.574214 
+L 283.704169 180.815775 
+L 286.961572 181.740933 
+L 290.218975 182.363047 
+L 293.476379 182.701255 
+L 296.733782 182.780256 
+L 299.991186 182.629945 
+L 303.248589 182.284872 
+L 307.591794 181.588741 
+L 314.106601 180.241676 
+L 322.79301 178.412017 
+L 327.136215 177.684133 
+L 331.479419 177.160867 
+L 335.822624 176.855222 
+L 341.25163 176.707092 
+L 347.766437 176.510878 
+L 351.02384 176.154054 
+L 353.195442 175.71089 
+L 355.367045 175.02976 
+L 357.538647 174.035146 
+L 359.710249 172.639431 
+L 361.881852 170.741791 
+L 362.967653 169.569341 
+L 364.053454 168.227014 
+L 365.139255 166.697958 
+L 366.225056 164.964262 
+L 367.310857 163.006913 
+L 368.396659 160.805754 
+L 369.48246 158.339439 
+L 370.568261 155.585386 
+L 371.654062 152.519731 
+L 373.825664 145.351443 
+L 375.997267 136.616124 
+L 378.168869 126.071559 
+L 380.340471 113.450042 
+L 382.512074 98.45655 
+L 384.683676 80.766838 
+L 386.855278 60.02544 
+L 389.026881 35.843579 
+L 391.198483 7.796975 
+L 391.81017 -1 
+L 391.81017 -1 
+" clip-path="url(#supervised-learning-formally-c6-1-p9ff3d1fb2a)" style="fill: none; stroke: var(--simple); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="supervised-learning-formally-c6-1-patch_3">
+    <path d="M 52.482813 232.990125 
+L 52.482813 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="supervised-learning-formally-c6-1-patch_4">
+    <path d="M 409.602813 232.990125 
+L 409.602813 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="supervised-learning-formally-c6-1-patch_5">
+    <path d="M 52.482813 232.990125 
+L 409.602813 232.990125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="supervised-learning-formally-c6-1-patch_6">
+    <path d="M 52.482813 22.318125 
+L 409.602813 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="supervised-learning-formally-c6-1-PathCollection_1">
+    <defs>
+     <path id="supervised-learning-formally-c6-1-mf5e824b907" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: var(--hard)"/>
+    </defs>
+    <g clip-path="url(#supervised-learning-formally-c6-1-p9ff3d1fb2a)">
+     <use xlink:href="#supervised-learning-formally-c6-1-mf5e824b907" x="77.662731" y="126.337206" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#supervised-learning-formally-c6-1-mf5e824b907" x="115.517613" y="87.9253" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#supervised-learning-formally-c6-1-mf5e824b907" x="169.953038" y="83.989455" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#supervised-learning-formally-c6-1-mf5e824b907" x="201.563899" y="92.901784" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#supervised-learning-formally-c6-1-mf5e824b907" x="206.150396" y="102.832814" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#supervised-learning-formally-c6-1-mf5e824b907" x="234.880757" y="134.643196" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#supervised-learning-formally-c6-1-mf5e824b907" x="243.426213" y="148.39244" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#supervised-learning-formally-c6-1-mf5e824b907" x="247.143629" y="146.510662" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#supervised-learning-formally-c6-1-mf5e824b907" x="313.346996" y="180.223528" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#supervised-learning-formally-c6-1-mf5e824b907" x="337.432949" y="177.071975" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#supervised-learning-formally-c6-1-mf5e824b907" x="376.698895" y="130.722745" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#supervised-learning-formally-c6-1-mf5e824b907" x="377.287899" y="133.178995" style="fill: var(--hard); stroke: var(--hard)"/>
+    </g>
+   </g>
+   <g id="supervised-learning-formally-c6-1-text_18">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="231.042812" y="16.318125" transform="rotate(-0 231.042812 16.318125)">Too little capacity underfits, too much overfits</text>
+   </g>
+   <g id="supervised-learning-formally-c6-1-legend_1">
+    <g id="supervised-learning-formally-c6-1-PathCollection_2">
+     <g>
+      <use xlink:href="#supervised-learning-formally-c6-1-mf5e824b907" x="71.482812" y="173.960437" style="fill: var(--hard); stroke: var(--hard)"/>
+     </g>
+    </g>
+    <g id="supervised-learning-formally-c6-1-text_19">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="89.482812" y="176.585437" transform="rotate(-0 89.482812 176.585437)">12 training points</text>
+    </g>
+    <g id="supervised-learning-formally-c6-1-line2d_34">
+     <path d="M 61.482813 188.086219 
+L 71.482812 188.086219 
+L 81.482812 188.086219 
+" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="supervised-learning-formally-c6-1-text_20">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="89.482812" y="191.586219" transform="rotate(-0 89.482812 191.586219)">degree 1</text>
+    </g>
+    <g id="supervised-learning-formally-c6-1-line2d_35">
+     <path d="M 61.482813 203.087 
+L 71.482812 203.087 
+L 81.482812 203.087 
+" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="supervised-learning-formally-c6-1-text_21">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="89.482812" y="206.587" transform="rotate(-0 89.482812 206.587)">degree 3</text>
+    </g>
+    <g id="supervised-learning-formally-c6-1-line2d_36">
+     <path d="M 61.482813 218.087781 
+L 71.482812 218.087781 
+L 81.482812 218.087781 
+" style="fill: none; stroke: var(--simple); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="supervised-learning-formally-c6-1-text_22">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="89.482812" y="221.587781" transform="rotate(-0 89.482812 221.587781)">degree 9</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="supervised-learning-formally-c6-1-p9ff3d1fb2a">
+   <rect x="52.482813" y="22.318125" width="357.12" height="210.672"/>
+  </clipPath>
+ </defs>
+</svg>

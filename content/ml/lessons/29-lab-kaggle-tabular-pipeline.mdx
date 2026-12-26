@@ -1,0 +1,361 @@
+---
+title: "Lab D: A Kaggle tabular pipeline"
+summary: The full competition workflow on a customer-churn dataset. Explore, engineer features, set up stratified cross-validation, compare logistic regression, an SVM, a random forest, XGBoost, LightGBM and CatBoost on one leaderboard, blend the best out-of-fold predictions, handle class imbalance, train on the GPU, and write submission.csv.
+estimatedMinutes: 60
+difficulty: medium
+section: Classical supervised algorithms
+kind: lab
+hardware: cpu-gpu
+objectives:
+  - Build a leak-free cross-validation setup and use it to compare six model families fairly
+  - Engineer features and handle missing values and categories for linear and tree models
+  - Blend models using out-of-fold predictions and choose a decision threshold for an imbalanced target
+  - Produce a Kaggle-style submission file and check it once against held-out labels
+prerequisites:
+  - Validation & hyperparameter tuning
+  - XGBoost, LightGBM, CatBoost & stacking
+tags:
+  [lab, kaggle, tabular, cross-validation, xgboost, lightgbm, catboost, ensemble, imbalanced-data]
+---
+
+## Goal
+
+A telecom company wants to know which customers will cancel (**churn**) next month, so its retention
+team can call them first. You get 12,000 customers with contract details, charges and support history;
+about a third churned. As in a Kaggle competition, you'll build models on the labelled **train** set and
+submit probabilities for a **test** set whose labels are hidden until the end. The metric is ROC AUC.
+
+The data is generated in the first cells (offline, reproducible), with the usual problems: a missing
+column, text categories, a high-cardinality region code, and an imbalanced target.
+
+<KaggleSettings
+  accelerator="GPU T4 ×1 (optional; the GPU step falls back to CPU)"
+  internet="Off"
+  runtime="about 2 minutes"
+/>
+
+## Steps
+
+### Step 1: Setup
+
+```python cell
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import torch
+import xgboost as xgb
+import lightgbm as lgb
+import catboost as cb
+import sklearn
+
+SEED = 21
+rng = np.random.default_rng(SEED)
+pd.set_option("display.precision", 3)
+print(f"scikit-learn {sklearn.__version__} | xgboost {xgb.__version__} | lightgbm {lgb.__version__} | catboost {cb.__version__}")
+print("GPU:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "none (CPU only)")
+```
+
+### Step 2: Get the data
+
+```python cell
+n = 12_000
+tenure = np.clip(rng.exponential(24, n), 1, 72).round()
+contract = rng.choice(["month-to-month", "one year", "two year"], n, p=[0.55, 0.25, 0.20])
+internet = rng.choice(["fiber", "dsl", "none"], n, p=[0.45, 0.35, 0.20])
+payment = rng.choice(["electronic check", "card", "bank transfer", "mailed check"], n, p=[0.35, 0.25, 0.25, 0.15])
+monthly = np.round(20 + 50 * (internet == "fiber") + 25 * (internet == "dsl") + rng.normal(15, 10, n), 2).clip(18, 120)
+calls = rng.poisson(1 + 1.5 * (internet == "fiber"), n)
+senior = (rng.random(n) < 0.16).astype(int)
+region = rng.integers(0, 60, n)
+region_effect = rng.normal(0, 0.5, 60)
+total = np.round(monthly * tenure * rng.uniform(0.9, 1.05, n), 2)
+total[rng.random(n) < 0.04] = np.nan                     # 4% missing in the export
+
+logit = (-1.6 + 1.3 * (contract == "month-to-month") - 0.9 * (contract == "two year") - 0.035 * tenure
+         + 0.6 * (internet == "fiber") + 0.45 * (payment == "electronic check") + 0.28 * calls
+         + 0.012 * (monthly - 65) + 0.3 * senior + region_effect[region]
+         + 0.6 * (contract == "month-to-month") * (calls >= 3))
+churn = (rng.random(n) < 1 / (1 + np.exp(-logit))).astype(int)
+
+df = pd.DataFrame({"customer_id": np.arange(100_000, 100_000 + n), "tenure_months": tenure, "contract": contract,
+                   "internet": internet, "payment": payment, "monthly_charges": monthly, "total_charges": total,
+                   "support_calls": calls, "senior": senior, "region": [f"R{r:02d}" for r in region], "churn": churn})
+train_df = df.sample(frac=0.75, random_state=SEED)
+test_df = df.drop(train_df.index)
+train_df.to_csv("train.csv", index=False)
+test_df.drop(columns="churn").to_csv("test.csv", index=False)
+test_df[["customer_id", "churn"]].to_csv("test_labels_hidden.csv", index=False)      # the "private leaderboard"
+train = pd.read_csv("train.csv")
+test = pd.read_csv("test.csv")
+print(f"train {train.shape}, test {test.shape} (no churn column)")
+train.head()
+```
+
+- From here on only `train.csv` and `test.csv` are used, like on Kaggle. The hidden labels are read once, in step 13.
+
+### Step 3: First look
+
+```python cell
+print(f"churn rate {train['churn'].mean():.1%}")
+print("missing values:", train.isna().sum()[lambda s: s > 0].to_dict())
+print("distinct regions:", train["region"].nunique())
+train.describe().loc[["mean", "min", "max"]]
+```
+
+- About 36% churn: imbalanced, though not extremely. `total_charges` has missing values; `region` has 60 codes.
+
+### Step 4: Explore
+
+```python cell
+fig, axes = plt.subplots(1, 3, figsize=(10, 3.2))
+for ax, col in zip(axes, ["contract", "internet", "payment"]):
+    rate = train.groupby(col)["churn"].mean().sort_values()
+    ax.barh(rate.index, rate.values, color="C0")
+    ax.set_title(col)
+    ax.set_xlim(0, 0.5)
+fig.suptitle("Churn rate by category")
+plt.show()
+print(train.groupby(pd.cut(train["tenure_months"], [0, 6, 12, 24, 48, 72]), observed=True)["churn"].mean().round(3).to_string())
+```
+
+- Month-to-month contracts, fibre internet and electronic-check payments churn far more; churn falls steeply with tenure. Strong, mostly monotone signals.
+
+### Step 5: Features
+
+```python cell
+def add_features(d):
+    d = d.copy()
+    d["total_charges"] = d["total_charges"].fillna(d["monthly_charges"] * d["tenure_months"])   # rule, not a statistic
+    d["avg_charge"] = d["total_charges"] / d["tenure_months"]
+    d["new_customer"] = (d["tenure_months"] <= 6).astype(int)
+    d["many_calls"] = (d["support_calls"] >= 3).astype(int)
+    return d
+
+X = add_features(train).drop(columns=["customer_id", "churn"])
+y = train["churn"].to_numpy()
+X_test = add_features(test).drop(columns=["customer_id"])
+categorical = ["contract", "internet", "payment", "region"]
+numeric = [c for c in X.columns if c not in categorical]
+print("numeric:", numeric)
+print("categorical:", categorical)
+```
+
+- The missing totals are filled with a **rule** (monthly × tenure), which uses only the row itself, so it can't leak information between rows or folds.
+- `many_calls` encodes a hunch from the domain (frustrated month-to-month customers); trees can find such interactions alone, linear models can't.
+
+### Step 6: One CV setup for every model
+
+```python cell
+from sklearn.model_selection import StratifiedKFold
+
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED)
+folds = list(cv.split(X, y))
+
+def cv_oof(make_model, X_in, fit_kwargs=None):
+    """Out-of-fold probabilities: each row is predicted by the model that didn't train on it."""
+    oof = np.zeros(len(X_in))
+    for tr_idx, va_idx in folds:
+        model = make_model()
+        model.fit(X_in.iloc[tr_idx], y[tr_idx], **(fit_kwargs or {}))
+        oof[va_idx] = model.predict_proba(X_in.iloc[va_idx])[:, 1]
+    return oof
+
+print("fold sizes:", [len(v) for _, v in folds], "| churn rate per fold:", [round(float(y[v].mean()), 3) for _, v in folds])
+```
+
+- Every model is scored on the **same** five folds, so differences come from the models, not the splits (lesson 17). Keeping the out-of-fold predictions lets us blend later without leakage.
+
+### Step 7: The leaderboard
+
+```python cell
+from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler
+from sklearn.calibration import CalibratedClassifierCV
+from sklearn.svm import SVC
+
+linear_prep = ColumnTransformer([("num", StandardScaler(), numeric),
+                                 ("cat", OneHotEncoder(handle_unknown="ignore"), categorical)])
+tree_prep = ColumnTransformer([("num", "passthrough", numeric),
+                               ("cat", OrdinalEncoder(handle_unknown="use_encoded_value", unknown_value=-1), categorical)])
+X_cat = X.assign(**{c: X[c].astype("category") for c in categorical})          # for LightGBM / CatBoost
+
+candidates = {
+    "logistic regression": (lambda: make_pipeline(linear_prep, LogisticRegression(C=0.5, max_iter=2000)), X, None),
+    "SVM (RBF, Platt)": (lambda: make_pipeline(linear_prep, CalibratedClassifierCV(SVC(C=1.0), method="sigmoid", ensemble=False)), X, None),
+    "random forest": (lambda: make_pipeline(tree_prep, RandomForestClassifier(400, min_samples_leaf=5, n_jobs=-1, random_state=SEED)), X, None),
+    "XGBoost": (lambda: make_pipeline(tree_prep, xgb.XGBClassifier(n_estimators=400, learning_rate=0.05, max_depth=4, subsample=0.8,
+                                                                    colsample_bytree=0.8, random_state=SEED)), X, None),
+    "LightGBM": (lambda: lgb.LGBMClassifier(n_estimators=400, learning_rate=0.05, num_leaves=15, min_child_samples=40,
+                                            subsample=0.8, subsample_freq=1, colsample_bytree=0.8, verbose=-1, random_state=SEED), X_cat, None),
+    "CatBoost": (lambda: cb.CatBoostClassifier(iterations=600, learning_rate=0.05, depth=5, verbose=0, random_seed=SEED,
+                                               allow_writing_files=False, cat_features=categorical), X, None),
+}
+oof, rows = {}, []
+for name, (make, X_in, kw) in candidates.items():
+    oof[name] = cv_oof(make, X_in, kw)
+    fold_auc = [roc_auc_score(y[v], oof[name][v]) for _, v in folds]
+    rows.append({"model": name, "CV ROC AUC": np.mean(fold_auc), "± fold std": np.std(fold_auc, ddof=1)})
+board = pd.DataFrame(rows).sort_values("CV ROC AUC", ascending=False).reset_index(drop=True)
+board.round(4)
+```
+
+- **Logistic regression wins**, with CatBoost close behind. Most of the churn signal is additive on the log-odds scale (the generator in step 2 is), which is exactly what logistic regression models once categories are one-hot encoded; the boosters spend capacity looking for structure that is mostly not there. The forest and the SVM trail.
+- That is a common result on real tabular data with few, strong, monotone signals: always keep a well-prepared linear model on the leaderboard.
+- The SVM's probabilities come from `CalibratedClassifierCV(SVC(), ensemble=False)`: scikit-learn 1.9 deprecated `SVC(probability=True)`, which did the same Platt scaling internally.
+- Compare the gaps with the fold standard deviation before declaring a winner: differences smaller than about one fold-std are noise.
+
+### Step 8: Blend the best out-of-fold predictions
+
+```python cell
+from scipy.stats import rankdata
+
+top3 = board["model"].head(3).tolist()
+blend_mean = np.mean([oof[m] for m in top3], axis=0)
+blend_rank = np.mean([rankdata(oof[m]) for m in top3], axis=0)          # AUC only cares about the ranking
+print("blending:", top3)
+for name, p in [("best single", oof[top3[0]]), ("mean of probabilities", blend_mean), ("mean of ranks", blend_rank)]:
+    print(f"{name:22s} OOF ROC AUC {roc_auc_score(y, p):.4f}")
+print("correlation of the best model's OOF predictions with the other two:", np.corrcoef([oof[m] for m in top3]).round(3)[0, 1:])
+use_blend = roc_auc_score(y, blend_mean) > roc_auc_score(y, oof[top3[0]])
+chosen = top3 if use_blend else top3[:1]
+best_oof = blend_mean if use_blend else oof[top3[0]]
+print("submit:", "the blend of " + ", ".join(chosen) if use_blend else f"{chosen[0]} alone")
+```
+
+- Here the blend is **worse** than the best single model. The three models' predictions are highly correlated (they rank customers almost identically), so averaging can't cancel much, and it mixes in two slightly weaker models. Lesson 23's formula in action: with $\rho$ near 1, averaging buys nothing.
+- Blending usually adds a little when models are similarly strong and make different mistakes. Because these are **out-of-fold** predictions, we can check that honestly, and the code chooses: blend only if it beats the best single model.
+
+### Step 9: Imbalance: threshold vs class weights
+
+The retention team can call about 25% of customers. Which ones, and how many churners will that catch?
+
+```python cell
+from sklearn.metrics import f1_score, precision_score, recall_score
+
+p_blend = best_oof
+t_quota = np.quantile(p_blend, 0.75)                                    # call the top 25%
+t_f1 = max(np.linspace(0.05, 0.8, 76), key=lambda t: f1_score(y, p_blend >= t))
+for name, t in [("default 0.5", 0.5), ("best F1 (on OOF)", t_f1), ("top-25% quota", t_quota)]:
+    pred = p_blend >= t
+    print(f"{name:17s} t = {t:.3f}: call {pred.mean():5.1%} | precision {precision_score(y, pred):.3f} | recall {recall_score(y, pred):.3f} | F1 {f1_score(y, pred):.3f}")
+
+weighted = cv_oof(lambda: lgb.LGBMClassifier(n_estimators=400, learning_rate=0.05, num_leaves=15, min_child_samples=40,
+                                             class_weight="balanced", verbose=-1, random_state=SEED), X_cat)
+print(f"\nLightGBM with class_weight='balanced': OOF AUC {roc_auc_score(y, weighted):.4f} (vs {roc_auc_score(y, oof['LightGBM']):.4f}) | mean predicted {weighted.mean():.3f} vs actual {y.mean():.3f}")
+```
+
+- The default 0.5 happens to call 30% of customers, more than the team can handle. The business constraint (call 25%) sets the threshold directly: the top quarter by predicted risk, where about 3 in 4 calls reach a real churner. Without a quota, the F1-optimal threshold calls 47% and catches almost four in five churners (lesson 15).
+- Class weighting barely changes the ranking (AUC) and inflates the probabilities (lesson 15, Lab C). Moving the threshold is the simpler fix. Oversampling methods like SMOTE do something similar to class weights and rarely beat a well-chosen threshold for gradient-boosted trees.
+
+### Step 10: Train the final models on all training data (one on the GPU)
+
+```python gpu cell
+device = "cuda" if torch.cuda.is_available() else "cpu"
+final = {}
+for name in top3:
+    make, X_in, kw = candidates[name]
+    final[name] = make()
+    if name == "XGBoost":
+        final[name].set_params(xgbclassifier__device=device)          # train the XGBoost pipeline on the GPU
+    final[name].fit(X_in, y, **(kw or {}))
+    if name == "XGBoost":
+        final[name].set_params(xgbclassifier__device="cpu")           # predict on CPU (NumPy) data
+print({name: type(m).__name__ for name, m in final.items()}, "| XGBoost trained on", device if "XGBoost" in top3 else "(not in the top 3)")
+print("the submission uses:", chosen)
+```
+
+- Cross-validation was for choosing; the final models train on all 9,000 labelled rows. All three are trained so you can experiment with them (XGBoost on the GPU, which gives the same model as the CPU, only faster at scale); the submission uses what step 8 chose.
+
+### Step 11: Write submission.csv
+
+```python cell
+X_test_cat = X_test.assign(**{c: pd.Categorical(X_test[c], categories=X_cat[c].cat.categories) for c in categorical})
+test_inputs = {"LightGBM": X_test_cat}
+test_pred = np.mean([final[m].predict_proba(test_inputs.get(m, X_test))[:, 1] for m in chosen], axis=0)
+submission = pd.DataFrame({"customer_id": test["customer_id"], "churn_probability": test_pred.round(5)})
+submission.to_csv("submission.csv", index=False)
+print(f"submission.csv: {len(submission)} rows, probabilities {test_pred.min():.3f}–{test_pred.max():.3f}")
+submission.head()
+```
+
+- The LightGBM model needs the same category codes it saw in training, so the test categories are aligned to the training ones (a common cause of silently wrong submissions).
+
+### Step 12: What drives churn?
+
+```python cell
+from sklearn.inspection import permutation_importance
+
+X_tr_i, X_va_i = X_cat.iloc[folds[0][0]], X_cat.iloc[folds[0][1]]
+lgbm = candidates["LightGBM"][0]().fit(X_tr_i, y[folds[0][0]])
+perm = permutation_importance(lgbm, X_va_i, y[folds[0][1]], scoring="roc_auc", n_repeats=10, random_state=SEED)
+pd.Series(perm.importances_mean, index=X_cat.columns).sort_values(ascending=False).head(8).round(4).to_frame("AUC drop when shuffled")
+```
+
+- Contract type and tenure lead, as the exploration suggested. Permutation importance on held-out data (lesson 22) is what you'd show the business, with the caveat that it describes the model, not causes.
+
+### Step 13: The private leaderboard (once)
+
+```python cell
+hidden = pd.read_csv("test_labels_hidden.csv")
+merged = submission.merge(hidden, on="customer_id")
+print(f"test ROC AUC {roc_auc_score(merged['churn'], merged['churn_probability']):.4f} | CV estimate {roc_auc_score(y, best_oof):.4f}")
+```
+
+- The test score lands close to the cross-validated estimate: the CV setup was honest. On Kaggle this is the moment the private leaderboard is revealed; a big drop here usually means leakage or a shift between train and test.
+
+## Try it yourself
+
+1. Remove the `many_calls` feature. Which models lose the most, linear or trees? Why?
+2. Replace the random 5-fold split with `KFold(shuffle=False)` on data sorted by churn. What happens to the leaderboard's fold standard deviations?
+3. Add a blend weight search: try weights for the top 3 on the OOF predictions. Does any weighting beat logistic regression alone by more than the fold std?
+4. Use CatBoost on the GPU (`task_type="GPU"`) and compare its CV AUC with the CPU run.
+
+## Checkpoint questions
+
+<Reveal kind="hint" label="Why are all models scored on the same five folds?">
+
+So the comparison is paired: every model faces exactly the same train/validation splits, and differences reflect the models, not luck in the splits. It also gives aligned out-of-fold predictions for blending.
+
+</Reveal>
+
+<Reveal kind="hint" label="Why can logistic regression keep up with the boosting libraries here?">
+
+The churn signal is mostly additive in the log-odds (contract, tenure, internet, payment each add a fixed amount), which is exactly what logistic regression models once the categories are one-hot encoded. Boosting's advantage grows with strong interactions and non-monotone effects.
+
+</Reveal>
+
+<Reveal kind="hint" label="Why blend out-of-fold predictions rather than predictions on the training rows?">
+
+Training-row predictions are optimistic (each model saw those rows), so a blend tuned on them would favour the most overfitted model. Out-of-fold predictions behave like predictions on new data.
+
+</Reveal>
+
+<Reveal kind="hint" label="The test AUC came out slightly different from the CV estimate. Should you retune on the test labels?">
+
+No. The test set is the final check; small differences are expected sampling noise (3,000 customers). Retuning on it would make the reported score optimistic.
+
+</Reveal>
+
+<KeyTakeaways>
+
+- One fixed, stratified CV split for every model makes the leaderboard fair and gives out-of-fold predictions for free.
+- Keep a well-prepared linear model on the leaderboard: on additive signals it can beat the boosters. Linear models need scaling and one-hot encoding; tree models need neither.
+- Blend only when out-of-fold predictions show it helps: highly correlated models gain nothing from averaging.
+- For imbalanced targets, choose the threshold from the business constraint; class weights rarely improve the ranking.
+- Test once at the end; agreement with CV is the sign of an honest pipeline.
+
+</KeyTakeaways>
+
+<References>
+
+- Kaggle, [Telco Customer Churn](https://www.kaggle.com/datasets/blastchar/telco-customer-churn) (IBM sample data): the real dataset this lab is modelled on.
+- Kaggle Learn, [Intermediate Machine Learning](https://www.kaggle.com/learn/intermediate-machine-learning) (pipelines, cross-validation, XGBoost).
+- Anthony Goldbloom, Ben Hamner and the Kaggle team, ["How to win a data science competition"](https://www.coursera.org/learn/competitive-data-science) course materials: validation strategies and ensembling.
+- scikit-learn user guide, [ColumnTransformer](https://scikit-learn.org/stable/modules/compose.html#columntransformer-for-heterogeneous-data) and [Tuning the decision threshold](https://scikit-learn.org/stable/modules/classification_threshold.html).
+- Nitesh Chawla et al., ["SMOTE: Synthetic Minority Over-sampling Technique"](https://doi.org/10.1613/jair.953), JAIR (2002).
+
+</References>

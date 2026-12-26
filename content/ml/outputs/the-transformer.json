@@ -1,0 +1,123 @@
+{
+  "module": "ml",
+  "lesson": "the-transformer",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "bd8b14dcbd7af887",
+      "stdout": "no mask: weights\n[[0.4011 0.1978 0.4011]\n [0.4011 0.4011 0.1978]\n [0.5035 0.2483 0.2483]]\noutputs\n[[3.     4.    ]\n [2.5933 3.5933]\n [2.4895 3.4895]]\nmatches F.scaled_dot_product_attention: True\ncausal: weights\n[[1.     0.     0.    ]\n [0.5    0.5    0.    ]\n [0.5035 0.2483 0.2483]]\noutputs\n[[1.     2.    ]\n [2.     3.    ]\n [2.4895 3.4895]]\nmatches F.scaled_dot_product_attention: True\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "8306d011f197592b",
+      "stdout": "d_k =   4,   raw: score std   1.98 | average largest softmax weight 0.494\nd_k =   4, ÷√d_k: score std   0.99 | average largest softmax weight 0.304\nd_k =  64,   raw: score std   7.99 | average largest softmax weight 0.857\nd_k =  64, ÷√d_k: score std   1.00 | average largest softmax weight 0.321\nd_k = 512,   raw: score std  22.71 | average largest softmax weight 0.953\nd_k = 512, ÷√d_k: score std   1.00 | average largest softmax weight 0.319\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.04,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "c68f53836f5184c1",
+      "stdout": "scratch = nn.MultiheadAttention (to 1e-6): output True, weights True\n4 heads of d_k = 4; parameters 1024 = 4 · d_model² = 1024\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "585b50284d408bb3",
+      "stdout": "    no mask: change in each token's output [0.822 0.807 0.452 0.489 0.347 2.211]\ncausal mask: change in each token's output [0.    0.    0.    0.    0.    2.211]\nmask:\n tensor([[0., -inf, -inf, -inf, -inf, -inf],\n        [0., 0., -inf, -inf, -inf, -inf],\n        [0., 0., 0., -inf, -inf, -inf],\n        [0., 0., 0., 0., -inf, -inf],\n        [0., 0., 0., 0., 0., -inf],\n        [0., 0., 0., 0., 0., 0.]])\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "79c0f085cc7ae58f",
+      "stdout": "dot product with position 10, at offsets 0, 1, 2, 5, 20: [16.0, 15.31, 13.73, 11.78, 10.47]\ndot product with position 30, at the same offsets:       [16.0, 15.31, 13.73, 11.78, 10.47]\n",
+      "result": null,
+      "images": [
+        "cell-05-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "88b72ab820d26625",
+      "stdout": "self-attention layer, no positions: output of shuffled input = shuffled output: True\nwith positional encodings added: False\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "366ad716b2e8ad32",
+      "stdout": "     n     d | sequential steps: RNN, transformer layer | multiply-adds: RNN n·d², attention n²·d\n   128   512 |              128,                 1 |     33,554,432 vs        8,388,608\n  1024   512 |            1,024,                 1 |    268,435,456 vs      536,870,912\n  8192   512 |            8,192,                 1 |  2,147,483,648 vs   34,359,738,368\n'Attention is all you need' base model: 44.1M parameters | encoder block 3,152,384 | decoder block 4,204,032 (adds cross-attention)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.26,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "86bb9e66b0e0b070",
+      "stdout": "positional encoding on : digit accuracy 99.9% | whole sequence right 99.0%\npositional encoding off: digit accuracy 25.9% | whole sequence right 0.0%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 47.93,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "aa790536cc425a99",
+      "stdout": "nn.MultiheadAttention(attn_mask=future) = causal attention: True\nF.scaled_dot_product_attention(attn_mask=future) = causal attention: False\nSDPA's output for the last token (nothing allowed): [0. 0. 0. 0. 0. 0. 0. 0.]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 10,
+      "hash": "72a1318ce5953db6",
+      "stdout": "d_k =  16, scaled  : mean largest weight 0.104 | keys that receive a gradient 85%\nd_k =  16, unscaled: mean largest weight 0.556 | keys that receive a gradient 21%\nd_k = 256, scaled  : mean largest weight 0.105 | keys that receive a gradient 89%\nd_k = 256, unscaled: mean largest weight 0.911 | keys that receive a gradient 6%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

@@ -1,0 +1,426 @@
+---
+title: Training in practice
+summary: "The habits that make deep-learning projects work: start from a baseline, overfit one batch first, read loss curves, compare against human-level error, split errors into bias, variance and data mismatch with a train-dev set, do error analysis, prioritise hyperparameters, make runs reproducible, and use the GPU properly (devices, pinned memory, batch size vs memory, mixed precision)."
+estimatedMinutes: 30
+difficulty: medium
+section: Neural networks & deep learning
+hardware: cpu-gpu
+objectives:
+  - Debug a new model with sanity checks (initial loss, overfitting one batch) before full training
+  - Diagnose a training run from its loss curves and decide what to change
+  - Split the error into avoidable bias, variance and data mismatch using human-level error and a train-dev set
+  - Run error analysis to decide what to work on next
+  - Move training to a GPU, choose a batch size that fits memory, and use mixed precision correctly
+prerequisites:
+  - Optimizers & learning-rate schedules
+  - Regularisation for deep nets
+  - Validation & hyperparameter tuning
+tags:
+  [
+    training,
+    debugging,
+    loss-curves,
+    error-analysis,
+    bias-variance,
+    train-dev,
+    reproducibility,
+    gpu,
+    mixed-precision,
+  ]
+---
+
+## Analogy
+
+A good mechanic doesn't rebuild an engine because the car "feels slow". They run **cheap checks
+first** (is there fuel, does it start, does the warning light come on), **read the gauges** (the loss
+curves), **compare with a reference car** (human-level performance), and only then decide whether the
+problem is the engine (the model), the fuel (the data) or the road (a different distribution in
+production). Most wasted time in deep learning comes from skipping the cheap checks.
+
+Where it breaks down: a car comes with a manual; for a new model the baseline and the reference
+level are things you have to build yourself.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Baseline**: the simplest reasonable model (majority class, logistic regression, a small pretrained net) that every later model must beat.
+- **Sanity checks**: the initial loss should be $\approx \ln K$ for $K$ balanced classes; a model must be able to **overfit one small batch** to near-zero loss. If it can't, there's a bug.
+- **Human-level error**: how well people (ideally a team of experts) do; a proxy for **Bayes error**, the lowest error any model could reach.
+- **Avoidable bias** = training error − human-level error. **Variance** = train-dev error − training error. **Data mismatch** = dev error − train-dev error.
+- **Train-dev set**: held-out data from the **training** distribution. Needed when the dev/test data come from a different distribution (the one you care about) than most of the training data.
+- **Error analysis**: inspect ~100 misclassified dev examples, group them by cause, and count, to find the most valuable fix.
+- **Mixed precision**: run most operations in float16 or bfloat16 (half the memory, much faster on modern GPUs) while keeping a float32 copy of the weights.
+
+</Callout>
+
+Andrew Ng's "advice for applying machine learning" and "structuring ML projects" boil down to this:
+measure first, then change the thing the measurement points to, one thing at a time.
+
+## See it
+
+<LossCurveDoctorViz />
+
+What to notice: every shape points to a different fix. A flat curve at $\ln K$ is a bug, not a
+learning-rate problem; a rising validation curve is overfitting, not "train longer"; a training curve
+that explodes is the learning rate, not the model.
+
+## The formulas
+
+<Formula title="Splitting the error (Ng's decomposition)">
+
+$$
+\underbrace{E_{\text{dev}} - E_{\text{human}}}_{\text{total gap}}
+= \underbrace{(E_{\text{train}} - E_{\text{human}})}_{\text{avoidable bias}}
++ \underbrace{(E_{\text{train-dev}} - E_{\text{train}})}_{\text{variance}}
++ \underbrace{(E_{\text{dev}} - E_{\text{train-dev}})}_{\text{data mismatch}}
+$$
+
+<InPlainWords>
+
+- Each gap has its own fixes. **Avoidable bias**: a bigger model, train longer, better optimizer, fewer regularisers. **Variance**: more data, augmentation, regularisation (lesson 38). **Data mismatch**: collect or synthesise training data that looks like the dev data, or analyse what differs.
+- Work on the biggest term first. Without a train-dev set you can't tell variance from data mismatch: both show up as "dev error is worse than training error".
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Two sanity numbers">
+
+$$
+\mathcal{L}_{\text{initial}} \approx -\ln\frac{1}{K} = \ln K,
+\qquad
+\operatorname{SE}(\widehat{\text{acc}}) = \sqrt{\frac{\widehat{\text{acc}}\,(1 - \widehat{\text{acc}})}{n}}
+$$
+
+<InPlainWords>
+
+- A freshly initialised classifier should predict roughly uniform probabilities, so its cross-entropy is about $\ln K$ ($2.303$ for 10 classes). Much higher means badly scaled outputs or a wrong loss; exactly $\ln K$ forever means nothing is learning.
+- Accuracy measured on $n$ examples has a standard error; two models whose accuracies differ by less than about two standard errors may not really differ. Small validation sets make every comparison noisy.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="what to work on next">
+
+A photo-classification app: human error 1%, training error 8%, train-dev error 10%, dev error (photos from users' phones) 20%.
+
+- Avoidable bias $= 8 - 1 = 7$ points; variance $= 10 - 8 = 2$; data mismatch $= 20 - 10 = 10$.
+- The biggest term is data mismatch: the training photos (say, web images) don't look like phone photos. Fix that first (collect phone photos, simulate their blur and lighting), then the avoidable bias (bigger model), and leave regularisation for later.
+
+**Sanity numbers**: 10 classes → initial loss $\ln 10 = 2.303$. Validation accuracy 0.90 measured on 500 images: standard error $\sqrt{0.9 \cdot 0.1 / 500} = 0.0134$, so "0.90 vs 0.91" is within noise; on 10,000 images the standard error is $0.003$.
+
+</WorkedExample>
+
+## Algorithm
+
+A training workflow that wastes the least time:
+
+1. **Baseline** first; set up the evaluation (metric, splits, train-dev set if distributions differ).
+2. **Sanity checks**: initial loss ≈ $\ln K$; overfit 1–2 batches to near-zero loss; look at a few inputs and labels after preprocessing.
+3. **Train** with a known-good recipe (AdamW, warmup + cosine, He init, normalisation); log training and validation curves per epoch and the gradient norm.
+4. **Diagnose** from the curves and the bias / variance / mismatch split; change one thing.
+5. **Error analysis** on the dev set to pick the next improvement.
+6. **Hyperparameter priority** (Ng): learning rate first; then momentum/β, batch size, width; then depth, LR schedule; then the rest. Search on a log scale with random search (lesson 17).
+7. **Reproducibility**: fix seeds, log versions and configs, save checkpoints.
+
+## Code
+
+**Sanity check 1**: the initial loss of an untrained 10-class model:
+
+```python gpu cell
+import numpy as np
+import torch
+from torch import nn
+from torchvision import datasets
+
+torch.manual_seed(0)
+device = "cuda" if torch.cuda.is_available() else "cpu"
+torch.backends.cudnn.benchmark = False                  # reproducible kernels
+mnist = datasets.MNIST("data", train=True, download=True)
+test = datasets.MNIST("data", train=False, download=True)
+X = mnist.data.float().div(255).reshape(-1, 784)
+y = mnist.targets
+X_test, y_test = test.data.float().div(255).reshape(-1, 784), test.targets
+
+def make_model():
+    torch.manual_seed(0)
+    return nn.Sequential(nn.Linear(784, 256), nn.ReLU(), nn.Linear(256, 10)).to(device)
+
+model = make_model()
+with torch.no_grad():
+    initial = nn.functional.cross_entropy(model(X[:1000].to(device)), y[:1000].to(device)).item()
+print(f"device {device} | initial loss {initial:.3f} vs ln 10 = {np.log(10):.3f}")
+```
+
+- 2.31 against 2.303: the outputs start nearly uniform, as they should. An initial loss of 30 would mean huge logits (bad initialisation or unnormalised inputs, e.g. pixels in 0–255).
+
+**Sanity check 2**: overfit one batch. A correct model gets to near-zero loss; a buggy one can't:
+
+```python gpu cell
+xb, yb = X[:32].to(device), y[:32].to(device)
+
+def overfit(model, xb, yb, steps=200):
+    opt = torch.optim.Adam(model.parameters(), lr=1e-3)
+    for _ in range(steps):
+        loss = nn.functional.cross_entropy(model(xb), yb)
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+    return loss.item()
+
+print(f"correct model, 32 examples, 200 steps: loss {overfit(make_model(), xb, yb):.4f}")
+
+class Buggy(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.net = make_model()
+
+    def forward(self, x):
+        return torch.softmax(self.net(x), dim=0)          # two bugs: softmax before the loss, and over the batch axis
+
+print(f"buggy model, same batch and steps: loss {overfit(Buggy(), xb, yb):.4f}")
+```
+
+- A 200,000-parameter network memorises 32 examples in seconds; if yours can't, stop and debug before spending hours of GPU time. This check catches wrong losses, wrong axes, frozen parameters and labels misaligned with inputs.
+
+**A baseline, then the network, with a proper train / train-dev / dev split** where the dev set comes
+from a different distribution (noisy, low-contrast scans, like images from a different device):
+
+```python gpu cell
+from sklearn.linear_model import LogisticRegression
+
+rng = torch.Generator().manual_seed(0)
+perm = torch.randperm(len(X), generator=rng)
+train_idx, train_dev_idx = perm[:50_000], perm[50_000:55_000]
+X_dev = (0.6 * X_test[:5000] + 0.25 * torch.rand(5000, 784, generator=rng)).clamp(0, 1)   # the "phone photos"
+y_dev = y_test[:5000]
+
+def accuracy(model, X_, y_):
+    model.eval()
+    with torch.no_grad():
+        return (model(X_.to(device)).argmax(1).cpu() == y_).float().mean().item()
+
+baseline = LogisticRegression(max_iter=300).fit(X[train_idx[:10_000]].numpy(), y[train_idx[:10_000]].numpy())
+print(f"baseline (logistic regression, 10k images): train-dev {baseline.score(X[train_dev_idx].numpy(), y[train_dev_idx].numpy()):.3f} | dev {baseline.score(X_dev.numpy(), y_dev.numpy()):.3f}")
+
+def train(model, epochs=5, batch=256, X_tr=X[train_idx], y_tr=y[train_idx]):
+    opt = torch.optim.AdamW(model.parameters(), lr=1e-3)
+    data = torch.utils.data.TensorDataset(X_tr, y_tr)
+    loader = torch.utils.data.DataLoader(data, batch_size=batch, shuffle=True, pin_memory=device == "cuda", generator=torch.Generator().manual_seed(0))
+    for _ in range(epochs):
+        model.train()
+        for xb, yb in loader:
+            xb, yb = xb.to(device, non_blocking=True), yb.to(device, non_blocking=True)
+            loss = nn.functional.cross_entropy(model(xb), yb)
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+    return model
+
+mlp = train(make_model())
+errors = {"train": 1 - accuracy(mlp, X[train_idx[:5000]], y[train_idx[:5000]]),
+          "train-dev": 1 - accuracy(mlp, X[train_dev_idx], y[train_dev_idx]),
+          "dev": 1 - accuracy(mlp, X_dev, y_dev)}
+human = 0.002                                            # careful humans misread roughly 0.2% of MNIST digits
+print({k: f"{v:.2%}" for k, v in errors.items()})
+print(f"avoidable bias {errors['train'] - human:.2%} | variance {errors['train-dev'] - errors['train']:.2%} | data mismatch {errors['dev'] - errors['train-dev']:.2%}")
+```
+
+- `pin_memory=True` puts each batch in page-locked host memory so the copy to the GPU can run asynchronously (`non_blocking=True`) while the GPU computes.
+- The network beats the logistic-regression baseline on both sets. Its errors split clearly: avoidable bias 2.4 points, variance 0.8, **data mismatch 47.8**. On the training distribution it's a 97% classifier; on the noisy, low-contrast scans it's barely better than a coin toss over two digits. More regularisation or a bigger network would attack the wrong term.
+
+**Fixing the biggest term**: add training data that looks like the dev data (here, by simulating the
+noise on the training images), keeping the dev set untouched:
+
+```python gpu cell
+noisy_train = (0.6 * X[train_idx] + 0.25 * torch.rand(len(train_idx), 784, generator=rng)).clamp(0, 1)
+mixed_X = torch.cat([X[train_idx], noisy_train])
+mixed_y = torch.cat([y[train_idx], y[train_idx]])
+mlp2 = train(make_model(), X_tr=mixed_X, y_tr=mixed_y)
+print(f"after adding simulated noisy training images: train-dev error {1 - accuracy(mlp2, X[train_dev_idx], y[train_dev_idx]):.2%} | dev error {1 - accuracy(mlp2, X_dev, y_dev):.2%}")
+```
+
+- Dev error falls from 51.1% to 4.3%, and train-dev error even improves slightly (3.3% → 2.3%): the fix targeted the term the decomposition pointed to. Note that the noisy **dev** images were never used for training; we only made the training data look more like them.
+
+**Error analysis**: which mistakes does the model make on the dev set?
+
+```python gpu cell
+import pandas as pd
+
+mlp2.eval()
+with torch.no_grad():
+    pred = mlp2(X_dev.to(device)).argmax(1).cpu()
+wrong = pred != y_dev
+pairs = pd.Series([f"{t} → {p}" for t, p in zip(y_dev[wrong].tolist(), pred[wrong].tolist())]).value_counts()
+per_class = pd.Series({d: 1 - (pred[y_dev == d] == d).float().mean().item() for d in range(10)}, name="error rate")
+print(f"{wrong.sum().item()} errors out of {len(y_dev)}; the five most common confusions:")
+print(pairs.head(5).to_string())
+per_class.sort_values(ascending=False).head(4).to_frame().T.round(3)
+```
+
+- Counting confusions tells you where effort pays: if a handful of digit pairs account for a big share of the errors, collecting or augmenting examples of those digits is worth more than a new architecture. In a real project you'd look at the misclassified images themselves and tag causes (blurry, mislabelled, ambiguous).
+
+**Batch size vs GPU memory, and mixed precision**:
+
+```python gpu cell
+def peak_mib(batch, dtype=None):
+    torch.manual_seed(0)
+    big = nn.Sequential(nn.Linear(784, 4096), nn.ReLU(), nn.Linear(4096, 4096), nn.ReLU(), nn.Linear(4096, 10)).to(device)
+    xb, yb = torch.randn(batch, 784, device=device), torch.randint(0, 10, (batch,), device=device)
+    torch.cuda.reset_peak_memory_stats()
+    with torch.autocast(device_type="cuda", dtype=dtype, enabled=dtype is not None):
+        out = big(xb)
+        loss = nn.functional.cross_entropy(out, yb)
+    loss.backward()
+    return torch.cuda.max_memory_allocated() / 2**20, out.dtype
+
+for batch in [256, 4096, 16384]:
+    fp32, _ = peak_mib(batch)
+    bf16, out_dtype = peak_mib(batch, torch.bfloat16)
+    print(f"batch {batch:>5}: peak memory float32 {fp32:7.0f} MiB | bfloat16 autocast {bf16:7.0f} MiB (layer outputs are {out_dtype})")
+```
+
+- Peak memory grows with the batch (the cached activations, lesson 34); the weights and their gradients are a fixed cost. Under `torch.autocast` the matrix multiplications run in bfloat16 and the cached activations take half the space, while the weights stay float32.
+- At batch 256 autocast actually uses a little **more** memory (247 vs 227 MiB): it keeps bfloat16 copies of the weights next to the float32 ones, and the activations are too small to matter. At batch 16,384 it saves 37% (764 vs 1,219 MiB). Mixed precision pays off when activations dominate, which is the usual case for large models; its other benefit, speed on tensor cores, applies at every size.
+- On a 16 GB card, the largest batch that fits is a hardware limit, not a hyperparameter you should max out: very large batches often generalise worse unless you rescale the learning rate (linear scaling rule with warmup).
+
+**Mixed-precision training** with float16 and a gradient scaler, and the result:
+
+```python gpu cell
+torch.manual_seed(0)
+amp_model = make_model()
+opt = torch.optim.AdamW(amp_model.parameters(), lr=1e-3)
+scaler = torch.amp.GradScaler("cuda")
+loader = torch.utils.data.DataLoader(torch.utils.data.TensorDataset(X[train_idx], y[train_idx]), batch_size=256, shuffle=True, generator=torch.Generator().manual_seed(0))
+for _ in range(5):
+    amp_model.train()
+    for xb, yb in loader:
+        xb, yb = xb.to(device), yb.to(device)
+        with torch.autocast(device_type="cuda", dtype=torch.float16):
+            loss = nn.functional.cross_entropy(amp_model(xb), yb)
+        opt.zero_grad()
+        scaler.scale(loss).backward()          # multiply the loss so small float16 gradients don't round to 0
+        scaler.step(opt)                       # unscale, skip the step if any gradient is inf/NaN
+        scaler.update()
+print(f"float16 mixed precision: train-dev accuracy {accuracy(amp_model, X[train_dev_idx], y[train_dev_idx]):.3f} (float32 run: {1 - errors['train-dev']:.3f}) | loss scale now {scaler.get_scale():.0f}")
+```
+
+- Same accuracy as float32 to within noise. bfloat16 has float32's range, so it needs no scaler; float16 has a much smaller range, so the scaler multiplies the loss before backward and divides the gradients afterwards.
+
+## Applications & trade-offs
+
+- **Every project**: the baseline-sanity-diagnose loop applies to tabular models, CNNs and LLM fine-tuning alike. The LLM module's fine-tuning lessons use the same train/dev split logic and the same mixed-precision tools.
+- **When to stop debugging and get data**: if data mismatch or variance dominates, more (or more representative) data usually beats any architecture change.
+- **GPU vs CPU**: GPUs win for large matrix multiplications (big batches, wide layers, convolutions); a tiny MLP on small data can be faster on the CPU because of copy and launch overhead. Keep data on the GPU when it fits, and use `num_workers > 0` in the `DataLoader` when loading from disk is the bottleneck.
+- **Mixed precision**: bfloat16 on modern GPUs (Ampere and newer, including this RTX 5060 Ti) is the default for training; float16 + `GradScaler` on older ones.
+
+## Common mistakes
+
+<Callout type="warning" title="Inputs and model on different devices">
+
+The model's weights live on the GPU, but a batch sliced from a CPU tensor is still on the CPU:
+
+</Callout>
+
+```python gpu cell raises
+model = make_model()                      # on the GPU
+model(X[:8])                              # the batch is still on the CPU
+```
+
+Fix: move every batch with `.to(device)` inside the training loop (the model once, before creating the optimizer).
+
+<Callout type="warning" title="Labels shuffled separately from the inputs">
+
+A classic data bug: shuffling `X` and `y` with two different permutations. Nothing crashes; the model
+just can't learn, which the overfit-one-batch check exposes immediately:
+
+</Callout>
+
+```python cell
+torch.manual_seed(0)
+cpu_model = nn.Sequential(nn.Linear(784, 256), nn.ReLU(), nn.Linear(256, 10))
+X_shuf, y_shuf = X[torch.randperm(1000)], y[torch.randperm(1000)]          # two different permutations
+opt = torch.optim.Adam(cpu_model.parameters(), lr=1e-3)
+for _ in range(300):
+    loss = nn.functional.cross_entropy(cpu_model(X_shuf), y_shuf)
+    opt.zero_grad()
+    loss.backward()
+    opt.step()
+print(f"training loss after 300 full-batch steps: {loss.item():.3f} | accuracy on the real test set {(cpu_model(X_test).argmax(1) == y_test).float().mean():.3f}")
+```
+
+The model memorises the random pairing (its training loss falls), but the test accuracy is at chance
+(about 10%). Fix: shuffle indices once and index both arrays with them, or let a `DataLoader` over a
+`TensorDataset` do it.
+
+<Callout type="warning" title="float16 without loss scaling">
+
+float16 can't represent numbers below about $6 \times 10^{-8}$, so small gradients silently become zero:
+
+</Callout>
+
+```python cell
+for g in [1e-3, 1e-5, 1e-7, 1e-8]:
+    print(f"gradient {g:.0e}: float16 {torch.tensor(g).half().item():.2e} | bfloat16 {torch.tensor(g).bfloat16().item():.2e}")
+```
+
+Fix: use `torch.amp.GradScaler` with float16 (as in the mixed-precision cell), or bfloat16, whose range equals float32's (at lower precision).
+
+<Callout type="warning" title="Comparing models on a tiny validation set">
+
+On 200 validation examples the standard error of a 90% accuracy is $\sqrt{0.09/200} = 2.1$ points:
+a "1-point improvement" is noise. Use thousands of validation examples, or cross-validation, before
+believing small differences.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: human error 0.5%, training 0.7%, train-dev 4%, dev 4.5%. What do you fix first?">
+
+Variance: $4 - 0.7 = 3.3$ points, against avoidable bias $0.2$ and data mismatch $0.5$. More data, augmentation or regularisation.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: a 100-class classifier starts at a loss of 4.6 and stays there. What do you suspect?">
+
+$\ln 100 = 4.6$: the model still predicts uniformly, so nothing is learning. Suspect a bug (parameters not passed to the optimizer, gradients detached, a learning rate of 0, labels misaligned) and run the overfit-one-batch check.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why keep a train-dev set when the dev set already measures generalisation?">
+
+When the dev data come from a different distribution, a dev error above the training error mixes two causes: overfitting and distribution shift. The train-dev set (same distribution as training, not trained on) separates them.
+
+</Reveal>
+
+## Say it in an interview
+
+> "I start with a baseline and sanity checks: the initial loss should be about ln K, and the model must overfit a
+> single batch, otherwise there's a bug. Then I read the curves: diverging means learning rate, train and dev both
+> high means bias, a growing gap means variance. Comparing against human-level error and a train-dev set splits
+> the dev error into avoidable bias, variance and data mismatch, and I work on the biggest one. Error analysis on
+> about a hundred dev mistakes tells me which fix is worth it. On GPUs I keep model and batches on the same device,
+> use pinned memory, size the batch to memory, and train in bfloat16 mixed precision."
+
+<KeyTakeaways>
+
+- Baseline first; then check the initial loss ($\ln K$) and that one batch can be overfit.
+- Loss curves diagnose: flat at $\ln K$ = bug, explosion = learning rate, rising validation = overfitting.
+- Dev − human = avoidable bias + variance + data mismatch; a train-dev set separates the last two.
+- Error analysis (count the causes) picks the next fix; tune the learning rate before anything else.
+- GPU: same device for model and data, pinned memory, batch size ↔ memory, bfloat16 (or float16 + GradScaler).
+
+</KeyTakeaways>
+
+<References>
+
+- Andrew Ng, [_Machine Learning Yearning_](https://info.deeplearning.ai/machine-learning-yearning-book) (2018): bias/variance with human-level error, train-dev sets, error analysis.
+- Andrej Karpathy, ["A Recipe for Training Neural Networks"](https://karpathy.github.io/2019/04/25/recipe/) (2019).
+- Google Research, [Deep Learning Tuning Playbook](https://github.com/google-research/tuning_playbook) (2023).
+- Paulius Micikevicius et al., ["Mixed Precision Training"](https://arxiv.org/abs/1710.03740), ICLR (2018); PyTorch, [Automatic Mixed Precision](https://pytorch.org/docs/stable/amp.html) and [Reproducibility](https://pytorch.org/docs/stable/notes/randomness.html).
+- Priya Goyal et al., ["Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour"](https://arxiv.org/abs/1706.02677) (linear scaling rule), 2017.
+
+</References>

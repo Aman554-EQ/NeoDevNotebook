@@ -1,0 +1,91 @@
+{
+  "module": "ml",
+  "lesson": "forward-propagation-and-computation-graphs",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "c996495bf1b352e8",
+      "stdout": "   z1 = [0.5 0.2]\n   a1 = [0.5 0.2]\n   z2 = [0.27]\ny_hat = [0.5671]\n loss = [0.5672]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "3dd8a317158f5331",
+      "stdout": "layer 1: A_prev (4, 2) @ W (2, 2) + b (2,) → Z (4, 2) → A (4, 2)\nlayer 2: A_prev (4, 2) @ W (2, 1) + b (1,) → Z (4, 1) → A (4, 1)\npredictions: [0.5671 0.4775 0.5125 0.4725] | mean BCE: 0.6711\nfirst row matches the single example: True\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "db3a64d2eb317e41",
+      "stdout": "PyTorch loss 0.6711 | NumPy loss 0.6711\nBinaryCrossEntropyBackward0\n  SigmoidBackward0\n    AddmmBackward0\n      AccumulateGrad\n      ReluBackward0\n        AddmmBackward0\n          AccumulateGrad\n          TBackward0\n            AccumulateGrad\n      TBackward0\n        AccumulateGrad\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "96dbb8bc1d662880",
+      "stdout": "batch   32: activations saved for backward   0.35 MiB | under no_grad 0.00 MiB | weights 2.55 MiB\nbatch  256: activations saved for backward   2.77 MiB | under no_grad 0.00 MiB | weights 2.55 MiB\nbatch 2048: activations saved for backward  22.12 MiB | under no_grad 0.00 MiB | weights 2.55 MiB\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.04,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "fc572b0be7973a6b",
+      "stdout": "NumPy z1: [[0.5 0.2]] | PyTorch z1 without transpose: [[0.7 0.1]]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "5aeef9a4a4126fa1",
+      "stdout": "bias as a row:\n [[ 0.5   0.2 ]\n [-0.15  0.35]] \nbias as a column:\n [[ 0.5   0.1 ]\n [-0.05  0.35]]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "d1d9870ad4481287",
+      "stdout": "each kept output still holds its graph: True | 8.3 MiB pinned for 3 batches\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    }
+  ]
+}

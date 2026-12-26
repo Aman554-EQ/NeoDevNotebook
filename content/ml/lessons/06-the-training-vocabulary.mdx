@@ -1,0 +1,533 @@
+---
+title: The training vocabulary
+summary: Epoch, step, batch size, learning rate, optimizer, scheduler, warmup, gradient accumulation, seed, device, checkpoint, early stopping. Every word you meet in training code, pointed at in a real PyTorch loop, with experiments that show what each knob does.
+estimatedMinutes: 40
+difficulty: simple
+section: Foundations
+hardware: cpu-gpu
+objectives:
+  - Define epoch, batch, step and iteration, and compute steps per epoch and total steps
+  - Explain what the learning rate, the optimizer and a learning-rate schedule (with warmup) each control
+  - Write a complete PyTorch training loop with validation, early stopping and checkpointing
+  - Use gradient accumulation to get a large effective batch size with little memory
+  - Choose a device, set seeds for reproducibility, and switch correctly between train and eval mode
+prerequisites:
+  - Calculus for ML
+  - Probability & information theory
+tags: [training, epoch, batch-size, learning-rate, optimizer, scheduler, pytorch, early-stopping]
+---
+
+## Analogy
+
+Perfecting a soup recipe with a tasting panel.
+
+- The **dataset** is the panel's list of 1,000 tasting notes.
+- You read notes in **batches** of 32, then adjust the recipe once: that adjustment is one **step**.
+- Going through all 1,000 notes once is one **epoch**. You'll usually go through them several times.
+- How much you change the salt after each batch is the **learning rate**; your strategy for adjusting
+  (e.g. remembering that the last three batches all said "more salt") is the **optimizer**.
+- Big changes early, finer touches later: a **schedule**. Starting carefully for the first few batches is **warmup**.
+- A friend who isn't on the panel tastes after each epoch: the **validation set**. When the friend stops
+  being impressed, you stop (**early stopping**) and serve the best version you wrote down (**checkpoint**).
+
+## Fundamentals & key terms
+
+| Term                         | Meaning                                                                              | In code                                |
+| ---------------------------- | ------------------------------------------------------------------------------------ | -------------------------------------- |
+| **Parameters**               | numbers the model learns (weights, biases)                                           | `model.parameters()`                   |
+| **Hyperparameters**          | numbers _you_ choose (learning rate, batch size, epochs, layer sizes)                | arguments, config                      |
+| **Batch / mini-batch**       | a group of samples processed together                                                | one item yielded by the `DataLoader`   |
+| **Batch size** $B$           | samples per batch                                                                    | `DataLoader(..., batch_size=32)`       |
+| **Step** (iteration, update) | one forward + backward + **one parameter update** on one batch                       | one `optimizer.step()`                 |
+| **Epoch**                    | one pass over the whole training set                                                 | one run of `for xb, yb in loader`      |
+| **Loss**                     | the differentiable number we minimise                                                | `loss_fn(pred, y)`                     |
+| **Metric**                   | the number we report (accuracy, MAE); may not be differentiable                      | computed in evaluation                 |
+| **Learning rate** $\eta$     | step size of each update                                                             | `SGD(params, lr=0.05)`                 |
+| **Optimizer**                | the update rule (SGD, momentum, Adam, AdamW)                                         | `torch.optim.*`                        |
+| **Scheduler**                | changes the learning rate during training                                            | `torch.optim.lr_scheduler.*`           |
+| **Warmup**                   | start with a small learning rate and ramp up over the first steps                    | part of the schedule                   |
+| **Weight decay**             | shrinks weights a little every step (regularisation, lesson 13)                      | `AdamW(..., weight_decay=0.01)`        |
+| **Gradient accumulation**    | add gradients over $k$ batches before one update                                     | `loss / k`, `step()` every $k$ batches |
+| **Effective batch size**     | samples per update: $B \times k \times \text{devices}$                               | -                                      |
+| **Seed**                     | fixes random number generators so runs repeat                                        | `torch.manual_seed(0)`                 |
+| **Device**                   | where tensors live and maths runs: CPU or GPU (`cuda`)                               | `.to(device)`                          |
+| **Train / eval mode**        | switches dropout and batch-norm behaviour                                            | `model.train()`, `model.eval()`        |
+| **Checkpoint**               | saved parameters (and optimizer state) so training can resume or the best model kept | `torch.save(model.state_dict(), path)` |
+| **Early stopping**           | stop when the validation loss hasn't improved for `patience` epochs                  | a counter in the loop                  |
+
+## See it
+
+<TrainingLoopViz />
+
+## The formulas
+
+<Formula title="Counting steps">
+
+$$
+\text{steps per epoch} = \left\lceil \frac{n}{B} \right\rceil,
+\qquad
+\text{total steps} = E \cdot \left\lceil \frac{n}{B} \right\rceil,
+\qquad
+B_{\text{effective}} = B \times k_{\text{accumulation}} \times n_{\text{devices}}
+$$
+
+<InPlainWords>
+
+- $n$ training samples cut into batches of $B$; the ceiling $\lceil\cdot\rceil$ counts the last, smaller batch. ($\lceil 10/4 \rceil = 3$.)
+- $E$ epochs repeat that. Schedulers and logging usually count **steps**, not epochs.
+- The effective batch size is how many samples contribute to **one** update.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="One mini-batch SGD step">
+
+$$
+\theta \leftarrow \theta - \eta \cdot \frac{1}{B} \sum_{i \in \text{batch}} \nabla_\theta L\big(f_\theta(x^{(i)}), y^{(i)}\big)
+$$
+
+<InPlainWords>
+
+- Average the gradient over the samples in the batch, then step against it, scaled by the learning rate $\eta$ (eta).
+- A batch gradient is a **noisy estimate** of the full-dataset gradient. Bigger batches: less noise, more memory, fewer steps per epoch. Smaller: noisier, more steps.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Linear warmup, then cosine decay">
+
+$$
+\eta_t =
+\begin{cases}
+\eta_{\max} \cdot \dfrac{t}{T_w} & t < T_w \\[8pt]
+\eta_{\min} + \tfrac{1}{2}(\eta_{\max} - \eta_{\min})\left(1 + \cos\left(\pi \, \dfrac{t - T_w}{T - T_w}\right)\right) & t \ge T_w
+\end{cases}
+$$
+
+<InPlainWords>
+
+- For the first $T_w$ steps the learning rate climbs linearly from 0 to $\eta_{\max}$, so early, unreliable gradients from a random model can't throw it far.
+- Then it follows half a cosine wave from $\eta_{\max}$ down to $\eta_{\min}$ at the last step $T$: fast learning early, fine adjustments late.
+- This is the default schedule for training transformers and LLMs.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="counting steps for a real configuration">
+
+$n = 10{,}000$ samples, batch size $B = 32$, $E = 5$ epochs.
+
+- Steps per epoch: $\lceil 10000 / 32 \rceil = \lceil 312.5 \rceil = 313$. The last batch has $10000 - 312 \cdot 32 = 16$ samples.
+- Total steps: $5 \times 313 = 1565$.
+- With gradient accumulation over $k = 4$ batches: effective batch $32 \times 4 = 128$, and $\lceil 313 / 4 \rceil = 79$ updates per epoch.
+- Warmup for $T_w = 100$ steps with $\eta_{\max} = 0.001$: at step 50 the learning rate is $0.001 \cdot 50/100 = 0.0005$.
+  Halfway through the decay (step $100 + 732.5$) the cosine term is $\cos(\pi/2) = 0$, so $\eta = (\eta_{\max} + \eta_{\min})/2$.
+
+Cell 1 computes the counts; cell 7 plots the schedule.
+
+</WorkedExample>
+
+## Algorithm
+
+The training loop that the rest of this course (and most PyTorch code) follows:
+
+1. **Set seeds**; pick the **device**.
+2. Build `Dataset`s and `DataLoader`s (shuffle training data, not validation).
+3. Create the **model** (`.to(device)`), the **loss**, the **optimizer**, optionally a **scheduler**.
+4. For each **epoch**:
+   1. `model.train()`. For each **batch**: move it to the device → forward → loss → `optimizer.zero_grad()` → `loss.backward()` → (clip gradients) → `optimizer.step()` → `scheduler.step()`.
+   2. `model.eval()` and `torch.no_grad()`: compute the **validation** loss and metrics.
+   3. If validation improved, save a **checkpoint**; otherwise count towards **early-stopping** patience.
+5. Load the best checkpoint and evaluate once on the **test** set.
+
+## Code
+
+**Data and batches.** A regression problem with 8 features. `len(loader)` is the number of steps per epoch.
+
+```python cell
+import math
+import numpy as np
+import torch
+from torch import nn
+from torch.utils.data import DataLoader, TensorDataset
+
+torch.manual_seed(0)                                        # seed: same data, init and shuffles every run
+n, d = 1000, 8
+true_w = torch.linspace(-2, 2, d)
+X = torch.randn(n, d)
+y = X @ true_w + 0.5 + 0.3 * torch.randn(n)                 # linear signal + noise
+X_train, y_train, X_val, y_val = X[:800], y[:800], X[800:], y[800:]
+
+train_loader = DataLoader(TensorDataset(X_train, y_train), batch_size=32, shuffle=True)
+val_loader = DataLoader(TensorDataset(X_val, y_val), batch_size=256)
+print("training samples:", len(train_loader.dataset), "| batch size:", train_loader.batch_size)
+print("steps per epoch = ceil(800 / 32) =", len(train_loader), "=", math.ceil(800 / 32))
+xb, yb = next(iter(train_loader))
+print("one batch:", tuple(xb.shape), tuple(yb.shape))
+print("worked example: steps/epoch for n=10,000, B=32:", math.ceil(10_000 / 32), "| 5 epochs:", 5 * math.ceil(10_000 / 32),
+      "| with accumulation 4:", math.ceil(math.ceil(10_000 / 32) / 4), "updates/epoch")
+```
+
+- `TensorDataset` pairs each row of `X` with its label; `DataLoader` shuffles (training only) and yields batches.
+- `shuffle=True` gives a new order every epoch, so batches differ between epochs.
+
+**The device.** The same code runs on a GPU by moving the model and each batch with `.to(device)`.
+
+```python cell gpu
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+print("device:", device, "|", torch.cuda.get_device_name(0) if device.type == "cuda" else "no GPU found")
+
+a = torch.randn(512, 512)
+on_device = (a.to(device) @ a.to(device)).cpu()            # compute on the device, bring the result back
+print("same result as on CPU:", torch.allclose(on_device, a @ a, atol=1e-3))
+```
+
+- Tensors on different devices can't be mixed in one operation; the model, the batch and the targets must all be on the same device.
+- The model in this lesson is tiny, so the rest of the cells train on CPU; for big models the GPU is often 10–100× faster.
+
+**The full loop**, with every term from the table marked:
+
+```python cell
+def make_model():
+    torch.manual_seed(0)
+    return nn.Linear(d, 1)                                  # parameters: 8 weights + 1 bias
+
+def evaluate(model, loader, loss_fn):
+    model.eval()                                            # eval mode (matters for dropout / batch norm)
+    total, count = 0.0, 0
+    with torch.no_grad():                                   # no graph: less memory, faster
+        for xb, yb in loader:
+            total += loss_fn(model(xb).squeeze(1), yb).item() * len(xb)
+            count += len(xb)
+    return total / count
+
+def train(model, optimizer, epochs, loader=train_loader, scheduler=None, log=True):
+    loss_fn = nn.MSELoss()
+    step, history = 0, []
+    for epoch in range(1, epochs + 1):                      # epoch: one pass over the training set
+        model.train()                                       # train mode
+        for xb, yb in loader:                               # batch
+            pred = model(xb).squeeze(1)                     # forward: (B, 1) -> (B,)
+            loss = loss_fn(pred, yb)                        # loss on this batch
+            optimizer.zero_grad()                           # clear old gradients
+            loss.backward()                                 # gradients of the loss
+            optimizer.step()                                # ONE step: update parameters
+            if scheduler is not None:
+                scheduler.step()                            # schedule counts steps
+            step += 1
+            history.append(loss.item())
+        val = evaluate(model, val_loader, loss_fn)
+        if log:
+            print(f"epoch {epoch} | steps so far {step:3d} | last batch loss {loss.item():.3f} | val loss {val:.3f}")
+    return history
+
+model = make_model()
+history = train(model, torch.optim.SGD(model.parameters(), lr=0.05), epochs=5)
+print("learned bias:", round(model.bias.item(), 3), "(true 0.5) | noise floor ≈ 0.3² =", 0.09)
+```
+
+- 25 batches per epoch × 5 epochs = 125 steps, matching the printed counter.
+- The validation loss approaches about 0.09, the noise variance: the part no model can predict.
+
+**The learning rate**, the most important hyperparameter. Same model, four learning rates:
+
+```python cell
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()
+for lr in [0.001, 0.05, 0.5, 1.2]:
+    m = make_model()
+    h = np.array(train(m, torch.optim.SGD(m.parameters(), lr=lr), epochs=3, log=False))
+    shown = np.clip(np.nan_to_num(h, nan=1e6, posinf=1e6), None, 1e6)
+    ax.plot(shown, label=f"lr = {lr}")
+    print(f"lr = {lr:5}: batch loss after 75 steps = {h[-1]:.3g}")
+ax.set_yscale("log")
+ax.set_xlabel("step")
+ax.set_ylabel("training batch loss (log scale)")
+ax.set_title("Too small crawls, too large blows up")
+ax.legend()
+plt.show()
+```
+
+- **0.001**: every step is safe but tiny; after 75 steps it has barely started.
+- **0.05 and 0.5**: fast, stable convergence to the noise floor.
+- **1.2**: each update overshoots by more than it corrects (lesson 04's zig-zag, in 9 dimensions); the loss explodes towards infinity.
+
+**Batch size.** Same number of epochs, different batch sizes: very different numbers of steps.
+
+```python cell
+fig, ax = plt.subplots()
+for bs in [8, 32, 800]:
+    loader = DataLoader(TensorDataset(X_train, y_train), batch_size=bs, shuffle=True, generator=torch.Generator().manual_seed(0))
+    m = make_model()
+    h = train(m, torch.optim.SGD(m.parameters(), lr=0.05), epochs=3, loader=loader, log=False)
+    val = evaluate(m, val_loader, nn.MSELoss())
+    ax.plot(np.linspace(0, 3, len(h)), h, label=f"batch {bs}: {len(h)} steps")
+    print(f"batch size {bs:3d}: {len(loader):3d} steps/epoch, {len(h):3d} steps total, val loss after 3 epochs {val:.3f}")
+ax.set_yscale("log")
+ax.set_xlabel("epoch")
+ax.set_ylabel("training batch loss")
+ax.set_title("Smaller batches: more, noisier steps per epoch")
+ax.legend()
+plt.show()
+```
+
+- Full-batch (800) makes only 3 steps in 3 epochs and is far from done; batch 8 makes 300 noisy steps and converges.
+- Per epoch, small batches do more updates; per step, large batches give cleaner gradients and use
+  the GPU better. In practice: pick the largest batch that fits in memory and is efficient, then tune
+  the learning rate for it (larger batches usually tolerate larger learning rates).
+
+**Optimizers.** Plain SGD, SGD with momentum, and Adam, same learning budget:
+
+```python cell
+for name, make_opt in [
+    ("SGD,  lr 0.01        ", lambda p: torch.optim.SGD(p, lr=0.01)),
+    ("SGD + momentum, 0.01 ", lambda p: torch.optim.SGD(p, lr=0.01, momentum=0.9)),
+    ("Adam, lr 0.01        ", lambda p: torch.optim.Adam(p, lr=0.01)),
+    ("Adam, lr 0.1         ", lambda p: torch.optim.Adam(p, lr=0.1)),
+]:
+    m = make_model()
+    train(m, make_opt(m.parameters()), epochs=2, log=False)
+    print(f"{name}: val loss after 2 epochs (50 steps) = {evaluate(m, val_loader, nn.MSELoss()):.3f}")
+```
+
+- **Momentum** keeps a running direction of past gradients, so consistent directions speed up and noise cancels out. Same learning rate as plain SGD, much further in 50 steps.
+- **Adam** scales each parameter's step by how large its gradients have been, so every weight moves
+  by roughly `lr` per step whatever its gradient size. With `lr=0.01` and 50 steps, no weight can move
+  much more than 0.5, but the true weights reach ±2: it is slow here _because of the learning rate,
+  not the optimizer_. At 0.1 it converges.
+- Lesson: a learning rate is only meaningful **together with its optimizer**. Adam's usual range
+  (1e-4 to 1e-2) differs from SGD's. Adam (AdamW for transformers) is the usual default for neural
+  networks because it needs less tuning; lesson 36 opens all of them up.
+
+**A schedule with warmup.** `LambdaLR` multiplies the base learning rate by a function of the step:
+
+```python cell
+total_steps, warmup = 3 * len(train_loader), 10
+def warmup_cosine(step):
+    if step < warmup:
+        return step / warmup
+    progress = (step - warmup) / (total_steps - warmup)
+    return 0.5 * (1 + math.cos(math.pi * progress))
+
+m = make_model()
+opt = torch.optim.SGD(m.parameters(), lr=0.1)
+sched = torch.optim.lr_scheduler.LambdaLR(opt, warmup_cosine)
+lrs = []
+for _ in range(total_steps):
+    lrs.append(opt.param_groups[0]["lr"])
+    opt.step()                                     # (a real loop does forward/backward first)
+    sched.step()
+print("lr at steps 0, 5, 10, 42, 74:", [round(lrs[i], 4) for i in [0, 5, 10, 42, 74]])
+
+fig, ax = plt.subplots(figsize=(6.4, 3.0))
+ax.plot(lrs)
+ax.axvline(warmup, linestyle="--", color="C1", label="end of warmup")
+ax.set_xlabel("step")
+ax.set_ylabel("learning rate")
+ax.set_title("Linear warmup, then cosine decay")
+ax.legend()
+plt.show()
+```
+
+- Step 10 is the peak (0.1); step 42 is halfway through the decay (≈ 0.05); the last step approaches 0.
+
+**Gradient accumulation.** Two micro-batches of 32 with the loss halved give exactly the gradient of one batch of 64:
+
+```python cell
+loss_fn = nn.MSELoss()
+xb64, yb64 = X_train[:64], y_train[:64]
+
+m1 = make_model()
+loss_fn(m1(xb64).squeeze(1), yb64).backward()          # one big batch
+big_grad = m1.weight.grad.clone()
+
+m2 = make_model()
+k = 2
+for xs, ys in zip(xb64.chunk(k), yb64.chunk(k)):        # two micro-batches of 32
+    (loss_fn(m2(xs).squeeze(1), ys) / k).backward()     # divide by k; gradients ADD up in .grad
+print("accumulated gradient equals the big-batch gradient:", torch.allclose(big_grad, m2.weight.grad, atol=1e-6))
+```
+
+- `.backward()` adds into `.grad` (lesson 04), so calling it on $k$ micro-batches and then `optimizer.step()` once updates with the average gradient of all $k \cdot B$ samples.
+- This is how LLMs are trained with effective batches of millions of tokens on GPUs that hold a few thousand at a time.
+
+**Early stopping and checkpoints.** A flexible model on little noisy data starts to overfit; we keep the best epoch.
+
+```python cell
+torch.manual_seed(1)
+x_small = torch.rand(40, 1) * 4 - 2
+y_small = torch.sin(2 * x_small).squeeze(1) + 0.3 * torch.randn(40)
+x_tr, y_tr, x_va, y_va = x_small[:25], y_small[:25], x_small[25:], y_small[25:]
+net = nn.Sequential(nn.Linear(1, 128), nn.Tanh(), nn.Linear(128, 128), nn.Tanh(), nn.Linear(128, 1))
+opt = torch.optim.Adam(net.parameters(), lr=0.01)
+loss_fn = nn.MSELoss()
+
+best_val, best_epoch, patience, waited = float("inf"), 0, 15, 0
+for epoch in range(1, 501):
+    net.train()
+    loss = loss_fn(net(x_tr).squeeze(1), y_tr)
+    opt.zero_grad(); loss.backward(); opt.step()
+    net.eval()
+    with torch.no_grad():
+        val = loss_fn(net(x_va).squeeze(1), y_va).item()
+    if val < best_val:
+        best_val, best_epoch, waited = val, epoch, 0
+        torch.save(net.state_dict(), "best.pt")        # checkpoint the best weights
+    else:
+        waited += 1
+        if waited >= patience:                        # early stopping
+            break
+print(f"stopped at epoch {epoch}; best validation loss {best_val:.3f} at epoch {best_epoch}")
+net.load_state_dict(torch.load("best.pt"))            # restore the best model
+with torch.no_grad():
+    print("validation loss of the restored model:", round(loss_fn(net(x_va).squeeze(1), y_va).item(), 3))
+```
+
+- `state_dict()` is a dictionary of parameter tensors; saving it is a checkpoint. To resume training, also save `opt.state_dict()` and the epoch.
+- After the best epoch, the training loss keeps falling but the validation loss doesn't: the model is memorising noise. Patience waits a few epochs in case it was a blip.
+
+**Train vs eval mode.** Dropout (lesson 38) randomly zeroes activations in training mode only:
+
+```python cell
+torch.manual_seed(0)
+layer = nn.Sequential(nn.Linear(4, 4), nn.Dropout(p=0.5))
+x = torch.ones(1, 4)
+layer.train()
+show = lambda t: t.detach().numpy().round(2) + 0.0
+print("train mode, two calls:", show(layer(x)), show(layer(x)))
+layer.eval()
+print("eval mode, two calls: ", show(layer(x)), show(layer(x)))
+```
+
+- In train mode each call zeroes a random half of the values (a 0 in the first call), and the
+  survivors are doubled, scaled by $1/(1 - p)$, so the _average_ output matches eval mode.
+- In eval mode the output is deterministic. Forgetting `model.eval()` at inference gives random predictions.
+
+## Applications & trade-offs
+
+| Knob          | Typical starting point                                      | If training is unstable          | If training is too slow     |
+| ------------- | ----------------------------------------------------------- | -------------------------------- | --------------------------- |
+| Learning rate | Adam/AdamW 1e-3 (small nets) to 3e-4; fine-tuning 1e-5–5e-5 | lower it; add warmup; clip grads | raise it (try ×3 steps)     |
+| Batch size    | largest that fits (32–512 for vision/tabular)               | -                                | larger (more parallel work) |
+| Epochs        | until validation stops improving (early stopping)           | -                                | -                           |
+| Optimizer     | AdamW for deep nets; SGD + momentum for CNNs (lesson 36)    | -                                | -                           |
+| Schedule      | warmup (1–5% of steps) + cosine                             | longer warmup                    | -                           |
+| Accumulation  | when the batch you want doesn't fit in memory               | -                                | -                           |
+
+Reproducibility: seeds make CPU runs repeat exactly; on GPUs some kernels are non-deterministic
+unless you set `torch.use_deterministic_algorithms(True)` (slower). Report results over several seeds.
+
+## Common mistakes
+
+<Callout type="warning" title="Reusing the parameters generator">
+
+`model.parameters()` returns a **generator**: it can be consumed only once. Passing the same
+generator to a second optimizer (or after `list()`-ing it) leaves nothing to optimise:
+
+</Callout>
+
+```python cell raises
+m = make_model()
+params = m.parameters()
+print("first optimizer gets", len(list(params)), "tensors")
+torch.optim.SGD(params, lr=0.1)
+```
+
+Fix: call `m.parameters()` again where you need it, or store `params = list(m.parameters())`.
+
+<Callout type="warning" title="Validating in train mode">
+
+Forgetting `model.eval()` before validation keeps dropout active (and batch norm updating its
+statistics), so validation scores are noisy and pessimistic, and batch-norm statistics get corrupted.
+Pair it with `torch.no_grad()` to save memory.
+
+</Callout>
+
+<Callout type="warning" title="Comparing runs by epochs when batch sizes differ">
+
+"After 3 epochs" meant 300 steps for batch size 8 and 3 steps for 800 above. Compare runs by steps
+(or by samples seen, or wall-clock time), and retune the learning rate when you change the batch size.
+
+</Callout>
+
+<Callout type="warning" title="Shape mismatch that broadcasts in the loss">
+
+`nn.MSELoss()(model(x), y)` with outputs `(B, 1)` and targets `(B,)` broadcasts to `(B, B)` and
+computes the wrong loss (PyTorch only prints a warning). Hence the `.squeeze(1)` in every loop above:
+
+</Callout>
+
+```python cell
+import warnings
+
+m = make_model()
+xb, yb = X_train[:4], y_train[:4]
+with warnings.catch_warnings():
+    warnings.simplefilter("ignore")
+    wrong = nn.MSELoss()(m(xb), yb).item()               # (4, 1) vs (4,)
+right = nn.MSELoss()(m(xb).squeeze(1), yb).item()
+print(f"loss with shapes (4,1) vs (4,): {wrong:.3f} | with matching shapes: {right:.3f}")
+```
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: 50,000 images, batch size 128, 20 epochs. How many optimizer steps?">
+
+$\lceil 50000 / 128 \rceil = 391$ steps per epoch, so $20 \times 391 = 7820$ steps.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: your GPU fits a batch of 16 but the recipe says 64. What do you do?">
+
+Accumulate gradients over 4 micro-batches of 16 (divide each loss by 4) and call `optimizer.step()`
+and `zero_grad()` every 4 batches. Effective batch size 64, same learning rate as the recipe.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: the loss becomes NaN after a few hundred steps. Three things to try?">
+
+Lower the learning rate (or add warmup), clip gradients (`torch.nn.utils.clip_grad_norm_`), and look
+for bad inputs (NaNs in the data, $\log 0$, division by zero). Check the data first; it is the most
+common cause.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: what is the difference between a step and an iteration?">
+
+Usually nothing: both mean one batch processed and one update. With gradient accumulation they
+differ: several forward/backward iterations per optimizer step.
+
+</Reveal>
+
+## Say it in an interview
+
+> "An epoch is one pass over the training set; a step is one parameter update from one batch, so
+> steps per epoch is $\lceil n / B \rceil$. The learning rate sets the step size, the optimizer sets
+> the update rule, and a warmup-plus-cosine schedule changes the rate over steps. I track validation
+> loss every epoch, checkpoint the best model and stop early when it stops improving, and use
+> gradient accumulation when the batch I want doesn't fit in memory."
+
+<KeyTakeaways>
+
+- **Step** = one update from one batch; **epoch** = one pass over the data; steps/epoch = $\lceil n/B \rceil$.
+- The **learning rate** is the first thing to tune: too small crawls, too large diverges.
+- **Batch size** trades gradient noise and memory against steps per epoch; compare runs by steps.
+- Training loop order: `train()` → forward → loss → `zero_grad()` → `backward()` → `step()`; validate with `eval()` + `no_grad()`.
+- **Warmup + cosine**, **gradient accumulation**, **checkpoints** and **early stopping** are standard tools, not extras.
+
+</KeyTakeaways>
+
+<References>
+
+- PyTorch documentation, [torch.optim](https://pytorch.org/docs/stable/optim.html) (optimizers and learning-rate schedulers) and [torch.utils.data](https://pytorch.org/docs/stable/data.html) (Dataset, DataLoader).
+- Priya Goyal et al., ["Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour"](https://arxiv.org/abs/1706.02677) (2017): the linear scaling rule and warmup.
+- Ilya Loshchilov, Frank Hutter, ["SGDR: Stochastic Gradient Descent with Warm Restarts"](https://arxiv.org/abs/1608.03983) (2016): cosine schedules.
+- Nitish Shirish Keskar et al., ["On Large-Batch Training for Deep Learning"](https://arxiv.org/abs/1609.04836) (2016): batch size and generalisation.
+- Andrej Karpathy, ["A Recipe for Training Neural Networks"](https://karpathy.github.io/2019/04/25/recipe/) (2019).
+- Andrew Ng, [Deep Learning Specialization](https://www.coursera.org/specializations/deep-learning), course 2 (Improving Deep Neural Networks): mini-batches and hyperparameters.
+
+</References>

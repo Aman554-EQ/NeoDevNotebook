@@ -1,0 +1,410 @@
+<svg role="img" aria-label="Figure: Small k overfits, large k underfits" style="width:100%;height:auto;max-width:553px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 414.786406 239.72925" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="k-nearest-neighbours-c3-1-figure_1">
+  <g id="k-nearest-neighbours-c3-1-patch_1">
+   <path d="M 0 239.72925 
+L 414.786406 239.72925 
+L 414.786406 0 
+L 0 0 
+L 0 239.72925 
+z
+" style="fill: none"/>
+  </g>
+  <g id="k-nearest-neighbours-c3-1-axes_1">
+   <g id="k-nearest-neighbours-c3-1-patch_2">
+    <path d="M 50.466406 199.726125 
+L 407.586406 199.726125 
+L 407.586406 22.318125 
+L 50.466406 22.318125 
+L 50.466406 199.726125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="k-nearest-neighbours-c3-1-matplotlib.axis_1">
+    <g id="k-nearest-neighbours-c3-1-xtick_1">
+     <g id="k-nearest-neighbours-c3-1-line2d_1">
+      <path d="M 66.699134 199.726125 
+L 66.699134 22.318125 
+" clip-path="url(#k-nearest-neighbours-c3-1-pead9bb8479)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-nearest-neighbours-c3-1-line2d_2">
+      <defs>
+       <path id="k-nearest-neighbours-c3-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-mb1acc0306a" x="66.699134" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-nearest-neighbours-c3-1-text_1">
+      <!-- $\mathdefault{10^{0}}$ -->
+      <g style="fill: var(--ink)" transform="translate(57.899134 216.126125)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-xtick_2">
+     <g id="k-nearest-neighbours-c3-1-line2d_3">
+      <path d="M 222.574314 199.726125 
+L 222.574314 22.318125 
+" clip-path="url(#k-nearest-neighbours-c3-1-pead9bb8479)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-nearest-neighbours-c3-1-line2d_4">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-mb1acc0306a" x="222.574314" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-nearest-neighbours-c3-1-text_2">
+      <!-- $\mathdefault{10^{1}}$ -->
+      <g style="fill: var(--ink)" transform="translate(213.774314 216.026125)">
+       <text>
+        <tspan x="0" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-xtick_3">
+     <g id="k-nearest-neighbours-c3-1-line2d_5">
+      <path d="M 378.449494 199.726125 
+L 378.449494 22.318125 
+" clip-path="url(#k-nearest-neighbours-c3-1-pead9bb8479)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-nearest-neighbours-c3-1-line2d_6">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-mb1acc0306a" x="378.449494" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-nearest-neighbours-c3-1-text_3">
+      <!-- $\mathdefault{10^{2}}$ -->
+      <g style="fill: var(--ink)" transform="translate(369.649494 216.126125)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">2</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-xtick_4">
+     <g id="k-nearest-neighbours-c3-1-line2d_7">
+      <defs>
+       <path id="k-nearest-neighbours-c3-1-mcbeabc0c5c" d="M 0 0 
+L 0 2 
+" style="stroke: var(--muted); stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-mcbeabc0c5c" x="51.593268" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-xtick_5">
+     <g id="k-nearest-neighbours-c3-1-line2d_8">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-mcbeabc0c5c" x="59.566676" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-xtick_6">
+     <g id="k-nearest-neighbours-c3-1-line2d_9">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-mcbeabc0c5c" x="113.622238" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-xtick_7">
+     <g id="k-nearest-neighbours-c3-1-line2d_10">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-mcbeabc0c5c" x="141.070495" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-xtick_8">
+     <g id="k-nearest-neighbours-c3-1-line2d_11">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-mcbeabc0c5c" x="160.545343" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-xtick_9">
+     <g id="k-nearest-neighbours-c3-1-line2d_12">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-mcbeabc0c5c" x="175.651209" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-xtick_10">
+     <g id="k-nearest-neighbours-c3-1-line2d_13">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-mcbeabc0c5c" x="187.9936" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-xtick_11">
+     <g id="k-nearest-neighbours-c3-1-line2d_14">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-mcbeabc0c5c" x="198.428943" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-xtick_12">
+     <g id="k-nearest-neighbours-c3-1-line2d_15">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-mcbeabc0c5c" x="207.468448" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-xtick_13">
+     <g id="k-nearest-neighbours-c3-1-line2d_16">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-mcbeabc0c5c" x="215.441857" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-xtick_14">
+     <g id="k-nearest-neighbours-c3-1-line2d_17">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-mcbeabc0c5c" x="269.497419" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-xtick_15">
+     <g id="k-nearest-neighbours-c3-1-line2d_18">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-mcbeabc0c5c" x="296.945676" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-xtick_16">
+     <g id="k-nearest-neighbours-c3-1-line2d_19">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-mcbeabc0c5c" x="316.420524" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-xtick_17">
+     <g id="k-nearest-neighbours-c3-1-line2d_20">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-mcbeabc0c5c" x="331.52639" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-xtick_18">
+     <g id="k-nearest-neighbours-c3-1-line2d_21">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-mcbeabc0c5c" x="343.868781" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-xtick_19">
+     <g id="k-nearest-neighbours-c3-1-line2d_22">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-mcbeabc0c5c" x="354.304123" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-xtick_20">
+     <g id="k-nearest-neighbours-c3-1-line2d_23">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-mcbeabc0c5c" x="363.343629" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-xtick_21">
+     <g id="k-nearest-neighbours-c3-1-line2d_24">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-mcbeabc0c5c" x="371.317037" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-text_4">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="229.026406" y="230.126906" transform="rotate(-0 229.026406 230.126906)">k (log scale)</text>
+    </g>
+   </g>
+   <g id="k-nearest-neighbours-c3-1-matplotlib.axis_2">
+    <g id="k-nearest-neighbours-c3-1-ytick_1">
+     <g id="k-nearest-neighbours-c3-1-line2d_25">
+      <path d="M 50.466406 185.210925 
+L 407.586406 185.210925 
+" clip-path="url(#k-nearest-neighbours-c3-1-pead9bb8479)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-nearest-neighbours-c3-1-line2d_26">
+      <defs>
+       <path id="k-nearest-neighbours-c3-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-m1d6ed24c6e" x="50.466406" y="185.210925" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-nearest-neighbours-c3-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.466406" y="189.009753" transform="rotate(-0 43.466406 189.009753)">0.78</text>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-ytick_2">
+     <g id="k-nearest-neighbours-c3-1-line2d_27">
+      <path d="M 50.466406 159.406125 
+L 407.586406 159.406125 
+" clip-path="url(#k-nearest-neighbours-c3-1-pead9bb8479)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-nearest-neighbours-c3-1-line2d_28">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-m1d6ed24c6e" x="50.466406" y="159.406125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-nearest-neighbours-c3-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.466406" y="163.204953" transform="rotate(-0 43.466406 163.204953)">0.80</text>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-ytick_3">
+     <g id="k-nearest-neighbours-c3-1-line2d_29">
+      <path d="M 50.466406 133.601325 
+L 407.586406 133.601325 
+" clip-path="url(#k-nearest-neighbours-c3-1-pead9bb8479)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-nearest-neighbours-c3-1-line2d_30">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-m1d6ed24c6e" x="50.466406" y="133.601325" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-nearest-neighbours-c3-1-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.466406" y="137.400153" transform="rotate(-0 43.466406 137.400153)">0.82</text>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-ytick_4">
+     <g id="k-nearest-neighbours-c3-1-line2d_31">
+      <path d="M 50.466406 107.796525 
+L 407.586406 107.796525 
+" clip-path="url(#k-nearest-neighbours-c3-1-pead9bb8479)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-nearest-neighbours-c3-1-line2d_32">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-m1d6ed24c6e" x="50.466406" y="107.796525" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-nearest-neighbours-c3-1-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.466406" y="111.595353" transform="rotate(-0 43.466406 111.595353)">0.84</text>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-ytick_5">
+     <g id="k-nearest-neighbours-c3-1-line2d_33">
+      <path d="M 50.466406 81.991725 
+L 407.586406 81.991725 
+" clip-path="url(#k-nearest-neighbours-c3-1-pead9bb8479)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-nearest-neighbours-c3-1-line2d_34">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-m1d6ed24c6e" x="50.466406" y="81.991725" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-nearest-neighbours-c3-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.466406" y="85.790553" transform="rotate(-0 43.466406 85.790553)">0.86</text>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-ytick_6">
+     <g id="k-nearest-neighbours-c3-1-line2d_35">
+      <path d="M 50.466406 56.186925 
+L 407.586406 56.186925 
+" clip-path="url(#k-nearest-neighbours-c3-1-pead9bb8479)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-nearest-neighbours-c3-1-line2d_36">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-m1d6ed24c6e" x="50.466406" y="56.186925" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-nearest-neighbours-c3-1-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.466406" y="59.985753" transform="rotate(-0 43.466406 59.985753)">0.88</text>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-ytick_7">
+     <g id="k-nearest-neighbours-c3-1-line2d_37">
+      <path d="M 50.466406 30.382125 
+L 407.586406 30.382125 
+" clip-path="url(#k-nearest-neighbours-c3-1-pead9bb8479)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-nearest-neighbours-c3-1-line2d_38">
+      <g>
+       <use xlink:href="#k-nearest-neighbours-c3-1-m1d6ed24c6e" x="50.466406" y="30.382125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-nearest-neighbours-c3-1-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.466406" y="34.180953" transform="rotate(-0 43.466406 34.180953)">0.90</text>
+     </g>
+    </g>
+    <g id="k-nearest-neighbours-c3-1-text_12">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.798438" y="111.022125" transform="rotate(-90 14.798438 111.022125)">5-fold CV accuracy</text>
+    </g>
+   </g>
+   <g id="k-nearest-neighbours-c3-1-line2d_39">
+    <path d="M 66.699134 120.698925 
+L 141.070495 49.735725 
+L 175.651209 43.284525 
+L 215.441857 56.186925 
+L 250.022571 43.284525 
+L 284.603285 30.382125 
+L 318.092108 43.284525 
+L 355.264363 94.894125 
+L 391.353679 191.662125 
+" clip-path="url(#k-nearest-neighbours-c3-1-pead9bb8479)" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="k-nearest-neighbours-c3-1-mee49a13921" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: var(--accent)"/>
+    </defs>
+    <g clip-path="url(#k-nearest-neighbours-c3-1-pead9bb8479)">
+     <use xlink:href="#k-nearest-neighbours-c3-1-mee49a13921" x="66.699134" y="120.698925" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#k-nearest-neighbours-c3-1-mee49a13921" x="141.070495" y="49.735725" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#k-nearest-neighbours-c3-1-mee49a13921" x="175.651209" y="43.284525" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#k-nearest-neighbours-c3-1-mee49a13921" x="215.441857" y="56.186925" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#k-nearest-neighbours-c3-1-mee49a13921" x="250.022571" y="43.284525" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#k-nearest-neighbours-c3-1-mee49a13921" x="284.603285" y="30.382125" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#k-nearest-neighbours-c3-1-mee49a13921" x="318.092108" y="43.284525" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#k-nearest-neighbours-c3-1-mee49a13921" x="355.264363" y="94.894125" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#k-nearest-neighbours-c3-1-mee49a13921" x="391.353679" y="191.662125" style="fill: var(--accent); stroke: var(--accent)"/>
+    </g>
+   </g>
+   <g id="k-nearest-neighbours-c3-1-patch_3">
+    <path d="M 50.466406 199.726125 
+L 50.466406 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="k-nearest-neighbours-c3-1-patch_4">
+    <path d="M 407.586406 199.726125 
+L 407.586406 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="k-nearest-neighbours-c3-1-patch_5">
+    <path d="M 50.466406 199.726125 
+L 407.586406 199.726125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="k-nearest-neighbours-c3-1-patch_6">
+    <path d="M 50.466406 22.318125 
+L 407.586406 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="k-nearest-neighbours-c3-1-text_13">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="229.026406" y="16.318125" transform="rotate(-0 229.026406 16.318125)">Small k overfits, large k underfits</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="k-nearest-neighbours-c3-1-pead9bb8479">
+   <rect x="50.466406" y="22.318125" width="357.12" height="177.408"/>
+  </clipPath>
+ </defs>
+</svg>

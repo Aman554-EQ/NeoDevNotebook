@@ -1,0 +1,1179 @@
+<svg role="img" aria-label="Figure: Too small crawls, too large blows up" style="width:100%;height:auto;max-width:555px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 416.020781 271.190125" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="the-training-vocabulary-c4-1-figure_1">
+  <g id="the-training-vocabulary-c4-1-patch_1">
+   <path d="M 0 271.190125 
+L 416.020781 271.190125 
+L 416.020781 0 
+L 0 0 
+L 0 271.190125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="the-training-vocabulary-c4-1-axes_1">
+   <g id="the-training-vocabulary-c4-1-patch_2">
+    <path d="M 51.700781 232.990125 
+L 408.820781 232.990125 
+L 408.820781 22.318125 
+L 51.700781 22.318125 
+L 51.700781 232.990125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="the-training-vocabulary-c4-1-matplotlib.axis_1">
+    <g id="the-training-vocabulary-c4-1-xtick_1">
+     <g id="the-training-vocabulary-c4-1-line2d_1">
+      <path d="M 67.933509 232.990125 
+L 67.933509 22.318125 
+" clip-path="url(#the-training-vocabulary-c4-1-p9c610012e5)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="the-training-vocabulary-c4-1-line2d_2">
+      <defs>
+       <path id="the-training-vocabulary-c4-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-mb1acc0306a" x="67.933509" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="the-training-vocabulary-c4-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="67.933509" y="247.587781" transform="rotate(-0 67.933509 247.587781)">0</text>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-xtick_2">
+     <g id="the-training-vocabulary-c4-1-line2d_3">
+      <path d="M 111.805744 232.990125 
+L 111.805744 22.318125 
+" clip-path="url(#the-training-vocabulary-c4-1-p9c610012e5)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="the-training-vocabulary-c4-1-line2d_4">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-mb1acc0306a" x="111.805744" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="the-training-vocabulary-c4-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="111.805744" y="247.587781" transform="rotate(-0 111.805744 247.587781)">10</text>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-xtick_3">
+     <g id="the-training-vocabulary-c4-1-line2d_5">
+      <path d="M 155.67798 232.990125 
+L 155.67798 22.318125 
+" clip-path="url(#the-training-vocabulary-c4-1-p9c610012e5)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="the-training-vocabulary-c4-1-line2d_6">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-mb1acc0306a" x="155.67798" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="the-training-vocabulary-c4-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="155.67798" y="247.587781" transform="rotate(-0 155.67798 247.587781)">20</text>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-xtick_4">
+     <g id="the-training-vocabulary-c4-1-line2d_7">
+      <path d="M 199.550216 232.990125 
+L 199.550216 22.318125 
+" clip-path="url(#the-training-vocabulary-c4-1-p9c610012e5)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="the-training-vocabulary-c4-1-line2d_8">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-mb1acc0306a" x="199.550216" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="the-training-vocabulary-c4-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="199.550216" y="247.587781" transform="rotate(-0 199.550216 247.587781)">30</text>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-xtick_5">
+     <g id="the-training-vocabulary-c4-1-line2d_9">
+      <path d="M 243.422452 232.990125 
+L 243.422452 22.318125 
+" clip-path="url(#the-training-vocabulary-c4-1-p9c610012e5)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="the-training-vocabulary-c4-1-line2d_10">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-mb1acc0306a" x="243.422452" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="the-training-vocabulary-c4-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="243.422452" y="247.587781" transform="rotate(-0 243.422452 247.587781)">40</text>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-xtick_6">
+     <g id="the-training-vocabulary-c4-1-line2d_11">
+      <path d="M 287.294688 232.990125 
+L 287.294688 22.318125 
+" clip-path="url(#the-training-vocabulary-c4-1-p9c610012e5)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="the-training-vocabulary-c4-1-line2d_12">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-mb1acc0306a" x="287.294688" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="the-training-vocabulary-c4-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="287.294688" y="247.587781" transform="rotate(-0 287.294688 247.587781)">50</text>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-xtick_7">
+     <g id="the-training-vocabulary-c4-1-line2d_13">
+      <path d="M 331.166924 232.990125 
+L 331.166924 22.318125 
+" clip-path="url(#the-training-vocabulary-c4-1-p9c610012e5)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="the-training-vocabulary-c4-1-line2d_14">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-mb1acc0306a" x="331.166924" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="the-training-vocabulary-c4-1-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="331.166924" y="247.587781" transform="rotate(-0 331.166924 247.587781)">60</text>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-xtick_8">
+     <g id="the-training-vocabulary-c4-1-line2d_15">
+      <path d="M 375.03916 232.990125 
+L 375.03916 22.318125 
+" clip-path="url(#the-training-vocabulary-c4-1-p9c610012e5)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="the-training-vocabulary-c4-1-line2d_16">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-mb1acc0306a" x="375.03916" y="232.990125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="the-training-vocabulary-c4-1-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="375.03916" y="247.587781" transform="rotate(-0 375.03916 247.587781)">70</text>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-text_9">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="230.260781" y="261.587781" transform="rotate(-0 230.260781 261.587781)">step</text>
+    </g>
+   </g>
+   <g id="the-training-vocabulary-c4-1-matplotlib.axis_2">
+    <g id="the-training-vocabulary-c4-1-ytick_1">
+     <g id="the-training-vocabulary-c4-1-line2d_17">
+      <path d="M 51.700781 213.639826 
+L 408.820781 213.639826 
+" clip-path="url(#the-training-vocabulary-c4-1-p9c610012e5)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="the-training-vocabulary-c4-1-line2d_18">
+      <defs>
+       <path id="the-training-vocabulary-c4-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m1d6ed24c6e" x="51.700781" y="213.639826" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="the-training-vocabulary-c4-1-text_10">
+      <!-- $\mathdefault{10^{-1}}$ -->
+      <g style="fill: var(--ink)" transform="translate(21.200781 218.289826)">
+       <text>
+        <tspan x="0" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">−</tspan>
+        <tspan x="18.685547" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_2">
+     <g id="the-training-vocabulary-c4-1-line2d_19">
+      <path d="M 51.700781 187.676154 
+L 408.820781 187.676154 
+" clip-path="url(#the-training-vocabulary-c4-1-p9c610012e5)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="the-training-vocabulary-c4-1-line2d_20">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m1d6ed24c6e" x="51.700781" y="187.676154" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="the-training-vocabulary-c4-1-text_11">
+      <!-- $\mathdefault{10^{0}}$ -->
+      <g style="fill: var(--ink)" transform="translate(27.100781 192.376154)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_3">
+     <g id="the-training-vocabulary-c4-1-line2d_21">
+      <path d="M 51.700781 161.712483 
+L 408.820781 161.712483 
+" clip-path="url(#the-training-vocabulary-c4-1-p9c610012e5)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="the-training-vocabulary-c4-1-line2d_22">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m1d6ed24c6e" x="51.700781" y="161.712483" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="the-training-vocabulary-c4-1-text_12">
+      <!-- $\mathdefault{10^{1}}$ -->
+      <g style="fill: var(--ink)" transform="translate(27.100781 166.362483)">
+       <text>
+        <tspan x="0" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_4">
+     <g id="the-training-vocabulary-c4-1-line2d_23">
+      <path d="M 51.700781 135.748811 
+L 408.820781 135.748811 
+" clip-path="url(#the-training-vocabulary-c4-1-p9c610012e5)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="the-training-vocabulary-c4-1-line2d_24">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m1d6ed24c6e" x="51.700781" y="135.748811" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="the-training-vocabulary-c4-1-text_13">
+      <!-- $\mathdefault{10^{2}}$ -->
+      <g style="fill: var(--ink)" transform="translate(27.100781 140.448811)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">2</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_5">
+     <g id="the-training-vocabulary-c4-1-line2d_25">
+      <path d="M 51.700781 109.78514 
+L 408.820781 109.78514 
+" clip-path="url(#the-training-vocabulary-c4-1-p9c610012e5)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="the-training-vocabulary-c4-1-line2d_26">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m1d6ed24c6e" x="51.700781" y="109.78514" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="the-training-vocabulary-c4-1-text_14">
+      <!-- $\mathdefault{10^{3}}$ -->
+      <g style="fill: var(--ink)" transform="translate(27.100781 114.48514)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">3</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_6">
+     <g id="the-training-vocabulary-c4-1-line2d_27">
+      <path d="M 51.700781 83.821468 
+L 408.820781 83.821468 
+" clip-path="url(#the-training-vocabulary-c4-1-p9c610012e5)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="the-training-vocabulary-c4-1-line2d_28">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m1d6ed24c6e" x="51.700781" y="83.821468" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="the-training-vocabulary-c4-1-text_15">
+      <!-- $\mathdefault{10^{4}}$ -->
+      <g style="fill: var(--ink)" transform="translate(27.100781 88.471468)">
+       <text>
+        <tspan x="0" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">4</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_7">
+     <g id="the-training-vocabulary-c4-1-line2d_29">
+      <path d="M 51.700781 57.857797 
+L 408.820781 57.857797 
+" clip-path="url(#the-training-vocabulary-c4-1-p9c610012e5)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="the-training-vocabulary-c4-1-line2d_30">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m1d6ed24c6e" x="51.700781" y="57.857797" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="the-training-vocabulary-c4-1-text_16">
+      <!-- $\mathdefault{10^{5}}$ -->
+      <g style="fill: var(--ink)" transform="translate(27.100781 62.507797)">
+       <text>
+        <tspan x="0" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">5</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_8">
+     <g id="the-training-vocabulary-c4-1-line2d_31">
+      <path d="M 51.700781 31.894125 
+L 408.820781 31.894125 
+" clip-path="url(#the-training-vocabulary-c4-1-p9c610012e5)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="the-training-vocabulary-c4-1-line2d_32">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m1d6ed24c6e" x="51.700781" y="31.894125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="the-training-vocabulary-c4-1-text_17">
+      <!-- $\mathdefault{10^{6}}$ -->
+      <g style="fill: var(--ink)" transform="translate(27.100781 36.594125)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">6</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_9">
+     <g id="the-training-vocabulary-c4-1-line2d_33">
+      <defs>
+       <path id="the-training-vocabulary-c4-1-m9387bbe9c0" d="M 0 0 
+L -2 0 
+" style="stroke: var(--muted); stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="231.787653" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_10">
+     <g id="the-training-vocabulary-c4-1-line2d_34">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="227.215678" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_11">
+     <g id="the-training-vocabulary-c4-1-line2d_35">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="223.971809" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_12">
+     <g id="the-training-vocabulary-c4-1-line2d_36">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="221.45567" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_13">
+     <g id="the-training-vocabulary-c4-1-line2d_37">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="219.399834" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_14">
+     <g id="the-training-vocabulary-c4-1-line2d_38">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="217.661649" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_15">
+     <g id="the-training-vocabulary-c4-1-line2d_39">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="216.155965" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_16">
+     <g id="the-training-vocabulary-c4-1-line2d_40">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="214.827858" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_17">
+     <g id="the-training-vocabulary-c4-1-line2d_41">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="205.823982" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_18">
+     <g id="the-training-vocabulary-c4-1-line2d_42">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="201.252006" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_19">
+     <g id="the-training-vocabulary-c4-1-line2d_43">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="198.008138" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_20">
+     <g id="the-training-vocabulary-c4-1-line2d_44">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="195.491998" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_21">
+     <g id="the-training-vocabulary-c4-1-line2d_45">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="193.436162" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_22">
+     <g id="the-training-vocabulary-c4-1-line2d_46">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="191.697978" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_23">
+     <g id="the-training-vocabulary-c4-1-line2d_47">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="190.192294" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_24">
+     <g id="the-training-vocabulary-c4-1-line2d_48">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="188.864187" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_25">
+     <g id="the-training-vocabulary-c4-1-line2d_49">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="179.86031" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_26">
+     <g id="the-training-vocabulary-c4-1-line2d_50">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="175.288335" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_27">
+     <g id="the-training-vocabulary-c4-1-line2d_51">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="172.044466" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_28">
+     <g id="the-training-vocabulary-c4-1-line2d_52">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="169.528327" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_29">
+     <g id="the-training-vocabulary-c4-1-line2d_53">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="167.472491" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_30">
+     <g id="the-training-vocabulary-c4-1-line2d_54">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="165.734306" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_31">
+     <g id="the-training-vocabulary-c4-1-line2d_55">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="164.228622" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_32">
+     <g id="the-training-vocabulary-c4-1-line2d_56">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="162.900515" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_33">
+     <g id="the-training-vocabulary-c4-1-line2d_57">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="153.896639" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_34">
+     <g id="the-training-vocabulary-c4-1-line2d_58">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="149.324663" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_35">
+     <g id="the-training-vocabulary-c4-1-line2d_59">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="146.080795" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_36">
+     <g id="the-training-vocabulary-c4-1-line2d_60">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="143.564655" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_37">
+     <g id="the-training-vocabulary-c4-1-line2d_61">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="141.508819" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_38">
+     <g id="the-training-vocabulary-c4-1-line2d_62">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="139.770635" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_39">
+     <g id="the-training-vocabulary-c4-1-line2d_63">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="138.264951" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_40">
+     <g id="the-training-vocabulary-c4-1-line2d_64">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="136.936844" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_41">
+     <g id="the-training-vocabulary-c4-1-line2d_65">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="127.932967" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_42">
+     <g id="the-training-vocabulary-c4-1-line2d_66">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="123.360992" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_43">
+     <g id="the-training-vocabulary-c4-1-line2d_67">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="120.117123" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_44">
+     <g id="the-training-vocabulary-c4-1-line2d_68">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="117.600984" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_45">
+     <g id="the-training-vocabulary-c4-1-line2d_69">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="115.545148" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_46">
+     <g id="the-training-vocabulary-c4-1-line2d_70">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="113.806963" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_47">
+     <g id="the-training-vocabulary-c4-1-line2d_71">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="112.301279" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_48">
+     <g id="the-training-vocabulary-c4-1-line2d_72">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="110.973172" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_49">
+     <g id="the-training-vocabulary-c4-1-line2d_73">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="101.969296" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_50">
+     <g id="the-training-vocabulary-c4-1-line2d_74">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="97.39732" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_51">
+     <g id="the-training-vocabulary-c4-1-line2d_75">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="94.153452" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_52">
+     <g id="the-training-vocabulary-c4-1-line2d_76">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="91.637312" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_53">
+     <g id="the-training-vocabulary-c4-1-line2d_77">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="89.581476" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_54">
+     <g id="the-training-vocabulary-c4-1-line2d_78">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="87.843292" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_55">
+     <g id="the-training-vocabulary-c4-1-line2d_79">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="86.337608" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_56">
+     <g id="the-training-vocabulary-c4-1-line2d_80">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="85.009501" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_57">
+     <g id="the-training-vocabulary-c4-1-line2d_81">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="76.005624" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_58">
+     <g id="the-training-vocabulary-c4-1-line2d_82">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="71.433649" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_59">
+     <g id="the-training-vocabulary-c4-1-line2d_83">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="68.18978" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_60">
+     <g id="the-training-vocabulary-c4-1-line2d_84">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="65.67364" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_61">
+     <g id="the-training-vocabulary-c4-1-line2d_85">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="63.617805" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_62">
+     <g id="the-training-vocabulary-c4-1-line2d_86">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="61.87962" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_63">
+     <g id="the-training-vocabulary-c4-1-line2d_87">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="60.373936" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_64">
+     <g id="the-training-vocabulary-c4-1-line2d_88">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="59.045829" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_65">
+     <g id="the-training-vocabulary-c4-1-line2d_89">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="50.041953" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_66">
+     <g id="the-training-vocabulary-c4-1-line2d_90">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="45.469977" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_67">
+     <g id="the-training-vocabulary-c4-1-line2d_91">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="42.226109" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_68">
+     <g id="the-training-vocabulary-c4-1-line2d_92">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="39.709969" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_69">
+     <g id="the-training-vocabulary-c4-1-line2d_93">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="37.654133" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_70">
+     <g id="the-training-vocabulary-c4-1-line2d_94">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="35.915949" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_71">
+     <g id="the-training-vocabulary-c4-1-line2d_95">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="34.410265" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_72">
+     <g id="the-training-vocabulary-c4-1-line2d_96">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="33.082157" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-ytick_73">
+     <g id="the-training-vocabulary-c4-1-line2d_97">
+      <g>
+       <use xlink:href="#the-training-vocabulary-c4-1-m9387bbe9c0" x="51.700781" y="24.078281" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="the-training-vocabulary-c4-1-text_18">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.798438" y="127.654125" transform="rotate(-90 14.798438 127.654125)">training batch loss (log scale)</text>
+    </g>
+   </g>
+   <g id="the-training-vocabulary-c4-1-line2d_98">
+    <path d="M 67.933509 158.78929 
+L 72.320732 159.278681 
+L 76.707956 154.897677 
+L 81.095179 157.995975 
+L 85.482403 161.164732 
+L 89.869626 158.561101 
+L 94.25685 160.956284 
+L 98.644074 165.775861 
+L 103.031297 164.703877 
+L 107.418521 163.508162 
+L 111.805744 156.589898 
+L 116.192968 163.765718 
+L 120.580192 156.607347 
+L 124.967415 163.354944 
+L 129.354639 157.657918 
+L 133.741862 161.156396 
+L 138.129086 156.82685 
+L 142.51631 160.093035 
+L 146.903533 156.132134 
+L 151.290757 158.346294 
+L 155.67798 161.845414 
+L 160.065204 157.862286 
+L 164.452427 166.282051 
+L 168.839651 159.456368 
+L 173.226875 161.619275 
+L 177.614098 165.619249 
+L 182.001322 159.93481 
+L 186.388545 157.27099 
+L 190.775769 165.85729 
+L 195.162993 161.491876 
+L 199.550216 161.84655 
+L 203.93744 157.028361 
+L 208.324663 159.462341 
+L 212.711887 163.824565 
+L 217.09911 160.147268 
+L 221.486334 163.383093 
+L 225.873558 158.008264 
+L 230.260781 161.9443 
+L 234.648005 160.714361 
+L 239.035228 159.237856 
+L 243.422452 161.839673 
+L 247.809676 155.168924 
+L 252.196899 163.304115 
+L 256.584123 159.357534 
+L 260.971346 161.038574 
+L 265.35857 162.672316 
+L 269.745794 161.546163 
+L 274.133017 167.09214 
+L 278.520241 161.016693 
+L 282.907464 159.968456 
+L 287.294688 165.787016 
+L 291.681911 160.111479 
+L 296.069135 161.726375 
+L 300.456359 165.708911 
+L 304.843582 161.462373 
+L 309.230806 160.978133 
+L 313.618029 158.527439 
+L 318.005253 160.047637 
+L 322.392477 166.092032 
+L 326.7797 161.266536 
+L 331.166924 158.368783 
+L 335.554147 164.915381 
+L 339.941371 161.412272 
+L 344.328595 166.01246 
+L 348.715818 162.222058 
+L 353.103042 168.887514 
+L 357.490265 162.456388 
+L 361.877489 162.532446 
+L 366.264712 160.693897 
+L 370.651936 159.984983 
+L 375.03916 163.684921 
+L 379.426383 161.113513 
+L 383.813607 158.275019 
+L 388.20083 162.641645 
+L 392.588054 160.2699 
+" clip-path="url(#the-training-vocabulary-c4-1-p9c610012e5)" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="the-training-vocabulary-c4-1-line2d_99">
+    <path d="M 67.933509 158.78929 
+L 72.320732 161.407539 
+L 76.707956 159.169637 
+L 81.095179 165.941934 
+L 85.482403 170.876024 
+L 89.869626 170.91807 
+L 94.25685 174.620875 
+L 98.644074 182.919767 
+L 103.031297 182.570905 
+L 107.418521 182.552026 
+L 111.805744 177.600627 
+L 116.192968 187.393803 
+L 120.580192 181.471957 
+L 124.967415 189.177018 
+L 129.354639 186.871347 
+L 133.741862 190.733761 
+L 138.129086 189.882642 
+L 142.51631 194.52861 
+L 146.903533 193.511129 
+L 151.290757 198.686684 
+L 155.67798 202.836419 
+L 160.065204 204.748795 
+L 164.452427 204.997584 
+L 168.839651 205.236313 
+L 173.226875 207.189604 
+L 177.614098 207.395051 
+L 182.001322 209.309074 
+L 186.388545 203.470657 
+L 190.775769 215.838067 
+L 195.162993 220.139139 
+L 199.550216 214.636632 
+L 203.93744 212.99147 
+L 208.324663 211.392424 
+L 212.711887 209.749676 
+L 217.09911 213.986824 
+L 221.486334 211.751299 
+L 225.873558 212.803803 
+L 230.260781 213.802625 
+L 234.648005 210.838063 
+L 239.035228 212.08357 
+L 243.422452 216.664797 
+L 247.809676 215.830674 
+L 252.196899 214.680206 
+L 256.584123 214.873258 
+L 260.971346 213.823279 
+L 265.35857 215.452288 
+L 269.745794 213.841974 
+L 274.133017 210.096699 
+L 278.520241 217.303327 
+L 282.907464 217.157909 
+L 287.294688 218.466621 
+L 291.681911 215.921982 
+L 296.069135 211.754951 
+L 300.456359 213.886523 
+L 304.843582 211.648194 
+L 309.230806 214.755677 
+L 313.618029 216.995553 
+L 318.005253 212.258115 
+L 322.392477 217.458407 
+L 326.7797 223.414125 
+L 331.166924 213.923497 
+L 335.554147 215.450659 
+L 339.941371 212.452017 
+L 344.328595 212.196472 
+L 348.715818 216.008149 
+L 353.103042 212.969581 
+L 357.490265 214.871558 
+L 361.877489 211.871341 
+L 366.264712 214.772959 
+L 370.651936 216.532554 
+L 375.03916 213.226405 
+L 379.426383 218.119151 
+L 383.813607 218.878342 
+L 388.20083 215.291817 
+L 392.588054 216.716897 
+" clip-path="url(#the-training-vocabulary-c4-1-p9c610012e5)" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="the-training-vocabulary-c4-1-line2d_100">
+    <path d="M 67.933509 158.78929 
+L 72.320732 178.74769 
+L 76.707956 202.990347 
+L 81.095179 215.416786 
+L 85.482403 216.078411 
+L 89.869626 211.758832 
+L 94.25685 212.38238 
+L 98.644074 212.975926 
+L 103.031297 217.186229 
+L 107.418521 218.879866 
+L 111.805744 214.012008 
+L 116.192968 215.313612 
+L 120.580192 211.806429 
+L 124.967415 213.309421 
+L 129.354639 212.438028 
+L 133.741862 211.29445 
+L 138.129086 210.283673 
+L 142.51631 208.933046 
+L 146.903533 210.209631 
+L 151.290757 207.460681 
+L 155.67798 214.026657 
+L 160.065204 211.689506 
+L 164.452427 204.659152 
+L 168.839651 205.701781 
+L 173.226875 205.275701 
+L 177.614098 208.674665 
+L 182.001322 213.169233 
+L 186.388545 210.006612 
+L 190.775769 211.647136 
+L 195.162993 216.489674 
+L 199.550216 215.213802 
+L 203.93744 211.022707 
+L 208.324663 210.360467 
+L 212.711887 209.752331 
+L 217.09911 213.739993 
+L 221.486334 212.53458 
+L 225.873558 209.893877 
+L 230.260781 214.311788 
+L 234.648005 208.379697 
+L 239.035228 209.176897 
+L 243.422452 215.698179 
+L 247.809676 210.809018 
+L 252.196899 208.845132 
+L 256.584123 210.328396 
+L 260.971346 212.987239 
+L 265.35857 212.148391 
+L 269.745794 213.518074 
+L 274.133017 208.207906 
+L 278.520241 213.304014 
+L 282.907464 215.693534 
+L 287.294688 215.921744 
+L 291.681911 215.186057 
+L 296.069135 210.243351 
+L 300.456359 208.103097 
+L 304.843582 206.681591 
+L 309.230806 213.044862 
+L 313.618029 215.801125 
+L 318.005253 212.624272 
+L 322.392477 215.082127 
+L 326.7797 218.296209 
+L 331.166924 213.541661 
+L 335.554147 212.638808 
+L 339.941371 208.264678 
+L 344.328595 210.21918 
+L 348.715818 215.467938 
+L 353.103042 210.263631 
+L 357.490265 208.399479 
+L 361.877489 212.191201 
+L 366.264712 212.045844 
+L 370.651936 214.684856 
+L 375.03916 210.839146 
+L 379.426383 209.409461 
+L 383.813607 212.76915 
+L 388.20083 209.306069 
+L 392.588054 214.140219 
+" clip-path="url(#the-training-vocabulary-c4-1-p9c610012e5)" style="fill: none; stroke: var(--simple); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="the-training-vocabulary-c4-1-line2d_101">
+    <path d="M 67.933509 158.78929 
+L 72.320732 148.944541 
+L 76.707956 140.839404 
+L 81.095179 133.011072 
+L 85.482403 125.978959 
+L 89.869626 114.181069 
+L 94.25685 104.840541 
+L 98.644074 91.570862 
+L 103.031297 74.52435 
+L 107.418521 60.490811 
+L 111.805744 48.696671 
+L 116.192968 34.383377 
+L 120.580192 31.894125 
+L 124.967415 31.894125 
+L 129.354639 31.894125 
+L 133.741862 31.894125 
+L 138.129086 31.894125 
+L 142.51631 31.894125 
+L 146.903533 31.894125 
+L 151.290757 31.894125 
+L 155.67798 31.894125 
+L 160.065204 31.894125 
+L 164.452427 31.894125 
+L 168.839651 31.894125 
+L 173.226875 31.894125 
+L 177.614098 31.894125 
+L 182.001322 31.894125 
+L 186.388545 31.894125 
+L 190.775769 31.894125 
+L 195.162993 31.894125 
+L 199.550216 31.894125 
+L 203.93744 31.894125 
+L 208.324663 31.894125 
+L 212.711887 31.894125 
+L 217.09911 31.894125 
+L 221.486334 31.894125 
+L 225.873558 31.894125 
+L 230.260781 31.894125 
+L 234.648005 31.894125 
+L 239.035228 31.894125 
+L 243.422452 31.894125 
+L 247.809676 31.894125 
+L 252.196899 31.894125 
+L 256.584123 31.894125 
+L 260.971346 31.894125 
+L 265.35857 31.894125 
+L 269.745794 31.894125 
+L 274.133017 31.894125 
+L 278.520241 31.894125 
+L 282.907464 31.894125 
+L 287.294688 31.894125 
+L 291.681911 31.894125 
+L 296.069135 31.894125 
+L 300.456359 31.894125 
+L 304.843582 31.894125 
+L 309.230806 31.894125 
+L 313.618029 31.894125 
+L 318.005253 31.894125 
+L 322.392477 31.894125 
+L 326.7797 31.894125 
+L 331.166924 31.894125 
+L 335.554147 31.894125 
+L 339.941371 31.894125 
+L 344.328595 31.894125 
+L 348.715818 31.894125 
+L 353.103042 31.894125 
+L 357.490265 31.894125 
+L 361.877489 31.894125 
+L 366.264712 31.894125 
+L 370.651936 31.894125 
+L 375.03916 31.894125 
+L 379.426383 31.894125 
+L 383.813607 31.894125 
+L 388.20083 31.894125 
+L 392.588054 31.894125 
+" clip-path="url(#the-training-vocabulary-c4-1-p9c610012e5)" style="fill: none; stroke: var(--hard); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="the-training-vocabulary-c4-1-patch_3">
+    <path d="M 51.700781 232.990125 
+L 51.700781 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="the-training-vocabulary-c4-1-patch_4">
+    <path d="M 408.820781 232.990125 
+L 408.820781 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="the-training-vocabulary-c4-1-patch_5">
+    <path d="M 51.700781 232.990125 
+L 408.820781 232.990125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="the-training-vocabulary-c4-1-patch_6">
+    <path d="M 51.700781 22.318125 
+L 408.820781 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="the-training-vocabulary-c4-1-text_19">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="230.260781" y="16.318125" transform="rotate(-0 230.260781 16.318125)">Too small crawls, too large blows up</text>
+   </g>
+   <g id="the-training-vocabulary-c4-1-legend_1">
+    <g id="the-training-vocabulary-c4-1-line2d_102">
+     <path d="M 321.567656 104.251 
+L 331.567656 104.251 
+L 341.567656 104.251 
+" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="the-training-vocabulary-c4-1-text_20">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="349.567656" y="107.751" transform="rotate(-0 349.567656 107.751)">lr = 0.001</text>
+    </g>
+    <g id="the-training-vocabulary-c4-1-line2d_103">
+     <path d="M 321.567656 119.251781 
+L 331.567656 119.251781 
+L 341.567656 119.251781 
+" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="the-training-vocabulary-c4-1-text_21">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="349.567656" y="122.751781" transform="rotate(-0 349.567656 122.751781)">lr = 0.05</text>
+    </g>
+    <g id="the-training-vocabulary-c4-1-line2d_104">
+     <path d="M 321.567656 134.252562 
+L 331.567656 134.252562 
+L 341.567656 134.252562 
+" style="fill: none; stroke: var(--simple); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="the-training-vocabulary-c4-1-text_22">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="349.567656" y="137.752562" transform="rotate(-0 349.567656 137.752562)">lr = 0.5</text>
+    </g>
+    <g id="the-training-vocabulary-c4-1-line2d_105">
+     <path d="M 321.567656 149.253344 
+L 331.567656 149.253344 
+L 341.567656 149.253344 
+" style="fill: none; stroke: var(--hard); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="the-training-vocabulary-c4-1-text_23">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="349.567656" y="152.753344" transform="rotate(-0 349.567656 152.753344)">lr = 1.2</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="the-training-vocabulary-c4-1-p9c610012e5">
+   <rect x="51.700781" y="22.318125" width="357.12" height="210.672"/>
+  </clipPath>
+ </defs>
+</svg>

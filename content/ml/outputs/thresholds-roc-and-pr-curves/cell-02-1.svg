@@ -1,0 +1,664 @@
+<svg role="img" aria-label="Figure: Every threshold for the 20 emails; ROC curve; Precision–recall curve" style="width:100%;height:auto;max-width:738px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 553.503906 283.432781" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="thresholds-roc-and-pr-curves-c2-1-figure_1">
+  <g id="thresholds-roc-and-pr-curves-c2-1-patch_1">
+   <path d="M 0 283.432781 
+L 553.503906 283.432781 
+L 553.503906 0 
+L 0 0 
+L 0 283.432781 
+z
+" style="fill: none"/>
+  </g>
+  <g id="thresholds-roc-and-pr-curves-c2-1-axes_1">
+   <g id="thresholds-roc-and-pr-curves-c2-1-patch_2">
+    <path d="M 44.103906 245.232 
+L 272.376634 245.232 
+L 272.376634 34.56 
+L 44.103906 34.56 
+L 44.103906 245.232 
+z
+" style="fill: none"/>
+   </g>
+   <g id="thresholds-roc-and-pr-curves-c2-1-matplotlib.axis_1">
+    <g id="thresholds-roc-and-pr-curves-c2-1-xtick_1">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_1">
+      <path d="M 54.479939 245.232 
+L 54.479939 34.56 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p419c31e044)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_2">
+      <defs>
+       <path id="thresholds-roc-and-pr-curves-c2-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mb1acc0306a" x="54.479939" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="54.479939" y="259.829656" transform="rotate(-0 54.479939 259.829656)">0.0</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-xtick_2">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_3">
+      <path d="M 95.984072 245.232 
+L 95.984072 34.56 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p419c31e044)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_4">
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mb1acc0306a" x="95.984072" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="95.984072" y="259.829656" transform="rotate(-0 95.984072 259.829656)">0.2</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-xtick_3">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_5">
+      <path d="M 137.488204 245.232 
+L 137.488204 34.56 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p419c31e044)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_6">
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mb1acc0306a" x="137.488204" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="137.488204" y="259.829656" transform="rotate(-0 137.488204 259.829656)">0.4</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-xtick_4">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_7">
+      <path d="M 178.992336 245.232 
+L 178.992336 34.56 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p419c31e044)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_8">
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mb1acc0306a" x="178.992336" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="178.992336" y="259.829656" transform="rotate(-0 178.992336 259.829656)">0.6</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-xtick_5">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_9">
+      <path d="M 220.496468 245.232 
+L 220.496468 34.56 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p419c31e044)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_10">
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mb1acc0306a" x="220.496468" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="220.496468" y="259.829656" transform="rotate(-0 220.496468 259.829656)">0.8</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-xtick_6">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_11">
+      <path d="M 262.0006 245.232 
+L 262.0006 34.56 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p419c31e044)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_12">
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mb1acc0306a" x="262.0006" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="262.0006" y="259.829656" transform="rotate(-0 262.0006 259.829656)">1.0</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-text_7">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="158.24027" y="273.830438" transform="rotate(-0 158.24027 273.830438)">false positive rate</text>
+    </g>
+   </g>
+   <g id="thresholds-roc-and-pr-curves-c2-1-matplotlib.axis_2">
+    <g id="thresholds-roc-and-pr-curves-c2-1-ytick_1">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_13">
+      <path d="M 44.103906 235.656 
+L 272.376634 235.656 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p419c31e044)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_14">
+      <defs>
+       <path id="thresholds-roc-and-pr-curves-c2-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-m1d6ed24c6e" x="44.103906" y="235.656" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="239.454828" transform="rotate(-0 37.103906 239.454828)">0.0</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-ytick_2">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_15">
+      <path d="M 44.103906 197.352 
+L 272.376634 197.352 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p419c31e044)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_16">
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-m1d6ed24c6e" x="44.103906" y="197.352" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="201.150828" transform="rotate(-0 37.103906 201.150828)">0.2</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-ytick_3">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_17">
+      <path d="M 44.103906 159.048 
+L 272.376634 159.048 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p419c31e044)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_18">
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-m1d6ed24c6e" x="44.103906" y="159.048" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="162.846828" transform="rotate(-0 37.103906 162.846828)">0.4</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-ytick_4">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_19">
+      <path d="M 44.103906 120.744 
+L 272.376634 120.744 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p419c31e044)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_20">
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-m1d6ed24c6e" x="44.103906" y="120.744" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="124.542828" transform="rotate(-0 37.103906 124.542828)">0.6</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-ytick_5">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_21">
+      <path d="M 44.103906 82.44 
+L 272.376634 82.44 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p419c31e044)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_22">
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-m1d6ed24c6e" x="44.103906" y="82.44" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="86.238828" transform="rotate(-0 37.103906 86.238828)">0.8</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-ytick_6">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_23">
+      <path d="M 44.103906 44.136 
+L 272.376634 44.136 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p419c31e044)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_24">
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-m1d6ed24c6e" x="44.103906" y="44.136" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="47.934828" transform="rotate(-0 37.103906 47.934828)">1.0</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-text_14">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.798438" y="139.896" transform="rotate(-90 14.798438 139.896)">true positive rate (recall)</text>
+    </g>
+   </g>
+   <g id="thresholds-roc-and-pr-curves-c2-1-line2d_25">
+    <path d="M 54.479939 235.656 
+L 54.479939 211.716 
+L 54.479939 187.776 
+L 71.773328 187.776 
+L 71.773328 115.956 
+L 89.066716 115.956 
+L 89.066716 92.016 
+L 123.653493 92.016 
+L 123.653493 68.076 
+L 158.24027 68.076 
+L 158.24027 44.136 
+L 262.0006 44.136 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p419c31e044)" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="thresholds-roc-and-pr-curves-c2-1-mbb9f150027" d="M 0 1.5 
+C 0.397805 1.5 0.77937 1.341951 1.06066 1.06066 
+C 1.341951 0.77937 1.5 0.397805 1.5 0 
+C 1.5 -0.397805 1.341951 -0.77937 1.06066 -1.06066 
+C 0.77937 -1.341951 0.397805 -1.5 0 -1.5 
+C -0.397805 -1.5 -0.77937 -1.341951 -1.06066 -1.06066 
+C -1.341951 -0.77937 -1.5 -0.397805 -1.5 0 
+C -1.5 0.397805 -1.341951 0.77937 -1.06066 1.06066 
+C -0.77937 1.341951 -0.397805 1.5 0 1.5 
+z
+" style="stroke: var(--accent)"/>
+    </defs>
+    <g clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p419c31e044)">
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="54.479939" y="235.656" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="54.479939" y="211.716" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="54.479939" y="187.776" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="71.773328" y="187.776" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="71.773328" y="115.956" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="89.066716" y="115.956" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="89.066716" y="92.016" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="123.653493" y="92.016" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="123.653493" y="68.076" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="158.24027" y="68.076" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="158.24027" y="44.136" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="262.0006" y="44.136" style="fill: var(--accent); stroke: var(--accent)"/>
+    </g>
+   </g>
+   <g id="thresholds-roc-and-pr-curves-c2-1-line2d_26">
+    <path d="M 54.479939 235.656 
+L 262.0006 44.136 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p419c31e044)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: var(--simple); stroke-width: 1.5"/>
+   </g>
+   <g id="thresholds-roc-and-pr-curves-c2-1-patch_3">
+    <path d="M 44.103906 245.232 
+L 44.103906 34.56 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="thresholds-roc-and-pr-curves-c2-1-patch_4">
+    <path d="M 272.376634 245.232 
+L 272.376634 34.56 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="thresholds-roc-and-pr-curves-c2-1-patch_5">
+    <path d="M 44.103906 245.232 
+L 272.376634 245.232 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="thresholds-roc-and-pr-curves-c2-1-patch_6">
+    <path d="M 44.103906 34.56 
+L 272.376634 34.56 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="thresholds-roc-and-pr-curves-c2-1-text_15">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="158.24027" y="28.56" transform="rotate(-0 158.24027 28.56)">ROC curve</text>
+   </g>
+   <g id="thresholds-roc-and-pr-curves-c2-1-legend_1">
+    <g id="thresholds-roc-and-pr-curves-c2-1-line2d_27">
+     <path d="M 149.643821 215.328875 
+L 159.643821 215.328875 
+L 169.643821 215.328875 
+" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="159.643821" y="215.328875" style="fill: var(--accent); stroke: var(--accent)"/>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-text_16">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="177.643821" y="218.828875" transform="rotate(-0 177.643821 218.828875)">ROC (AUC 0.844)</text>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-line2d_28">
+     <path d="M 149.643821 230.329656 
+L 159.643821 230.329656 
+L 169.643821 230.329656 
+" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: var(--simple); stroke-width: 1.5"/>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-text_17">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="177.643821" y="233.829656" transform="rotate(-0 177.643821 233.829656)">random</text>
+    </g>
+   </g>
+  </g>
+  <g id="thresholds-roc-and-pr-curves-c2-1-axes_2">
+   <g id="thresholds-roc-and-pr-curves-c2-1-patch_7">
+    <path d="M 318.031179 245.232 
+L 546.303906 245.232 
+L 546.303906 34.56 
+L 318.031179 34.56 
+L 318.031179 245.232 
+z
+" style="fill: none"/>
+   </g>
+   <g id="thresholds-roc-and-pr-curves-c2-1-matplotlib.axis_3">
+    <g id="thresholds-roc-and-pr-curves-c2-1-xtick_7">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_29">
+      <path d="M 328.407212 245.232 
+L 328.407212 34.56 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p4a5d62f1a2)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_30">
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mb1acc0306a" x="328.407212" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_18">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="328.407212" y="259.829656" transform="rotate(-0 328.407212 259.829656)">0.0</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-xtick_8">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_31">
+      <path d="M 369.911344 245.232 
+L 369.911344 34.56 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p4a5d62f1a2)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_32">
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mb1acc0306a" x="369.911344" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_19">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="369.911344" y="259.829656" transform="rotate(-0 369.911344 259.829656)">0.2</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-xtick_9">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_33">
+      <path d="M 411.415476 245.232 
+L 411.415476 34.56 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p4a5d62f1a2)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_34">
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mb1acc0306a" x="411.415476" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_20">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="411.415476" y="259.829656" transform="rotate(-0 411.415476 259.829656)">0.4</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-xtick_10">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_35">
+      <path d="M 452.919609 245.232 
+L 452.919609 34.56 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p4a5d62f1a2)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_36">
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mb1acc0306a" x="452.919609" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_21">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="452.919609" y="259.829656" transform="rotate(-0 452.919609 259.829656)">0.6</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-xtick_11">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_37">
+      <path d="M 494.423741 245.232 
+L 494.423741 34.56 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p4a5d62f1a2)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_38">
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mb1acc0306a" x="494.423741" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_22">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="494.423741" y="259.829656" transform="rotate(-0 494.423741 259.829656)">0.8</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-xtick_12">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_39">
+      <path d="M 535.927873 245.232 
+L 535.927873 34.56 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p4a5d62f1a2)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_40">
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mb1acc0306a" x="535.927873" y="245.232" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_23">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="535.927873" y="259.829656" transform="rotate(-0 535.927873 259.829656)">1.0</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-text_24">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="432.167543" y="273.830438" transform="rotate(-0 432.167543 273.830438)">recall</text>
+    </g>
+   </g>
+   <g id="thresholds-roc-and-pr-curves-c2-1-matplotlib.axis_4">
+    <g id="thresholds-roc-and-pr-curves-c2-1-ytick_7">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_41">
+      <path d="M 318.031179 235.656 
+L 546.303906 235.656 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p4a5d62f1a2)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_42">
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-m1d6ed24c6e" x="318.031179" y="235.656" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_25">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="311.031179" y="239.454828" transform="rotate(-0 311.031179 239.454828)">0.4</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-ytick_8">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_43">
+      <path d="M 318.031179 203.736 
+L 546.303906 203.736 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p4a5d62f1a2)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_44">
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-m1d6ed24c6e" x="318.031179" y="203.736" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_26">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="311.031179" y="207.534828" transform="rotate(-0 311.031179 207.534828)">0.5</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-ytick_9">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_45">
+      <path d="M 318.031179 171.816 
+L 546.303906 171.816 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p4a5d62f1a2)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_46">
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-m1d6ed24c6e" x="318.031179" y="171.816" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_27">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="311.031179" y="175.614828" transform="rotate(-0 311.031179 175.614828)">0.6</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-ytick_10">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_47">
+      <path d="M 318.031179 139.896 
+L 546.303906 139.896 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p4a5d62f1a2)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_48">
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-m1d6ed24c6e" x="318.031179" y="139.896" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_28">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="311.031179" y="143.694828" transform="rotate(-0 311.031179 143.694828)">0.7</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-ytick_11">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_49">
+      <path d="M 318.031179 107.976 
+L 546.303906 107.976 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p4a5d62f1a2)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_50">
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-m1d6ed24c6e" x="318.031179" y="107.976" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_29">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="311.031179" y="111.774828" transform="rotate(-0 311.031179 111.774828)">0.8</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-ytick_12">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_51">
+      <path d="M 318.031179 76.056 
+L 546.303906 76.056 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p4a5d62f1a2)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_52">
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-m1d6ed24c6e" x="318.031179" y="76.056" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_30">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="311.031179" y="79.854828" transform="rotate(-0 311.031179 79.854828)">0.9</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-ytick_13">
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_53">
+      <path d="M 318.031179 44.136 
+L 546.303906 44.136 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p4a5d62f1a2)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-line2d_54">
+      <g>
+       <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-m1d6ed24c6e" x="318.031179" y="44.136" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="thresholds-roc-and-pr-curves-c2-1-text_31">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="311.031179" y="47.934828" transform="rotate(-0 311.031179 47.934828)">1.0</text>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-text_32">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="288.72571" y="139.896" transform="rotate(-90 288.72571 139.896)">precision</text>
+    </g>
+   </g>
+   <g id="thresholds-roc-and-pr-curves-c2-1-line2d_55">
+    <path d="M 535.927873 235.656 
+L 535.927873 235.656 
+L 535.927873 228.936 
+L 535.927873 228.936 
+L 535.927873 221.469333 
+L 535.927873 221.469333 
+L 535.927873 213.124235 
+L 535.927873 213.124235 
+L 535.927873 203.736 
+L 535.927873 203.736 
+L 535.927873 193.096 
+L 535.927873 193.096 
+L 535.927873 180.936 
+L 509.987791 180.936 
+L 509.987791 191.459077 
+L 509.987791 191.459077 
+L 509.987791 177.136 
+L 509.987791 177.136 
+L 509.987791 160.208727 
+L 484.047708 160.208727 
+L 484.047708 171.816 
+L 484.047708 171.816 
+L 484.047708 150.536 
+L 484.047708 150.536 
+L 484.047708 123.936 
+L 458.107625 123.936 
+L 458.107625 135.336 
+L 458.107625 135.336 
+L 458.107625 97.336 
+L 432.167543 97.336 
+L 432.167543 107.976 
+L 406.22746 107.976 
+L 406.22746 123.936 
+L 380.287377 123.936 
+L 380.287377 150.536 
+L 380.287377 150.536 
+L 380.287377 44.136 
+L 354.347295 44.136 
+L 354.347295 44.136 
+L 328.407212 44.136 
+L 328.407212 44.136 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p4a5d62f1a2)" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+    <g clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p4a5d62f1a2)">
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="535.927873" y="235.656" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="535.927873" y="228.936" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="535.927873" y="221.469333" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="535.927873" y="213.124235" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="535.927873" y="203.736" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="535.927873" y="193.096" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="535.927873" y="180.936" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="509.987791" y="191.459077" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="509.987791" y="177.136" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="509.987791" y="160.208727" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="484.047708" y="171.816" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="484.047708" y="150.536" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="484.047708" y="123.936" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="458.107625" y="135.336" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="458.107625" y="97.336" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="432.167543" y="107.976" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="406.22746" y="123.936" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="380.287377" y="150.536" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="380.287377" y="44.136" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="354.347295" y="44.136" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="328.407212" y="44.136" style="fill: var(--accent); stroke: var(--accent)"/>
+    </g>
+   </g>
+   <g id="thresholds-roc-and-pr-curves-c2-1-line2d_56">
+    <path d="M 318.031179 235.656 
+L 546.303906 235.656 
+" clip-path="url(#thresholds-roc-and-pr-curves-c2-1-p4a5d62f1a2)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: var(--simple); stroke-width: 1.5"/>
+   </g>
+   <g id="thresholds-roc-and-pr-curves-c2-1-patch_8">
+    <path d="M 318.031179 245.232 
+L 318.031179 34.56 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="thresholds-roc-and-pr-curves-c2-1-patch_9">
+    <path d="M 546.303906 245.232 
+L 546.303906 34.56 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="thresholds-roc-and-pr-curves-c2-1-patch_10">
+    <path d="M 318.031179 245.232 
+L 546.303906 245.232 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="thresholds-roc-and-pr-curves-c2-1-patch_11">
+    <path d="M 318.031179 34.56 
+L 546.303906 34.56 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="thresholds-roc-and-pr-curves-c2-1-text_33">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="432.167543" y="28.56" transform="rotate(-0 432.167543 28.56)">Precision–recall curve</text>
+   </g>
+   <g id="thresholds-roc-and-pr-curves-c2-1-legend_2">
+    <g id="thresholds-roc-and-pr-curves-c2-1-line2d_57">
+     <path d="M 327.031179 215.328875 
+L 337.031179 215.328875 
+L 337.031179 215.328875 
+L 347.031179 215.328875 
+L 347.031179 215.328875 
+" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#thresholds-roc-and-pr-curves-c2-1-mbb9f150027" x="337.031179" y="215.328875" style="fill: var(--accent); stroke: var(--accent)"/>
+     </g>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-text_34">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="355.031179" y="218.828875" transform="rotate(-0 355.031179 218.828875)">PR (AP 0.793)</text>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-line2d_58">
+     <path d="M 327.031179 230.329656 
+L 337.031179 230.329656 
+L 347.031179 230.329656 
+" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: var(--simple); stroke-width: 1.5"/>
+    </g>
+    <g id="thresholds-roc-and-pr-curves-c2-1-text_35">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="355.031179" y="233.829656" transform="rotate(-0 355.031179 233.829656)">random (0.40)</text>
+    </g>
+   </g>
+  </g>
+  <g id="thresholds-roc-and-pr-curves-c2-1-text_36">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="287.103906" y="16.318125" transform="rotate(-0 287.103906 16.318125)">Every threshold for the 20 emails</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="thresholds-roc-and-pr-curves-c2-1-p419c31e044">
+   <rect x="44.103906" y="34.56" width="228.272727" height="210.672"/>
+  </clipPath>
+  <clipPath id="thresholds-roc-and-pr-curves-c2-1-p4a5d62f1a2">
+   <rect x="318.031179" y="34.56" width="228.272727" height="210.672"/>
+  </clipPath>
+ </defs>
+</svg>

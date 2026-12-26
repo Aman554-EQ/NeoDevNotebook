@@ -1,0 +1,123 @@
+{
+  "module": "ml",
+  "lesson": "deep-learning-metrics-vision",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "2b6370402ad67f00",
+      "stdout": "IoU 0.1429 | torchvision 0.1429 | Dice 0.2500\nas masks: IoU 0.1429 | Dice 0.2500\ntiny AP (TP, FP, TP, TP; 3 objects): 0.8342\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 2.21,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "72190ad15b12c366",
+      "stdout": "52 ground-truth boxes, 74 detections (COCO boxes are [x, y, width, height])\nours:        mAP@[.5:.95] 0.3720 | mAP@.5 0.7926 | mAP@.75 0.2779\npycocotools: mAP@[.5:.95] 0.3720 | mAP@.5 0.7926 | mAP@.75 0.2779\n          0.50   0.55   0.60   0.65   0.70   0.75   0.80   0.85  0.90  0.95\nclass 1  0.749  0.749  0.749  0.652  0.387  0.229  0.078  0.030  0.02   0.0\nclass 2  0.742  0.742  0.628  0.465  0.367  0.200  0.087  0.059  0.00   0.0\nclass 3  0.887  0.887  0.626  0.626  0.533  0.404  0.223  0.043  0.00   0.0\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.04,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "6088c77d6d2c2524",
+      "stdout": "class 1: 13 objects, 23 detections, 11 true positives at IoU 0.5 | final recall 0.85\n",
+      "result": null,
+      "images": [
+        "cell-03-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "c758f49162734e3f",
+      "stdout": "top-1: ours 78.10% | sklearn 78.10%\ntop-5: ours 98.74% | sklearn 98.74%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 37.49,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "8f95921afb91ac8a",
+      "stdout": "            distortion MSE PSNR (ours / skimage) SSIM (ours / skimage)\n        brighter by 30 893         18.62 / 18.62       0.9026 / 0.9026\nGaussian noise, σ = 30 794         19.13 / 19.13       0.2420 / 0.2420\n        blurred, σ = 2 167         25.91 / 25.91       0.7487 / 0.7487\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.35,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "49a41b5f239e3c1b",
+      "stdout": "compared with 2,000 real training images FID-style (ResNet-18) Inception-style score\n                        real test images                  36.0                  38.8\n                                 blurred                 181.3                  10.4\n                                   noisy                 337.7                   5.9\n                only 5 of the 10 classes                  58.9                  30.8\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 24.43,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "fe37aca62e567a3f",
+      "stdout": "N =  500: FID-style, real vs real =  136.9\nN = 1000: FID-style, real vs real =   69.6\nN = 2000: FID-style, real vs real =   34.6\nN = 5000: FID-style, real vs real =   14.2\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.76,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "48d54bc0bdb1a3fe",
+      "stdout": "ground truth [452, 288, 157, 127] | its detection [423, 286, 141, 120]\nbox_iou on the raw COCO boxes: 0.000\nbox_iou after box_convert(…, 'xywh', 'xyxy'): 0.556\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "8ffa2738a3ff1da3",
+      "stdout": "perfect images, N = 500:         FID-style 136.9\nblurred images, N = 5,000:       FID-style 45.0\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 13.99,
+      "device": "cpu"
+    },
+    {
+      "index": 10,
+      "hash": "30e8a723988e012a",
+      "stdout": "pixels in [0, 255], L = 255: 19.13 dB\npixels in [0, 1],   L = 1:   19.13 dB\npixels in [0, 1],   L = 255: 67.27 dB  ← looks like a near-perfect reconstruction\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    }
+  ]
+}

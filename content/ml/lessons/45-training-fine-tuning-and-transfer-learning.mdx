@@ -1,0 +1,416 @@
+---
+title: Training, fine-tuning & transfer learning
+summary: "Reuse what a network learned on one task for another: pre-train then fine-tune, feature extraction (frozen backbone) vs full fine-tuning, freezing layers, discriminative learning rates, catastrophic forgetting and domain shift, all measured on a network pre-trained on one set of digits and transferred with only 100 labels, plus how it's done with a pretrained ResNet-18 and the bridge to LoRA."
+estimatedMinutes: 25
+difficulty: medium
+section: Neural networks & deep learning
+hardware: cpu-gpu
+objectives:
+  - Explain why pre-trained features transfer, and when they don't (domain shift)
+  - Choose between feature extraction and full fine-tuning based on data size and similarity
+  - Freeze layers, replace a head and set discriminative learning rates in PyTorch
+  - Measure catastrophic forgetting and explain how freezing avoids it
+prerequisites:
+  - Training in practice
+  - Regularisation for deep nets
+tags:
+  [
+    transfer-learning,
+    fine-tuning,
+    feature-extraction,
+    freezing,
+    discriminative-learning-rates,
+    catastrophic-forgetting,
+    domain-shift,
+  ]
+---
+
+## Analogy
+
+A professional pianist who starts learning the organ doesn't begin from zero: reading music, finger
+technique and harmony all **transfer**; only the pedals and the stops are new. Taught sensibly, they
+keep their general skills as they are (frozen) and practise only the new parts at first, then gently
+adjust everything together (fine-tuning). Pushed too hard on the organ alone, they might start to
+lose some piano technique (catastrophic forgetting). And the further the new instrument is from the
+piano (say, a trumpet), the less transfers (domain shift).
+
+Where it breaks down: a musician chooses what to keep; a network keeps whatever the loss on the new
+task doesn't push it to change, so you control forgetting with learning rates and freezing.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Pre-training**: training a network on a large, general dataset (ImageNet, web text) or a self-supervised task (lesson 31). **Fine-tuning**: continuing training on the target task, usually with a smaller learning rate.
+- **Backbone** (body, encoder): the layers that compute features. **Head**: the task-specific last layer(s), replaced for each new task.
+- **Feature extraction (linear probing)**: freeze the backbone, train only a new head. **Full fine-tuning**: update all weights.
+- **Freezing**: `requires_grad = False` on a parameter, so it gets no gradient and never changes.
+- **Discriminative (layer-wise) learning rates**: smaller rates for early, general layers; larger for late, task-specific layers and the new head.
+- **Catastrophic forgetting**: fine-tuning on a new task overwrites what was needed for the old one.
+- **Domain shift**: the target data differ from the pre-training data (photos vs X-rays, news vs tweets); the further apart, the less transfers.
+
+</Callout>
+
+Why it works: early layers of networks trained on large datasets learn general features (edges, strokes,
+textures in images; word meanings and syntax in text) that are useful for many tasks. Training those
+from scratch needs lots of data; reusing them doesn't.
+
+## See it
+
+<FreezeLayersViz />
+
+What to notice: the parameter counts are ResNet-18's real ones. Feature extraction trains 5,130 of
+11.2 million weights, under 0.05%. Each step down the ladder trains more of the network, needs more
+data and compute, and risks more forgetting.
+
+## The formulas
+
+<Formula title="Feature extraction vs fine-tuning">
+
+$$
+\text{feature extraction: } \min_{\theta_h}\ \mathcal{L}\big(h_{\theta_h}(f_{\theta_b^{\text{pre}}}(\mathbf{x})),\ y\big),
+\qquad
+\text{fine-tuning: } \min_{\theta_b,\,\theta_h}\ \mathcal{L}\big(h_{\theta_h}(f_{\theta_b}(\mathbf{x})),\ y\big),\ \ \theta_b \text{ starts at } \theta_b^{\text{pre}}
+$$
+
+<InPlainWords>
+
+- $f$ is the backbone with pre-trained weights $\theta_b^{\text{pre}}$, $h$ the new head. Feature extraction keeps $f$ fixed and fits only the head: a small model on top of good features, hard to overfit with few labels.
+- Fine-tuning also moves the backbone, starting from the pre-trained weights rather than from random ones. With enough target data it's more accurate; with very little it can overfit or forget. The pre-trained starting point acts as a strong prior: a small learning rate keeps the solution near it.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Discriminative learning rates and the LoRA bridge">
+
+$$
+\theta^{(l)} \leftarrow \theta^{(l)} - \alpha_l\,\nabla_{\theta^{(l)}}\mathcal{L},\quad \alpha_1 < \alpha_2 < \dots < \alpha_{\text{head}},
+\qquad
+W' = W^{\text{pre}} + \Delta W,\ \ \Delta W = BA\ (\text{LoRA, lesson 58})
+$$
+
+<InPlainWords>
+
+- Give each layer group its own learning rate: early layers change little (they're already general), late layers and the new head change more. In PyTorch, pass parameter groups to the optimizer, each with its own `lr`.
+- Fine-tuning learns an update $\Delta W$ to each pre-trained weight matrix. LoRA (lesson 58) constrains that update to a low-rank product $BA$, so only a tiny fraction of parameters are trained, a middle ground between feature extraction and full fine-tuning that the LLM module uses throughout.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="how much of ResNet-18 you actually train">
+
+ResNet-18 pre-trained on ImageNet has 11,689,512 parameters; its head is a linear layer $512 \to 1000$: $512 \cdot 1000 + 1000 = 513{,}000$ parameters.
+
+- Replace the head for 10 classes: $512 \cdot 10 + 10 = 5{,}130$. Total $= 11{,}689{,}512 - 513{,}000 + 5{,}130 = 11{,}181{,}642$.
+- **Feature extraction**: train $5{,}130 / 11{,}181{,}642 = 0.046\%$ of the weights.
+- **Unfreeze the last stage** (`layer4`, 8,393,728 parameters) as well: $8{,}398{,}858$, i.e. 75% of the network: the last stage holds most of ResNet's weights.
+- **Discriminative rates**: e.g. head $10^{-3}$, `layer4` $10^{-4}$, the rest $10^{-5}$: early layers move 100 times less than the head.
+
+Cell 5 prints these counts from the real model.
+
+</WorkedExample>
+
+## Algorithm
+
+Transfer learning, step by step:
+
+1. Pick a backbone pre-trained on data as close as possible to yours (ImageNet for photos, a medical-image model for scans, a language model for text).
+2. Replace the head with one for your classes; use the backbone's expected input preprocessing (e.g. ImageNet mean and std).
+3. **Feature extraction first**: freeze the backbone (`requires_grad = False`, and `eval()` for its BatchNorm layers), train the head. This is your transfer baseline.
+4. If you have more data (or the domain differs), **unfreeze** the last stages, then everything, with **discriminative learning rates** about 10× smaller than for training from scratch, often with warmup.
+5. Evaluate on the target dev set; if you also care about the old task, measure **forgetting** on it.
+
+## Code
+
+**Pre-train** a network on handwritten digits 0–4 (the "large source dataset"):
+
+```python gpu cell
+import numpy as np
+import pandas as pd
+import torch
+from torch import nn
+from torchvision import datasets
+
+torch.manual_seed(0)
+device = "cuda" if torch.cuda.is_available() else "cpu"
+train_set, test_set = datasets.MNIST("data", train=True, download=True), datasets.MNIST("data", train=False, download=True)
+to_x = lambda d: d.data.float().div(255).reshape(-1, 784).to(device)
+X, y, X_test, y_test = to_x(train_set), train_set.targets.to(device), to_x(test_set), test_set.targets.to(device)
+src, src_test = y < 5, y_test < 5
+
+def backbone():
+    return nn.Sequential(nn.Linear(784, 512), nn.ReLU(), nn.Linear(512, 256), nn.ReLU())
+
+def fit(params_or_groups, model, X_, y_, epochs, lr=1e-3, batch=64, seed=0):
+    opt = torch.optim.AdamW(params_or_groups, lr=lr)
+    gen = torch.Generator(device=device).manual_seed(seed)
+    for _ in range(epochs):
+        model.train()
+        for idx in torch.randperm(len(X_), device=device, generator=gen).split(batch):
+            loss = nn.functional.cross_entropy(model(X_[idx]), y_[idx])
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+    return model
+
+def acc(model, X_, y_):
+    model.eval()
+    with torch.no_grad():
+        return (model(X_).argmax(1) == y_).float().mean().item()
+
+torch.manual_seed(0)
+pretrained = nn.Sequential(backbone(), nn.Linear(256, 5)).to(device)
+fit(pretrained.parameters(), pretrained, X[src], y[src], epochs=2)
+print(f"source task (digits 0–4, {src.sum().item():,} images): test accuracy {acc(pretrained, X_test[src_test], y_test[src_test]):.3f}")
+pretrained_state = {k: v.clone() for k, v in pretrained.state_dict().items()}
+```
+
+**Transfer** to a new task, digits 5–9, with only **100 labelled images** (20 per class), four ways:
+
+```python gpu cell
+tgt_idx = torch.cat([torch.where(y == d)[0][:20] for d in range(5, 10)])
+X_few, y_few = X[tgt_idx], y[tgt_idx] - 5                   # labels 0–4 for digits 5–9
+tgt_test = y_test >= 5
+X_tt, y_tt = X_test[tgt_test], y_test[tgt_test] - 5
+
+def transferred():
+    torch.manual_seed(1)
+    model = nn.Sequential(backbone(), nn.Linear(256, 5)).to(device)
+    model[0].load_state_dict({k[2:]: v for k, v in pretrained_state.items() if k.startswith("0.")})   # copy the backbone
+    return model                                                                                      # the head is new
+
+results = {}
+torch.manual_seed(1)
+scratch = nn.Sequential(backbone(), nn.Linear(256, 5)).to(device)
+results["from scratch"] = acc(fit(scratch.parameters(), scratch, X_few, y_few, epochs=50), X_tt, y_tt)
+
+frozen = transferred()
+for p in frozen[0].parameters():
+    p.requires_grad = False                                  # freeze the backbone
+results["feature extraction (frozen)"] = acc(fit(frozen[1].parameters(), frozen, X_few, y_few, epochs=50), X_tt, y_tt)
+
+full = transferred()
+results["full fine-tuning, lr 1e-3"] = acc(fit(full.parameters(), full, X_few, y_few, epochs=50), X_tt, y_tt)
+
+disc = transferred()
+groups = [{"params": disc[0][0].parameters(), "lr": 1e-5}, {"params": disc[0][2].parameters(), "lr": 1e-4}, {"params": disc[1].parameters(), "lr": 1e-3}]
+results["discriminative lr (1e-5 / 1e-4 / 1e-3)"] = acc(fit(groups, disc, X_few, y_few, epochs=50), X_tt, y_tt)
+
+trainable = lambda m: sum(p.numel() for p in m.parameters() if p.requires_grad)
+print(f"trainable parameters: frozen model {trainable(frozen):,} of {sum(p.numel() for p in frozen.parameters()):,}")
+pd.Series(results, name="test accuracy on digits 5–9 (100 labels)").to_frame().round(3)
+```
+
+- Full fine-tuning wins (0.829 vs 0.791 from scratch): starting from weights that already detect pen strokes is better than starting from random ones, even though the backbone never saw a 5, 6, 7, 8 or 9.
+- Feature extraction **loses** (0.679), which surprised us when we first ran this. The backbone was trained to tell apart only five digits, so its 256 features keep what separates 0–4 and throw away much of what separates 5–9. A narrow source task gives narrow features; the fix is to fine-tune (as above), or to pre-train on something broader (cell 6 shows the contrast).
+- The discriminative rates (0.782) were too timid for this small backbone: with $10^{-5}$ on the first layer it barely moves in 50 epochs. Like any learning rate, these need tuning.
+
+**Catastrophic forgetting**: does the fine-tuned backbone still work for the old task?
+
+```python gpu cell
+def source_accuracy_with(backbone_module):
+    probe = nn.Sequential(backbone(), nn.Linear(256, 5)).to(device)
+    probe.load_state_dict(pretrained_state)                  # the original head for digits 0–4
+    probe[0].load_state_dict(backbone_module.state_dict())   # with the (possibly changed) backbone
+    return acc(probe, X_test[src_test], y_test[src_test])
+
+for name, model in [("frozen backbone", frozen), ("full fine-tuning", full), ("discriminative lr", disc)]:
+    print(f"{name:>18}: source-task accuracy {source_accuracy_with(model[0]):.3f} (before transfer {acc(pretrained, X_test[src_test], y_test[src_test]):.3f})")
+```
+
+- Freezing guarantees the old task is untouched (0.990). Full fine-tuning moved the backbone towards the new task and the old head matches it less well (0.990 → 0.975: mild here, because 50 epochs on 100 images is a small push; with a large target dataset forgetting is far worse). The discriminative rates kept the old task intact (0.990) because they hardly changed the backbone.
+
+**Domain shift**: transfer the same digit backbone to clothing images (Fashion-MNIST), again with 100 labels:
+
+```python gpu cell
+fashion, fashion_test = datasets.FashionMNIST("data", train=True, download=True), datasets.FashionMNIST("data", train=False, download=True)
+Xf, yf, Xf_test, yf_test = to_x(fashion), fashion.targets.to(device), to_x(fashion_test), fashion_test.targets.to(device)
+few = torch.cat([torch.where(yf == c)[0][:20] for c in range(5)])
+Xf_few, yf_few = Xf[few], yf[few]
+keep = yf_test < 5
+shift = {}
+torch.manual_seed(1)
+scratch_f = nn.Sequential(backbone(), nn.Linear(256, 5)).to(device)
+shift["from scratch"] = acc(fit(scratch_f.parameters(), scratch_f, Xf_few, yf_few, epochs=50), Xf_test[keep], yf_test[keep])
+frozen_f = transferred()
+for p in frozen_f[0].parameters():
+    p.requires_grad = False
+shift["digit features, frozen"] = acc(fit(frozen_f[1].parameters(), frozen_f, Xf_few, yf_few, epochs=50), Xf_test[keep], yf_test[keep])
+full_f = transferred()
+shift["digit features, fine-tuned"] = acc(fit(full_f.parameters(), full_f, Xf_few, yf_few, epochs=50), Xf_test[keep], yf_test[keep])
+pd.Series(shift, name="test accuracy on 5 clothing classes (100 labels)").to_frame().round(3)
+```
+
+- Across domains the digit backbone gives nothing: frozen digit features are much worse than learning from scratch (0.618 vs 0.795), and fine-tuning merely catches up (0.798). Stroke detectors tuned to handwriting don't describe shirts and sneakers. Features transfer best between similar domains, which is why you pick a backbone pre-trained on data like yours.
+
+**A pretrained ResNet-18**: replace the head, freeze, and count (the weights download once, ~45 MB):
+
+```python cell
+from torchvision.models import ResNet18_Weights, resnet18
+
+resnet = resnet18(weights=ResNet18_Weights.IMAGENET1K_V1)
+print(f"pretrained ResNet-18: {sum(p.numel() for p in resnet.parameters()):,} parameters | head {resnet.fc}")
+resnet.fc = nn.Linear(resnet.fc.in_features, 10)               # new head for 10 classes
+for name, p in resnet.named_parameters():
+    p.requires_grad = name.startswith("fc.")                    # feature extraction
+groups = {"stem (conv1, bn1)": ["conv1", "bn1"], "layer1": ["layer1"], "layer2": ["layer2"], "layer3": ["layer3"], "layer4": ["layer4"], "fc (new head)": ["fc"]}
+counts = {g: sum(p.numel() for n, p in resnet.named_parameters() if n.split(".")[0] in parts) for g, parts in groups.items()}
+total = sum(counts.values())
+print({g: f"{c:,}" for g, c in counts.items()}, f"| total {total:,}")
+print(f"trainable with a frozen backbone: {sum(p.numel() for p in resnet.parameters() if p.requires_grad):,} ({counts['fc (new head)'] / total:.3%}) | with layer4 unfrozen too: {counts['layer4'] + counts['fc (new head)']:,} ({(counts['layer4'] + counts['fc (new head)']) / total:.0%})")
+print("ImageNet preprocessing it expects:", ResNet18_Weights.IMAGENET1K_V1.transforms())
+```
+
+- These are the numbers in the worked example and the visual. The `transforms()` line is the preprocessing the backbone was trained with (resize, crop, ImageNet mean and std): use the same, or its features won't mean what they meant during pre-training.
+
+**A broad source pays off**: frozen ImageNet features on CIFAR-10 photos, again with only 100 labels:
+
+```python gpu cell
+from sklearn.linear_model import LogisticRegression
+
+cifar_tr, cifar_te = datasets.CIFAR10("data", train=True, download=True), datasets.CIFAR10("data", train=False, download=True)
+labels = torch.tensor(cifar_tr.targets)
+few_idx = torch.cat([torch.where(labels == c)[0][:10] for c in range(10)]).tolist()     # 10 photos per class
+test_idx = list(range(2000))
+prep = ResNet18_Weights.IMAGENET1K_V1.transforms()
+extractor = resnet18(weights=ResNet18_Weights.IMAGENET1K_V1)
+extractor.fc = nn.Identity()                                    # output the 512 features instead of 1000 logits
+extractor = extractor.to(device).eval()
+
+def features(ds, idx):
+    out = []
+    with torch.no_grad():
+        for start in range(0, len(idx), 250):
+            batch = torch.stack([prep(ds[i][0]) for i in idx[start:start + 250]]).to(device)
+            out.append(extractor(batch).cpu())
+    return torch.cat(out).numpy()
+
+y_few_c, y_test_c = labels[few_idx].numpy(), np.array(cifar_te.targets)[test_idx]
+pixels = lambda ds, idx: np.stack([np.asarray(ds[i][0], dtype=np.float32).ravel() / 255 for i in idx])
+raw = LogisticRegression(max_iter=2000).fit(pixels(cifar_tr, few_idx), y_few_c).score(pixels(cifar_te, test_idx), y_test_c)
+probe = LogisticRegression(max_iter=2000).fit(features(cifar_tr, few_idx), y_few_c).score(features(cifar_te, test_idx), y_test_c)
+print(f"CIFAR-10, 100 labels, 2,000 test photos: raw pixels {raw:.3f} | frozen ImageNet ResNet-18 features {probe:.3f} | chance 0.100")
+```
+
+- Here feature extraction is a huge win, 0.660 against 0.215 for a classifier on raw pixels: 1.28 million ImageNet photos of 1,000 kinds of things taught the backbone features that describe _any_ photo, including CIFAR's planes, cars and frogs, which a linear classifier then separates from 10 examples each. Compare the digit backbone, trained on 5 classes of one dataset: its features were too narrow to help as they were. The breadth of the source data is what makes transfer work. Lab G fine-tunes this model on all of CIFAR-10.
+
+## Applications & trade-offs
+
+- **Computer vision**: almost every practical image model starts from ImageNet (or larger, self-supervised) weights; detection and segmentation models (lessons 44–45) use pretrained classification backbones.
+- **NLP and LLMs**: pre-train once on huge text corpora, fine-tune (or LoRA-tune) for each task; feature extraction from embedding models powers retrieval and RAG (LLM module).
+- **Which strategy**: little data + similar domain → feature extraction. More data or a different domain → fine-tune progressively more layers. Lots of data in a very different domain → pre-training may not help much (but rarely hurts as an initialisation).
+- **Costs**: full fine-tuning needs optimizer state for every weight (lesson 36) and a copy of the whole model per task; feature extraction and LoRA keep one shared backbone.
+
+## Common mistakes
+
+<Callout type="warning" title="Frozen weights, but BatchNorm statistics still changing">
+
+`requires_grad = False` stops gradient updates, but in `train()` mode a BatchNorm layer still updates its
+**running mean and variance** with every batch, so a "frozen" backbone drifts:
+
+</Callout>
+
+```python cell
+bn_backbone = resnet18(weights=ResNet18_Weights.IMAGENET1K_V1)
+for p in bn_backbone.parameters():
+    p.requires_grad = False
+before = bn_backbone.bn1.running_mean.clone()
+bn_backbone.train()
+with torch.no_grad():
+    bn_backbone(torch.randn(8, 3, 64, 64))
+print(f"train mode: running mean of bn1 changed by up to {(bn_backbone.bn1.running_mean - before).abs().max():.3f}")
+bn_backbone.eval()
+before = bn_backbone.bn1.running_mean.clone()
+with torch.no_grad():
+    bn_backbone(torch.randn(8, 3, 64, 64))
+print(f"eval mode: changed by {(bn_backbone.bn1.running_mean - before).abs().max():.3f}")
+```
+
+Fix: put frozen parts in `eval()` mode (and call it again after every `model.train()`), or replace BatchNorm with a frozen variant.
+
+<Callout type="warning" title="Replacing the head after creating the optimizer">
+
+The optimizer holds references to the parameters it was given. A head created afterwards isn't among
+them, so it never trains:
+
+</Callout>
+
+```python cell
+net = nn.Sequential(nn.Linear(784, 256), nn.ReLU(), nn.Linear(256, 10))
+opt = torch.optim.AdamW(net.parameters(), lr=1e-2)
+net[2] = nn.Linear(256, 5)                                     # new head, too late
+head_before = net[2].weight.clone()
+xb, yb = torch.randn(16, 784), torch.randint(0, 5, (16,))
+nn.functional.cross_entropy(net(xb), yb).backward()
+opt.step()
+print(f"new head has a gradient: {net[2].weight.grad is not None} | changed by the step: {not torch.equal(head_before, net[2].weight)}")
+```
+
+Fix: replace the head (and set `requires_grad`) first, then create the optimizer, ideally only over trainable parameters: `AdamW(p for p in model.parameters() if p.requires_grad)`.
+
+<Callout type="warning" title="Fine-tuning with a from-scratch learning rate">
+
+A large learning rate in the first steps of fine-tuning wrecks the pre-trained features before the
+new head has learned anything useful:
+
+</Callout>
+
+```python gpu cell
+for lr in [1e-3, 3e-2]:
+    model = transferred()
+    print(f"full fine-tuning with lr {lr}: digits 5–9 accuracy {acc(fit(model.parameters(), model, X_few, y_few, epochs=50, lr=lr), X_tt, y_tt):.3f}")
+```
+
+Fix: fine-tune with a rate about 10× smaller than for training from scratch, warm up, and often train
+the new head alone for a few epochs before unfreezing.
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: 300 labelled chest X-rays, a backbone pre-trained on ImageNet photos. Feature extraction or full fine-tuning?">
+
+Start with feature extraction (and maybe the last stage unfrozen with a small rate): 300 images is too few to safely move 11 million weights. The domain shift (X-rays vs photos) argues for unfreezing more later, or for a backbone pre-trained on medical images.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why does freezing the backbone prevent catastrophic forgetting on the old task?">
+
+The old task needs the backbone's features plus its old head. With the backbone frozen, the features are exactly the same as before, so the old head still works perfectly; only the new head was trained.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: what's the trainable fraction if you replace ResNet-18's head with a 100-class head and freeze everything else?">
+
+$512 \cdot 100 + 100 = 51{,}300$ trainable out of $11{,}689{,}512 - 513{,}000 + 51{,}300 = 11{,}227{,}812$: about 0.46%.
+
+</Reveal>
+
+## Say it in an interview
+
+> "Transfer learning reuses a backbone pre-trained on a large dataset: early layers learn general features that
+> transfer, late layers are task-specific. With few labels or a similar domain I freeze the backbone and train a
+> new head; with more data or a different domain I unfreeze progressively with discriminative learning rates, about
+> ten times smaller than from scratch. I put frozen BatchNorm layers in eval mode, match the pre-training
+> preprocessing, and if the old task matters I measure forgetting, which freezing avoids. Parameter-efficient
+> methods like LoRA sit between the two extremes."
+
+<KeyTakeaways>
+
+- Pre-trained backbones carry general features; a new head adapts them to your task.
+- Few labels / similar domain → feature extraction; more data / different domain → fine-tune more layers.
+- Discriminative learning rates: small for early layers, larger for late layers and the head.
+- Full fine-tuning can cause catastrophic forgetting; freezing avoids it.
+- Freeze BatchNorm statistics too (`eval()`), create the optimizer after replacing the head, and match the backbone's preprocessing.
+
+</KeyTakeaways>
+
+<References>
+
+- Jason Yosinski, Jeff Clune, Yoshua Bengio, Hod Lipson, ["How transferable are features in deep neural networks?"](https://arxiv.org/abs/1411.1792), NeurIPS (2014).
+- Jeremy Howard, Sebastian Ruder, ["Universal Language Model Fine-tuning for Text Classification"](https://arxiv.org/abs/1801.06146) (ULMFiT: discriminative learning rates, gradual unfreezing), ACL (2018).
+- Simon Kornblith, Jonathon Shlens, Quoc Le, ["Do Better ImageNet Models Transfer Better?"](https://arxiv.org/abs/1805.08974), CVPR (2019).
+- James Kirkpatrick et al., ["Overcoming catastrophic forgetting in neural networks"](https://arxiv.org/abs/1612.00796), PNAS (2017).
+- PyTorch, [Transfer learning for computer vision tutorial](https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html) and [torchvision pretrained models](https://pytorch.org/vision/stable/models.html).
+
+</References>

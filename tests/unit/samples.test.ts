@@ -37,6 +37,8 @@ describe("code sample extraction", () => {
             module: "m",
             slug: "l",
             order: 1,
+            number: "01",
+            kind: "lesson" as const,
             file: "x",
             body: '```python norun\nraise SystemExit\n```\n\n```python\nprint(2)\n```\n\n```text title="Output"\n2\n```',
           },

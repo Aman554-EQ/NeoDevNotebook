@@ -1,0 +1,404 @@
+<svg role="img" aria-label="Figure: accuracy against size, step by step" style="width:100%;height:auto;max-width:621px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 465.467898 250.81725" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="lab-shrink-a-model-then-measure-everything-c7-1-figure_1">
+  <g id="lab-shrink-a-model-then-measure-everything-c7-1-patch_1">
+   <path d="M 0 250.81725 
+L 465.467898 250.81725 
+L 465.467898 0 
+L 0 0 
+L 0 250.81725 
+z
+" style="fill: none"/>
+  </g>
+  <g id="lab-shrink-a-model-then-measure-everything-c7-1-axes_1">
+   <g id="lab-shrink-a-model-then-measure-everything-c7-1-patch_2">
+    <path d="M 50.465625 210.814125 
+L 407.585625 210.814125 
+L 407.585625 22.318125 
+L 50.465625 22.318125 
+L 50.465625 210.814125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="lab-shrink-a-model-then-measure-everything-c7-1-matplotlib.axis_1">
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-xtick_1">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_1">
+      <path d="M 51.2466 210.814125 
+L 51.2466 22.318125 
+" clip-path="url(#lab-shrink-a-model-then-measure-everything-c7-1-pb0a33024d7)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_2">
+      <defs>
+       <path id="lab-shrink-a-model-then-measure-everything-c7-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mb1acc0306a" x="51.2466" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-text_1">
+      <!-- $\mathdefault{10^{1}}$ -->
+      <g style="fill: var(--ink)" transform="translate(42.4466 227.114125)">
+       <text>
+        <tspan x="0" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-xtick_2">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_3">
+      <path d="M 186.855673 210.814125 
+L 186.855673 22.318125 
+" clip-path="url(#lab-shrink-a-model-then-measure-everything-c7-1-pb0a33024d7)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_4">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mb1acc0306a" x="186.855673" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-text_2">
+      <!-- $\mathdefault{10^{2}}$ -->
+      <g style="fill: var(--ink)" transform="translate(178.055673 227.214125)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">2</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-xtick_3">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_5">
+      <path d="M 322.464746 210.814125 
+L 322.464746 22.318125 
+" clip-path="url(#lab-shrink-a-model-then-measure-everything-c7-1-pb0a33024d7)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_6">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mb1acc0306a" x="322.464746" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-text_3">
+      <!-- $\mathdefault{10^{3}}$ -->
+      <g style="fill: var(--ink)" transform="translate(313.664746 227.214125)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">3</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-xtick_4">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_7">
+      <defs>
+       <path id="lab-shrink-a-model-then-measure-everything-c7-1-mcbeabc0c5c" d="M 0 0 
+L 0 2 
+" style="stroke: var(--muted); stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mcbeabc0c5c" x="92.068999" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-xtick_5">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_8">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mcbeabc0c5c" x="115.948571" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-xtick_6">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_9">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mcbeabc0c5c" x="132.891397" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-xtick_7">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_10">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mcbeabc0c5c" x="146.033274" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-xtick_8">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_11">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mcbeabc0c5c" x="156.77097" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-xtick_9">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_12">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mcbeabc0c5c" x="165.849562" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-xtick_10">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_13">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mcbeabc0c5c" x="173.713796" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-xtick_11">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_14">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mcbeabc0c5c" x="180.650542" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-xtick_12">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_15">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mcbeabc0c5c" x="227.678072" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-xtick_13">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_16">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mcbeabc0c5c" x="251.557644" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-xtick_14">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_17">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mcbeabc0c5c" x="268.500471" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-xtick_15">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_18">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mcbeabc0c5c" x="281.642348" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-xtick_16">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_19">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mcbeabc0c5c" x="292.380043" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-xtick_17">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_20">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mcbeabc0c5c" x="301.458635" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-xtick_18">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_21">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mcbeabc0c5c" x="309.322869" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-xtick_19">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_22">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mcbeabc0c5c" x="316.259615" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-xtick_20">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_23">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mcbeabc0c5c" x="363.287145" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-xtick_21">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_24">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mcbeabc0c5c" x="387.166717" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-xtick_22">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_25">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mcbeabc0c5c" x="404.109544" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-text_4">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="229.025625" y="241.214906" transform="rotate(-0 229.025625 241.214906)">stored size (KB, log scale)</text>
+    </g>
+   </g>
+   <g id="lab-shrink-a-model-then-measure-everything-c7-1-matplotlib.axis_2">
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-ytick_1">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_26">
+      <path d="M 50.465625 192.625914 
+L 407.585625 192.625914 
+" clip-path="url(#lab-shrink-a-model-then-measure-everything-c7-1-pb0a33024d7)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_27">
+      <defs>
+       <path id="lab-shrink-a-model-then-measure-everything-c7-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-m1d6ed24c6e" x="50.465625" y="192.625914" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.465625" y="196.424743" transform="rotate(-0 43.465625 196.424743)">88.0</text>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-ytick_2">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_28">
+      <path d="M 50.465625 162.562757 
+L 407.585625 162.562757 
+" clip-path="url(#lab-shrink-a-model-then-measure-everything-c7-1-pb0a33024d7)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_29">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-m1d6ed24c6e" x="50.465625" y="162.562757" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.465625" y="166.361585" transform="rotate(-0 43.465625 166.361585)">88.5</text>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-ytick_3">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_30">
+      <path d="M 50.465625 132.499599 
+L 407.585625 132.499599 
+" clip-path="url(#lab-shrink-a-model-then-measure-everything-c7-1-pb0a33024d7)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_31">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-m1d6ed24c6e" x="50.465625" y="132.499599" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.465625" y="136.298427" transform="rotate(-0 43.465625 136.298427)">89.0</text>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-ytick_4">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_32">
+      <path d="M 50.465625 102.436441 
+L 407.585625 102.436441 
+" clip-path="url(#lab-shrink-a-model-then-measure-everything-c7-1-pb0a33024d7)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_33">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-m1d6ed24c6e" x="50.465625" y="102.436441" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.465625" y="106.235269" transform="rotate(-0 43.465625 106.235269)">89.5</text>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-ytick_5">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_34">
+      <path d="M 50.465625 72.373283 
+L 407.585625 72.373283 
+" clip-path="url(#lab-shrink-a-model-then-measure-everything-c7-1-pb0a33024d7)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_35">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-m1d6ed24c6e" x="50.465625" y="72.373283" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.465625" y="76.172111" transform="rotate(-0 43.465625 76.172111)">90.0</text>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-ytick_6">
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_36">
+      <path d="M 50.465625 42.310125 
+L 407.585625 42.310125 
+" clip-path="url(#lab-shrink-a-model-then-measure-everything-c7-1-pb0a33024d7)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_37">
+      <g>
+       <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-m1d6ed24c6e" x="50.465625" y="42.310125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="lab-shrink-a-model-then-measure-everything-c7-1-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.465625" y="46.108953" transform="rotate(-0 43.465625 46.108953)">90.5</text>
+     </g>
+    </g>
+    <g id="lab-shrink-a-model-then-measure-everything-c7-1-text_11">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.797656" y="116.566125" transform="rotate(-90 14.797656 116.566125)">test accuracy (%)</text>
+    </g>
+   </g>
+   <g id="lab-shrink-a-model-then-measure-everything-c7-1-line2d_38">
+    <path d="M 391.352898 30.886125 
+L 189.165548 202.246125 
+L 148.34315 176.391809 
+L 66.698352 179.398125 
+" clip-path="url(#lab-shrink-a-model-then-measure-everything-c7-1-pb0a33024d7)" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="lab-shrink-a-model-then-measure-everything-c7-1-mee49a13921" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: var(--accent)"/>
+    </defs>
+    <g clip-path="url(#lab-shrink-a-model-then-measure-everything-c7-1-pb0a33024d7)">
+     <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mee49a13921" x="391.352898" y="30.886125" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mee49a13921" x="189.165548" y="202.246125" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mee49a13921" x="148.34315" y="176.391809" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#lab-shrink-a-model-then-measure-everything-c7-1-mee49a13921" x="66.698352" y="179.398125" style="fill: var(--accent); stroke: var(--accent)"/>
+    </g>
+   </g>
+   <g id="lab-shrink-a-model-then-measure-everything-c7-1-patch_3">
+    <path d="M 50.465625 210.814125 
+L 50.465625 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-shrink-a-model-then-measure-everything-c7-1-patch_4">
+    <path d="M 407.585625 210.814125 
+L 407.585625 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-shrink-a-model-then-measure-everything-c7-1-patch_5">
+    <path d="M 50.465625 210.814125 
+L 407.585625 210.814125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-shrink-a-model-then-measure-everything-c7-1-patch_6">
+    <path d="M 50.465625 22.318125 
+L 407.585625 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="lab-shrink-a-model-then-measure-everything-c7-1-text_12">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="397.352898" y="40.886125" transform="rotate(-0 397.352898 40.886125)">1. teacher CNN</text>
+   </g>
+   <g id="lab-shrink-a-model-then-measure-everything-c7-1-text_13">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="195.165548" y="212.246125" transform="rotate(-0 195.165548 212.246125)">2. student</text>
+   </g>
+   <g id="lab-shrink-a-model-then-measure-everything-c7-1-text_14">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="154.34315" y="186.391809" transform="rotate(-0 154.34315 186.391809)">3. + 50% magnitude pruning</text>
+   </g>
+   <g id="lab-shrink-a-model-then-measure-everything-c7-1-text_15">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="72.698352" y="189.398125" transform="rotate(-0 72.698352 189.398125)">4. + int8 weights and activations</text>
+   </g>
+   <g id="lab-shrink-a-model-then-measure-everything-c7-1-text_16">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="229.025625" y="16.318125" transform="rotate(-0 229.025625 16.318125)">accuracy against size, step by step</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="lab-shrink-a-model-then-measure-everything-c7-1-pb0a33024d7">
+   <rect x="50.465625" y="22.318125" width="357.12" height="188.496"/>
+  </clipPath>
+ </defs>
+</svg>

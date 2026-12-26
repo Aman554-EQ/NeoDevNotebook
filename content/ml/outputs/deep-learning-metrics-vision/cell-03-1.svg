@@ -1,0 +1,378 @@
+<svg role="img" aria-label="Figure: class 1 at IoU 0.5: AP = 0.749" style="width:100%;height:auto;max-width:470px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 352.623906 249.014906" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="deep-learning-metrics-vision-c3-1-figure_1">
+  <g id="deep-learning-metrics-vision-c3-1-patch_1">
+   <path d="M 0 249.014906 
+L 352.623906 249.014906 
+L 352.623906 0 
+L 0 0 
+L 0 249.014906 
+z
+" style="fill: none"/>
+  </g>
+  <g id="deep-learning-metrics-vision-c3-1-axes_1">
+   <g id="deep-learning-metrics-vision-c3-1-patch_2">
+    <path d="M 44.103906 210.814125 
+L 345.423906 210.814125 
+L 345.423906 22.318125 
+L 44.103906 22.318125 
+L 44.103906 210.814125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="deep-learning-metrics-vision-c3-1-matplotlib.axis_1">
+    <g id="deep-learning-metrics-vision-c3-1-xtick_1">
+     <g id="deep-learning-metrics-vision-c3-1-line2d_1">
+      <path d="M 66.018088 210.814125 
+L 66.018088 22.318125 
+" clip-path="url(#deep-learning-metrics-vision-c3-1-pcec2fdc034)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-line2d_2">
+      <defs>
+       <path id="deep-learning-metrics-vision-c3-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#deep-learning-metrics-vision-c3-1-mb1acc0306a" x="66.018088" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="66.018088" y="225.411781" transform="rotate(-0 66.018088 225.411781)">0.1</text>
+     </g>
+    </g>
+    <g id="deep-learning-metrics-vision-c3-1-xtick_2">
+     <g id="deep-learning-metrics-vision-c3-1-line2d_3">
+      <path d="M 101.628634 210.814125 
+L 101.628634 22.318125 
+" clip-path="url(#deep-learning-metrics-vision-c3-1-pcec2fdc034)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-line2d_4">
+      <g>
+       <use xlink:href="#deep-learning-metrics-vision-c3-1-mb1acc0306a" x="101.628634" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="101.628634" y="225.411781" transform="rotate(-0 101.628634 225.411781)">0.2</text>
+     </g>
+    </g>
+    <g id="deep-learning-metrics-vision-c3-1-xtick_3">
+     <g id="deep-learning-metrics-vision-c3-1-line2d_5">
+      <path d="M 137.239179 210.814125 
+L 137.239179 22.318125 
+" clip-path="url(#deep-learning-metrics-vision-c3-1-pcec2fdc034)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-line2d_6">
+      <g>
+       <use xlink:href="#deep-learning-metrics-vision-c3-1-mb1acc0306a" x="137.239179" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="137.239179" y="225.411781" transform="rotate(-0 137.239179 225.411781)">0.3</text>
+     </g>
+    </g>
+    <g id="deep-learning-metrics-vision-c3-1-xtick_4">
+     <g id="deep-learning-metrics-vision-c3-1-line2d_7">
+      <path d="M 172.849724 210.814125 
+L 172.849724 22.318125 
+" clip-path="url(#deep-learning-metrics-vision-c3-1-pcec2fdc034)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-line2d_8">
+      <g>
+       <use xlink:href="#deep-learning-metrics-vision-c3-1-mb1acc0306a" x="172.849724" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="172.849724" y="225.411781" transform="rotate(-0 172.849724 225.411781)">0.4</text>
+     </g>
+    </g>
+    <g id="deep-learning-metrics-vision-c3-1-xtick_5">
+     <g id="deep-learning-metrics-vision-c3-1-line2d_9">
+      <path d="M 208.46027 210.814125 
+L 208.46027 22.318125 
+" clip-path="url(#deep-learning-metrics-vision-c3-1-pcec2fdc034)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-line2d_10">
+      <g>
+       <use xlink:href="#deep-learning-metrics-vision-c3-1-mb1acc0306a" x="208.46027" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="208.46027" y="225.411781" transform="rotate(-0 208.46027 225.411781)">0.5</text>
+     </g>
+    </g>
+    <g id="deep-learning-metrics-vision-c3-1-xtick_6">
+     <g id="deep-learning-metrics-vision-c3-1-line2d_11">
+      <path d="M 244.070815 210.814125 
+L 244.070815 22.318125 
+" clip-path="url(#deep-learning-metrics-vision-c3-1-pcec2fdc034)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-line2d_12">
+      <g>
+       <use xlink:href="#deep-learning-metrics-vision-c3-1-mb1acc0306a" x="244.070815" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="244.070815" y="225.411781" transform="rotate(-0 244.070815 225.411781)">0.6</text>
+     </g>
+    </g>
+    <g id="deep-learning-metrics-vision-c3-1-xtick_7">
+     <g id="deep-learning-metrics-vision-c3-1-line2d_13">
+      <path d="M 279.681361 210.814125 
+L 279.681361 22.318125 
+" clip-path="url(#deep-learning-metrics-vision-c3-1-pcec2fdc034)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-line2d_14">
+      <g>
+       <use xlink:href="#deep-learning-metrics-vision-c3-1-mb1acc0306a" x="279.681361" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="279.681361" y="225.411781" transform="rotate(-0 279.681361 225.411781)">0.7</text>
+     </g>
+    </g>
+    <g id="deep-learning-metrics-vision-c3-1-xtick_8">
+     <g id="deep-learning-metrics-vision-c3-1-line2d_15">
+      <path d="M 315.291906 210.814125 
+L 315.291906 22.318125 
+" clip-path="url(#deep-learning-metrics-vision-c3-1-pcec2fdc034)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-line2d_16">
+      <g>
+       <use xlink:href="#deep-learning-metrics-vision-c3-1-mb1acc0306a" x="315.291906" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="315.291906" y="225.411781" transform="rotate(-0 315.291906 225.411781)">0.8</text>
+     </g>
+    </g>
+    <g id="deep-learning-metrics-vision-c3-1-text_9">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="194.763906" y="239.412562" transform="rotate(-0 194.763906 239.412562)">recall</text>
+    </g>
+   </g>
+   <g id="deep-learning-metrics-vision-c3-1-matplotlib.axis_2">
+    <g id="deep-learning-metrics-vision-c3-1-ytick_1">
+     <g id="deep-learning-metrics-vision-c3-1-line2d_17">
+      <path d="M 44.103906 210.814125 
+L 345.423906 210.814125 
+" clip-path="url(#deep-learning-metrics-vision-c3-1-pcec2fdc034)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-line2d_18">
+      <defs>
+       <path id="deep-learning-metrics-vision-c3-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#deep-learning-metrics-vision-c3-1-m1d6ed24c6e" x="44.103906" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="214.612953" transform="rotate(-0 37.103906 214.612953)">0.0</text>
+     </g>
+    </g>
+    <g id="deep-learning-metrics-vision-c3-1-ytick_2">
+     <g id="deep-learning-metrics-vision-c3-1-line2d_19">
+      <path d="M 44.103906 174.910125 
+L 345.423906 174.910125 
+" clip-path="url(#deep-learning-metrics-vision-c3-1-pcec2fdc034)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-line2d_20">
+      <g>
+       <use xlink:href="#deep-learning-metrics-vision-c3-1-m1d6ed24c6e" x="44.103906" y="174.910125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="178.708953" transform="rotate(-0 37.103906 178.708953)">0.2</text>
+     </g>
+    </g>
+    <g id="deep-learning-metrics-vision-c3-1-ytick_3">
+     <g id="deep-learning-metrics-vision-c3-1-line2d_21">
+      <path d="M 44.103906 139.006125 
+L 345.423906 139.006125 
+" clip-path="url(#deep-learning-metrics-vision-c3-1-pcec2fdc034)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-line2d_22">
+      <g>
+       <use xlink:href="#deep-learning-metrics-vision-c3-1-m1d6ed24c6e" x="44.103906" y="139.006125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="142.804953" transform="rotate(-0 37.103906 142.804953)">0.4</text>
+     </g>
+    </g>
+    <g id="deep-learning-metrics-vision-c3-1-ytick_4">
+     <g id="deep-learning-metrics-vision-c3-1-line2d_23">
+      <path d="M 44.103906 103.102125 
+L 345.423906 103.102125 
+" clip-path="url(#deep-learning-metrics-vision-c3-1-pcec2fdc034)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-line2d_24">
+      <g>
+       <use xlink:href="#deep-learning-metrics-vision-c3-1-m1d6ed24c6e" x="44.103906" y="103.102125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="106.900953" transform="rotate(-0 37.103906 106.900953)">0.6</text>
+     </g>
+    </g>
+    <g id="deep-learning-metrics-vision-c3-1-ytick_5">
+     <g id="deep-learning-metrics-vision-c3-1-line2d_25">
+      <path d="M 44.103906 67.198125 
+L 345.423906 67.198125 
+" clip-path="url(#deep-learning-metrics-vision-c3-1-pcec2fdc034)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-line2d_26">
+      <g>
+       <use xlink:href="#deep-learning-metrics-vision-c3-1-m1d6ed24c6e" x="44.103906" y="67.198125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="70.996953" transform="rotate(-0 37.103906 70.996953)">0.8</text>
+     </g>
+    </g>
+    <g id="deep-learning-metrics-vision-c3-1-ytick_6">
+     <g id="deep-learning-metrics-vision-c3-1-line2d_27">
+      <path d="M 44.103906 31.294125 
+L 345.423906 31.294125 
+" clip-path="url(#deep-learning-metrics-vision-c3-1-pcec2fdc034)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-line2d_28">
+      <g>
+       <use xlink:href="#deep-learning-metrics-vision-c3-1-m1d6ed24c6e" x="44.103906" y="31.294125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="deep-learning-metrics-vision-c3-1-text_15">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="37.103906" y="35.092953" transform="rotate(-0 37.103906 35.092953)">1.0</text>
+     </g>
+    </g>
+    <g id="deep-learning-metrics-vision-c3-1-text_16">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.798438" y="116.566125" transform="rotate(-90 14.798438 116.566125)">precision</text>
+    </g>
+   </g>
+   <g id="deep-learning-metrics-vision-c3-1-line2d_29">
+    <path d="M 57.80027 31.294125 
+L 85.192997 31.294125 
+L 85.192997 31.294125 
+L 112.585724 31.294125 
+L 112.585724 31.294125 
+L 139.978452 31.294125 
+L 139.978452 31.294125 
+L 167.371179 31.294125 
+L 167.371179 31.294125 
+L 194.763906 31.294125 
+L 194.763906 31.294125 
+L 222.156634 31.294125 
+L 222.156634 31.294125 
+L 222.156634 31.294125 
+L 222.156634 53.734125 
+L 222.156634 53.734125 
+L 222.156634 71.187458 
+L 222.156634 71.187458 
+L 222.156634 85.150125 
+L 249.549361 85.150125 
+L 249.549361 80.254125 
+L 249.549361 80.254125 
+L 249.549361 91.134125 
+L 249.549361 91.134125 
+L 249.549361 100.340279 
+L 276.942088 100.340279 
+L 276.942088 95.408411 
+L 304.334815 95.408411 
+L 304.334815 91.134125 
+L 331.727543 91.134125 
+L 331.727543 87.394125 
+L 331.727543 87.394125 
+L 331.727543 94.654125 
+L 331.727543 94.654125 
+L 331.727543 101.107458 
+L 331.727543 101.107458 
+L 331.727543 106.881493 
+L 331.727543 106.881493 
+L 331.727543 112.078125 
+L 331.727543 112.078125 
+L 331.727543 116.779839 
+L 331.727543 116.779839 
+L 331.727543 121.054125 
+L 331.727543 121.054125 
+L 331.727543 124.956734 
+" clip-path="url(#deep-learning-metrics-vision-c3-1-pcec2fdc034)" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="deep-learning-metrics-vision-c3-1-line2d_30">
+    <path d="M 57.80027 31.294125 
+L 85.192997 31.294125 
+L 112.585724 31.294125 
+L 139.978452 31.294125 
+L 167.371179 31.294125 
+L 194.763906 31.294125 
+L 222.156634 31.294125 
+L 222.156634 53.734125 
+L 222.156634 71.187458 
+L 222.156634 80.254125 
+L 249.549361 80.254125 
+L 249.549361 87.394125 
+L 249.549361 87.394125 
+L 276.942088 87.394125 
+L 304.334815 87.394125 
+L 331.727543 87.394125 
+L 331.727543 94.654125 
+L 331.727543 101.107458 
+L 331.727543 106.881493 
+L 331.727543 112.078125 
+L 331.727543 116.779839 
+L 331.727543 121.054125 
+L 331.727543 124.956734 
+" clip-path="url(#deep-learning-metrics-vision-c3-1-pcec2fdc034)" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="deep-learning-metrics-vision-c3-1-patch_3">
+    <path d="M 44.103906 210.814125 
+L 44.103906 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="deep-learning-metrics-vision-c3-1-patch_4">
+    <path d="M 345.423906 210.814125 
+L 345.423906 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="deep-learning-metrics-vision-c3-1-patch_5">
+    <path d="M 44.103906 210.814125 
+L 345.423906 210.814125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="deep-learning-metrics-vision-c3-1-patch_6">
+    <path d="M 44.103906 22.318125 
+L 345.423906 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="deep-learning-metrics-vision-c3-1-text_17">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="194.763906" y="16.318125" transform="rotate(-0 194.763906 16.318125)">class 1 at IoU 0.5: AP = 0.749</text>
+   </g>
+   <g id="deep-learning-metrics-vision-c3-1-legend_1">
+    <g id="deep-learning-metrics-vision-c3-1-line2d_31">
+     <path d="M 53.103906 180.911 
+L 63.103906 180.911 
+L 63.103906 180.911 
+L 73.103906 180.911 
+L 73.103906 180.911 
+" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="deep-learning-metrics-vision-c3-1-text_18">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="81.103906" y="184.411" transform="rotate(-0 81.103906 184.411)">precision after each detection</text>
+    </g>
+    <g id="deep-learning-metrics-vision-c3-1-line2d_32">
+     <path d="M 53.103906 195.911781 
+L 63.103906 195.911781 
+L 73.103906 195.911781 
+" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="deep-learning-metrics-vision-c3-1-text_19">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="81.103906" y="199.411781" transform="rotate(-0 81.103906 199.411781)">interpolated envelope</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="deep-learning-metrics-vision-c3-1-pcec2fdc034">
+   <rect x="44.103906" y="22.318125" width="301.32" height="188.496"/>
+  </clipPath>
+ </defs>
+</svg>

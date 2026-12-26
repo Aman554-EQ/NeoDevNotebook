@@ -1,0 +1,528 @@
+<svg role="img" aria-label="Figure: Unregularised validation loss turns up; early stopping keeps the minimum" style="width:100%;height:auto;max-width:612px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 459.001875 249.014906" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="regularisation-for-deep-nets-c3-1-figure_1">
+  <g id="regularisation-for-deep-nets-c3-1-patch_1">
+   <path d="M 0 249.014906 
+L 459.001875 249.014906 
+L 459.001875 0 
+L 0 0 
+L 0 249.014906 
+z
+" style="fill: none"/>
+  </g>
+  <g id="regularisation-for-deep-nets-c3-1-axes_1">
+   <g id="regularisation-for-deep-nets-c3-1-patch_2">
+    <path d="M 50.940938 210.814125 
+L 408.060938 210.814125 
+L 408.060938 22.318125 
+L 50.940938 22.318125 
+L 50.940938 210.814125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="regularisation-for-deep-nets-c3-1-matplotlib.axis_1">
+    <g id="regularisation-for-deep-nets-c3-1-xtick_1">
+     <g id="regularisation-for-deep-nets-c3-1-line2d_1">
+      <path d="M 67.173665 210.814125 
+L 67.173665 22.318125 
+" clip-path="url(#regularisation-for-deep-nets-c3-1-pb681ae97cb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-line2d_2">
+      <defs>
+       <path id="regularisation-for-deep-nets-c3-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#regularisation-for-deep-nets-c3-1-mb1acc0306a" x="67.173665" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="67.173665" y="225.411781" transform="rotate(-0 67.173665 225.411781)">0</text>
+     </g>
+    </g>
+    <g id="regularisation-for-deep-nets-c3-1-xtick_2">
+     <g id="regularisation-for-deep-nets-c3-1-line2d_3">
+      <path d="M 132.760442 210.814125 
+L 132.760442 22.318125 
+" clip-path="url(#regularisation-for-deep-nets-c3-1-pb681ae97cb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-line2d_4">
+      <g>
+       <use xlink:href="#regularisation-for-deep-nets-c3-1-mb1acc0306a" x="132.760442" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="132.760442" y="225.411781" transform="rotate(-0 132.760442 225.411781)">20</text>
+     </g>
+    </g>
+    <g id="regularisation-for-deep-nets-c3-1-xtick_3">
+     <g id="regularisation-for-deep-nets-c3-1-line2d_5">
+      <path d="M 198.347218 210.814125 
+L 198.347218 22.318125 
+" clip-path="url(#regularisation-for-deep-nets-c3-1-pb681ae97cb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-line2d_6">
+      <g>
+       <use xlink:href="#regularisation-for-deep-nets-c3-1-mb1acc0306a" x="198.347218" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="198.347218" y="225.411781" transform="rotate(-0 198.347218 225.411781)">40</text>
+     </g>
+    </g>
+    <g id="regularisation-for-deep-nets-c3-1-xtick_4">
+     <g id="regularisation-for-deep-nets-c3-1-line2d_7">
+      <path d="M 263.933995 210.814125 
+L 263.933995 22.318125 
+" clip-path="url(#regularisation-for-deep-nets-c3-1-pb681ae97cb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-line2d_8">
+      <g>
+       <use xlink:href="#regularisation-for-deep-nets-c3-1-mb1acc0306a" x="263.933995" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="263.933995" y="225.411781" transform="rotate(-0 263.933995 225.411781)">60</text>
+     </g>
+    </g>
+    <g id="regularisation-for-deep-nets-c3-1-xtick_5">
+     <g id="regularisation-for-deep-nets-c3-1-line2d_9">
+      <path d="M 329.520772 210.814125 
+L 329.520772 22.318125 
+" clip-path="url(#regularisation-for-deep-nets-c3-1-pb681ae97cb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-line2d_10">
+      <g>
+       <use xlink:href="#regularisation-for-deep-nets-c3-1-mb1acc0306a" x="329.520772" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="329.520772" y="225.411781" transform="rotate(-0 329.520772 225.411781)">80</text>
+     </g>
+    </g>
+    <g id="regularisation-for-deep-nets-c3-1-xtick_6">
+     <g id="regularisation-for-deep-nets-c3-1-line2d_11">
+      <path d="M 395.107549 210.814125 
+L 395.107549 22.318125 
+" clip-path="url(#regularisation-for-deep-nets-c3-1-pb681ae97cb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-line2d_12">
+      <g>
+       <use xlink:href="#regularisation-for-deep-nets-c3-1-mb1acc0306a" x="395.107549" y="210.814125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="395.107549" y="225.411781" transform="rotate(-0 395.107549 225.411781)">100</text>
+     </g>
+    </g>
+    <g id="regularisation-for-deep-nets-c3-1-text_7">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="229.500938" y="239.412562" transform="rotate(-0 229.500938 239.412562)">epoch</text>
+    </g>
+   </g>
+   <g id="regularisation-for-deep-nets-c3-1-matplotlib.axis_2">
+    <g id="regularisation-for-deep-nets-c3-1-ytick_1">
+     <g id="regularisation-for-deep-nets-c3-1-line2d_13">
+      <path d="M 50.940938 207.491858 
+L 408.060938 207.491858 
+" clip-path="url(#regularisation-for-deep-nets-c3-1-pb681ae97cb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-line2d_14">
+      <defs>
+       <path id="regularisation-for-deep-nets-c3-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#regularisation-for-deep-nets-c3-1-m1d6ed24c6e" x="50.940938" y="207.491858" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.940938" y="211.290686" transform="rotate(-0 43.940938 211.290686)">0.2</text>
+     </g>
+    </g>
+    <g id="regularisation-for-deep-nets-c3-1-ytick_2">
+     <g id="regularisation-for-deep-nets-c3-1-line2d_15">
+      <path d="M 50.940938 184.696688 
+L 408.060938 184.696688 
+" clip-path="url(#regularisation-for-deep-nets-c3-1-pb681ae97cb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-line2d_16">
+      <g>
+       <use xlink:href="#regularisation-for-deep-nets-c3-1-m1d6ed24c6e" x="50.940938" y="184.696688" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.940938" y="188.495516" transform="rotate(-0 43.940938 188.495516)">0.4</text>
+     </g>
+    </g>
+    <g id="regularisation-for-deep-nets-c3-1-ytick_3">
+     <g id="regularisation-for-deep-nets-c3-1-line2d_17">
+      <path d="M 50.940938 161.901518 
+L 408.060938 161.901518 
+" clip-path="url(#regularisation-for-deep-nets-c3-1-pb681ae97cb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-line2d_18">
+      <g>
+       <use xlink:href="#regularisation-for-deep-nets-c3-1-m1d6ed24c6e" x="50.940938" y="161.901518" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.940938" y="165.700346" transform="rotate(-0 43.940938 165.700346)">0.6</text>
+     </g>
+    </g>
+    <g id="regularisation-for-deep-nets-c3-1-ytick_4">
+     <g id="regularisation-for-deep-nets-c3-1-line2d_19">
+      <path d="M 50.940938 139.106348 
+L 408.060938 139.106348 
+" clip-path="url(#regularisation-for-deep-nets-c3-1-pb681ae97cb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-line2d_20">
+      <g>
+       <use xlink:href="#regularisation-for-deep-nets-c3-1-m1d6ed24c6e" x="50.940938" y="139.106348" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.940938" y="142.905176" transform="rotate(-0 43.940938 142.905176)">0.8</text>
+     </g>
+    </g>
+    <g id="regularisation-for-deep-nets-c3-1-ytick_5">
+     <g id="regularisation-for-deep-nets-c3-1-line2d_21">
+      <path d="M 50.940938 116.311178 
+L 408.060938 116.311178 
+" clip-path="url(#regularisation-for-deep-nets-c3-1-pb681ae97cb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-line2d_22">
+      <g>
+       <use xlink:href="#regularisation-for-deep-nets-c3-1-m1d6ed24c6e" x="50.940938" y="116.311178" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.940938" y="120.110006" transform="rotate(-0 43.940938 120.110006)">1.0</text>
+     </g>
+    </g>
+    <g id="regularisation-for-deep-nets-c3-1-ytick_6">
+     <g id="regularisation-for-deep-nets-c3-1-line2d_23">
+      <path d="M 50.940938 93.516008 
+L 408.060938 93.516008 
+" clip-path="url(#regularisation-for-deep-nets-c3-1-pb681ae97cb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-line2d_24">
+      <g>
+       <use xlink:href="#regularisation-for-deep-nets-c3-1-m1d6ed24c6e" x="50.940938" y="93.516008" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.940938" y="97.314836" transform="rotate(-0 43.940938 97.314836)">1.2</text>
+     </g>
+    </g>
+    <g id="regularisation-for-deep-nets-c3-1-ytick_7">
+     <g id="regularisation-for-deep-nets-c3-1-line2d_25">
+      <path d="M 50.940938 70.720838 
+L 408.060938 70.720838 
+" clip-path="url(#regularisation-for-deep-nets-c3-1-pb681ae97cb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-line2d_26">
+      <g>
+       <use xlink:href="#regularisation-for-deep-nets-c3-1-m1d6ed24c6e" x="50.940938" y="70.720838" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.940938" y="74.519666" transform="rotate(-0 43.940938 74.519666)">1.4</text>
+     </g>
+    </g>
+    <g id="regularisation-for-deep-nets-c3-1-ytick_8">
+     <g id="regularisation-for-deep-nets-c3-1-line2d_27">
+      <path d="M 50.940938 47.925668 
+L 408.060938 47.925668 
+" clip-path="url(#regularisation-for-deep-nets-c3-1-pb681ae97cb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-line2d_28">
+      <g>
+       <use xlink:href="#regularisation-for-deep-nets-c3-1-m1d6ed24c6e" x="50.940938" y="47.925668" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-text_15">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.940938" y="51.724496" transform="rotate(-0 43.940938 51.724496)">1.6</text>
+     </g>
+    </g>
+    <g id="regularisation-for-deep-nets-c3-1-ytick_9">
+     <g id="regularisation-for-deep-nets-c3-1-line2d_29">
+      <path d="M 50.940938 25.130498 
+L 408.060938 25.130498 
+" clip-path="url(#regularisation-for-deep-nets-c3-1-pb681ae97cb)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-line2d_30">
+      <g>
+       <use xlink:href="#regularisation-for-deep-nets-c3-1-m1d6ed24c6e" x="50.940938" y="25.130498" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="regularisation-for-deep-nets-c3-1-text_16">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="43.940938" y="28.929326" transform="rotate(-0 43.940938 28.929326)">1.8</text>
+     </g>
+    </g>
+    <g id="regularisation-for-deep-nets-c3-1-text_17">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="21.635469" y="116.566125" transform="rotate(-90 21.635469 116.566125)">validation cross-entropy</text>
+    </g>
+   </g>
+   <g id="regularisation-for-deep-nets-c3-1-line2d_31">
+    <path d="M 67.173665 147.95838 
+L 70.453004 169.36913 
+L 73.732342 179.843815 
+L 77.011681 181.841265 
+L 80.29102 182.343375 
+L 83.570359 183.355948 
+L 86.849698 182.654095 
+L 90.129037 182.248721 
+L 93.408376 177.40302 
+L 96.687714 177.862144 
+L 99.967053 179.163101 
+L 103.246392 175.440102 
+L 106.525731 175.268142 
+L 109.80507 175.654685 
+L 113.084409 174.645583 
+L 116.363747 174.117715 
+L 119.643086 173.134408 
+L 122.922425 172.527193 
+L 126.201764 171.960235 
+L 129.481103 171.63124 
+L 132.760442 170.961382 
+L 136.03978 170.452943 
+L 139.319119 170.082603 
+L 142.598458 169.484871 
+L 145.877797 169.098253 
+L 149.157136 168.680291 
+L 152.436475 168.249108 
+L 155.715814 167.959461 
+L 158.995152 167.491369 
+L 162.274491 167.117489 
+L 165.55383 166.871483 
+L 168.833169 166.483575 
+L 172.112508 166.065456 
+L 175.391847 165.843805 
+L 178.671185 165.496229 
+L 181.950524 165.218804 
+L 185.229863 164.858721 
+L 188.509202 164.630175 
+L 191.788541 164.327097 
+L 195.06788 164.082056 
+L 198.347218 163.848822 
+L 201.626557 163.525295 
+L 204.905896 163.24344 
+L 208.185235 163.011463 
+L 211.464574 162.842896 
+L 214.743913 162.402691 
+L 218.023252 162.367583 
+L 221.30259 162.089036 
+L 224.581929 161.767935 
+L 227.861268 161.612887 
+L 231.140607 161.381501 
+L 234.419946 161.124639 
+L 237.699285 160.879639 
+L 240.978623 160.763504 
+L 244.257962 160.503123 
+L 247.537301 160.275527 
+L 250.81664 160.058869 
+L 254.095979 159.892334 
+L 257.375318 159.702986 
+L 260.654657 159.473243 
+L 263.933995 159.257115 
+L 267.213334 159.08772 
+L 270.492673 159.02202 
+L 273.772012 158.632033 
+L 277.051351 158.564601 
+L 280.33069 158.415409 
+L 283.610028 158.143839 
+L 286.889367 158.08284 
+L 290.168706 157.851556 
+L 293.448045 157.642269 
+L 296.727384 157.512479 
+L 300.006723 157.285264 
+L 303.286061 157.166867 
+L 306.5654 157.043436 
+L 309.844739 156.746228 
+L 313.124078 156.695338 
+L 316.403417 156.497294 
+L 319.682756 156.307253 
+L 322.962095 156.194467 
+L 326.241433 156.10514 
+L 329.520772 155.834895 
+L 332.800111 155.759596 
+L 336.07945 155.643182 
+L 339.358789 155.428182 
+L 342.638128 155.307428 
+L 345.917466 155.155716 
+L 349.196805 155.048195 
+L 352.476144 154.819886 
+L 355.755483 154.776068 
+L 359.034822 154.559546 
+L 362.314161 154.427698 
+L 365.593499 154.363574 
+L 368.872838 154.140585 
+L 372.152177 154.048621 
+L 375.431516 153.900557 
+L 378.710855 153.776012 
+L 381.990194 153.593716 
+L 385.269533 153.477431 
+L 388.548871 153.400998 
+L 391.82821 153.225284 
+" clip-path="url(#regularisation-for-deep-nets-c3-1-pb681ae97cb)" style="fill: none; stroke: var(--hard); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="regularisation-for-deep-nets-c3-1-line2d_32">
+    <path d="M 67.173665 30.886125 
+L 70.453004 115.835607 
+L 73.732342 117.294142 
+L 77.011681 138.555551 
+L 80.29102 147.028901 
+L 83.570359 147.930458 
+L 86.849698 159.902497 
+L 90.129037 159.129296 
+L 93.408376 171.255771 
+L 96.687714 178.070412 
+L 99.967053 178.05027 
+L 103.246392 177.067228 
+L 106.525731 178.256302 
+L 109.80507 179.948792 
+L 113.084409 183.091253 
+L 116.363747 187.546679 
+L 119.643086 184.293028 
+L 122.922425 189.995576 
+L 126.201764 190.312971 
+L 129.481103 189.267775 
+L 132.760442 185.786278 
+L 136.03978 192.773981 
+L 139.319119 190.524938 
+L 142.598458 192.022773 
+L 145.877797 189.820949 
+L 149.157136 193.152021 
+L 152.436475 192.692601 
+L 155.715814 196.123776 
+L 158.995152 194.065209 
+L 162.274491 193.724848 
+L 165.55383 191.736081 
+L 168.833169 197.32336 
+L 172.112508 193.873089 
+L 175.391847 196.101829 
+L 178.671185 191.974499 
+L 181.950524 195.318846 
+L 185.229863 197.677399 
+L 188.509202 197.316573 
+L 191.788541 196.885995 
+L 195.06788 195.818843 
+L 198.347218 197.300965 
+L 201.626557 195.717766 
+L 204.905896 199.115238 
+L 208.185235 197.64281 
+L 211.464574 198.382034 
+L 214.743913 198.475597 
+L 218.023252 194.802483 
+L 221.30259 199.72298 
+L 224.581929 198.515882 
+L 227.861268 199.233584 
+L 231.140607 200.828325 
+L 234.419946 199.773177 
+L 237.699285 199.592284 
+L 240.978623 198.252428 
+L 244.257962 199.855926 
+L 247.537301 198.452893 
+L 250.81664 197.228034 
+L 254.095979 198.427356 
+L 257.375318 199.812848 
+L 260.654657 199.31692 
+L 263.933995 197.864638 
+L 267.213334 200.501375 
+L 270.492673 200.249129 
+L 273.772012 198.340909 
+L 277.051351 198.937772 
+L 280.33069 199.218421 
+L 283.610028 198.756022 
+L 286.889367 198.45755 
+L 290.168706 199.703748 
+L 293.448045 201.085048 
+L 296.727384 199.046851 
+L 300.006723 200.852327 
+L 303.286061 199.864543 
+L 306.5654 199.456108 
+L 309.844739 200.679609 
+L 313.124078 199.08107 
+L 316.403417 197.806533 
+L 319.682756 196.588654 
+L 322.962095 201.723809 
+L 326.241433 200.223253 
+L 329.520772 199.425473 
+L 332.800111 199.017826 
+L 336.07945 199.822016 
+L 339.358789 202.246125 
+L 342.638128 201.64297 
+L 345.917466 201.202358 
+L 349.196805 200.555465 
+L 352.476144 198.766165 
+L 355.755483 200.490601 
+L 359.034822 199.360561 
+L 362.314161 198.719069 
+L 365.593499 201.58153 
+L 368.872838 200.256548 
+L 372.152177 199.557678 
+L 375.431516 201.417236 
+L 378.710855 200.386484 
+L 381.990194 200.50769 
+L 385.269533 200.279004 
+L 388.548871 199.161118 
+L 391.82821 201.371529 
+" clip-path="url(#regularisation-for-deep-nets-c3-1-pb681ae97cb)" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="regularisation-for-deep-nets-c3-1-line2d_33">
+    <path d="M 83.570359 210.814125 
+L 83.570359 22.318125 
+" clip-path="url(#regularisation-for-deep-nets-c3-1-pb681ae97cb)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: var(--hard)"/>
+   </g>
+   <g id="regularisation-for-deep-nets-c3-1-patch_3">
+    <path d="M 50.940938 210.814125 
+L 50.940938 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="regularisation-for-deep-nets-c3-1-patch_4">
+    <path d="M 408.060938 210.814125 
+L 408.060938 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="regularisation-for-deep-nets-c3-1-patch_5">
+    <path d="M 50.940938 210.814125 
+L 408.060938 210.814125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="regularisation-for-deep-nets-c3-1-patch_6">
+    <path d="M 50.940938 22.318125 
+L 408.060938 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="regularisation-for-deep-nets-c3-1-text_18">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="229.500938" y="16.318125" transform="rotate(-0 229.500938 16.318125)">Unregularised validation loss turns up; early stopping keeps the minimum</text>
+   </g>
+   <g id="regularisation-for-deep-nets-c3-1-legend_1">
+    <g id="regularisation-for-deep-nets-c3-1-line2d_34">
+     <path d="M 248.119688 32.796875 
+L 256.119688 32.796875 
+L 264.119688 32.796875 
+" style="fill: none; stroke: var(--hard); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="regularisation-for-deep-nets-c3-1-text_19">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="270.519688" y="35.596875" transform="rotate(-0 270.519688 35.596875)">no regularisation: validation loss</text>
+    </g>
+    <g id="regularisation-for-deep-nets-c3-1-line2d_35">
+     <path d="M 248.119688 44.7975 
+L 256.119688 44.7975 
+L 264.119688 44.7975 
+" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="regularisation-for-deep-nets-c3-1-text_20">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="270.519688" y="47.5975" transform="rotate(-0 270.519688 47.5975)">all of the above: validation loss</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="regularisation-for-deep-nets-c3-1-pb681ae97cb">
+   <rect x="50.940938" y="22.318125" width="357.12" height="188.496"/>
+  </clipPath>
+ </defs>
+</svg>

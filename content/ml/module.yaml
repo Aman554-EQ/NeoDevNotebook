@@ -1,0 +1,8 @@
+title: Machine Learning
+part: 6
+order: 0
+description: From "what is learning?" to diffusion and RL, in the order of Andrew Ng's courses. Every idea comes with an analogy, the formula in plain words, NumPy from scratch, the library version and a Kaggle-style notebook you can run on CPU or GPU.
+icon: ml
+idPrefix: ml
+# Targets from plan/part-6-ml/plan.md (61 lessons, 40 problems, 60 interview questions) are added
+# here when the module is complete, so `pnpm verify:content` enforces them (soul.md §12).

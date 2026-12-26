@@ -1,0 +1,405 @@
+---
+title: BERT, GPT & T5 (overview)
+summary: "The three transformer families and the pre-train / fine-tune paradigm: encoder-only BERT (masked language modelling, bidirectional context), decoder-only GPT (causal language modelling, generation), and encoder–decoder T5 (span corruption, every task as text to text). All three are loaded pretrained and run on a CPU: masked-word prediction, the causal loss computed by hand, translation and summaries, and frozen features compared on a sentiment task."
+estimatedMinutes: 22
+difficulty: medium
+section: Sequence models & attention
+hardware: cpu
+objectives:
+  - Explain the three transformer families and the pre-training objective of each
+  - Compute a masked-LM and a causal-LM loss and the perplexity by hand with real models
+  - Use subword tokenisers and attention masks correctly with Hugging Face transformers
+  - Choose a family for a task, and explain pre-training followed by fine-tuning
+prerequisites:
+  - The Transformer (overview)
+  - Training, fine-tuning & transfer learning
+  - Word embeddings
+tags:
+  [
+    bert,
+    gpt,
+    t5,
+    pretraining,
+    fine-tuning,
+    masked-language-model,
+    causal-language-model,
+    tokenizers,
+    transformers,
+  ]
+---
+
+## Analogy
+
+Three students learn a language from the same library, with different exercises. The first does
+fill-in-the-blanks: whole sentences with a few words hidden, using the words on both sides (**BERT**).
+She becomes excellent at understanding text, but was never asked to write. The second only ever
+continues text: read the beginning, guess the next word (**GPT**). He writes fluently, one word at a
+time, seeing only what came before. The third is given damaged passages with whole spans missing
+and must write out what's missing (**T5**): reading with one half of the brain, writing with the
+other, so every task becomes "read this text, write that text".
+
+Where it breaks down: the students' exercises shape what they're good at, but at a large enough
+scale the writer (GPT) also becomes a strong reader, which is why today's large models are almost
+all of the second kind. The LLM module takes over from there.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Pre-training**: train a large transformer on a self-supervised objective over huge amounts of unlabelled text. **Fine-tuning**: continue training the whole model (or a small part, lesson 58) on a labelled task, usually with a new head.
+- **Encoder-only (BERT, RoBERTa, DistilBERT)**: bidirectional self-attention; every token sees the whole input. Pre-trained with **masked language modelling** (MLM): hide 15% of the tokens, predict them. The original BERT also had **next-sentence prediction** (NSP), which later work (RoBERTa) found unnecessary.
+- **Decoder-only (GPT, GPT-2, LLaMA)**: causal self-attention; each token sees only earlier tokens. Pre-trained with **causal language modelling**: predict every next token. Generates text naturally.
+- **Encoder–decoder (T5, BART)**: a bidirectional encoder reads the input, a causal decoder writes the output with cross-attention (lesson 50). T5 pre-trains with **span corruption**: replace random spans with sentinel tokens, generate the missing spans; every task is phrased as text to text ("translate English to German: …").
+- **Subword tokeniser**: splits text into frequent pieces, so any word can be written: **WordPiece** (BERT, `##` marks a continuation), byte-level **BPE** (GPT-2, `Ġ` marks a leading space), **SentencePiece** unigram (T5, `▁` marks a word start).
+- **[CLS], [SEP], [MASK]**: BERT's special tokens for the sequence summary, the separator and the masked positions. **Attention mask**: 1 for real tokens, 0 for padding.
+- **Perplexity**: $e^{\text{average cross-entropy per token}}$, the effective number of choices the model hesitates between (lesson 61).
+
+</Callout>
+
+## See it
+
+<FamilyTreeViz />
+
+What to notice: the three families differ in one matrix, which positions may attend to which. The
+encoder's is full, the decoder's is lower-triangular, the encoder–decoder has both plus
+cross-attention. Each attention pattern goes with the pre-training objective it makes possible.
+
+## The formulas
+
+<Formula title="Masked and causal language modelling">
+
+$$
+\mathcal{L}_{\text{MLM}} = -\frac{1}{|\mathcal{M}|}\sum_{i \in \mathcal{M}} \log p_\theta\big(x_i \mid x_{\setminus \mathcal{M}}\big),
+\qquad
+\mathcal{L}_{\text{CLM}} = -\frac{1}{T-1}\sum_{t=2}^{T} \log p_\theta\big(x_t \mid x_{<t}\big)
+$$
+
+<InPlainWords>
+
+- MLM: pick a set $\mathcal{M}$ of about 15% of the positions, corrupt them, and predict the originals from everything else, left and right. Of the chosen tokens, 80% become [MASK], 10% a random token, 10% stay unchanged, so the model can't rely on [MASK] being present at fine-tuning time.
+- CLM: predict every token from the ones before it. With the causal mask (lesson 50), one forward pass gives all $T - 1$ predictions; the labels are the inputs shifted left by one.
+- MLM learns from only 15% of positions per pass; CLM from all of them, which is one reason decoder-only models use data efficiently.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Span corruption (T5)">
+
+$$
+\text{input: } x_1 \ldots x_{a-1}\ \langle s_0 \rangle\ x_{b+1} \ldots \qquad
+\text{target: } \langle s_0 \rangle\ x_a \ldots x_b\ \langle s_1 \rangle \ldots
+$$
+
+<InPlainWords>
+
+- Drop random spans (15% of the tokens, mean span length 3), replace each with a sentinel token $\langle s_k \rangle$, and train the decoder to write out the missing spans, each after its sentinel.
+- The encoder reads a mostly intact text bidirectionally; the decoder's targets are short, so pre-training is cheap. Fine-tuning uses the same text-to-text format with a task prefix.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="a causal loss and its perplexity">
+
+- A three-token continuation where the model gives the true next tokens probabilities 0.5, 0.25 and 0.125.
+- Cross-entropy: $-\tfrac13(\ln 0.5 + \ln 0.25 + \ln 0.125) = -\tfrac13(-0.693 - 1.386 - 2.079) = 1.386$ nats.
+- Perplexity: $e^{1.386} = 4.0$: on average the model was as unsure as a uniform choice among 4 tokens (the geometric mean of $2, 4, 8$).
+- Cell 4 computes the same quantities for DistilGPT-2 on a real sentence, and checks them against the library's loss.
+
+</WorkedExample>
+
+## Algorithm
+
+The pre-train / fine-tune recipe:
+
+1. **Pre-train** (done once, by a lab with a large budget): a transformer on hundreds of billions of tokens with MLM, CLM or span corruption.
+2. **Choose a family** for your task: encoder for classification, tagging, retrieval and extractive QA; decoder for generation, chat and in-context learning; encoder–decoder for translation, summarisation and other input-to-output rewrites.
+3. **Tokenise** with the model's own tokeniser; pad batches and pass the attention mask.
+4. **Fine-tune**: add a head (a linear layer on [CLS] or on each token) and train everything with a small learning rate (2e-5 to 5e-5) for a few epochs; or train only adapters or LoRA weights (lesson 58); or, for large decoders, skip training and prompt.
+
+## Code
+
+**The three models**, their sizes and their tokenisers (about 700 MB of weights downloaded once):
+
+```python cell
+import numpy as np
+import pandas as pd
+import torch
+import torch.nn.functional as F
+from transformers import (AutoModel, AutoModelForCausalLM, AutoModelForMaskedLM, AutoModelForSeq2SeqLM,
+                          AutoTokenizer)
+
+torch.manual_seed(0)
+names = {"bert": "distilbert/distilbert-base-uncased", "gpt": "distilbert/distilgpt2", "t5": "google-t5/t5-small"}
+tok = {k: AutoTokenizer.from_pretrained(v) for k, v in names.items()}
+bert = AutoModelForMaskedLM.from_pretrained(names["bert"]).eval()
+gpt = AutoModelForCausalLM.from_pretrained(names["gpt"]).eval()
+t5 = AutoModelForSeq2SeqLM.from_pretrained(names["t5"]).eval()
+
+c = bert.config, gpt.config, t5.config
+print(pd.DataFrame({
+    "family": ["encoder-only", "decoder-only", "encoder–decoder"],
+    "layers": [c[0].n_layers, c[1].n_layer, f"{c[2].num_layers} + {c[2].num_decoder_layers}"],
+    "width": [c[0].dim, c[1].n_embd, c[2].d_model],
+    "heads": [c[0].n_heads, c[1].n_head, c[2].num_heads],
+    "vocabulary": [c[0].vocab_size, c[1].vocab_size, c[2].vocab_size],
+    "parameters": [f"{sum(p.numel() for p in m.parameters()) / 1e6:.1f}M" for m in (bert, gpt, t5)],
+}, index=["DistilBERT", "DistilGPT-2", "T5-small"]).to_string())
+
+sentence = "Tokenisers split unbelievably rare words into pieces."
+for k in names:
+    print(f"{k:>4}: {tok[k].tokenize(sentence)}")
+```
+
+- The same sentence becomes 9 to 14 tokens: common words stay whole, rare ones are cut into frequent pieces (GPT-2's larger vocabulary keeps "unbelievably" in one piece). Each model can only read its own tokeniser's ids.
+
+**BERT fills in blanks**, using context on both sides:
+
+```python cell
+def fill_mask(text, k=5):
+    enc = tok["bert"](text, return_tensors="pt")
+    with torch.no_grad():
+        logits = bert(**enc).logits
+    pos = (enc.input_ids[0] == tok["bert"].mask_token_id).nonzero()[0, 0]
+    top = logits[0, pos].softmax(-1).topk(k)
+    return ", ".join(f"{tok['bert'].decode(int(i))} {p:.2f}" for p, i in zip(top.values, top.indices))
+
+for text in ["she went to the [MASK] to buy some bread.", "he [MASK] the guitar every evening.", "the capital of france is [MASK]."]:
+    print(f"{text:<45} → {fill_mask(text)}")
+```
+
+- The guesses are fluent and grammatical, and the probabilities show its uncertainty. The third line is a useful reminder: MLM learns what _fits_, not what is _true_. "paris" is in the list, but below Marseille, Nantes and Toulouse, which fit the sentence just as well. Facts are a side effect of pre-training, not its goal.
+
+**The masking rule and the MLM loss**, on one sentence:
+
+```python cell
+enc = tok["bert"]("the cat sat on the mat because it was tired and wanted to sleep .", return_tensors="pt")
+ids = enc.input_ids.clone()
+g = torch.Generator().manual_seed(4)
+special = torch.tensor(tok["bert"].get_special_tokens_mask(ids[0].tolist(), already_has_special_tokens=True), dtype=torch.bool)
+chosen = (torch.rand(ids.shape[1], generator=g) < 0.15) & ~special      # 15% of the real tokens
+r = torch.rand(ids.shape[1], generator=g)
+labels = torch.where(chosen, ids[0], -100)                             # -100: no loss at this position
+corrupted = ids[0].clone()
+corrupted[chosen & (r < 0.8)] = tok["bert"].mask_token_id              # 80% → [MASK]
+random_ids = torch.randint(1000, tok["bert"].vocab_size, ids.shape[1:], generator=g)
+corrupted[chosen & (r >= 0.8) & (r < 0.9)] = random_ids[chosen & (r >= 0.8) & (r < 0.9)]   # 10% → random
+print("input: ", tok["bert"].decode(corrupted[1:-1]))
+print("labels:", [tok["bert"].decode(int(t)) for t in labels if t != -100])
+with torch.no_grad():
+    out = bert(input_ids=corrupted[None], attention_mask=enc.attention_mask, labels=labels[None])
+manual = F.cross_entropy(out.logits[0][chosen], ids[0][chosen])
+print(f"MLM loss on the {int(chosen.sum())} chosen positions: model {out.loss:.4f} | by hand {manual:.4f}")
+```
+
+**Bidirectional vs causal**: change the _last_ word of a sentence, and look at how much the
+representation of the _first_ word changes in each model:
+
+```python cell
+pairs = ["The movie was surprisingly good", "The movie was surprisingly bad"]
+encoder_only = AutoModel.from_pretrained(names["bert"]).eval()
+decoder_only = AutoModel.from_pretrained(names["gpt"]).eval()
+with torch.no_grad():
+    # BERT wraps the sentence in [CLS] … [SEP], so its words sit at positions 1 … -2
+    for name, model, t, first, last in [("DistilBERT (bidirectional)", encoder_only, tok["bert"], 1, -2),
+                                        ("DistilGPT-2 (causal)", decoder_only, tok["gpt"], 0, -1)]:
+        a, b = (model(**t(s, return_tensors="pt")).last_hidden_state[0] for s in pairs)
+        print(f"{name:<27}: change in the first word's vector {(a[first] - b[first]).norm():.3f} | in the last word's {(a[last] - b[last]).norm():.3f}")
+```
+
+- In BERT, "The" already knows how the sentence ends: its vector changes when the last word does. In GPT-2 it can't: the causal mask hides the future, so the first token's representation is identical in both sentences, and only the changed word's vector moves.
+
+**GPT predicts the next token**: the causal loss computed by hand, its perplexity, and generation:
+
+```python cell
+p = torch.tensor([0.5, 0.25, 0.125])
+print(f"worked example: cross-entropy {-p.log().mean():.3f} nats → perplexity {(-p.log().mean()).exp():.1f}")
+ids = tok["gpt"]("Machine learning models learn patterns from data.", return_tensors="pt").input_ids
+with torch.no_grad():
+    out = gpt(ids, labels=ids)                                         # the library shifts the labels inside
+manual = F.cross_entropy(out.logits[0, :-1], ids[0, 1:])               # predict token t+1 from tokens ≤ t
+print(f"{ids.shape[1]} tokens | loss: library {out.loss:.4f}, by hand {manual:.4f} | perplexity {manual.exp():.1f}")
+
+prompt = tok["gpt"]("The best way to learn machine learning is", return_tensors="pt")
+with torch.no_grad():
+    greedy = gpt.generate(**prompt, max_new_tokens=25, do_sample=False, pad_token_id=tok["gpt"].eos_token_id)
+    torch.manual_seed(0)
+    sampled = gpt.generate(**prompt, max_new_tokens=25, do_sample=True, top_p=0.9, temperature=0.8, pad_token_id=tok["gpt"].eos_token_id)
+print("greedy: ", repr(tok["gpt"].decode(greedy[0])))
+print("sampled:", repr(tok["gpt"].decode(sampled[0])))
+```
+
+**T5: every task is text to text**, chosen by a prefix:
+
+```python cell
+def t5_run(text, max_new_tokens=40):
+    enc = tok["t5"](text, return_tensors="pt")
+    with torch.no_grad():
+        out = t5.generate(**enc, max_new_tokens=max_new_tokens, do_sample=False)
+    return tok["t5"].decode(out[0], skip_special_tokens=True)
+
+article = ("The Eiffel Tower is 330 metres tall, about the same height as an 81-storey building, and was the tallest "
+           "man-made structure in the world for 41 years. It was built for the 1889 World's Fair in Paris and was "
+           "initially criticised by some of France's leading artists.")
+for text in ["translate English to German: The house is wonderful.", "translate English to French: Machine learning is fun.",
+             "summarize: " + article, "cola sentence: The books is on the table."]:
+    print(f"{text[:48] + ('…' if len(text) > 48 else ''):<50} → {t5_run(text)}")
+print("span corruption input: ", tok["t5"].tokenize("The cute dog <extra_id_0> in the <extra_id_1> park."))
+```
+
+- One model, one interface: the prefix says which task. T5 was pre-trained with span corruption and then on a mixture of supervised tasks (translation, summarisation, the GLUE benchmark), which is why these prefixes work out of the box.
+- The last task (CoLA: is the sentence grammatical?) is answered wrongly: "the books is" is not acceptable English. A 60M-parameter model makes such mistakes; checking outputs is part of using any of these models.
+
+**Frozen features for classification**: 400 IMDB movie reviews to train a logistic regression on,
+400 to test, using each model's hidden states as fixed features (no fine-tuning):
+
+```python cell
+from huggingface_hub import hf_hub_download
+from sklearn.linear_model import LogisticRegression
+
+imdb = pd.read_parquet(hf_hub_download("stanfordnlp/imdb", "plain_text/train-00000-of-00001.parquet", repo_type="dataset"))
+sample = imdb.sample(800, random_state=0)
+texts, y = sample.text.str.replace("<br />", " ").tolist(), sample.label.to_numpy()
+tok["gpt"].pad_token = tok["gpt"].eos_token                           # GPT-2 has no padding token (first mistake below)
+
+def features(model, t, pool):
+    out = []
+    with torch.no_grad():
+        for i in range(0, len(texts), 32):
+            enc = t(texts[i : i + 32], truncation=True, max_length=128, padding=True, return_tensors="pt")
+            h = model(**enc).last_hidden_state
+            m = enc.attention_mask.unsqueeze(2)
+            if pool == "mean":
+                out.append((h * m).sum(1) / m.sum(1))                  # average over the real tokens
+            elif pool == "first":
+                out.append(h[:, 0])                                    # BERT's [CLS]
+            else:
+                out.append(h[torch.arange(len(h)), enc.attention_mask.sum(1) - 1])   # GPT's last real token
+    return torch.cat(out).numpy()
+
+for name, model, t, pool in [("DistilBERT [CLS]", encoder_only, tok["bert"], "first"), ("DistilBERT mean", encoder_only, tok["bert"], "mean"),
+                             ("DistilGPT-2 last token", decoder_only, tok["gpt"], "last"), ("DistilGPT-2 mean", decoder_only, tok["gpt"], "mean")]:
+    X = features(model, t, pool)
+    clf = LogisticRegression(max_iter=3000, C=0.1).fit(X[:400], y[:400])
+    print(f"{name:<23}: test accuracy {clf.score(X[400:], y[400:]):.1%}")
+```
+
+- Frozen features already classify sentiment well above chance with only 400 labelled reviews: 79% from the encoder, either pooling. The decoder's mean-pooled features come close (76%), but its last token alone does worst (68%): a causal model's last state is shaped to predict the _next_ token, not to summarise the review.
+- Lab H fine-tunes the whole of DistilBERT on 22,500 reviews and gets much further.
+
+## Applications & trade-offs
+
+- **Encoder-only**: classification (spam, sentiment, intent), named-entity recognition, extractive QA (find the answer span), and **embeddings** for search and RAG retrievers (sentence-transformers, which fine-tune BERT-style encoders contrastively). Cheap and fast at inference; can't generate.
+- **Decoder-only**: text generation, chat assistants, code completion, and in-context learning, where a large enough model does a task from a prompt alone. Every major LLM since GPT-3 is of this kind; the LLM module covers how they are pre-trained, aligned (RLHF, DPO) and served.
+- **Encoder–decoder**: translation, summarisation, speech recognition (Whisper), and any task with a clear input and output; the encoder reads the input once, bidirectionally.
+- **Fine-tune or prompt?** With thousands of labelled examples and a fixed task, a fine-tuned small encoder is usually cheaper and often more accurate than prompting a large decoder; with few labels or open-ended tasks, prompting (or parameter-efficient fine-tuning, lesson 58) wins.
+
+## Common mistakes
+
+<Callout type="warning" title="Padding a batch with GPT-2's tokeniser">
+
+GPT-2 was trained without padding, so its tokeniser has no padding token, and batching fails:
+
+</Callout>
+
+```python raises cell
+fresh = AutoTokenizer.from_pretrained(names["gpt"])
+print("pad token:", fresh.pad_token)
+fresh(["a short text", "a somewhat longer text here"], padding=True)
+```
+
+The usual fix is `tokenizer.pad_token = tokenizer.eos_token` (as in cell 6), together with the
+attention mask so the padding is ignored. For generation, pad on the left
+(`tokenizer.padding_side = "left"`), so new tokens follow the prompt directly.
+
+<Callout type="warning" title="Feeding a model another model's token ids">
+
+Token ids are only meaningful for the tokeniser that produced them. Nothing checks that they match:
+
+</Callout>
+
+```python cell
+text = "Machine learning models learn patterns from data."
+right = tok["gpt"](text, return_tensors="pt").input_ids
+wrong = tok["bert"](text, return_tensors="pt").input_ids                # BERT's ids, GPT-2's model
+with torch.no_grad():
+    for name, ids in [("GPT-2's own tokeniser", right), ("BERT's tokeniser", wrong)]:
+        loss = gpt(ids, labels=ids).loss
+        print(f"{name:<22}: ids {ids[0, :6].tolist()}… | loss {loss:.2f} | perplexity {loss.exp():,.0f}")
+```
+
+BERT's id for "machine" is some unrelated GPT-2 token. The model runs, the loss is merely huge, and a
+fine-tuning run would quietly learn from noise. Always load the tokeniser and the model from the same
+checkpoint name (`AutoTokenizer.from_pretrained(name)` with `AutoModel.from_pretrained(name)`).
+
+<Callout type="warning" title="Batching without the attention mask">
+
+Padding a short sentence changes BERT's output for it unless the model is told which tokens are
+padding:
+
+</Callout>
+
+```python cell
+batch = tok["bert"](["a great film", "a long and rather tedious film with no redeeming features"], padding=True, return_tensors="pt")
+alone = tok["bert"]("a great film", return_tensors="pt")
+with torch.no_grad():
+    ref = encoder_only(**alone).last_hidden_state[0, 0]
+    with_mask = encoder_only(**batch).last_hidden_state[0, 0]
+    without_mask = encoder_only(input_ids=batch.input_ids).last_hidden_state[0, 0]
+print(f"short sentence padded from {alone.input_ids.shape[1]} to {batch.input_ids.shape[1]} tokens")
+print(f"[CLS] vector vs the unpadded sentence: with the attention mask {(with_mask - ref).norm():.4f} | without it {(without_mask - ref).norm():.4f}")
+```
+
+Without the mask, the real tokens attend to the padding and the representation changes with the
+batch. Always pass `**batch` (which includes `attention_mask`), not just `input_ids`.
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: which family would you use for (a) tagging the names of people in news articles, (b) a chatbot, (c) translating product descriptions?">
+
+(a) Encoder-only: every token needs a label using context on both sides. (b) Decoder-only: open-ended generation. (c) Encoder–decoder (or a large decoder-only model): a clear input to rewrite into an output.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why can't you generate text left to right with BERT the way you can with GPT?">
+
+BERT was trained to predict masked tokens using both sides; it never learned a distribution over the next token given only the past, and its attention isn't causal. You can fill blanks iteratively, but it isn't a proper left-to-right generator.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: a model's average cross-entropy on a test set is 2.3 nats per token. What is its perplexity, and what does it mean?">
+
+$e^{2.3} \approx 10$: the model is, on average, as uncertain as a uniform choice among 10 tokens. Perplexities are only comparable between models with the same tokeniser (lesson 61).
+
+</Reveal>
+
+## Say it in an interview
+
+> "There are three transformer families. Encoder-only models like BERT use bidirectional attention and are
+> pre-trained with masked language modelling, 15% of tokens with the 80-10-10 rule, so they're strong for
+> classification, tagging and embeddings. Decoder-only models like GPT use causal attention and next-token
+> prediction, which makes them generators and, at scale, general-purpose models via prompting. Encoder–decoders
+> like T5 read with a bidirectional encoder and write with a causal decoder, pre-trained with span corruption and
+> framing every task as text to text. The paradigm is pre-train once on unlabelled text, then fine-tune or prompt;
+> in practice I always use the model's own tokeniser and pass the attention mask."
+
+<KeyTakeaways>
+
+- Encoder-only (BERT): bidirectional, MLM (15%, 80/10/10); understanding, tagging, embeddings.
+- Decoder-only (GPT): causal, next-token prediction; generation and, at scale, prompting.
+- Encoder–decoder (T5): span corruption, text to text; translation and summarisation.
+- Subword tokenisers (WordPiece, BPE, SentencePiece): use the model's own, pass the attention mask.
+- Pre-train once on unlabelled text; fine-tune or prompt for each task.
+
+</KeyTakeaways>
+
+<References>
+
+- Jacob Devlin et al., ["BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"](https://arxiv.org/abs/1810.04805), NAACL (2019); Victor Sanh et al., ["DistilBERT"](https://arxiv.org/abs/1910.01108) (2019).
+- Alec Radford et al., ["Improving Language Understanding by Generative Pre-Training"](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf) (2018) and ["Language Models are Unsupervised Multitask Learners"](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) (GPT-2, 2019).
+- Colin Raffel et al., ["Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer"](https://arxiv.org/abs/1910.10683) (T5), JMLR (2020).
+- Yinhan Liu et al., ["RoBERTa: A Robustly Optimized BERT Pretraining Approach"](https://arxiv.org/abs/1907.11692) (2019).
+- Hugging Face, [the LLM course: Transformer models](https://huggingface.co/learn/llm-course/chapter1/1) and the [`transformers` documentation](https://huggingface.co/docs/transformers/index).
+
+</References>

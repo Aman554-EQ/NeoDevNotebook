@@ -1,0 +1,107 @@
+{
+  "module": "ml",
+  "lesson": "beyond-k-means",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "597a2a416d11f3a3",
+      "stdout": "moons         ARI: k-means 0.47 | Ward linkage 0.61 | single linkage 1.00 | GMM (full cov.) 0.50 | DBSCAN 1.00\nuneven blobs  ARI: k-means 0.78 | Ward linkage 0.99 | single linkage -0.01 | GMM (full cov.) 0.99 | DBSCAN 0.84\n",
+      "result": null,
+      "images": [
+        "cell-01-1.svg"
+      ],
+      "error": null,
+      "seconds": 1.91,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "48b45c7059daee90",
+      "stdout": "merges (cluster a, cluster b, height, size):\n[[0. 1. 1. 2.]\n [2. 3. 1. 2.]\n [5. 6. 4. 4.]\n [4. 7. 8. 5.]]\ncut at height 6 → clusters: [1 1 1 1 2]\n",
+      "result": null,
+      "images": [
+        "cell-02-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "f1da3385ad79521f",
+      "stdout": "eps = 0.1: 12 clusters, 73.0% noise, ARI 0.01\neps = 0.2: 3 clusters,  1.0% noise, ARI 0.92\neps = 0.3: 2 clusters,  0.0% noise, ARI 1.00\neps = 0.5: 2 clusters,  0.0% noise, ARI 1.00\neps = 1.0: 1 clusters,  0.0% noise, ARI 0.00\n",
+      "result": null,
+      "images": [
+        "cell-03-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "ee2a6d4abbf4220c",
+      "stdout": "worked example: r1(x=1) = 0.982, r1(x=2) = 0.500\nEM: weights [0.6 0.4], means [-0.052  4.011], std [0.995 0.94 ] | log-likelihood never decreased: True\nscikit-learn: weights [0.598 0.402], means [-0.059  4.002]\nBIC by number of components: {1: 2825, 2: 2380, 3: 2077, 4: 2111, 5: 2142, 6: 2179} → best 3\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.07,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "9954495eaf71a240",
+      "stdout": "2 of 500 points have no component above 80% probability\ntheir probabilities per component: [[0.0, 0.61, 0.39], [0.0, 0.61, 0.39]]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "76854789eeae24e5",
+      "stdout": "k-means ARI 0.47 | NMI 0.38 | silhouette 0.50\nDBSCAN  ARI 1.00 | NMI 1.00 | silhouette 0.39\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.04,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "452e1bffe15b7d68",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "ValueError: cosine was provided as metric. Ward can only work with euclidean distances (i.e. 'euclidean' and 'l2').",
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "f417aaca843f853e",
+      "stdout": "unscaled     : 0 clusters, 100% noise\nstandardised : 2 clusters, 0% noise\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "module": "ml",
+  "lesson": "backpropagation",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "f97c007b4f20edc1",
+      "stdout": "loss 0.5672 | δ2 [[-0.4329]] | δ1 [[-0.2597, 0.1732]]\ndW2 [[-0.2165], [-0.0866]] db2 [-0.4329]\ndW1 [[-0.2597, 0.1732], [-0.5195, 0.3463]] db1 [-0.2597, 0.1732]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "380855c2bc37ada6",
+      "stdout": "W1: autograd [[-0.2597, 0.1732], [-0.5195, 0.3463]] | max difference from ours 5.6e-17\nb1: autograd [-0.2597, 0.1732] | max difference from ours 2.8e-17\nW2: autograd [[-0.2165], [-0.0866]] | max difference from ours 2.8e-17\nb2: autograd [-0.4329] | max difference from ours 5.6e-17\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "39850663754027bd",
+      "stdout": "prediction 0.5671 → 0.7636 | loss 0.5672 → 0.2697\nW1 after the step: [[0.2299, 0.2134], [0.4597, -0.2732]]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "ef7fe10e7b9307fa",
+      "stdout": "loss 1.9074\ngradient shapes: [(5, 8), (8, 6), (6, 3)] match weight shapes: [(5, 8), (8, 6), (6, 3)]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "a5ec5e3906f6284f",
+      "stdout": "123 parameters, 246 extra forward passes | relative error 2.7e-11\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "6193e1f2c8396644",
+      "stdout": "max |NumPy dW − autograd dW| = 5.6e-17\nMNIST-sized MLP, batch 128: forward ≈ 137 MFLOPs, backward ≈ 274 MFLOPs (two products per layer)\nnumerical gradients instead: 1,071,636 forward passes per step\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "83a0e27e578d109b",
+      "stdout": "loss 0.896 → 0.030 | training accuracy 0.983\n",
+      "result": null,
+      "images": [
+        "cell-07-1.svg"
+      ],
+      "error": null,
+      "seconds": 1.76,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "05ee83014225511d",
+      "stdout": "relative error without 1/n: 0.88  (correct implementation: ~1e-11)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "cef08f3343da8842",
+      "stdout": "σ'(z) = [0.105  0.25   0.0452] | wrong σ'(σ(z)) = [0.2491 0.235  0.2009]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 10,
+      "hash": "f819c335fc33fc59",
+      "stdout": "same correct code, float32: relative error 1.4e-04 | float64: 2.7e-11\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    }
+  ]
+}

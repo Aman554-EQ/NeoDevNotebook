@@ -1,0 +1,420 @@
+---
+title: LSTM & GRU
+summary: "Gated recurrent cells that can remember: the LSTM's forget, input and output gates and its cell state (a path along which the gradient isn't squashed at every step), the GRU's update and reset gates, both written from scratch and checked against PyTorch; why the forget-gate bias decides whether an LSTM can learn long dependencies at all; bidirectional and stacked RNNs, and padded batches with packed sequences."
+estimatedMinutes: 30
+difficulty: hard
+section: Sequence models & attention
+hardware: cpu
+objectives:
+  - Write the LSTM and GRU equations step by step and implement both cells from scratch
+  - Explain why the cell state lets gradients travel far, and what the forget gate has to do with it
+  - Train RNN, LSTM and GRU models on a long-memory task and initialise their gates sensibly
+  - Use bidirectional and stacked RNNs and padded batches correctly in PyTorch
+prerequisites:
+  - Recurrent neural networks
+tags: [lstm, gru, gates, cell-state, forget-gate, bidirectional-rnn, stacked-rnn, packed-sequences]
+---
+
+## Analogy
+
+A plain RNN rewrites its whole notebook page at every step. An **LSTM** keeps a separate notebook
+(the **cell state**) and three valves that decide what happens to it: how much of the old notes to
+keep (**forget gate**), how much new information to write (**input gate**), and how much of the
+notes to show as the current answer (**output gate**). When the forget valve is fully open and the
+input valve closed, the notes pass from page to page untouched, however many pages there are.
+
+Where it breaks down: the valves aren't set by a person who knows what matters; they are learned,
+and they start wherever the initialisation puts them. A forget valve that starts half-closed loses
+half the notes at every step, and the LSTM then forgets almost as fast as a plain RNN. Cell 4 shows
+this happening.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Gate**: a vector of numbers in $(0, 1)$, computed by a sigmoid from $x_t$ and $h_{t-1}$, that multiplies another vector element by element: 0 blocks, 1 lets through.
+- **LSTM** (long short-term memory): a cell with a **cell state** $c_t$ and a hidden state $h_t$, and three gates: **forget** $f_t$ (keep the old cell state), **input** $i_t$ (write the candidate $g_t$), **output** $o_t$ (expose the cell state as $h_t$).
+- **Cell state** $c_t$: updated by $c_t = f_t \odot c_{t-1} + i_t \odot g_t$, a weighted sum rather than a squashing matrix multiply: the gradient along it is multiplied only by $f_t$.
+- **GRU** (gated recurrent unit): a lighter cell with no separate cell state and two gates: **update** $z_t$ (how much of the old state to keep) and **reset** $r_t$ (how much of the old state to use when proposing the new one).
+- **Forget-gate bias**: the constant added inside the forget gate's sigmoid. With bias 0, $f \approx 0.5$ at the start; setting it to 1 or more makes the cell remember by default.
+- **Bidirectional RNN**: one RNN reads left to right, another right to left; their states are concatenated, so each position sees both its past and its future.
+- **Stacked (deep) RNN**: the outputs of one RNN layer are the inputs of the next.
+- **Packed sequence**: PyTorch's way of running a padded batch so that each sequence stops at its true length.
+
+</Callout>
+
+## See it
+
+<LstmGatesViz />
+
+What to notice: the cell state runs along the top, touched only by one multiplication (the forget
+gate) and one addition (the input). That is the gradient highway. Over 50 steps, a forget gate of
+0.88 passes on $0.88^{50} \approx 0.002$ of the gradient, and a gate of 0.99 passes on 0.6.
+
+## The formulas
+
+<Formula title="The LSTM cell">
+
+$$
+\begin{aligned}
+f_t &= \sigma(W_f x_t + U_f h_{t-1} + b_f), & i_t &= \sigma(W_i x_t + U_i h_{t-1} + b_i), \\
+g_t &= \tanh(W_g x_t + U_g h_{t-1} + b_g), & o_t &= \sigma(W_o x_t + U_o h_{t-1} + b_o), \\
+c_t &= f_t \odot c_{t-1} + i_t \odot g_t, & h_t &= o_t \odot \tanh(c_t)
+\end{aligned}
+$$
+
+<InPlainWords>
+
+- Four linear functions of the same inputs ($x_t$ and $h_{t-1}$): three gates through a sigmoid and one candidate $g_t$ through tanh. PyTorch stacks them into one matrix of $4H$ rows, in the order $i, f, g, o$.
+- The new cell state keeps a fraction $f_t$ of the old one and adds a fraction $i_t$ of the candidate. The hidden state is a gated, squashed view of the cell state.
+- Parameters: $4H(D + H) + 4H$ (PyTorch: $+ 8H$, two biases), four times a plain RNN.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Why the cell state carries gradients">
+
+$$
+\frac{\partial c_t}{\partial c_{t-1}} = \operatorname{diag}(f_t) \;(+\ \text{terms through } h_{t-1}),
+\qquad
+\frac{\partial c_T}{\partial c_k} \approx \prod_{t=k+1}^{T} \operatorname{diag}(f_t)
+$$
+
+<InPlainWords>
+
+- Along the cell state, going back one step multiplies the gradient by the forget gate, element by element: no weight matrix, no tanh derivative.
+- If the network learns $f_t \approx 1$ for a unit, that unit's gradient (and memory) survives hundreds of steps. That's the fix for the vanishing gradient of lesson 46, but only if $f_t$ is actually near 1.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="The GRU cell (PyTorch's convention)">
+
+$$
+\begin{aligned}
+r_t &= \sigma(W_r x_t + U_r h_{t-1} + b_r), \qquad z_t = \sigma(W_z x_t + U_z h_{t-1} + b_z), \\
+n_t &= \tanh\big(W_n x_t + b_n + r_t \odot (U_n h_{t-1} + b_{hn})\big), \qquad
+h_t = (1 - z_t) \odot n_t + z_t \odot h_{t-1}
+\end{aligned}
+$$
+
+<InPlainWords>
+
+- The update gate $z_t$ interpolates between the old state and a new candidate $n_t$: $z_t = 1$ copies the old state unchanged (the GRU's highway), $z_t = 0$ replaces it.
+- The reset gate $r_t$ decides how much of the old state goes into the candidate: $r_t = 0$ proposes a state from the current input alone.
+- Three blocks of weights instead of four: $3H(D + H) + 6H$ parameters in PyTorch. Some papers write $z_t$ the other way round (the weight on $n_t$); check the convention before reading off a gate.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="one LSTM step with one unit">
+
+- Pre-activations from $x_t$ and $h_{t-1}$: forget 2, input 0, candidate 1, output 1; old cell state $c_{t-1} = 1$.
+- Gates: $f = \sigma(2) = 0.8808$, $i = \sigma(0) = 0.5$, $g = \tanh(1) = 0.7616$, $o = \sigma(1) = 0.7311$.
+- Cell state: $c_t = 0.8808 \cdot 1 + 0.5 \cdot 0.7616 = 1.2616$. Hidden state: $h_t = 0.7311 \cdot \tanh(1.2616) = 0.7311 \cdot 0.8515 = 0.6225$.
+- Gradient along the cell state: $\partial c_t / \partial c_{t-1} = f = 0.8808$. Over 50 such steps, $0.8808^{50} = 0.0017$; with a forget pre-activation of 4.6 ($f = 0.99$), $0.99^{50} = 0.606$. Cell 2 computes all of these.
+
+</WorkedExample>
+
+## Algorithm
+
+One LSTM step, given $x_t$, $h_{t-1}$, $c_{t-1}$:
+
+1. $a = W x_t + U h_{t-1} + b$, one vector of size $4H$; split it into $a_i, a_f, a_g, a_o$.
+2. $i = \sigma(a_i)$, $f = \sigma(a_f)$, $g = \tanh(a_g)$, $o = \sigma(a_o)$.
+3. $c_t = f \odot c_{t-1} + i \odot g$; $h_t = o \odot \tanh(c_t)$.
+
+Training a gated RNN in practice:
+
+1. Initialise the forget-gate bias to 1 (more for very long dependencies); for a GRU, bias the update gate towards keeping the state.
+2. Pad the batch, run it as a packed sequence (`pack_padded_sequence`), take $h_n$ as each sequence's final state.
+3. Clip gradients (lesson 46), use Adam, and add dropout between stacked layers if the model overfits.
+
+## Code
+
+**An LSTM step and a GRU step from scratch**, checked against `nn.LSTMCell` and `nn.GRUCell` with
+the same weights:
+
+```python cell
+import numpy as np
+import matplotlib.pyplot as plt
+import torch
+import torch.nn.functional as F
+from torch import nn
+
+sigmoid = lambda a: 1 / (1 + np.exp(-a))
+
+def lstm_step(x, h, c, W, U, b):
+    """W: (4H, D), U: (4H, H), b: (4H,), gates in PyTorch's order i, f, g, o."""
+    a_i, a_f, a_g, a_o = np.split(x @ W.T + h @ U.T + b, 4, axis=1)
+    i, f, g, o = sigmoid(a_i), sigmoid(a_f), np.tanh(a_g), sigmoid(a_o)
+    c = f * c + i * g
+    return o * np.tanh(c), c
+
+def gru_step(x, h, W, U, b_ih, b_hh):
+    """Gates in PyTorch's order r, z, n; the reset gate multiplies (U_n h + b_hn)."""
+    xr, xz, xn = np.split(x @ W.T + b_ih, 3, axis=1)
+    hr, hz, hn = np.split(h @ U.T + b_hh, 3, axis=1)
+    r, z = sigmoid(xr + hr), sigmoid(xz + hz)
+    n = np.tanh(xn + r * hn)
+    return (1 - z) * n + z * h
+
+rng = np.random.default_rng(0)
+B, D, H = 3, 5, 4
+x, h, c = rng.normal(size=(B, D)), rng.normal(size=(B, H)), rng.normal(size=(B, H))
+lstm_cell, gru_cell = nn.LSTMCell(D, H).double(), nn.GRUCell(D, H).double()
+w = {k: v.detach().numpy() for k, v in lstm_cell.named_parameters()}
+h_mine, c_mine = lstm_step(x, h, c, w["weight_ih"], w["weight_hh"], w["bias_ih"] + w["bias_hh"])
+h_torch, c_torch = lstm_cell(torch.tensor(x), (torch.tensor(h), torch.tensor(c)))
+print(f"LSTM: scratch = nn.LSTMCell (to 1e-12): h {np.allclose(h_mine, h_torch.detach().numpy(), rtol=0, atol=1e-12)}, c {np.allclose(c_mine, c_torch.detach().numpy(), rtol=0, atol=1e-12)}")
+w = {k: v.detach().numpy() for k, v in gru_cell.named_parameters()}
+h_gru = gru_step(x, h, w["weight_ih"], w["weight_hh"], w["bias_ih"], w["bias_hh"])
+print(f"GRU:  scratch = nn.GRUCell (to 1e-12): {np.allclose(h_gru, gru_cell(torch.tensor(x), torch.tensor(h)).detach().numpy(), rtol=0, atol=1e-12)}")
+
+count = lambda m: sum(p.numel() for p in m.parameters())
+D, H = 100, 128
+print(f"parameters for D = {D}, H = {H}: RNN {count(nn.RNN(D, H)):,} | GRU {count(nn.GRU(D, H)):,} (3×) | LSTM {count(nn.LSTM(D, H)):,} (4×)")
+```
+
+- Each cell is a handful of lines: one big matrix multiply produces all the gates at once, then element-wise operations combine them. Cells written this way are easy to modify (peephole connections, layer normalisation inside the cell).
+- Gating costs parameters: an LSTM layer has four times the weights of a plain RNN of the same width, a GRU three times.
+
+**The worked example**, and what the forget gate does to a gradient over 50 steps:
+
+```python cell
+a_f, a_i, a_g, a_o = 2.0, 0.0, 1.0, 1.0
+f, i, g, o = sigmoid(a_f), sigmoid(a_i), np.tanh(a_g), sigmoid(a_o)
+c = f * 1.0 + i * g
+print(f"f = {f:.4f}, i = {i:.4f}, g = {g:.4f}, o = {o:.4f} → c_t = {c:.4f}, h_t = {o * np.tanh(c):.4f}")
+for bias in [0.0, 1.0, 2.0, 4.6]:
+    print(f"forget pre-activation {bias}: f = {sigmoid(bias):.3f} → gradient along the cell state after 50 steps: {sigmoid(bias) ** 50:.2e}")
+```
+
+- A forget gate at its default starting value, $\sigma(0) = 0.5$, passes on $10^{-15}$ of the gradient after 50 steps: no better than lesson 46's RNN. Only forget gates close to 1 make a long highway.
+
+**The highway at initialisation**: the gradient that reaches the first input of a 50-step sequence,
+relative to the last input, for an RNN and for LSTMs with different forget-gate biases (lesson 46's
+measurement):
+
+```python cell
+def set_gate_bias(model, value, gate=1):
+    """Add `value` to one gate's bias (split evenly over PyTorch's two bias vectors).
+    LSTM gates are (i, f, g, o): gate 1 is the forget gate. GRU gates are (r, z, n): gate 1 is the update gate."""
+    H = model.hidden_size
+    with torch.no_grad():
+        for name, p in model.named_parameters():
+            if name.startswith("bias"):
+                p[gate * H : (gate + 1) * H] = value / 2
+
+def first_input_ratio(make_rnn, T=50, seed=0):
+    torch.manual_seed(seed)
+    rnn, head = make_rnn(), nn.Linear(32, 2)
+    x = torch.randint(0, 2, (256, T, 1), generator=torch.Generator().manual_seed(2)).float() * 2 - 1
+    x.requires_grad_(True)
+    out, _ = rnn(x)
+    F.cross_entropy(head(out[:, -1]), (x[:, 0, 0] > 0).long()).backward()
+    return x.grad[:, 0].abs().mean().item() / x.grad[:, -1].abs().mean().item()
+
+def lstm_with_bias(b):
+    def make():
+        m = nn.LSTM(1, 32, batch_first=True)
+        set_gate_bias(m, b)
+        return m
+    return make
+
+print(f"RNN:                       |∂L/∂x_1| / |∂L/∂x_50| = {first_input_ratio(lambda: nn.RNN(1, 32, batch_first=True)):.1e}")
+for b in [0, 1, 3]:
+    print(f"LSTM, forget-gate bias {b}:  |∂L/∂x_1| / |∂L/∂x_50| = {first_input_ratio(lstm_with_bias(b)):.1e}")
+```
+
+- With the forget-gate bias at 0, an untrained LSTM lets almost no gradient through to the first step, even less than the RNN. A bias of 1 lets six orders of magnitude more through, and a bias of 3 almost all of it, because the bias raises every one of the 49 factors $f_t$ in the product.
+
+**Lesson 46's task again: remember the first bit.** Plain RNN, LSTM and GRU, with default and
+biased gates, at sequence lengths 30 and 60 (1,500 training steps each):
+
+```python cell
+def first_bit_task(n, T, g):
+    x = torch.randint(0, 2, (n, T, 1), generator=g).float() * 2 - 1
+    return x, (x[:, 0, 0] > 0).long()
+
+class Classifier(nn.Module):
+    def __init__(self, cell, gate_bias=0.0):
+        super().__init__()
+        self.rnn = cell(1, 32, batch_first=True)
+        if gate_bias:
+            set_gate_bias(self.rnn, gate_bias)                        # forget gate (LSTM) / update gate (GRU)
+        self.head = nn.Linear(32, 2)
+
+    def forward(self, x):
+        out, _ = self.rnn(x)
+        return self.head(out[:, -1])
+
+def train_first_bit(T, cell, gate_bias=0.0, steps=1500):
+    torch.manual_seed(0)
+    model = Classifier(cell, gate_bias)
+    opt = torch.optim.Adam(model.parameters(), lr=3e-3)
+    g = torch.Generator().manual_seed(0)
+    solved_at = None
+    for step in range(steps):
+        x, y = first_bit_task(128, T, g)
+        logits = model(x)
+        if solved_at is None and step % 10 == 0 and (logits.argmax(1) == y).float().mean() > 0.97:
+            solved_at = step
+        loss = F.cross_entropy(logits, y)
+        opt.zero_grad()
+        loss.backward()
+        nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        opt.step()
+    x, y = first_bit_task(2000, T, torch.Generator().manual_seed(1))
+    with torch.no_grad():
+        return (model(x).argmax(1) == y).float().mean().item(), solved_at
+
+runs = [(30, "RNN", nn.RNN, 0), (30, "LSTM", nn.LSTM, 0), (30, "LSTM", nn.LSTM, 1), (30, "GRU", nn.GRU, 0),
+        (30, "GRU", nn.GRU, 1), (60, "LSTM", nn.LSTM, 1), (60, "LSTM", nn.LSTM, 3), (60, "GRU", nn.GRU, 3)]
+for T, name, cell, bias in runs:
+    acc, solved_at = train_first_bit(T, cell, bias)
+    print(f"T = {T} | {name:<4} gate bias {bias} | test accuracy {acc:6.1%} | " + (f"batch accuracy > 97% from step {solved_at}" if solved_at is not None else "never solved"))
+```
+
+- With PyTorch's default initialisation, the LSTM and the GRU fail at length 30: in 1,500 steps they never leave the coin flip. Even the plain RNN does better, solving it after 1,170 steps (it failed at length 50 in lesson 46). The gates _can_ keep memory, but they start half-closed, and the gradient that would teach them to open hardly arrives: at initialisation the LSTM passes even less of it than the RNN (cell 3).
+- Bias the gate towards keeping the state and both LSTM and GRU solve length 30 within a few hundred steps. Length 60 needs a stronger bias (3, so $f \approx 0.95$). This is why Gers et al. (2000) and Jozefowicz et al. (2015) recommend a forget-gate bias of 1, and why Keras sets it by default (`unit_forget_bias=True`) while PyTorch does not.
+
+**Bidirectional and stacked**: the shapes PyTorch returns:
+
+```python cell
+lstm = nn.LSTM(input_size=8, hidden_size=16, num_layers=2, bidirectional=True, batch_first=True)
+x = torch.randn(4, 10, 8)                                             # 4 sequences, 10 steps, 8 features
+out, (h_n, c_n) = lstm(x)
+print(f"out {tuple(out.shape)} = (batch, time, 2·hidden): forward and backward states, concatenated, from the top layer")
+print(f"h_n {tuple(h_n.shape)} = (layers·directions, batch, hidden): [layer 0 fwd, layer 0 bwd, layer 1 fwd, layer 1 bwd]")
+print("last layer's forward final state = out[:, -1, :16]:", torch.allclose(h_n[-2], out[:, -1, :16]))
+print("last layer's backward final state = out[:, 0, 16:]:", torch.allclose(h_n[-1], out[:, 0, 16:]))
+print(f"parameters: {count(lstm):,} (layer 1 reads the 32 numbers of layer 0's two directions)")
+```
+
+- For a sequence classifier, concatenate the two final states, `torch.cat([h_n[-2], h_n[-1]], 1)`: the forward direction's state after the last step and the backward direction's state after the first. The third mistake below shows what goes wrong with `out[:, -1]`.
+
+## Applications & trade-offs
+
+- **Where LSTMs and GRUs are used**: speech recognition and keyboard prediction (until about 2019–2020, and still on many devices), handwriting recognition, machine translation before transformers (Google's 2016 GNMT was an 8-layer LSTM), time-series forecasting (DeepAR), music and sensor modelling, and anywhere a small streaming model is needed.
+- **LSTM vs GRU**: similar accuracy on most tasks (Chung et al. 2014; Jozefowicz et al. 2015); a GRU has 25% fewer parameters and no separate cell state. Try both if it matters; the LSTM with a forget bias of 1 is a strong default.
+- **vs transformers**: an LSTM is $O(T)$ sequential and keeps constant memory per step at inference; a transformer trains in parallel over the sequence and handles long-range dependencies directly through attention (lesson 50), which is why it took over language. For long, cheap streams, recurrence is back in new forms (state-space models).
+- **Bidirectional** models need the whole sequence first: fine for tagging and classification, impossible for real-time generation.
+
+## Common mistakes
+
+<Callout type="warning" title="Reading the state at the last position of a padded batch">
+
+Sequences of different lengths are padded to one length. The state at the last position then
+includes the padding steps, which the model never meant to read:
+
+</Callout>
+
+```python cell
+torch.manual_seed(0)
+lstm = nn.LSTM(1, 8, batch_first=True)
+seqs = [torch.tensor([1.0, -1.0, 1.0]), torch.tensor([1.0, 1.0, -1.0, -1.0, 1.0, 1.0])]
+lengths = torch.tensor([len(s) for s in seqs])
+padded = nn.utils.rnn.pad_sequence(seqs, batch_first=True).unsqueeze(2)   # zeros after the short sequence
+out, _ = lstm(padded)
+alone, _ = lstm(seqs[0].view(1, -1, 1))                               # the short sequence on its own
+packed = nn.utils.rnn.pack_padded_sequence(padded, lengths, batch_first=True, enforce_sorted=False)
+_, (h_n, _) = lstm(packed)
+print(f"short sequence: |out[:, -1] − its true final state| = {(out[0, -1] - alone[0, -1]).abs().max():.3f}")
+print(f"short sequence: h_n from the packed batch = its true final state (to 1e-6): {torch.allclose(h_n[0, 0], alone[0, -1], atol=1e-6)}")
+```
+
+`out[:, -1]` of the short sequence is its state after three extra steps of zeros, not after its last
+real input. Fix: run a packed sequence and take `h_n` (as here), or gather the state at index
+`length − 1` for each sequence.
+
+<Callout type="warning" title="Treating an LSTM's state as one tensor">
+
+`nn.RNN` and `nn.GRU` return `(out, h_n)`; `nn.LSTM` returns `(out, (h_n, c_n))`. Code written for
+a GRU and switched to an LSTM breaks:
+
+</Callout>
+
+```python raises cell
+lstm = nn.LSTM(1, 8, batch_first=True)
+out, h = lstm(torch.randn(4, 10, 1))
+print(type(h).__name__, len(h), "tensors:", [tuple(t.shape) for t in h])
+logits = nn.Linear(8, 2)(h)                                           # code written for nn.GRU
+```
+
+Unpack it: `out, (h_n, c_n) = lstm(x)`, and classify from `h_n[-1]` (the last layer's final
+hidden state), not from the cell state, which is unbounded and not meant as an output.
+
+<Callout type="warning" title="Classifying from out[:, -1] in a bidirectional RNN">
+
+At the last position, the backward direction has read only the last input. Using `out[:, -1]`
+throws away everything the backward direction learned:
+
+</Callout>
+
+```python cell
+torch.manual_seed(0)
+bi = nn.LSTM(1, 8, batch_first=True, bidirectional=True)
+x = torch.randn(1, 20, 1)
+out, (h_n, _) = bi(x)
+backward_only_last, _ = bi(x[:, -1:])                                 # run on the last input alone
+print("backward half of out[:, -1] equals the backward state after reading 1 input:",
+      torch.allclose(out[0, -1, 8:], backward_only_last[0, -1, 8:]))
+print("the backward direction's real final state (all 20 inputs) is out[:, 0, 8:] = h_n[1]:",
+      torch.allclose(out[0, 0, 8:], h_n[1, 0]))
+```
+
+So `out[:, -1]` gives the classifier one full summary (forward) and one summary of a single token
+(backward). Use `torch.cat([h_n[-2], h_n[-1]], dim=1)`, or pool over all positions of `out`.
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: an LSTM layer has input size 50 and hidden size 128. How many parameters does it have in PyTorch?">
+
+$4 \cdot 128 \cdot (50 + 128) + 8 \cdot 128 = 91{,}136 + 1{,}024 = 92{,}160$: four times the plain RNN's 23,040 from lesson 46.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: a GRU's update gate is 1 everywhere. What does the GRU compute? And with the update gate at 0?">
+
+With $z = 1$, $h_t = h_{t-1}$: it copies its initial state and ignores the input. With $z = 0$, $h_t = n_t$, a fresh candidate at every step; with the reset gate at 1 as well, that is almost a plain RNN.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: your LSTM can't learn a dependency 80 steps long. Name two things to try before switching architectures.">
+
+Initialise the forget-gate bias higher (1 at least; 2–3 for very long ranges) so the gradient survives from the start, and check the gradient actually reaches early steps (clip, don't truncate BPTT below 80). Shortening the problem helps too: downsample the sequence, or add a bidirectional layer if the task allows it.
+
+</Reveal>
+
+## Say it in an interview
+
+> "An LSTM adds a cell state updated additively: c_t equals the forget gate times the previous cell state plus the input gate
+> times a tanh candidate, and the hidden state is the output gate times tanh of c_t. Backprop along the cell state
+> multiplies only by the forget gate, so with forget gates near 1 gradients survive long ranges, which a plain RNN's
+> repeated matrix-and-tanh can't do. A GRU does the same with an update gate interpolating between the old state
+> and a candidate, and a reset gate, with 25% fewer parameters. In practice I initialise the forget bias to 1,
+> pack padded sequences, clip gradients, and for bidirectional models concatenate both directions' final states."
+
+<KeyTakeaways>
+
+- LSTM: $c_t = f \odot c_{t-1} + i \odot g$, $h_t = o \odot \tanh(c_t)$; four gate blocks, $4\times$ an RNN's weights.
+- The cell state is a gradient highway only if the forget gate is near 1: initialise its bias to 1 or more.
+- GRU: $h_t = (1 - z) \odot n + z \odot h_{t-1}$; similar accuracy, fewer parameters.
+- Padded batches: pack them and use `h_n`; bidirectional: concatenate `h_n[-2]` and `h_n[-1]`.
+- `nn.LSTM` returns `(out, (h_n, c_n))`.
+
+</KeyTakeaways>
+
+<References>
+
+- Sepp Hochreiter, Jürgen Schmidhuber, ["Long Short-Term Memory"](https://doi.org/10.1162/neco.1997.9.8.1735), _Neural Computation_ (1997).
+- Felix Gers, Jürgen Schmidhuber, Fred Cummins, ["Learning to Forget: Continual Prediction with LSTM"](https://doi.org/10.1162/089976600300015015), _Neural Computation_ (2000).
+- Kyunghyun Cho et al., ["Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation"](https://arxiv.org/abs/1406.1078) (the GRU), EMNLP (2014).
+- Rafal Jozefowicz, Wojciech Zaremba, Ilya Sutskever, ["An Empirical Exploration of Recurrent Network Architectures"](https://proceedings.mlr.press/v37/jozefowicz15.html), ICML (2015).
+- Christopher Olah, ["Understanding LSTM Networks"](https://colah.github.io/posts/2015-08-Understanding-LSTMs/) (2015); PyTorch, [`torch.nn.LSTM`](https://docs.pytorch.org/docs/stable/generated/torch.nn.LSTM.html).
+
+</References>

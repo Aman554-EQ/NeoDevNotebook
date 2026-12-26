@@ -1,0 +1,483 @@
+---
+title: "Deep-learning metrics: language & generation"
+summary: "How text models are scored, computed from scratch and checked against the reference libraries: perplexity (and why it is only comparable under the same tokenisation), BLEU with its clipped n-gram precisions and brevity penalty, ROUGE-N and ROUGE-L, chrF, METEOR in brief, BERTScore's soft matching of contextual embeddings, exact match and token F1 for question answering, the unbiased pass@k estimator for code, and human and LLM-as-judge evaluation."
+estimatedMinutes: 28
+difficulty: medium
+section: Efficient models & metrics
+hardware: cpu
+objectives:
+  - Compute perplexity per token, per word and per byte, and compare models only on a fair basis
+  - Implement BLEU, ROUGE-N, ROUGE-L and chrF from scratch and reproduce sacrebleu and rouge-score
+  - Explain what overlap metrics miss and what embedding-based metrics like BERTScore add
+  - Score extractive QA with exact match and token F1, and code generation with unbiased pass@k
+prerequisites:
+  - BERT, GPT & T5 (overview)
+  - Probability & information theory
+  - Encoder–decoder & attention
+tags:
+  [metrics, perplexity, bleu, rouge, chrf, meteor, bertscore, exact-match, pass-at-k, llm-as-judge]
+---
+
+## Analogy
+
+Marking a translation is like marking a student's essay against a model answer. A strict marker
+counts how many phrases of the model answer appear word for word (BLEU, ROUGE). A lenient marker
+gives credit for the same idea in different words (BERTScore, human judgement). For a maths problem
+you just check the final answer (exact match), and for a programming exercise you run the student's
+code against the tests (pass@k).
+
+Where it breaks down: there is rarely one model answer. A perfect translation that happens to use
+different words from the reference scores badly with the strict marker, and a fluent wrong answer
+can fool the lenient one. Every automatic metric is a proxy for a human judgement; the question is
+how good a proxy it is for your task.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Perplexity** (PPL): $e^{\text{average cross-entropy}}$ of a language model on held-out text (lessons 5 and 51). It depends on the unit the average is taken over: tokens, words or bytes.
+- **Bits per byte / per character**: cross-entropy normalised by the text's length in bytes, in base 2; comparable across tokenisers.
+- **n-gram**: a run of $n$ consecutive tokens. **Clipped count**: an n-gram in the output counts at most as often as it appears in the reference.
+- **BLEU**: the geometric mean of clipped n-gram precisions ($n = 1..4$) times a **brevity penalty** for outputs shorter than the reference; computed over a whole corpus. Standard for machine translation; reported as 0–100 with **sacreBLEU** for comparable tokenisation.
+- **ROUGE-N**: n-gram overlap, usually reported as recall or F1; **ROUGE-L**: based on the longest common subsequence. Standard for summarisation.
+- **chrF**: an F-score over character n-grams (up to 6), robust to morphology and tokenisation. **METEOR**: unigram matching with stemming and synonyms, plus a penalty for fragmented matches.
+- **BERTScore**: match every token of the candidate to its most similar token of the reference by cosine similarity of contextual embeddings; precision, recall and F1 of those similarities.
+- **Exact match (EM)** and **token F1**: for extractive question answering (SQuAD), after normalising case, punctuation and articles.
+- **pass@k**: the probability that at least one of $k$ sampled programs passes the unit tests, estimated without bias from $n \ge k$ samples.
+- **LLM-as-judge**: a strong language model rates or compares outputs against a rubric; cheap and scalable, with known biases (position, length, self-preference).
+
+</Callout>
+
+## See it
+
+<NgramOverlapViz />
+
+What to notice: the hypothesis "the cat sat on the mat" against the reference "the cat is sitting on
+the mat". Five of the six words match, three of five word pairs, one of four triples and none of the
+three 4-grams. That zero makes the sentence's BLEU exactly 0, although a person would call it a
+decent translation. This is why BLEU is computed over a corpus, and smoothed when used per sentence.
+
+## The formulas
+
+<Formula title="Perplexity, per unit">
+
+$$
+\mathrm{PPL}_{\text{unit}} = \exp\Big(\frac{-\sum_{t} \log p(x_t \mid x_{<t})}{N_{\text{unit}}}\Big),
+\qquad
+\text{bits per byte} = \frac{-\sum_t \log_2 p(x_t \mid x_{<t})}{N_{\text{bytes}}}
+$$
+
+<InPlainWords>
+
+- The numerator, the total negative log-likelihood of the text, doesn't depend on how you count. Dividing by the number of tokens gives per-token perplexity; by the number of words, per-word; by bytes (in bits), bits per byte.
+- A tokeniser that cuts the same text into more tokens divides the same total by a larger number: lower per-token perplexity, with no better model. Compare models with different tokenisers per word or per byte.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="BLEU">
+
+$$
+p_n = \frac{\sum_{\text{sentences}} \sum_{g \in \text{n-grams(hyp)}} \min\big(\mathrm{count}_{\text{hyp}}(g), \mathrm{count}_{\text{ref}}(g)\big)}{\sum_{\text{sentences}} |\text{n-grams(hyp)}|},
+\qquad
+\mathrm{BLEU} = \mathrm{BP} \cdot \exp\Big(\frac{1}{4}\sum_{n=1}^{4}\log p_n\Big),
+\qquad
+\mathrm{BP} = \min\big(1, e^{1 - r/c}\big)
+$$
+
+<InPlainWords>
+
+- For each $n$, the share of the output's n-grams that also occur in the reference, with each n-gram counted at most as often as the reference has it (so "the the the the" can't score by repetition). Counts are summed over the whole corpus before dividing.
+- The geometric mean rewards getting longer n-grams right; if any $p_n$ is 0, BLEU is 0.
+- Precision alone would favour very short outputs, so the brevity penalty multiplies by $e^{1 - r/c}$ when the total output length $c$ is below the reference length $r$.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="ROUGE and chrF">
+
+$$
+\text{ROUGE-N: } P = \frac{\text{overlap}_n}{|\text{n-grams(hyp)}|},\ R = \frac{\text{overlap}_n}{|\text{n-grams(ref)}|},\ F_1 = \frac{2PR}{P + R};
+\qquad
+\text{ROUGE-L: overlap} = \mathrm{LCS}(\text{hyp}, \text{ref});
+\qquad
+\mathrm{chrF}_\beta = \frac{(1 + \beta^2)\,\bar{P}\,\bar{R}}{\beta^2\,\bar{P} + \bar{R}}
+$$
+
+<InPlainWords>
+
+- ROUGE counts the same clipped overlaps as BLEU but reports recall too: for summaries, missing content (low recall) is the main failure. ROUGE-L uses the longest common subsequence, words in the same order but not necessarily adjacent.
+- chrF averages character n-gram precision $\bar{P}$ and recall $\bar{R}$ over $n = 1..6$ (spaces removed) and combines them with $\beta = 2$, weighting recall twice as much. Matching parts of words, it gives partial credit for related word forms ("runs" and "running"), which word-level metrics treat as unrelated.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="BERTScore and pass@k">
+
+$$
+R_{\text{BERT}} = \frac{1}{|r|}\sum_{i \in r} \max_{j \in c} \cos(\mathbf{r}_i, \mathbf{c}_j),
+\quad
+P_{\text{BERT}} = \frac{1}{|c|}\sum_{j \in c} \max_{i \in r} \cos(\mathbf{r}_i, \mathbf{c}_j);
+\qquad
+\text{pass@}k = 1 - \binom{n - c}{k} \Big/ \binom{n}{k}
+$$
+
+<InPlainWords>
+
+- BERTScore: embed the reference $r$ and candidate $c$ with a pretrained encoder; each reference token finds its most similar candidate token (recall) and vice versa (precision); F1 combines them. Synonyms and paraphrases get high similarity, so it correlates better with human judgement than n-gram overlap.
+- pass@k: generate $n$ programs, $c$ of which pass the tests. The chance that $k$ programs drawn from those $n$ all fail is $\binom{n-c}{k}/\binom{n}{k}$. The naive $1 - (1 - c/n)^k$ is biased (it treats the samples as drawn with replacement).
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="BLEU, ROUGE and pass@k on small cases">
+
+- **BLEU** of "the cat sat on the mat" against "the cat is sitting on the mat": clipped precisions $p_1 = 5/6$, $p_2 = 3/5$, $p_3 = 1/4$, $p_4 = 0/3$; brevity penalty $e^{1 - 7/6} = 0.8465$. Because $p_4 = 0$, BLEU $= 0$.
+- **ROUGE-1** of the same pair: overlap 5, $P = 5/6$, $R = 5/7$, $F_1 = 0.7692$; the longest common subsequence "the cat on the mat" also has length 5, so ROUGE-L $F_1 = 0.7692$.
+- **Perplexity per unit**: a 10-word text with total negative log-likelihood 30 nats. Tokenised into 12 tokens: per-token PPL $e^{30/12} = 12.18$; into 15 tokens: $e^{2} = 7.39$; per word, both are $e^{3} = 20.09$.
+- **pass@k**: $n = 10$ samples, $c = 3$ correct. pass@1 $= 0.3$; pass@5 $= 1 - \binom{7}{5}/\binom{10}{5} = 1 - 21/252 = 0.9167$ (the naive formula gives $1 - 0.7^5 = 0.8319$).
+- Cells 1, 3 and 7 compute these.
+
+</WorkedExample>
+
+## Algorithm
+
+Choosing and computing a text metric:
+
+1. **Language modelling**: perplexity on held-out text, normalised per byte or per word if tokenisers differ.
+2. **Translation**: corpus BLEU with sacreBLEU (report its signature) plus chrF; COMET or human evaluation for final decisions.
+3. **Summarisation**: ROUGE-1, ROUGE-2 and ROUGE-L F1 (with stemming, as the `rouge-score` package does when asked); a factual-consistency check, since ROUGE can't see hallucinations.
+4. **Extractive QA**: normalise both strings (lowercase, remove punctuation, articles and extra spaces), then exact match and token F1, taking the best over multiple references.
+5. **Code**: run the tests; estimate pass@k from $n \ge k$ samples per problem with the unbiased formula; average over problems.
+6. **Open-ended generation**: human ratings or pairwise preferences, or an LLM judge validated against a sample of human ratings.
+
+## Code
+
+**Perplexity per token, per word and per byte**, with DistilGPT-2 on three texts:
+
+```python cell
+import math, re, string
+from collections import Counter
+import numpy as np
+import pandas as pd
+import torch
+import torch.nn.functional as F
+from transformers import AutoModel, AutoModelForCausalLM, AutoTokenizer
+
+print(f"worked example: 30 nats over 12 tokens → {math.exp(30 / 12):.2f} | over 15 tokens → {math.exp(30 / 15):.2f} | over 10 words → {math.exp(3):.2f}")
+tok = AutoTokenizer.from_pretrained("distilbert/distilgpt2")
+gpt = AutoModelForCausalLM.from_pretrained("distilbert/distilgpt2").eval()
+
+def total_nll(text):
+    ids = tok(text, return_tensors="pt").input_ids
+    with torch.no_grad():
+        logits = gpt(ids).logits
+    return F.cross_entropy(logits[0, :-1], ids[0, 1:], reduction="sum").item(), ids.shape[1] - 1   # nats, predicted tokens
+
+texts = {
+    "English": "The museum opened a new exhibition about the history of flight, with aircraft from the last hundred years.",
+    "same words, shuffled": "flight years the about history new hundred opened aircraft The exhibition museum with of the a last from,.",
+    "random letters": "xq zvbn ptlk wrrm oiuy fghj kkla mnbv zzqp lpoi ytre wqas dfgh jklz",
+}
+rows = []
+for name, text in texts.items():
+    nll, n_tokens = total_nll(text)
+    words = len(text.split()) - 1                                       # the first word is never predicted
+    n_bytes = len(text.encode("utf-8")) - len(tok.decode(tok(text).input_ids[:1]).encode("utf-8"))
+    rows.append({"text": name, "tokens": n_tokens, "per-token PPL": f"{math.exp(nll / n_tokens):,.1f}",
+                 "per-word PPL": f"{math.exp(nll / words):,.0f}", "bits per byte": f"{nll / math.log(2) / n_bytes:.2f}"})
+print(pd.DataFrame(rows).to_string(index=False))
+```
+
+- Natural English gets a low perplexity; the same words shuffled get a much higher one (the model knows word order, not just word frequencies), and random letters are worst per word and per byte.
+- Look at the per-token column for the random letters: the tokeniser cuts nonsense into many short tokens, each fairly predictable _given the previous fragment_, so per-token perplexity flatters it. Per word and per byte, the ranking is what you'd expect. The first mistake below makes the same point across tokenisers.
+
+**BLEU from scratch**, checked against sacreBLEU on a four-sentence "corpus":
+
+```python cell
+import sacrebleu
+
+hyps = ["the cat sat on the mat", "there is a cat on the mat", "a dog runs in the park today", "the model was trained on a large dataset"]
+refs = ["the cat is sitting on the mat", "there is a cat on the mat", "a dog is running in the park", "the network was trained on a big dataset"]
+
+def ngrams(tokens, n):
+    return Counter(tuple(tokens[i : i + n]) for i in range(len(tokens) - n + 1))
+
+def corpus_bleu(hyps, refs, N=4):
+    matches, totals, hyp_len, ref_len = [0] * N, [0] * N, 0, 0
+    for h, r in zip(hyps, refs):
+        h, r = h.split(), r.split()
+        hyp_len, ref_len = hyp_len + len(h), ref_len + len(r)
+        for n in range(1, N + 1):
+            hn, rn = ngrams(h, n), ngrams(r, n)
+            matches[n - 1] += sum(min(c, rn[g]) for g, c in hn.items())   # clipped counts
+            totals[n - 1] += max(0, len(h) - n + 1)
+    precisions = [m / t for m, t in zip(matches, totals)]
+    bp = 1.0 if hyp_len > ref_len else math.exp(1 - ref_len / hyp_len)
+    bleu = 0.0 if min(precisions) == 0 else bp * math.exp(sum(map(math.log, precisions)) / N)
+    return 100 * bleu, precisions, bp
+
+score, p, bp = corpus_bleu(hyps, refs)
+print(f"ours:      BLEU {score:.2f} | precisions {[round(100 * x, 1) for x in p]} | BP {bp:.3f}")
+print(f"sacreBLEU: {sacrebleu.corpus_bleu(hyps, [refs], tokenize='none')}")
+s1, p1, bp1 = corpus_bleu(hyps[:1], refs[:1])
+print(f"first sentence alone: precisions {[f'{x:.3f}' for x in p1]}, BP {bp1:.4f} → BLEU {s1:.1f}")
+```
+
+- Our function and sacreBLEU agree exactly. (With `tokenize='none'`, sacreBLEU splits on spaces as we do; its default `13a` tokeniser also separates punctuation, and the tokenisation is part of the score, so always report sacreBLEU's signature.)
+- On its own, the first sentence scores 0: no 4-gram matches, and the geometric mean collapses. Over the corpus the n-gram counts are pooled first, so one sentence without a 4-gram match doesn't zero the result.
+
+**ROUGE-1, ROUGE-2, ROUGE-L and chrF from scratch**, checked against `rouge-score` and sacreBLEU:
+
+```python cell
+from rouge_score import rouge_scorer
+
+def words(s):
+    return re.findall(r"[a-z0-9]+", s.lower())                         # rouge-score's default tokenisation
+
+def f1(overlap, n_hyp, n_ref):
+    p, r = overlap / max(1, n_hyp), overlap / max(1, n_ref)
+    return 0.0 if overlap == 0 else 2 * p * r / (p + r)
+
+def rouge_n(h, r, n):
+    hn, rn = ngrams(words(h), n), ngrams(words(r), n)
+    return f1(sum((hn & rn).values()), sum(hn.values()), sum(rn.values()))
+
+def lcs(a, b):
+    table = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            table[i + 1][j + 1] = table[i][j] + 1 if x == y else max(table[i][j + 1], table[i + 1][j])
+    return table[-1][-1]
+
+def rouge_l(h, r):
+    return f1(lcs(words(h), words(r)), len(words(h)), len(words(r)))
+
+def chrf(h, r, N=6, beta=2):
+    h, r = h.replace(" ", ""), r.replace(" ", "")
+    P, R = [], []
+    for n in range(1, N + 1):
+        hn = Counter(h[i : i + n] for i in range(len(h) - n + 1))
+        rn = Counter(r[i : i + n] for i in range(len(r) - n + 1))
+        overlap = sum((hn & rn).values())
+        P.append(overlap / max(1, sum(hn.values())))
+        R.append(overlap / max(1, sum(rn.values())))
+    P, R = np.mean(P), np.mean(R)
+    return 100 * (1 + beta**2) * P * R / (beta**2 * P + R)
+
+scorer = rouge_scorer.RougeScorer(["rouge1", "rouge2", "rougeL"])
+rows = []
+for h, r in zip(hyps, refs):
+    lib = scorer.score(r, h)                                           # note the order: (reference, hypothesis)
+    rows.append({"hypothesis": h, "ROUGE-1": f"{rouge_n(h, r, 1):.4f} / {lib['rouge1'].fmeasure:.4f}",
+                 "ROUGE-2": f"{rouge_n(h, r, 2):.4f} / {lib['rouge2'].fmeasure:.4f}",
+                 "ROUGE-L": f"{rouge_l(h, r):.4f} / {lib['rougeL'].fmeasure:.4f}",
+                 "chrF": f"{chrf(h, r):.2f} / {sacrebleu.sentence_chrf(h, [r]).score:.2f}"})
+print("each cell: ours / library")
+print(pd.DataFrame(rows).to_string(index=False))
+```
+
+- Every value matches its library. Look at sentence 3, "a dog runs in the park today" against "a dog is running in the park": the word metrics see "runs" and "running" as unrelated, while chrF's character n-grams give partial credit for the shared "run".
+
+**What overlap misses**: a faithful paraphrase, the same words scrambled, and a wrong answer that
+reuses the reference's words, scored by BLEU (smoothed, as for single sentences), ROUGE-L and a
+BERTScore computed from DistilBERT's contextual embeddings:
+
+```python cell
+bert_tok = AutoTokenizer.from_pretrained("distilbert/distilbert-base-uncased")
+bert = AutoModel.from_pretrained("distilbert/distilbert-base-uncased").eval()
+
+def embed(text):
+    enc = bert_tok(text, return_tensors="pt")
+    with torch.no_grad():
+        h = bert(**enc).last_hidden_state[0, 1:-1]                    # drop [CLS] and [SEP]
+    return F.normalize(h, dim=1)
+
+def bert_score(candidate, reference):
+    c, r = embed(candidate), embed(reference)
+    sim = r @ c.T                                                     # cosine similarity of every token pair
+    recall, precision = sim.max(1).values.mean().item(), sim.max(0).values.mean().item()
+    return 2 * precision * recall / (precision + recall)
+
+reference = "the meeting was postponed because the manager was ill"
+candidates = {"paraphrase": "the meeting was delayed since the boss was sick",
+              "scrambled": "ill the was because manager meeting the postponed was",
+              "wrong meaning": "the manager was postponed because the meeting was ill",
+              "unrelated": "stock prices rose sharply after the announcement"}
+rows = []
+for name, cand in candidates.items():
+    rows.append({"candidate": name, "sentence BLEU": f"{sacrebleu.sentence_bleu(cand, [reference]).score:.1f}",
+                 "ROUGE-L": f"{rouge_l(cand, reference):.3f}", "BERTScore-style F1": f"{bert_score(cand, reference):.3f}"})
+print(pd.DataFrame(rows).to_string(index=False))
+```
+
+- The paraphrase means the same thing, yet its sentence BLEU is only 20, because few of its words match. The embedding-based score puts it at 0.91, well above the scrambled words (0.74) and the unrelated sentence (0.54).
+- But "the manager was postponed because the meeting was ill" reuses every word in a different order and gets the _highest_ score of all four candidates on all three metrics. None of these metrics checks meaning.
+- The official BERTScore uses a larger model (RoBERTa-large, a specific layer), optional idf weighting and a rescaling baseline, so its values differ from this simplified version; the mechanism is the same.
+
+**Exact match and token F1** for extractive QA, with SQuAD's normalisation:
+
+```python cell
+def normalize(s):
+    s = s.lower()
+    s = "".join(ch for ch in s if ch not in set(string.punctuation))
+    s = re.sub(r"\b(a|an|the)\b", " ", s)
+    return " ".join(s.split())
+
+def token_f1(prediction, truth):
+    p, t = normalize(prediction).split(), normalize(truth).split()
+    common = sum((Counter(p) & Counter(t)).values())
+    return 0.0 if common == 0 else 2 * (common / len(p)) * (common / len(t)) / (common / len(p) + common / len(t))
+
+qa = [("The Eiffel Tower", "Eiffel Tower"), ("in 1889", "1889"), ("Gustave Eiffel's company", "Gustave Eiffel"), ("Paris, France", "Lyon")]
+for pred, truth in qa:
+    print(f"prediction {pred!r:<27} truth {truth!r:<17} → EM {int(normalize(pred) == normalize(truth))} | token F1 {token_f1(pred, truth):.3f}")
+```
+
+- Normalisation decides what counts as "the same answer": "The Eiffel Tower" matches "Eiffel Tower" exactly once the article is removed. Token F1 gives partial credit where EM gives none ("in 1889", "Gustave Eiffel's company"). Normalisation has edges too: removing the apostrophe turns "Eiffel's" into "eiffels", which no longer matches "eiffel", hence only 0.4.
+
+**pass@k**, the unbiased estimator against the naive one, checked by simulation:
+
+```python cell
+def pass_at_k(n, c, k):
+    """Unbiased estimate: 1 − C(n−c, k) / C(n, k), as a numerically stable product."""
+    if n - c < k:
+        return 1.0
+    return 1.0 - np.prod(1.0 - k / np.arange(n - c + 1, n + 1))
+
+n, c = 10, 3
+print(f"n = {n}, c = {c}: pass@1 {pass_at_k(n, c, 1):.4f} | pass@5 {pass_at_k(n, c, 5):.4f} = 1 − {math.comb(7, 5)}/{math.comb(10, 5)} | naive pass@5 {1 - (1 - c / n) ** 5:.4f}")
+
+rng = np.random.default_rng(0)
+true_p, k, n = 0.1, 10, 20                                             # a problem the model solves 10% of the time
+truth = 1 - (1 - true_p) ** k
+estimates = {"unbiased": [], "naive": []}
+for _ in range(20_000):
+    c = rng.binomial(n, true_p)                                        # how many of n samples pass
+    estimates["unbiased"].append(pass_at_k(n, c, k))
+    estimates["naive"].append(1 - (1 - c / n) ** k)
+print(f"true pass@{k} = {truth:.4f} | mean estimate from n = {n} samples: unbiased {np.mean(estimates['unbiased']):.4f}, naive {np.mean(estimates['naive']):.4f}")
+```
+
+- With 20 samples per problem, the unbiased estimator averages to the true pass@10 while the naive one is off by several points: the naive formula plugs a noisy estimate of $p$ into a non-linear function, which biases the result. The Codex paper (Chen et al., 2021) introduced the unbiased version; use $n$ well above $k$.
+
+## Applications & trade-offs
+
+- **Perplexity**: the training and model-selection metric for language models; it measures prediction, not usefulness, and improvements in perplexity don't always show up in downstream tasks.
+- **BLEU / chrF**: machine translation benchmarks, where they track system-level quality reasonably well; poor for single sentences and for open-ended generation. Learned metrics (COMET, BLEURT) correlate better with human judgement and are now standard alongside them.
+- **ROUGE**: summarisation benchmarks; rewards copying and can't detect factual errors, so pair it with faithfulness checks.
+- **BERTScore**: paraphrase-tolerant similarity for generation tasks; still a similarity, not a judgement of correctness.
+- **EM / F1**: extractive QA and short answers; pass@k and test suites for code, which check behaviour instead of text.
+- **Human and LLM-as-judge**: the reference for open-ended tasks (chat, writing, reasoning). LLM judges are cheap but prefer longer answers, the first option shown, and their own style; randomise order, use rubrics, and check agreement with a human-labelled sample (the LLM module goes further).
+
+## Common mistakes
+
+<Callout type="warning" title="Comparing per-token perplexity between models with different tokenisers">
+
+The same text, scored by two models whose tokenisers cut it differently. The model with more,
+shorter tokens looks better per token and isn't:
+
+</Callout>
+
+```python cell
+text = texts["English"]
+nll, n_gpt = total_nll(text)
+n_chars = len(text) - 1
+print(f"DistilGPT-2: {n_gpt} predicted tokens | per-token PPL {math.exp(nll / n_gpt):.1f} | bits per character {nll / math.log(2) / n_chars:.2f}")
+# A model that predicts one character at a time and is *exactly as good* has the same total log-likelihood,
+# spread over many more predictions:
+print(f"same total log-likelihood, one prediction per character: per-token PPL {math.exp(nll / n_chars):.2f} | bits per character {nll / math.log(2) / n_chars:.2f}")
+```
+
+Identical quality, a per-token perplexity of 73 against one of 2.2. Per-token perplexity is only
+comparable between models with the same tokeniser on the same text. Across tokenisers, compare the
+total log-likelihood normalised by something the tokeniser doesn't change: words, characters or bytes.
+
+<Callout type="warning" title="Averaging sentence BLEU and calling it corpus BLEU">
+
+Corpus BLEU pools the n-gram counts first; averaging per-sentence BLEU gives a different number,
+dragged down by every sentence with a zero when unsmoothed and shifted by the smoothing method when
+smoothed:
+
+</Callout>
+
+```python cell
+sentence_scores = [corpus_bleu([h], [r])[0] for h, r in zip(hyps, refs)]
+print(f"per-sentence BLEU (unsmoothed): {[round(s, 1) for s in sentence_scores]} → mean {np.mean(sentence_scores):.2f}")
+print(f"per-sentence BLEU (sacreBLEU, smoothed): mean {np.mean([sacrebleu.sentence_bleu(h, [r], tokenize='none').score for h, r in zip(hyps, refs)]):.2f}")
+print(f"corpus BLEU: {corpus_bleu(hyps, refs)[0]:.2f}")
+```
+
+Three numbers for the same outputs: 34.6, 50.3 and 50.0. Report corpus BLEU from sacreBLEU with its signature; use smoothed
+sentence BLEU only for per-sentence analysis, never as the system score.
+
+<Callout type="warning" title="Exact match without normalisation">
+
+Without SQuAD's normalisation, answers that any person would accept score zero:
+
+</Callout>
+
+```python cell
+pairs = [("The Eiffel Tower.", "Eiffel Tower"), ("1889", "1889"), ("Paris", "paris")]
+raw = np.mean([p == t for p, t in pairs])
+normalised = np.mean([normalize(p) == normalize(t) for p, t in pairs])
+print(f"exact match without normalisation {raw:.0%} | with it {normalised:.0%}")
+```
+
+Apply the benchmark's own normalisation to both prediction and reference, and when you compare with
+published numbers, use the official evaluation script: small differences in normalisation move EM by
+several points.
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: a hypothesis has 10 words, the reference 12. What is the brevity penalty, and what if the hypothesis had 14 words?">
+
+$e^{1 - 12/10} = e^{-0.2} = 0.819$. With 14 words, the hypothesis is longer than the reference, so $\mathrm{BP} = 1$ (precision already penalises padding).
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: a summariser copies the first three sentences of every article and gets a high ROUGE. Is it a good summariser?">
+
+Not necessarily. Lead-3 is a famously strong ROUGE baseline on news, because news puts the key facts first and ROUGE rewards overlap. It doesn't show the system can summarise, abstract, or stay factual elsewhere; compare with the lead baseline and check faithfulness.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: you sample 5 programs per problem and report pass@10. What's wrong?">
+
+pass@k needs at least $k$ samples per problem ($n \ge k$, ideally $n \gg k$); with $n = 5$ you can't estimate pass@10 at all. Generate at least 10, preferably 50 to 200, and use the unbiased estimator.
+
+</Reveal>
+
+## Say it in an interview
+
+> "For language models I use perplexity, the exponentiated average cross-entropy, but only compare it across models
+> with the same tokeniser, otherwise per word or bits per byte. For translation, corpus BLEU from sacreBLEU, which is
+> the geometric mean of clipped one- to four-gram precisions times a brevity penalty, plus chrF or a learned metric
+> like COMET. For summarisation, ROUGE-1, 2 and L, knowing it rewards copying and can't see factual errors.
+> BERTScore matches contextual embeddings, so it tolerates paraphrases. Extractive QA uses normalised exact match
+> and token F1, code uses unbiased pass@k from many samples. For open-ended generation the reference is human
+> judgement; LLM-as-judge scales it, as long as I randomise positions and validate it against human labels."
+
+<KeyTakeaways>
+
+- Perplexity $= e^{\text{mean NLL}}$; compare across tokenisers only per word, character or byte.
+- BLEU: clipped n-gram precisions, geometric mean, brevity penalty; corpus-level, via sacreBLEU.
+- ROUGE adds recall and LCS; chrF works on characters; BERTScore matches embeddings.
+- Overlap and similarity metrics don't check meaning; human or validated LLM judgement does.
+- EM/F1 need the benchmark's normalisation; pass@k needs the unbiased estimator and $n \gg k$.
+
+</KeyTakeaways>
+
+<References>
+
+- Kishore Papineni et al., ["BLEU: a Method for Automatic Evaluation of Machine Translation"](https://aclanthology.org/P02-1040/), ACL (2002); Matt Post, ["A Call for Clarity in Reporting BLEU Scores"](https://aclanthology.org/W18-6319/) (sacreBLEU), WMT (2018).
+- Chin-Yew Lin, ["ROUGE: A Package for Automatic Evaluation of Summaries"](https://aclanthology.org/W04-1013/) (2004); Maja Popović, ["chrF: character n-gram F-score for automatic MT evaluation"](https://aclanthology.org/W15-3049/), WMT (2015).
+- Tianyi Zhang et al., ["BERTScore: Evaluating Text Generation with BERT"](https://arxiv.org/abs/1904.09675), ICLR (2020); Ricardo Rei et al., ["COMET: A Neural Framework for MT Evaluation"](https://aclanthology.org/2020.emnlp-main.213/), EMNLP (2020).
+- Pranav Rajpurkar et al., ["SQuAD: 100,000+ Questions for Machine Comprehension of Text"](https://arxiv.org/abs/1606.05250), EMNLP (2016); Mark Chen et al., ["Evaluating Large Language Models Trained on Code"](https://arxiv.org/abs/2107.03374) (pass@k), 2021.
+- Lianmin Zheng et al., ["Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena"](https://arxiv.org/abs/2306.05685), NeurIPS (2023).
+
+</References>

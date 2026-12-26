@@ -3,7 +3,14 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
-import { ChevronDown, CircleCheck, Hammer, ListChecks, MessageSquareText } from "lucide-react"
+import {
+  ChevronDown,
+  CircleCheck,
+  FlaskConical,
+  Hammer,
+  ListChecks,
+  MessageSquareText,
+} from "lucide-react"
 import type { NavLesson, NavModule } from "@/lib/content"
 import { groupBySection, sectionId } from "@/lib/content/sections"
 import { useProgress } from "@/lib/progress/store"
@@ -70,8 +77,10 @@ function ModuleNode({
         <span className="flex w-5 shrink-0 justify-end font-mono text-xs tabular-nums">
           {isDone(`lesson:${m.slug}/${l.slug}`) ? (
             <CircleCheck className="text-easy size-4" aria-label="completed" />
+          ) : l.kind === "lab" ? (
+            <FlaskConical className="text-accent size-4" aria-label={l.number} />
           ) : (
-            String(l.order).padStart(2, "0")
+            l.number
           )}
         </span>
         <span>{l.title}</span>

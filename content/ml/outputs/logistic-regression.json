@@ -1,0 +1,130 @@
+{
+  "module": "ml",
+  "lesson": "logistic-regression",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "11a51d06d588930c",
+      "stdout": "18 applicants, 9 admitted\n",
+      "result": null,
+      "images": [
+        "cell-01-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "90ec2cbe8b778fdc",
+      "stdout": "binary: z = 0.5, p = 0.6225, loss = 0.474, ∂/∂w = -0.755, ∂/∂b = -0.3775\nsoftmax: p = [0.659 0.242 0.099], loss = 0.417, gradient = [-0.341  0.242  0.099]\nσ(z) for z = −5, −2, 0, 2, 5: [0.007 0.119 0.5   0.881 0.993]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "b5eef5515480bdcd",
+      "stdout": "squared error: curvature negative somewhere (not convex): True\nlog-loss:      curvature negative somewhere (not convex): False\n",
+      "result": null,
+      "images": [
+        "cell-03-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "afffb77b013eadd8",
+      "stdout": "loss: start 0.6931 (= ln 2), after 10 steps 0.2854, final 0.2088\nfrom scratch: w = [2.147 1.444], b = -17.931\nscikit-learn: w = [2.148 1.445], b = -17.939\nodds of admission × 8.6 per extra point on exam 1, × 4.2 on exam 2\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.55,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "2e573a44cfc9d390",
+      "stdout": "training accuracy: 83% (3 mistakes)\nP(admitted | scores 6 and 5) = 0.898\n",
+      "result": null,
+      "images": [
+        "cell-05-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.03,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "2a7392bcbf803738",
+      "stdout": "features x1, x2:             accuracy 55%\n+ x1², x1·x2, x2²:           accuracy 100%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "c4c97153a06154d2",
+      "stdout": "scikit-learn accuracy 0.987 | PyTorch accuracy 0.980, loss 0.054\nfirst flower (setosa): class probabilities [0.999 0.001 0.   ]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 2.01,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "63b333ea040a6591",
+      "stdout": "naive loss from p: inf\nstable loss from z: 40.0\nPyTorch BCEWithLogitsLoss: 40.0\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "warnings": [
+        "RuntimeWarning: divide by zero encountered in log"
+      ],
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "2e5cf618fd442e3b",
+      "stdout": "logits in:        loss 0.000000\nsoftmax(logits):  loss 0.551445\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 10,
+      "hash": "cd1425dd7849be7d",
+      "stdout": "step     100: w =   2.40, loss = 1.49e-01\nstep   1,000: w =   5.80, loss = 2.73e-02\nstep  10,000: w =  10.31, loss = 2.92e-03\nstep 100,000: w =  14.93, loss = 2.91e-04\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.62,
+      "device": "cpu"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "module": "ml",
+  "lesson": "boosting-adaboost-and-gradient-boosting",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "562a024bdc786b17",
+      "stdout": "ε = 0.20, α = 0.693\nweights before normalising: [0.1 0.1 0.1 0.1 0.4] | after: [0.125 0.125 0.125 0.125 0.5  ]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "8d1589bd0bf6b968",
+      "stdout": "one stump: 0.865\nour AdaBoost (200 stumps): 0.922 | scikit-learn: 0.922\nfirst five α: [1.089 0.58  0.451 0.293 0.216] | scikit-learn's: [2.179 1.16  0.902 0.587 0.431]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 2.17,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "29a321bec6ff615e",
+      "stdout": "MSE after 0, 1, 2, 5, 40 stumps: [0.189 0.113 0.092 0.059 0.008]\nscikit-learn after 40:         0.008\nhand example: F1 = [5. 5. 8.], MSE 8.67 → 2.67\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.03,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "69402499dd856d15",
+      "stdout": "η = 1.0 : best validation MSE 4.383 at  14 trees | after 600 trees 5.453\nη = 0.3 : best validation MSE 2.148 at 126 trees | after 600 trees 2.284\nη = 0.05: best validation MSE 1.840 at 543 trees | after 600 trees 1.842\nearly stopping kept 408 of 2000 trees | validation MSE 2.115\n",
+      "result": null,
+      "images": [
+        "cell-04-1.svg"
+      ],
+      "error": null,
+      "seconds": 3.63,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "5c245cee7e9a71d5",
+      "stdout": "random forest                      accuracy 0.958 | log-loss 0.116\ngradient boosting, η 0.1, depth 3  accuracy 0.965 | log-loss 0.110\n+ subsample 0.7 (stochastic GB)    accuracy 0.968 | log-loss 0.102\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 8.13,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "524d75325443f57b",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "TypeError: AdaBoostClassifier.__init__() got an unexpected keyword argument 'algorithm'",
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "97831a3162ea97b9",
+      "stdout": "the 60 mislabelled rows are 10% of the data but hold 34% of the weight after 200 rounds\nof the 60 heaviest rows, 42 are mislabelled ones\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.23,
+      "device": "cpu"
+    }
+  ]
+}

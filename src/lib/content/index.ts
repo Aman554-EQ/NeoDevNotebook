@@ -1,14 +1,24 @@
+import { cache } from "react"
 import { loadAllContent, type ContentBundle, type LessonSummary, type Project } from "./load"
 import type { InterviewQuestion, Problem } from "./schema"
 
 /**
- * Cached, app-facing content API. Content is read from disk once per build
- * ('use cache'), so every page built from it is fully static.
+ * App-facing content API. Content is read from disk once per process and kept in memory; the
+ * reads are synchronous, so every page built from it is fully static.
+ *
+ * Don't put 'use cache' on getContent(): Next.js attaches cached values to each page that used
+ * them, and a build worker returns all its pages in one JSON message. All of content/ (~3 MB)
+ * times every page exceeds Node's ~512 MB string limit, and the build then hangs (on Vercel,
+ * where a single worker renders the whole site).
  */
 
+let content: ContentBundle[] | undefined
+// In development, read again on every request so edits to content/ show up.
+const loadPerRequest = cache(() => loadAllContent())
+
 async function getContent(): Promise<ContentBundle[]> {
-  "use cache"
-  return loadAllContent()
+  if (process.env.NODE_ENV !== "production") return loadPerRequest()
+  return (content ??= loadAllContent())
 }
 
 const strip = <T extends { body?: string; file?: string }>(l: T) => {

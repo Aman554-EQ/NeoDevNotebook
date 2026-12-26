@@ -1,0 +1,1115 @@
+<svg role="img" aria-label="Figure: Learning curves: more data fixes variance, not bias" style="width:100%;height:auto;max-width:555px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 416.020781 261.90525" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="overfitting-bias-variance-and-regularisation-c4-1-figure_1">
+  <g id="overfitting-bias-variance-and-regularisation-c4-1-patch_1">
+   <path d="M 0 261.90525 
+L 416.020781 261.90525 
+L 416.020781 0 
+L 0 0 
+L 0 261.90525 
+z
+" style="fill: none"/>
+  </g>
+  <g id="overfitting-bias-variance-and-regularisation-c4-1-axes_1">
+   <g id="overfitting-bias-variance-and-regularisation-c4-1-patch_2">
+    <path d="M 51.700781 221.902125 
+L 408.820781 221.902125 
+L 408.820781 22.318125 
+L 51.700781 22.318125 
+L 51.700781 221.902125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="overfitting-bias-variance-and-regularisation-c4-1-matplotlib.axis_1">
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-xtick_1">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_1">
+      <path d="M 67.933509 221.902125 
+L 67.933509 22.318125 
+" clip-path="url(#overfitting-bias-variance-and-regularisation-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_2">
+      <defs>
+       <path id="overfitting-bias-variance-and-regularisation-c4-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-mb1acc0306a" x="67.933509" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-text_1">
+      <!-- $\mathdefault{10^{1}}$ -->
+      <g style="fill: var(--ink)" transform="translate(59.133509 238.202125)">
+       <text>
+        <tspan x="0" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-xtick_2">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_3">
+      <path d="M 270.581691 221.902125 
+L 270.581691 22.318125 
+" clip-path="url(#overfitting-bias-variance-and-regularisation-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_4">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-mb1acc0306a" x="270.581691" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-text_2">
+      <!-- $\mathdefault{10^{2}}$ -->
+      <g style="fill: var(--ink)" transform="translate(261.781691 238.302125)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">2</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-xtick_3">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_5">
+      <defs>
+       <path id="overfitting-bias-variance-and-regularisation-c4-1-mcbeabc0c5c" d="M 0 0 
+L 0 2 
+" style="stroke: var(--muted); stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-mcbeabc0c5c" x="58.660836" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-xtick_4">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_6">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-mcbeabc0c5c" x="128.93669" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-xtick_5">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_7">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-mcbeabc0c5c" x="164.621264" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-xtick_6">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_8">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-mcbeabc0c5c" x="189.939872" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-xtick_7">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_9">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-mcbeabc0c5c" x="209.57851" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-xtick_8">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_10">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-mcbeabc0c5c" x="225.624445" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-xtick_9">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_11">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-mcbeabc0c5c" x="239.19109" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-xtick_10">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_12">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-mcbeabc0c5c" x="250.943053" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-xtick_11">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_13">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-mcbeabc0c5c" x="261.309019" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-xtick_12">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_14">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-mcbeabc0c5c" x="331.584872" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-xtick_13">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_15">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-mcbeabc0c5c" x="367.269446" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-xtick_14">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_16">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-mcbeabc0c5c" x="392.588054" y="221.902125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-text_3">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="230.260781" y="252.302906" transform="rotate(-0 230.260781 252.302906)">training examples</text>
+    </g>
+   </g>
+   <g id="overfitting-bias-variance-and-regularisation-c4-1-matplotlib.axis_2">
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_1">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_17">
+      <path d="M 51.700781 216.159923 
+L 408.820781 216.159923 
+" clip-path="url(#overfitting-bias-variance-and-regularisation-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_18">
+      <defs>
+       <path id="overfitting-bias-variance-and-regularisation-c4-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m1d6ed24c6e" x="51.700781" y="216.159923" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-text_4">
+      <!-- $\mathdefault{10^{-8}}$ -->
+      <g style="fill: var(--ink)" transform="translate(21.200781 220.859923)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">−</tspan>
+        <tspan x="18.685547" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">8</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_2">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_19">
+      <path d="M 51.700781 194.499336 
+L 408.820781 194.499336 
+" clip-path="url(#overfitting-bias-variance-and-regularisation-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_20">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m1d6ed24c6e" x="51.700781" y="194.499336" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-text_5">
+      <!-- $\mathdefault{10^{-7}}$ -->
+      <g style="fill: var(--ink)" transform="translate(21.200781 199.149336)">
+       <text>
+        <tspan x="0" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">−</tspan>
+        <tspan x="18.685547" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">7</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_3">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_21">
+      <path d="M 51.700781 172.838748 
+L 408.820781 172.838748 
+" clip-path="url(#overfitting-bias-variance-and-regularisation-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_22">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m1d6ed24c6e" x="51.700781" y="172.838748" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-text_6">
+      <!-- $\mathdefault{10^{-6}}$ -->
+      <g style="fill: var(--ink)" transform="translate(21.200781 177.538748)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">−</tspan>
+        <tspan x="18.685547" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">6</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_4">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_23">
+      <path d="M 51.700781 151.178161 
+L 408.820781 151.178161 
+" clip-path="url(#overfitting-bias-variance-and-regularisation-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_24">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m1d6ed24c6e" x="51.700781" y="151.178161" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-text_7">
+      <!-- $\mathdefault{10^{-5}}$ -->
+      <g style="fill: var(--ink)" transform="translate(21.200781 155.828161)">
+       <text>
+        <tspan x="0" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">−</tspan>
+        <tspan x="18.685547" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">5</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_5">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_25">
+      <path d="M 51.700781 129.517574 
+L 408.820781 129.517574 
+" clip-path="url(#overfitting-bias-variance-and-regularisation-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_26">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m1d6ed24c6e" x="51.700781" y="129.517574" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-text_8">
+      <!-- $\mathdefault{10^{-4}}$ -->
+      <g style="fill: var(--ink)" transform="translate(21.200781 134.167574)">
+       <text>
+        <tspan x="0" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">−</tspan>
+        <tspan x="18.685547" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">4</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_6">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_27">
+      <path d="M 51.700781 107.856986 
+L 408.820781 107.856986 
+" clip-path="url(#overfitting-bias-variance-and-regularisation-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_28">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m1d6ed24c6e" x="51.700781" y="107.856986" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-text_9">
+      <!-- $\mathdefault{10^{-3}}$ -->
+      <g style="fill: var(--ink)" transform="translate(21.200781 112.556986)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">−</tspan>
+        <tspan x="18.685547" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">3</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_7">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_29">
+      <path d="M 51.700781 86.196399 
+L 408.820781 86.196399 
+" clip-path="url(#overfitting-bias-variance-and-regularisation-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_30">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m1d6ed24c6e" x="51.700781" y="86.196399" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-text_10">
+      <!-- $\mathdefault{10^{-2}}$ -->
+      <g style="fill: var(--ink)" transform="translate(21.200781 90.896399)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">−</tspan>
+        <tspan x="18.685547" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">2</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_8">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_31">
+      <path d="M 51.700781 64.535811 
+L 408.820781 64.535811 
+" clip-path="url(#overfitting-bias-variance-and-regularisation-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_32">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m1d6ed24c6e" x="51.700781" y="64.535811" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-text_11">
+      <!-- $\mathdefault{10^{-1}}$ -->
+      <g style="fill: var(--ink)" transform="translate(21.200781 69.185811)">
+       <text>
+        <tspan x="0" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">−</tspan>
+        <tspan x="18.685547" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_9">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_33">
+      <path d="M 51.700781 42.875224 
+L 408.820781 42.875224 
+" clip-path="url(#overfitting-bias-variance-and-regularisation-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_34">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m1d6ed24c6e" x="51.700781" y="42.875224" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-text_12">
+      <!-- $\mathdefault{10^{0}}$ -->
+      <g style="fill: var(--ink)" transform="translate(27.100781 47.575224)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_10">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_35">
+      <defs>
+       <path id="overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" d="M 0 0 
+L -2 0 
+" style="stroke: var(--muted); stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="220.965297" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_11">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_36">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="219.515191" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_12">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_37">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="218.259051" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_13">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_38">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="217.151057" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_14">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_39">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="209.639437" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_15">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_40">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="205.825197" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_16">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_41">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="203.11895" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_17">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_42">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="201.019822" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_18">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_43">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="199.30471" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_19">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_44">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="197.854603" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_20">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_45">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="196.598464" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_21">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_46">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="195.49047" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_22">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_47">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="187.978849" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_23">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_48">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="184.164609" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_24">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_49">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="181.458363" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_25">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_50">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="179.359235" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_26">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_51">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="177.644123" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_27">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_52">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="176.194016" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_28">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_53">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="174.937876" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_29">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_54">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="173.829883" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_30">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_55">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="166.318262" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_31">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_56">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="162.504022" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_32">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_57">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="159.797775" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_33">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_58">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="157.698647" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_34">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_59">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="155.983535" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_35">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_60">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="154.533428" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_36">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_61">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="153.277289" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_37">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_62">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="152.169295" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_38">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_63">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="144.657674" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_39">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_64">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="140.843434" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_40">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_65">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="138.137188" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_41">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_66">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="136.03806" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_42">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_67">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="134.322948" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_43">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_68">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="132.872841" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_44">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_69">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="131.616701" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_45">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_70">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="130.508708" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_46">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_71">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="122.997087" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_47">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_72">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="119.182847" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_48">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_73">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="116.4766" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_49">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_74">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="114.377473" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_50">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_75">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="112.66236" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_51">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_76">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="111.212254" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_52">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_77">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="109.956114" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_53">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_78">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="108.84812" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_54">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_79">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="101.3365" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_55">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_80">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="97.522259" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_56">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_81">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="94.816013" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_57">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_82">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="92.716885" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_58">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_83">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="91.001773" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_59">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_84">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="89.551666" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_60">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_85">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="88.295526" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_61">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_86">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="87.187533" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_62">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_87">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="79.675912" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_63">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_88">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="75.861672" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_64">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_89">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="73.155426" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_65">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_90">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="71.056298" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_66">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_91">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="69.341185" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_67">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_92">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="67.891079" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_68">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_93">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="66.634939" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_69">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_94">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="65.526945" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_70">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_95">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="58.015325" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_71">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_96">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="54.201085" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_72">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_97">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="51.494838" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_73">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_98">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="49.39571" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_74">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_99">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="47.680598" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_75">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_100">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="46.230491" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_76">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_101">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="44.974352" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_77">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_102">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="43.866358" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_78">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_103">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="36.354737" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_79">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_104">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="32.540497" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_80">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_105">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="29.834251" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_81">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_106">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="27.735123" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_82">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_107">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="26.020011" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_83">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_108">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="24.569904" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-ytick_84">
+     <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_109">
+      <g>
+       <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m9387bbe9c0" x="51.700781" y="23.313764" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-text_13">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.798438" y="122.110125" transform="rotate(-90 14.798438 122.110125)">MSE (log)</text>
+    </g>
+   </g>
+   <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_110">
+    <path d="M 67.933509 63.575398 
+L 103.618082 59.480976 
+L 148.575328 51.542629 
+L 189.939872 52.003229 
+L 239.19109 54.928866 
+L 286.627627 54.727998 
+L 331.584872 55.841255 
+L 392.588054 54.406025 
+" clip-path="url(#overfitting-bias-variance-and-regularisation-c4-1-p4c6c8f345a)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: var(--medium); stroke-width: 1.5"/>
+    <defs>
+     <path id="overfitting-bias-variance-and-regularisation-c4-1-m428fa09ef5" d="M 0 1.5 
+C 0.397805 1.5 0.77937 1.341951 1.06066 1.06066 
+C 1.341951 0.77937 1.5 0.397805 1.5 0 
+C 1.5 -0.397805 1.341951 -0.77937 1.06066 -1.06066 
+C 0.77937 -1.341951 0.397805 -1.5 0 -1.5 
+C -0.397805 -1.5 -0.77937 -1.341951 -1.06066 -1.06066 
+C -1.341951 -0.77937 -1.5 -0.397805 -1.5 0 
+C -1.5 0.397805 -1.341951 0.77937 -1.06066 1.06066 
+C -0.77937 1.341951 -0.397805 1.5 0 1.5 
+z
+" style="stroke: var(--medium)"/>
+    </defs>
+    <g clip-path="url(#overfitting-bias-variance-and-regularisation-c4-1-p4c6c8f345a)">
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m428fa09ef5" x="67.933509" y="63.575398" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m428fa09ef5" x="103.618082" y="59.480976" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m428fa09ef5" x="148.575328" y="51.542629" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m428fa09ef5" x="189.939872" y="52.003229" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m428fa09ef5" x="239.19109" y="54.928866" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m428fa09ef5" x="286.627627" y="54.727998" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m428fa09ef5" x="331.584872" y="55.841255" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m428fa09ef5" x="392.588054" y="54.406025" style="fill: var(--medium); stroke: var(--medium)"/>
+    </g>
+   </g>
+   <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_111">
+    <path d="M 67.933509 54.206786 
+L 103.618082 53.857364 
+L 148.575328 53.943677 
+L 189.939872 54.361362 
+L 239.19109 54.362845 
+L 286.627627 54.358892 
+L 331.584872 54.412984 
+L 392.588054 54.41768 
+" clip-path="url(#overfitting-bias-variance-and-regularisation-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+    <g clip-path="url(#overfitting-bias-variance-and-regularisation-c4-1-p4c6c8f345a)">
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m428fa09ef5" x="67.933509" y="54.206786" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m428fa09ef5" x="103.618082" y="53.857364" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m428fa09ef5" x="148.575328" y="53.943677" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m428fa09ef5" x="189.939872" y="54.361362" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m428fa09ef5" x="239.19109" y="54.362845" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m428fa09ef5" x="286.627627" y="54.358892" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m428fa09ef5" x="331.584872" y="54.412984" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m428fa09ef5" x="392.588054" y="54.41768" style="fill: var(--medium); stroke: var(--medium)"/>
+    </g>
+   </g>
+   <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_112">
+    <path d="M 67.933509 212.830125 
+L 103.618082 90.780091 
+L 148.575328 75.333677 
+L 189.939872 70.25354 
+L 239.19109 65.91019 
+L 286.627627 68.9276 
+L 331.584872 64.826996 
+L 392.588054 66.951085 
+" clip-path="url(#overfitting-bias-variance-and-regularisation-c4-1-p4c6c8f345a)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: var(--hard); stroke-width: 1.5"/>
+    <defs>
+     <path id="overfitting-bias-variance-and-regularisation-c4-1-m49f6ed4362" d="M 0 1.5 
+C 0.397805 1.5 0.77937 1.341951 1.06066 1.06066 
+C 1.341951 0.77937 1.5 0.397805 1.5 0 
+C 1.5 -0.397805 1.341951 -0.77937 1.06066 -1.06066 
+C 0.77937 -1.341951 0.397805 -1.5 0 -1.5 
+C -0.397805 -1.5 -0.77937 -1.341951 -1.06066 -1.06066 
+C -1.341951 -0.77937 -1.5 -0.397805 -1.5 0 
+C -1.5 0.397805 -1.341951 0.77937 -1.06066 1.06066 
+C -0.77937 1.341951 -0.397805 1.5 0 1.5 
+z
+" style="stroke: var(--hard)"/>
+    </defs>
+    <g clip-path="url(#overfitting-bias-variance-and-regularisation-c4-1-p4c6c8f345a)">
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m49f6ed4362" x="67.933509" y="212.830125" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m49f6ed4362" x="103.618082" y="90.780091" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m49f6ed4362" x="148.575328" y="75.333677" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m49f6ed4362" x="189.939872" y="70.25354" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m49f6ed4362" x="239.19109" y="65.91019" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m49f6ed4362" x="286.627627" y="68.9276" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m49f6ed4362" x="331.584872" y="64.826996" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m49f6ed4362" x="392.588054" y="66.951085" style="fill: var(--hard); stroke: var(--hard)"/>
+    </g>
+   </g>
+   <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_113">
+    <path d="M 67.933509 31.390125 
+L 103.618082 54.497462 
+L 148.575328 61.747518 
+L 189.939872 62.342171 
+L 239.19109 64.262845 
+L 286.627627 64.711313 
+L 331.584872 65.455052 
+L 392.588054 65.258964 
+" clip-path="url(#overfitting-bias-variance-and-regularisation-c4-1-p4c6c8f345a)" style="fill: none; stroke: var(--hard); stroke-width: 1.5; stroke-linecap: square"/>
+    <g clip-path="url(#overfitting-bias-variance-and-regularisation-c4-1-p4c6c8f345a)">
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m49f6ed4362" x="67.933509" y="31.390125" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m49f6ed4362" x="103.618082" y="54.497462" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m49f6ed4362" x="148.575328" y="61.747518" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m49f6ed4362" x="189.939872" y="62.342171" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m49f6ed4362" x="239.19109" y="64.262845" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m49f6ed4362" x="286.627627" y="64.711313" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m49f6ed4362" x="331.584872" y="65.455052" style="fill: var(--hard); stroke: var(--hard)"/>
+     <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m49f6ed4362" x="392.588054" y="65.258964" style="fill: var(--hard); stroke: var(--hard)"/>
+    </g>
+   </g>
+   <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_114">
+    <path d="M 51.700781 65.526945 
+L 408.820781 65.526945 
+" clip-path="url(#overfitting-bias-variance-and-regularisation-c4-1-p4c6c8f345a)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: var(--accent)"/>
+   </g>
+   <g id="overfitting-bias-variance-and-regularisation-c4-1-patch_3">
+    <path d="M 51.700781 221.902125 
+L 51.700781 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="overfitting-bias-variance-and-regularisation-c4-1-patch_4">
+    <path d="M 408.820781 221.902125 
+L 408.820781 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="overfitting-bias-variance-and-regularisation-c4-1-patch_5">
+    <path d="M 51.700781 221.902125 
+L 408.820781 221.902125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="overfitting-bias-variance-and-regularisation-c4-1-patch_6">
+    <path d="M 51.700781 22.318125 
+L 408.820781 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="overfitting-bias-variance-and-regularisation-c4-1-text_14">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="230.260781" y="16.318125" transform="rotate(-0 230.260781 16.318125)">Learning curves: more data fixes variance, not bias</text>
+   </g>
+   <g id="overfitting-bias-variance-and-regularisation-c4-1-legend_1">
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_115">
+     <path d="M 257.352812 169.468297 
+L 264.352812 169.468297 
+L 271.352812 169.468297 
+" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: var(--medium); stroke-width: 1.5"/>
+     <g>
+      <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m428fa09ef5" x="264.352812" y="169.468297" style="fill: var(--medium); stroke: var(--medium)"/>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-text_15">
+     <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="276.952812" y="171.918297" transform="rotate(-0 276.952812 171.918297)">degree 1 (high bias): train</text>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_116">
+     <path d="M 257.352812 179.968844 
+L 264.352812 179.968844 
+L 271.352812 179.968844 
+" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m428fa09ef5" x="264.352812" y="179.968844" style="fill: var(--medium); stroke: var(--medium)"/>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-text_16">
+     <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="276.952812" y="182.418844" transform="rotate(-0 276.952812 182.418844)">degree 1 (high bias): validation</text>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_117">
+     <path d="M 257.352812 190.469391 
+L 264.352812 190.469391 
+L 271.352812 190.469391 
+" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: var(--hard); stroke-width: 1.5"/>
+     <g>
+      <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m49f6ed4362" x="264.352812" y="190.469391" style="fill: var(--hard); stroke: var(--hard)"/>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-text_17">
+     <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="276.952812" y="192.919391" transform="rotate(-0 276.952812 192.919391)">degree 9 (high variance): train</text>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_118">
+     <path d="M 257.352812 200.969938 
+L 264.352812 200.969938 
+L 271.352812 200.969938 
+" style="fill: none; stroke: var(--hard); stroke-width: 1.5; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#overfitting-bias-variance-and-regularisation-c4-1-m49f6ed4362" x="264.352812" y="200.969938" style="fill: var(--hard); stroke: var(--hard)"/>
+     </g>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-text_18">
+     <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="276.952812" y="203.419938" transform="rotate(-0 276.952812 203.419938)">degree 9 (high variance): validation</text>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-line2d_119">
+     <path d="M 257.352812 211.470484 
+L 264.352812 211.470484 
+L 271.352812 211.470484 
+" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: var(--accent)"/>
+    </g>
+    <g id="overfitting-bias-variance-and-regularisation-c4-1-text_19">
+     <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="276.952812" y="213.920484" transform="rotate(-0 276.952812 213.920484)">noise σ²</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="overfitting-bias-variance-and-regularisation-c4-1-p4c6c8f345a">
+   <rect x="51.700781" y="22.318125" width="357.12" height="199.584"/>
+  </clipPath>
+ </defs>
+</svg>

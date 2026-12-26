@@ -1,0 +1,91 @@
+{
+  "module": "ml",
+  "lesson": "semi-and-self-supervised-learning",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "6e0f3adc4d7b6cb7",
+      "stdout": "60 labelled, 1197 unlabelled training images\ntest accuracy: labelled only 0.870 | all 1257 labels (upper bound) 0.967\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.51,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "01c8883096b39c2c",
+      "stdout": "(labelled + pseudo-labelled, test accuracy) per round: [(60, 0.87), (604, 0.878), (900, 0.9), (998, 0.906), (1039, 0.902), (1057, 0.894), (1066, 0.9), (1072, 0.902), (1078, 0.898), (1081, 0.894)]\npseudo-labels that are correct: 94.2%\nscikit-learn SelfTrainingClassifier: test accuracy 0.891, 1084 points labelled in the end\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.37,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "a622567b539a397c",
+      "stdout": "label spreading: accuracy of the inferred training labels 0.888 | test accuracy 0.902\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.08,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "6410fd90451f0479",
+      "stdout": "pseudo-labelled at τ = 0.9: [ True False  True]\nτ = 1.0: InfoNCE by hand 0.66573 | as cross-entropy 0.66573\nτ = 0.1: InfoNCE by hand 0.00125 | as cross-entropy 0.00125\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "159dff5ed8ca456f",
+      "stdout": "InfoNCE loss: first epoch 6.05 → last 3.48\nlinear probe with 60 labels: raw pixels 0.870 | contrastive features 0.869\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 4.2,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 6,
+      "hash": "00b0aefbc192fc44",
+      "stdout": "τ = 0.5: final test accuracy 0.874 | 1189 pseudo-labels, 87.0% correct\nτ = 0.7: final test accuracy 0.902 | 1156 pseudo-labels, 91.8% correct\nτ = 0.9: final test accuracy 0.894 | 1021 pseudo-labels, 94.2% correct\nτ = 0.99: final test accuracy 0.863 |   92 pseudo-labels, 100.0% correct\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.75,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "317646f4409e8a99",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "ValueError: Input y contains NaN.",
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

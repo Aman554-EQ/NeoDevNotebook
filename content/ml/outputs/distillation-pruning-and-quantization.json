@@ -1,0 +1,151 @@
+{
+  "module": "ml",
+  "lesson": "distillation-pruning-and-quantization",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "816716af49c5d8a9",
+      "stdout": "teacher: 824,458 parameters (3.3 MB in float32) | test accuracy 91.08%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 85.52,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "bde077a26b7177e7",
+      "stdout": "T = 1: softmax(z / T) = [0.867 0.117 0.016]\nT = 4: softmax(z / T) = [0.506 0.307 0.186]\nT = 1: gradient of the soft term 0.0599 | × T² 0.0599\nT = 2: gradient of the soft term 0.0201 | × T² 0.0804\nT = 4: gradient of the soft term 0.0052 | × T² 0.0838\nT = 8: gradient of the soft term 0.0013 | × T² 0.0810\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "cac8fa95b3a6a726",
+      "stdout": "student, hard labels: 87.15% (101,770 parameters)\nstudent, distilled, T = 1, α = 0.9: 87.08%\nstudent, distilled, T = 4, α = 0.9: 86.25%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 10.87,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "5bb3046c8b6ac5e6",
+      "stdout": "training images without a single dress: 54,000 | teacher's accuracy on test dresses 91.4%\nhard labels:         test dresses recognised   0.0% | all classes 78.64%\nsoft targets, T = 1: test dresses recognised  57.4% | all classes 84.16%\nsoft targets, T = 4: test dresses recognised  48.7% | all classes 83.00%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 9.9,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "5d0e185b05349d05",
+      "stdout": "dense teacher: 91.08%\nweights removed sparsity check accuracy, pruned after 1 epoch of fine-tuning\n            50%          50.0%           90.96%                       91.38%\n            80%          80.0%           89.93%                       91.40%\n            90%          90.0%           72.85%                       91.11%\n            95%          95.0%           62.65%                       89.78%\n            98%          98.0%           44.37%                       86.03%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 111.61,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "87e1cdb46f388d73",
+      "stdout": "dense:  824,458 parameters | 4.6M multiply-adds per image | 91.08%\npruned: 413,802 parameters | 2.4M multiply-adds per image | 90.72% → 91.30% after 1 epoch\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 16.94,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "f77c709c7108307d",
+      "stdout": "int4 worked example: scale 0.1814 | q = [-3, -2, 0, 1, 2, 7] | ŵ = [-0.544 -0.363  0.     0.181  0.363  1.27 ]\nuint8 activation: scale 0.0235, q = 106, x̂ = 2.494\nmatches torch.quantize_per_tensor: True | per_channel: True\nint8 storage: 1 byte per weight (float32: 4)\n  8-bit per-tensor : mean |error| 9.23e-04\n  8-bit per-channel: mean |error| 2.79e-04\n  4-bit per-tensor : mean |error| 1.38e-02\n  4-bit per-channel: mean |error| 5.05e-03\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "649c36eeddc18fff",
+      "stdout": "float32: 91.08%, 3.30 MB\n bits per-tensor per-channel weight storage\n    8     91.06%      91.10%        0.82 MB\n    4     89.58%      90.53%        0.41 MB\n    3     65.40%      89.75%        0.31 MB\n    2     14.50%      29.68%        0.21 MB\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 9.66,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "9c3dfc5bfce4846f",
+      "stdout": "activation ranges seen in calibration: {0: (0.0, 1.0), 3: (0.0, 1.23), 7: (0.0, 3.35), 10: (0.0, 17.61)}\nweights and activations in 8 bits: 91.05% (float32 91.08%)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 2.63,
+      "device": "cpu"
+    },
+    {
+      "index": 10,
+      "hash": "44668dd9f3dd1a03",
+      "stdout": "2-bit per-channel, post-training: 29.68%\n2-bit per-channel, after 1 epoch of QAT: 85.84%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 22.24,
+      "device": "cpu"
+    },
+    {
+      "index": 11,
+      "hash": "ec727627a8490609",
+      "stdout": "same T for both:   accuracy 86.33% | average confidence 0.89\nT only on teacher: accuracy 87.14% | average confidence 0.56\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 7.39,
+      "device": "cpu"
+    },
+    {
+      "index": 12,
+      "hash": "36aa864fa98e2528",
+      "stdout": "calibrated on 1,000 training images             : last layer's input range    17.61 | accuracy 91.05%\ncalibrated on 10 training images                : last layer's input range    15.42 | accuracy 91.11%\ncalibrated on the single darkest training image : last layer's input range     3.91 | accuracy 91.05%\ncalibrated on 1,000 images left in 0–255        : last layer's input range  3816.53 | accuracy 34.49%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 5.98,
+      "device": "cpu"
+    },
+    {
+      "index": 13,
+      "hash": "f88c47023fcc0c01",
+      "stdout": "dense teacher state_dict: 3.30 MB\nafter pruning 90%:       6.59 MB, keys ['7.bias', '7.weight_orig', '7.weight_mask']\nafter prune.remove:      3.30 MB with 90% zeros, still stored densely\nlayer 7 as a sparse tensor: 72,785 values + 145,570 indices (1.46 MB vs 3.21 MB dense)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.16,
+      "device": "cpu"
+    }
+  ]
+}

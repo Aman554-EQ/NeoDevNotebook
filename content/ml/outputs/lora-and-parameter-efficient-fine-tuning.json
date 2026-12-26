@@ -1,0 +1,113 @@
+{
+  "module": "ml",
+  "lesson": "lora-and-parameter-efficient-fine-tuning",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "9621d90ed45040e4",
+      "stdout": "1000×1000 layer: full 1,000,000 | LoRA r = 4: 8,000 (0.8%)\n4096×4096 projection, r = 8: 65,536 of 16,777,216 (0.39%)\n7B model, Adam in float32: 112 GB | LoRA on 0.5%: trainable part 0.56 GB + frozen weights in 16-bit 14 GB\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 2.66,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "44ff78d5b4d29f4d",
+      "stdout": "at the start, LoRA output = base output: True\nfirst gradients: |∂L/∂B| = 10.314, |∂L/∂A| = 0.000 (zero until B moves)\ntrainable: ['A', 'B']\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "937a28ae34d9d80f",
+      "stdout": "pre-trained on digits: test accuracy 97.46% | 669,706 parameters\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 7.23,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "db7969fca883a65c",
+      "stdout": "     method trainable % of the model Fashion test accuracy\n  head only     5,130           0.8%                76.90%\n LoRA r = 1     7,450           1.1%                81.75%\n LoRA r = 4    14,410           2.2%                83.93%\nLoRA r = 16    42,250           6.3%                85.86%\nLoRA r = 64   153,610          22.9%                87.01%\n       full   669,706         100.0%                87.19%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 23.95,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "d811b33db17ee8dd",
+      "stdout": "on 10,000 test images: LoRA model = merged model (logits to 1e-4) True | same predicted class for every image True\nmerged: 669,706 parameters, the same layers as the base model; accuracy 83.93%\nwhat you store per task: the adapter and head, 56 KB, vs 2.6 MB for a full copy\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.24,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "72e9aa37a931ca2a",
+      "stdout": "layer 1 (784→512): share of ‖ΔW‖² in the top 1 / 4 / 16 / 64 directions: 9% / 27% / 62% / 89% | rank for 90%: 68 of 512\nlayer 2 (512→512): share of ‖ΔW‖² in the top 1 / 4 / 16 / 64 directions: 16% / 38% / 72% / 90% | rank for 90%: 67 of 512\n",
+      "result": null,
+      "images": [
+        "cell-06-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.06,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "3a31a4dcebb6cadb",
+      "stdout": "after training: |B| = 0.0, |A| = 0.0 | accuracy 76.87% (head only: 76.90%)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 3.64,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "dbde94912e44b389",
+      "stdout": "trainable parameters: 411,146 (61% of the model)\nlargest change to the 'pre-trained' layer 1 after one epoch: 0.202\nthe shared base, now on digits: 84.67% (before: 97.46%)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.98,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "b3863865ee212673",
+      "stdout": "accuracy: LoRA 83.93% | merged correctly 83.93% | merged and still adding BA 54.23%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.16,
+      "device": "cpu"
+    }
+  ]
+}

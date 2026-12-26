@@ -1,0 +1,439 @@
+---
+title: Initialisation, vanishing & exploding gradients
+summary: "Why depth multiplies gradients until they vanish or explode, and the five fixes that made deep networks trainable: Xavier and He initialisation, normalisation layers (BatchNorm, LayerNorm, RMSNorm, and what each normalises over), residual connections, and gradient clipping, each measured on real networks."
+estimatedMinutes: 30
+difficulty: hard
+section: Neural networks & deep learning
+hardware: cpu
+objectives:
+  - Explain why gradients vanish or explode with depth, using the product of per-layer factors
+  - Choose Xavier or He initialisation from the activation function and compute the weight scale
+  - State what BatchNorm, LayerNorm and RMSNorm normalise over, and compute each by hand
+  - Explain how residual connections and gradient clipping keep deep networks trainable
+prerequisites:
+  - Backpropagation
+  - Optimizers & learning-rate schedules
+tags:
+  [
+    vanishing-gradients,
+    exploding-gradients,
+    initialisation,
+    xavier,
+    he-init,
+    batchnorm,
+    layernorm,
+    rmsnorm,
+    residual,
+    gradient-clipping,
+  ]
+---
+
+## Analogy
+
+Play **telephone** with 50 people. If each person whispers a little more quietly than they heard, the
+message is inaudible by the end; if each says it a little louder, it ends as a scream. Only if every
+person repeats at exactly the volume they heard does the message arrive intact. In a deep network, the
+signal going forward and the gradient going back are both passed through every layer, and each layer
+multiplies their size by some factor.
+
+The fixes: choose the **starting volumes** right (initialisation), put a **volume regulator** after
+some people (normalisation), and give the message a **direct line** around each person (residual
+connections). Clipping is a **limiter** that caps the volume when it gets too loud.
+
+Where it breaks down: the factors in a network are matrices, not numbers, and they change as training
+updates the weights.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Vanishing gradients**: gradients shrink exponentially going back through the layers, so early layers barely learn. **Exploding gradients**: they grow exponentially; updates become huge and the loss turns to NaN.
+- **Fan-in / fan-out**: the number of inputs / outputs of a layer ($n_{\text{in}}$, $n_{\text{out}}$).
+- **Xavier (Glorot) initialisation**: weights with variance $2/(n_{\text{in}} + n_{\text{out}})$, for tanh/sigmoid. **He (Kaiming) initialisation**: variance $2/n_{\text{in}}$, for ReLU.
+- **Batch normalisation (BatchNorm)**: normalise each feature over the **batch**, then scale and shift with learned $\gamma$, $\beta$. Uses running averages at inference.
+- **Layer normalisation (LayerNorm)**: normalise each example over its **features**; no batch dependence (transformers, RNNs). **RMSNorm**: LayerNorm without subtracting the mean (LLaMA-style models).
+- **Residual (skip) connection**: a block outputs $\mathbf{x} + F(\mathbf{x})$ instead of $F(\mathbf{x})$ (ResNet, every transformer).
+- **Gradient clipping**: rescale the gradient when its norm exceeds a threshold.
+
+</Callout>
+
+## See it
+
+<GradientFlowDepthViz />
+
+What to notice: each bar is the size of the signal after that many layers, on a log scale. A per-layer
+factor of 0.5 or 2 looks harmless, but after 20 layers it's a millionth or a million. Only a factor of
+exactly 1, which He initialisation gives ReLU networks, keeps every layer's signal the same size.
+
+## The formulas
+
+<Formula title="Why depth multiplies">
+
+$$
+\frac{\partial\mathcal{L}}{\partial \mathbf{a}^{[1]}} = \frac{\partial\mathcal{L}}{\partial \mathbf{a}^{[L]}}\ \prod_{l=2}^{L}\ \underbrace{\operatorname{diag}\big(g'(\mathbf{z}^{[l]})\big)\,W^{[l]\top}}_{\text{one factor per layer}}
+$$
+
+<InPlainWords>
+
+- The gradient reaching the first layer is the output gradient multiplied by one factor per layer: the activation slopes times the weights. If those factors are typically smaller than 1 in size, the product shrinks exponentially with depth; if larger, it grows exponentially.
+- Sigmoid's slope is at most 0.25, so every sigmoid layer multiplies the gradient by at most a quarter (times the weights). Ten layers: about $0.25^{10} \approx 10^{-6}$. That's why deep sigmoid networks didn't train before 2010.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Variance-preserving initialisation">
+
+$$
+\operatorname{Var}(z^{[l]}) = n_{\text{in}}\,\operatorname{Var}(w)\,\mathbb{E}\big[(a^{[l-1]})^2\big]
+\quad\Rightarrow\quad
+\text{Xavier: } \operatorname{Var}(w) = \frac{2}{n_{\text{in}} + n_{\text{out}}},
+\qquad
+\text{He: } \operatorname{Var}(w) = \frac{2}{n_{\text{in}}}
+$$
+
+<InPlainWords>
+
+- A pre-activation is a sum of $n_{\text{in}}$ products $w \cdot a$, so its variance is $n_{\text{in}}$ times the variance of each term. To keep it the same from layer to layer, the weights' variance must be about $1/n_{\text{in}}$ times a correction for the activation.
+- For tanh (slope ≈ 1 near 0), $1/n_{\text{in}}$ keeps the forward signal steady and $1/n_{\text{out}}$ the backward one; Xavier averages the two. ReLU zeroes half its inputs, halving $\mathbb{E}[a^2]$, so He doubles the variance to $2/n_{\text{in}}$.
+- PyTorch's `nn.Linear` default is a uniform distribution with variance $1/(3 n_{\text{in}})$, a compromise; `nn.init.kaiming_normal_` and `nn.init.xavier_uniform_` set the textbook versions.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="BatchNorm, LayerNorm, RMSNorm">
+
+$$
+\hat{x} = \frac{x - \mu}{\sqrt{\sigma^2 + \epsilon}},\quad y = \gamma\hat{x} + \beta,
+\qquad
+\begin{cases}
+\text{BatchNorm: } \mu, \sigma^2 \text{ per feature, over the batch} \\
+\text{LayerNorm: } \mu, \sigma^2 \text{ per example, over its features} \\
+\text{RMSNorm: } y = \gamma\,\dfrac{x}{\sqrt{\tfrac{1}{d}\sum_j x_j^2 + \epsilon}} \text{ per example}
+\end{cases}
+$$
+
+<InPlainWords>
+
+- All three rescale activations to a standard size, then let the network choose its own scale and offset with the learned $\gamma$ and $\beta$. That removes the layer-to-layer drift in scale, so gradients stay well-sized and higher learning rates work.
+- For a batch of shape (examples, features): BatchNorm averages **down each column**, LayerNorm **along each row**. BatchNorm's statistics depend on the other examples in the batch, so it behaves differently in training (batch statistics) and at inference (running averages), and struggles with tiny batches. LayerNorm and RMSNorm don't care about the batch.
+- RMSNorm skips the mean subtraction and the $\beta$: cheaper, and in practice just as good for transformers.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Residual connections and gradient clipping">
+
+$$
+\mathbf{a}^{[l+1]} = \mathbf{a}^{[l]} + F\big(\mathbf{a}^{[l]}\big)
+\ \Rightarrow\
+\frac{\partial\mathbf{a}^{[l+1]}}{\partial\mathbf{a}^{[l]}} = I + \frac{\partial F}{\partial\mathbf{a}^{[l]}},
+\qquad
+\mathbf{g} \leftarrow \mathbf{g}\cdot\min\Big(1, \frac{c}{\lVert\mathbf{g}\rVert}\Big)
+$$
+
+<InPlainWords>
+
+- With a skip connection, each layer's factor is "identity plus something", not "something". Even if $\partial F$ is small, the identity carries the gradient straight back: an express lane through the network. This is what made 100+ layer networks (ResNet, lesson 43) trainable, and every transformer block uses it.
+- Clipping by norm: if the whole gradient vector is longer than $c$, shrink it to length $c$ keeping its direction. It doesn't prevent explosions; it stops one bad batch from destroying the weights. Standard in RNNs and LLM training ($c = 1$).
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="the numbers behind each fix">
+
+- **Depth**: a gradient passing 10 sigmoid layers at their steepest is multiplied by $0.25^{10} = 9.5 \times 10^{-7}$. A per-layer factor of $1.5$ over 10 layers gives $1.5^{10} = 57.7$.
+- **He init** for a layer with 256 inputs: standard deviation $\sqrt{2/256} = 0.0884$. Xavier for 256 → 256: $\sqrt{2/512} = 0.0625$.
+- **BatchNorm**, one feature over a batch of 4: values $(1, 2, 3, 6)$, mean $3$, variance $\frac{4 + 1 + 0 + 9}{4} = 3.5$, standard deviation $1.871$; normalised: $(-1.069, -0.535, 0, 1.604)$.
+- **RMSNorm** of one example $(3, 4)$: $\text{RMS} = \sqrt{(9 + 16)/2} = 3.536$, output $(0.849, 1.131)$ (with $\gamma = 1$).
+- **Clipping**: $\mathbf{g} = (3, 4)$, $\lVert\mathbf{g}\rVert = 5$, $c = 1$: $\mathbf{g} \leftarrow (0.6, 0.8)$.
+
+Cells 1, 2 and 4–6 reproduce these.
+
+</WorkedExample>
+
+## Algorithm
+
+Making a deep network trainable, in the order to try:
+
+1. **Initialise** for the activation: He for ReLU/GELU/SiLU, Xavier for tanh/sigmoid. Zero biases.
+2. **Normalise**: BatchNorm after conv/linear layers in CNNs (before or after the activation, both are used); LayerNorm or RMSNorm in transformers and RNNs.
+3. **Add residual connections** when the network is deeper than ~10 layers.
+4. **Clip gradients** by global norm (e.g. 1.0) for RNNs, transformers, or any run with loss spikes.
+5. **Monitor**: log the gradient norm per layer; vanishing shows as early layers near 0, exploding as spikes and NaNs.
+
+## Code
+
+**Products of per-layer factors**, the whole problem in one line:
+
+```python cell
+import numpy as np
+import torch
+from torch import nn
+
+for factor in [0.25, 0.5, 0.9, 1.0, 1.1, 1.5, 2.0]:
+    print(f"factor {factor:>4}: after 10 layers ×{factor**10:.3g}, after 50 layers ×{factor**50:.3g}")
+```
+
+- Exponentials are unforgiving: 0.9 per layer leaves 0.5% of the signal after 50 layers, 1.1 multiplies it by 117. Any per-layer gain not very close to 1 vanishes or explodes in a deep network.
+
+**The forward signal through 20 layers** with different initialisations:
+
+```python cell
+torch.manual_seed(0)
+x = torch.randn(512, 256)
+setups = {
+    "N(0, 1), ReLU": (lambda w: nn.init.normal_(w, 0, 1.0), torch.relu),
+    "N(0, 0.01), ReLU": (lambda w: nn.init.normal_(w, 0, 0.01), torch.relu),
+    "Xavier, tanh": (nn.init.xavier_normal_, torch.tanh),
+    "Xavier, ReLU": (nn.init.xavier_normal_, torch.relu),
+    "He, ReLU": (lambda w: nn.init.kaiming_normal_(w, nonlinearity="relu"), torch.relu),
+}
+for name, (init, act) in setups.items():
+    a, stds = x, []
+    for _ in range(20):
+        layer = nn.Linear(256, 256, bias=False)
+        init(layer.weight)
+        a = act(layer(a))
+        stds.append(a.std().item())
+    print(f"{name:>16}: activation std after layer 1, 5, 10, 20 = {[f'{stds[i]:.3g}' for i in (0, 4, 9, 19)]}")
+print(f"He std for 256 inputs: {nn.init.kaiming_normal_(torch.empty(256, 256)).std():.4f} (formula √(2/256) = {np.sqrt(2 / 256):.4f})")
+```
+
+- $\mathcal{N}(0, 1)$ weights explode (each layer multiplies the scale by about $\sqrt{256/2} = 11$, reaching $10^{21}$ by layer 20); $\mathcal{N}(0, 0.01)$ vanishes to $10^{-19}$. Xavier with tanh shrinks slowly (0.63 → 0.16 over 20 layers, because tanh's slope is below 1 away from 0) and with ReLU it loses a factor $1/\sqrt{2}$ per layer (half the units are zeroed) down to 0.0006. He keeps ReLU's scale constant over all 20 layers, which is what it was derived to do.
+
+**Gradients at every layer** of a 20-layer network, sigmoid vs ReLU:
+
+```python cell
+def gradient_norms(act, init, depth=20, width=128, residual=False):
+    torch.manual_seed(0)
+    layers = [nn.Linear(width, width) for _ in range(depth)]
+    for layer in layers:
+        init(layer.weight)
+        nn.init.zeros_(layer.bias)
+    a = torch.randn(256, width)
+    for layer in layers:
+        a = a + act(layer(a)) if residual else act(layer(a))
+    a.pow(2).mean().backward()
+    return [layer.weight.grad.norm().item() for layer in layers]
+
+he = lambda w: nn.init.kaiming_normal_(w, nonlinearity="relu")
+for name, norms in {
+    "sigmoid, Xavier": gradient_norms(torch.sigmoid, nn.init.xavier_normal_),
+    "ReLU, He": gradient_norms(torch.relu, he),
+}.items():
+    print(f"{name:>16}: gradient norm at layer 1 {norms[0]:.2e} | layer 10 {norms[9]:.2e} | layer 20 {norms[19]:.2e} | first/last {norms[0] / norms[19]:.1e}")
+```
+
+- In the sigmoid network the first layer's gradient ($2.7 \times 10^{-14}$) is 13 orders of magnitude smaller than the last layer's ($0.13$): with one learning rate for all layers, the early layers effectively don't train. With ReLU and He initialisation the first layer's gradient is a quarter of the last layer's: the same order of magnitude.
+
+**BatchNorm, LayerNorm and RMSNorm** by hand, checked against PyTorch:
+
+```python cell
+X = torch.tensor([[1.0, 10.0, 3.0], [2.0, 20.0, 3.0], [3.0, 30.0, 4.0], [6.0, 40.0, 4.0]])   # 4 examples × 3 features
+eps = 1e-5
+bn_hand = (X - X.mean(0)) / torch.sqrt(X.var(0, unbiased=False) + eps)                        # down each column
+ln_hand = (X - X.mean(1, keepdim=True)) / torch.sqrt(X.var(1, unbiased=False, keepdim=True) + eps)   # along each row
+rms_hand = X / torch.sqrt(X.pow(2).mean(1, keepdim=True) + eps)
+print("BatchNorm feature 1 (the worked example):", bn_hand[:, 0].numpy().round(3))
+for name, mine, layer in [("BatchNorm1d", bn_hand, nn.BatchNorm1d(3)), ("LayerNorm", ln_hand, nn.LayerNorm(3)), ("RMSNorm", rms_hand, nn.RMSNorm(3, eps=eps))]:
+    print(f"{name:>11}: max |by hand − torch| {(mine - layer(X)).abs().max():.1e} | column means {layer(X).mean(0).detach().numpy().round(3)} | row means {layer(X).mean(1).detach().numpy().round(3)}")
+print("RMSNorm of (3, 4):", (torch.tensor([3.0, 4.0]) / torch.tensor([3.0, 4.0]).pow(2).mean().sqrt()).numpy().round(3))
+```
+
+- BatchNorm makes every **column** (feature) mean 0; LayerNorm every **row** (example). RMSNorm only rescales each row, so its means aren't 0. The learned $\gamma$ starts at 1 and $\beta$ at 0, so freshly created layers output exactly the normalised values.
+
+**Residual connections**: a 50-layer network with and without skips, trained on digits:
+
+```python cell
+from sklearn.datasets import load_digits
+from sklearn.model_selection import train_test_split
+
+Xd, yd = load_digits(return_X_y=True)
+X_tr, X_va, y_tr, y_va = train_test_split(Xd / 16.0, yd, test_size=0.3, stratify=yd, random_state=0)
+X_tr, X_va = torch.tensor(X_tr, dtype=torch.float32), torch.tensor(X_va, dtype=torch.float32)
+y_tr, y_va = torch.tensor(y_tr), torch.tensor(y_va)
+
+class DeepNet(nn.Module):
+    def __init__(self, depth=50, width=64, residual=False):
+        super().__init__()
+        self.inp, self.out, self.residual = nn.Linear(64, width), nn.Linear(width, 10), residual
+        self.blocks = nn.ModuleList(nn.Linear(width, width) for _ in range(depth))
+        for b in self.blocks:
+            nn.init.xavier_normal_(b.weight)
+            if residual:
+                b.weight.data *= 0.1                     # small residual branches: each block starts near identity
+
+    def forward(self, x):
+        a = torch.tanh(self.inp(x))
+        for b in self.blocks:
+            a = a + torch.tanh(b(a)) if self.residual else torch.tanh(b(a))
+        return self.out(a)
+
+def fit(model, epochs=20):
+    opt = torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.9)
+    gen = torch.Generator().manual_seed(0)
+    for _ in range(epochs):
+        for idx in torch.randperm(len(X_tr), generator=gen).split(64):
+            loss = nn.functional.cross_entropy(model(X_tr[idx]), y_tr[idx])
+            opt.zero_grad()
+            loss.backward()
+            first_grad = model.blocks[0].weight.grad.norm().item()
+            opt.step()
+    with torch.no_grad():
+        return loss.item(), (model(X_va).argmax(1) == y_va).float().mean().item(), first_grad
+
+for residual in [False, True]:
+    torch.manual_seed(0)
+    loss, acc, g = fit(DeepNet(residual=residual))
+    print(f"50 tanh layers, residual={residual!s:>5}: last batch loss {loss:.3f} | validation accuracy {acc:.3f} | gradient norm at block 1 {g:.2e}")
+```
+
+- Same depth, same initialisation family, same optimizer; the only difference is `a + F(a)` instead of `F(a)`. The plain network's first block gets a gradient of order $10^{-5}$ and the network never leaves chance level (10%); the residual one gets a gradient of order 1 at block 1 and learns (80% after 20 epochs).
+- A real lesson from writing this cell: at learning rate 0.05 the residual network **diverged** (loss 189). Each block adds to the running sum, so activations grow with depth unless something rescales them. That's why ResNets put BatchNorm inside each block and transformers put a LayerNorm before each sub-layer: residuals keep gradients alive, normalisation keeps the scale in check.
+
+**Gradient clipping** on the worked example and on a real gradient:
+
+```python cell
+g = torch.tensor([3.0, 4.0], requires_grad=True)
+g.grad = torch.tensor([3.0, 4.0])
+total = torch.nn.utils.clip_grad_norm_([g], max_norm=1.0)
+print(f"norm before {total:.1f} → after {g.grad.norm():.1f}: {g.grad.numpy()}")
+
+model = DeepNet(residual=False)
+nn.functional.cross_entropy(model(X_tr[:64]) * 100, y_tr[:64]).backward()       # an exaggerated, spiky loss
+before = torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+after = torch.sqrt(sum(p.grad.norm() ** 2 for p in model.parameters()))
+print(f"whole model: global gradient norm {before:.1f} → {after:.3f} after clip_grad_norm_(max_norm=1.0)")
+```
+
+- `clip_grad_norm_` treats all parameters' gradients as one long vector, returns its norm before clipping (worth logging: spikes in it are the early warning of instability), and rescales it in place. Call it between `loss.backward()` and `optimizer.step()`.
+
+## Applications & trade-offs
+
+- **CNNs** (ResNet and successors): He init + BatchNorm + residual blocks. BatchNorm also adds a little regularisation (batch noise), but ties the model to batch size and to train/eval mode.
+- **Transformers and LLMs**: LayerNorm or RMSNorm (applied before each sub-layer, "pre-norm"), residual connections around every attention and MLP block, gradient clipping at 1.0, warmup. These choices are why 100-layer transformers train at all.
+- **RNNs** (lesson 46): gradients pass through the same weight matrix at every time step, so they vanish or explode by construction; LSTMs (lesson 47) and clipping are the fixes.
+- **Small batches** (detection, segmentation, large models per GPU): BatchNorm's statistics get noisy; GroupNorm or LayerNorm are used instead.
+
+## Common mistakes
+
+<Callout type="warning" title="Initialising all weights to the same value">
+
+If every hidden unit starts with the same weights, they all compute the same function, get the same
+gradient, and stay identical forever: a wide layer behaves like a single unit (symmetry is never broken):
+
+</Callout>
+
+```python cell
+torch.manual_seed(0)
+same = nn.Sequential(nn.Linear(64, 8), nn.Tanh(), nn.Linear(8, 10))
+for p in same.parameters():
+    nn.init.constant_(p, 0.1)
+opt = torch.optim.SGD(same.parameters(), lr=0.1)
+for _ in range(100):
+    loss = nn.functional.cross_entropy(same(X_tr), y_tr)
+    opt.zero_grad()
+    loss.backward()
+    opt.step()
+W = same[0].weight.detach()
+print(f"after 100 steps: max difference between the 8 hidden units' weights {(W - W[0]).abs().max():.1e} | validation accuracy {(same(X_va).argmax(1) == y_va).float().mean():.3f}")
+```
+
+Fix: random initialisation (zero is fine for biases, never for all the weights). PyTorch's layers already initialise randomly; this bug appears when weights are set by hand.
+
+<Callout type="warning" title="BatchNorm with a batch of one example">
+
+In training mode BatchNorm needs at least two values per feature to estimate a variance:
+
+</Callout>
+
+```python cell raises
+bn_net = nn.Sequential(nn.Linear(64, 32), nn.BatchNorm1d(32), nn.ReLU(), nn.Linear(32, 10))
+bn_net.train()
+bn_net(X_tr[:1])
+```
+
+This appears when the last batch of an epoch has one example. Fix: `DataLoader(..., drop_last=True)`,
+or use LayerNorm; at inference call `model.eval()` so the running statistics are used.
+
+<Callout type="warning" title="Evaluating a BatchNorm model in training mode">
+
+In training mode an example's output depends on which other examples share its batch:
+
+</Callout>
+
+```python cell
+torch.manual_seed(0)
+x0 = X_va[:1]
+with torch.no_grad():
+    bn_net.train()
+    in_batch_a = bn_net(torch.cat([x0, X_va[1:16]]))[0]
+    in_batch_b = bn_net(torch.cat([x0, X_va[100:116]]))[0]
+    bn_net.eval()
+    evaluated = bn_net(x0)[0]
+print(f"same example, train mode, two batches: logits differ by up to {(in_batch_a - in_batch_b).abs().max():.3f} | eval mode is deterministic: {torch.equal(evaluated, bn_net(x0)[0])}")
+```
+
+Fix: `model.eval()` before validation and inference (lesson 33). It also stops training mode from
+silently updating the running statistics with validation data.
+
+<Callout type="warning" title="Clipping per parameter instead of by global norm">
+
+`clip_grad_value_` clips each gradient component to $[-c, c]$, which changes the gradient's
+direction; `clip_grad_norm_` rescales the whole vector and keeps it. Use the norm version unless a
+paper says otherwise, and log the returned norm.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: a ReLU layer has 512 inputs. What standard deviation does He initialisation use?">
+
+$\sqrt{2/512} = 0.0625$.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: a batch has shape (32 examples, 768 features). Over which axis does BatchNorm compute its mean, and over which LayerNorm?">
+
+BatchNorm: over the 32 examples, one mean per feature (768 means). LayerNorm: over the 768 features, one mean per example (32 means).
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why does a residual connection help gradients reach early layers?">
+
+The block's Jacobian is $I + \partial F/\partial\mathbf{a}$: the identity term passes the upstream gradient through unchanged even when $\partial F$ is tiny, so the product over many blocks doesn't shrink to zero.
+
+</Reveal>
+
+## Say it in an interview
+
+> "Backprop multiplies one Jacobian per layer, so if their typical gain is below one the gradient vanishes
+> exponentially with depth and above one it explodes. Sigmoids make it worse because their slope is at most a
+> quarter. The fixes: initialise to preserve variance, He for ReLU, Xavier for tanh; normalise activations,
+> BatchNorm across the batch in CNNs, LayerNorm or RMSNorm across features in transformers; residual connections,
+> which make each block's Jacobian identity plus something; and clip the global gradient norm to survive spikes.
+> I monitor per-layer gradient norms to tell which problem I have."
+
+<KeyTakeaways>
+
+- The gradient at layer 1 is a product of one factor per layer: below 1 it vanishes, above 1 it explodes.
+- He init ($\operatorname{Var} = 2/n_{\text{in}}$) for ReLU, Xavier ($2/(n_{\text{in}} + n_{\text{out}})$) for tanh/sigmoid.
+- BatchNorm normalises each feature over the batch; LayerNorm each example over features; RMSNorm only rescales.
+- Residual connections add an identity path for the gradient; they make very deep networks trainable.
+- Clip the global gradient norm (e.g. 1.0) and log it.
+
+</KeyTakeaways>
+
+<References>
+
+- Xavier Glorot, Yoshua Bengio, ["Understanding the difficulty of training deep feedforward neural networks"](https://proceedings.mlr.press/v9/glorot10a.html), AISTATS (2010).
+- Kaiming He et al., ["Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification"](https://arxiv.org/abs/1502.01852) (He initialisation), ICCV (2015), and ["Deep Residual Learning for Image Recognition"](https://arxiv.org/abs/1512.03385), CVPR (2016).
+- Sergey Ioffe, Christian Szegedy, ["Batch Normalization"](https://arxiv.org/abs/1502.03167), ICML (2015); Jimmy Ba, Jamie Kiros, Geoffrey Hinton, ["Layer Normalization"](https://arxiv.org/abs/1607.06450) (2016).
+- Biao Zhang, Rico Sennrich, ["Root Mean Square Layer Normalization"](https://arxiv.org/abs/1910.07467), NeurIPS (2019).
+- Razvan Pascanu, Tomas Mikolov, Yoshua Bengio, ["On the difficulty of training recurrent neural networks"](https://arxiv.org/abs/1211.5063) (gradient clipping), ICML (2013).
+
+</References>

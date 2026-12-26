@@ -1,0 +1,456 @@
+---
+title: Backpropagation
+summary: "How a neural network finds the gradient of its loss with respect to every weight: the chain rule run backwards over the computation graph. A fully worked numeric example on a 2-2-1 network, the vectorised backprop equations with δ terms, why it costs about two forward passes, gradient checking, and a from-scratch NumPy MLP whose gradients match PyTorch's autograd."
+estimatedMinutes: 40
+difficulty: hard
+section: Neural networks & deep learning
+hardware: cpu
+objectives:
+  - Run backpropagation by hand on a small network and get every gradient right
+  - Derive and apply the vectorised backprop equations for an MLP (δ terms, weight and bias gradients)
+  - Explain why backprop costs about the same as a forward pass, not one pass per weight
+  - Implement an MLP's forward and backward pass in NumPy and verify it with gradient checking and autograd
+prerequisites:
+  - Forward propagation & computation graphs
+  - Calculus for ML
+  - Logistic regression
+tags: [backpropagation, chain-rule, gradients, delta, gradient-checking, numpy, autograd]
+---
+
+## Analogy
+
+A product came off the assembly line from lesson 34 with a defect, measured by the loss. Walking back
+up the line, the inspector asks each station one local question: "if your output had been slightly
+different, how much would the defect have changed?" Each station answers by passing the blame it
+received **multiplied by its own sensitivity** to the station before it. One walk back up the line
+assigns blame to every station and every dial; nobody re-runs the factory once per dial.
+
+Where it breaks down: blame in a factory is shared out once. In a network, a unit that feeds several
+others collects blame from all of them, **added up**, and the answers are exact derivatives, not
+judgements.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Backpropagation**: computing $\partial\mathcal{L}/\partial\theta$ for every parameter by applying the chain rule from the loss backwards through the computation graph, reusing the forward pass's cached values. It's **reverse-mode automatic differentiation**, the algorithm inside `loss.backward()`.
+- **Upstream gradient**: $\partial\mathcal{L}/\partial(\text{a node's output})$, arriving from later in the graph. **Local gradient**: the derivative of a node's output with respect to its input. Backprop multiplies the two.
+- **δ (delta) of a layer**: $\delta^{[l]} = \partial\mathcal{L}/\partial Z^{[l]}$, the gradient with respect to a layer's pre-activations: the "error signal" at that layer.
+- **Gradient checking**: comparing backprop's gradients with numerical central differences to catch bugs.
+- **Fan-out rule**: when a value is used in several places, its gradient is the **sum** of the gradients from each use.
+
+</Callout>
+
+Why it matters: a network with a million weights needs a million partial derivatives per step.
+Estimating each one numerically would take a million forward passes. Backprop gets all of them for
+the price of about two.
+
+## See it
+
+<BackpropFlowViz />
+
+What to notice: the backward pass reuses the forward pass's numbers. The gradient for $W^{[2]}$ is the
+output error times what the hidden units sent forward ($\mathbf{a}^{[1]}$), and the error reaching the
+hidden layer is the output error sent back through the same weights ($W^{[2]}$), gated by ReLU.
+
+## The formulas
+
+<Formula title="The chain rule on a graph">
+
+$$
+\frac{\partial\mathcal{L}}{\partial x} = \sum_{k \,\in\, \text{children}(x)} \frac{\partial\mathcal{L}}{\partial v_k}\,\frac{\partial v_k}{\partial x}
+$$
+
+<InPlainWords>
+
+- The gradient at any node is the sum, over every node it feeds, of (that node's upstream gradient) × (the local derivative of that node with respect to this one).
+- Processing nodes in reverse order guarantees every upstream gradient is ready before it's needed. Each node is visited once: that's why one backward pass suffices.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Backprop for an MLP (batch of n, examples in rows)">
+
+$$
+\begin{aligned}
+\delta^{[L]} &= \frac{1}{n}\big(A^{[L]} - Y\big) && \text{(sigmoid + BCE, or softmax + cross-entropy)} \\
+\frac{\partial\mathcal{L}}{\partial W^{[l]}} &= A^{[l-1]\top}\,\delta^{[l]}, \qquad \frac{\partial\mathcal{L}}{\partial \mathbf{b}^{[l]}} = \textstyle\sum_{\text{rows}}\delta^{[l]} \\
+\delta^{[l-1]} &= \big(\delta^{[l]}\,W^{[l]\top}\big) \odot g'\big(Z^{[l-1]}\big)
+\end{aligned}
+$$
+
+<InPlainWords>
+
+- **Start at the output**: for sigmoid with binary cross-entropy (and softmax with cross-entropy), the gradient with respect to the logits simplifies to prediction minus label, the same form as in logistic regression (lesson 11). The $\frac{1}{n}$ comes from the loss being a mean.
+- **Weight gradient**: input-to-the-layer (transposed) times the layer's δ. Shapes: $(d_{l-1}, n) \cdot (n, d_l) = (d_{l-1}, d_l)$, the shape of $W^{[l]}$. The product also sums over the batch. **Bias gradient**: δ summed over the batch.
+- **Send the error back**: multiply δ by the transposed weights (the same weights the forward pass used, now in the other direction), then by the activation's slope at the cached pre-activation. For ReLU that slope is 1 or 0: inactive units block the error.
+- Shape check: every gradient has exactly the shape of the thing it's the gradient of.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Gradient checking">
+
+$$
+g_{\text{num}} = \frac{\mathcal{L}(\theta + h) - \mathcal{L}(\theta - h)}{2h},
+\qquad
+\text{relative error} = \frac{\lVert g_{\text{num}} - g_{\text{bp}}\rVert}{\lVert g_{\text{num}}\rVert + \lVert g_{\text{bp}}\rVert}
+$$
+
+<InPlainWords>
+
+- Nudge one parameter up and down by $h$ (e.g. $10^{-5}$), re-run the forward pass, and take the slope. Do this for every parameter and compare with backprop's vector.
+- In float64, a correct implementation gives a relative error around $10^{-7}$ or smaller; around $10^{-2}$ or worse means a bug. It's far too slow for training (two forward passes per parameter), but it's the standard test for hand-written gradients.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="the backward pass of the 2-2-1 network">
+
+From lesson 34: $\mathbf{x} = (1, 2)$, $y = 1$, $\mathbf{z}^{[1]} = (0.5, 0.2)$, $\mathbf{a}^{[1]} = (0.5, 0.2)$, $W^{[2]} = (0.6, -0.4)^\top$, $z^{[2]} = 0.27$, $\hat y = 0.5671$, $\mathcal{L} = 0.5672$. One example, so $n = 1$.
+
+1. **Output error**: $\delta^{[2]} = \hat y - y = 0.5671 - 1 = -0.4329$. (Negative: raising $z^{[2]}$ would lower the loss.)
+2. **Output weights**: $\partial\mathcal{L}/\partial W^{[2]} = \mathbf{a}^{[1]\top}\delta^{[2]} = (0.5, 0.2) \cdot (-0.4329) = (-0.2165, -0.0866)$; $\partial\mathcal{L}/\partial b^{[2]} = -0.4329$.
+3. **Error at the hidden activations**: $\delta^{[2]}\,W^{[2]\top} = -0.4329 \cdot (0.6, -0.4) = (-0.2597, 0.1732)$.
+4. **Through ReLU**: both $z^{[1]}$ values are positive, slope 1, so $\delta^{[1]} = (-0.2597, 0.1732)$.
+5. **Hidden weights**: $\partial\mathcal{L}/\partial W^{[1]} = \mathbf{x}^\top\delta^{[1]} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}(-0.2597,\ 0.1732) = \begin{pmatrix} -0.2597 & 0.1732 \\ -0.5195 & 0.3463 \end{pmatrix}$; $\partial\mathcal{L}/\partial\mathbf{b}^{[1]} = (-0.2597, 0.1732)$.
+
+Reading it: gradient descent will **raise** $W^{[2]}_1$ and $W^{[1]}$'s first column (negative gradients) and **lower** the second column, which feeds the unit with a negative outgoing weight. Weights attached to the input $x_2 = 2$ get twice the gradient of those attached to $x_1 = 1$. Cell 1 computes these, cell 2 checks them against autograd, cell 3 takes the step.
+
+</WorkedExample>
+
+## Algorithm
+
+Training step with backprop (what `loss.backward()` + `optimizer.step()` do):
+
+1. **Forward**: compute $Z^{[l]}, A^{[l]}$ for every layer, caching them; compute the loss.
+2. **Output δ**: $\delta^{[L]} = (A^{[L]} - Y)/n$ (or the general $\partial\mathcal{L}/\partial A^{[L]} \odot g'(Z^{[L]})$).
+3. For $l = L, \dots, 1$:
+   1. $dW^{[l]} = A^{[l-1]\top}\delta^{[l]}$, $d\mathbf{b}^{[l]} = \sum_{\text{rows}}\delta^{[l]}$.
+   2. If $l > 1$: $\delta^{[l-1]} = (\delta^{[l]}W^{[l]\top}) \odot g'(Z^{[l-1]})$.
+4. **Update**: $W^{[l]} \leftarrow W^{[l]} - \alpha\,dW^{[l]}$, $\mathbf{b}^{[l]} \leftarrow \mathbf{b}^{[l]} - \alpha\,d\mathbf{b}^{[l]}$.
+
+Cost: step 3 does two matrix products per layer, each the size of the forward pass's one. So the backward
+pass costs about **twice** the forward pass, and a full training step about three forward passes, independent
+of the number of parameters.
+
+## Code
+
+**The worked example by hand**:
+
+```python cell
+import numpy as np
+
+x, y = np.array([[1.0, 2.0]]), np.array([[1.0]])           # one example, as a (1, 2) row
+W1, b1 = np.array([[0.1, 0.3], [0.2, -0.1]]), np.array([0.0, 0.1])
+W2, b2 = np.array([[0.6], [-0.4]]), np.array([0.05])
+sigmoid = lambda z: 1 / (1 + np.exp(-z))
+
+# forward (lesson 34), caching z1, a1
+z1 = x @ W1 + b1
+a1 = np.maximum(0, z1)
+y_hat = sigmoid(a1 @ W2 + b2)
+loss = -np.log(y_hat).item()
+
+# backward
+d2 = y_hat - y                                  # δ[2], shape (1, 1)
+dW2, db2 = a1.T @ d2, d2.sum(axis=0)
+d1 = (d2 @ W2.T) * (z1 > 0)                     # δ[1], shape (1, 2)
+dW1, db1 = x.T @ d1, d1.sum(axis=0)
+print(f"loss {loss:.4f} | δ2 {d2.round(4).tolist()} | δ1 {d1.round(4).tolist()}")
+print("dW2", dW2.round(4).tolist(), "db2", db2.round(4).tolist())
+print("dW1", dW1.round(4).tolist(), "db1", db1.round(4).tolist())
+```
+
+- Five lines of backward code, each one an equation from the formula box. Every value matches the worked example.
+
+**Autograd agrees**:
+
+```python cell
+import torch
+
+params = {k: torch.tensor(v, dtype=torch.float64, requires_grad=True) for k, v in dict(W1=W1, b1=b1, W2=W2, b2=b2).items()}
+xt, yt = torch.tensor(x), torch.tensor(y)
+y_hat_t = torch.sigmoid(torch.relu(xt @ params["W1"] + params["b1"]) @ params["W2"] + params["b2"])
+torch.nn.functional.binary_cross_entropy(y_hat_t, yt).backward()
+mine = dict(W1=dW1, b1=db1, W2=dW2, b2=db2)
+for k, p in params.items():
+    print(f"{k}: autograd {p.grad.numpy().round(4).tolist()} | max difference from ours {np.abs(p.grad.numpy() - mine[k]).max():.1e}")
+```
+
+- Identical to the last digit (float64 rounding). `loss.backward()` ran the same five equations, generated from the graph.
+
+**One gradient step lowers the loss**:
+
+```python cell
+lr = 0.5
+W1n, b1n, W2n, b2n = W1 - lr * dW1, b1 - lr * db1, W2 - lr * dW2, b2 - lr * db2
+y_new = sigmoid(np.maximum(0, x @ W1n + b1n) @ W2n + b2n)
+print(f"prediction {y_hat.item():.4f} → {y_new.item():.4f} | loss {loss:.4f} → {-np.log(y_new).item():.4f}")
+print("W1 after the step:", W1n.round(4).tolist())
+```
+
+- The prediction moves towards the label 1. Exactly as the worked example predicted, the first column of $W^{[1]}$ went up and the second went down, twice as much in the row of $x_2 = 2$.
+
+**A general MLP in NumPy**: forward with caches, backward with δs, any number of layers:
+
+```python cell
+class NumpyMLP:
+    """ReLU hidden layers, a softmax output, mean cross-entropy loss. Examples are rows."""
+
+    def __init__(self, sizes, seed=0):
+        rng = np.random.default_rng(seed)
+        self.W = [rng.normal(0, np.sqrt(2 / m), (m, k)) for m, k in zip(sizes[:-1], sizes[1:])]   # He init, lesson 37
+        self.b = [np.full(k, 0.01) for k in sizes[1:]]                 # small positive: see the float32 mistake
+
+    def forward(self, X):
+        A, self.cache = X, []
+        for l, (W, b) in enumerate(zip(self.W, self.b)):
+            Z = A @ W + b
+            self.cache.append((A, Z))
+            A = np.maximum(0, Z) if l < len(self.W) - 1 else Z
+        Z = A - A.max(axis=1, keepdims=True)                        # stable softmax
+        self.P = np.exp(Z) / np.exp(Z).sum(axis=1, keepdims=True)
+        return self.P
+
+    def loss(self, X, y):
+        P = self.forward(X)
+        return -np.mean(np.log(P[np.arange(len(y)), y]))
+
+    def backward(self, y):
+        n = len(y)
+        delta = self.P.copy()
+        delta[np.arange(n), y] -= 1                                 # softmax + CE: P − one-hot(y)
+        delta /= n
+        self.dW, self.db = [None] * len(self.W), [None] * len(self.W)
+        for l in reversed(range(len(self.W))):
+            A_prev, _ = self.cache[l]
+            self.dW[l] = A_prev.T @ delta
+            self.db[l] = delta.sum(axis=0)
+            if l > 0:
+                delta = (delta @ self.W[l].T) * (self.cache[l - 1][1] > 0)   # ReLU'(Z of the layer below)
+        return self.dW, self.db
+
+rng = np.random.default_rng(1)
+Xb, yb = rng.normal(size=(16, 5)), rng.integers(0, 3, 16)
+net = NumpyMLP([5, 8, 6, 3])
+print(f"loss {net.loss(Xb, yb):.4f}")
+dW, db = net.backward(yb)
+print("gradient shapes:", [g.shape for g in dW], "match weight shapes:", [w.shape for w in net.W])
+```
+
+- `backward` is the formula box as code: start with $P - \text{one-hot}(y)$ divided by $n$, then per layer one product for $dW$, one sum for $d\mathbf{b}$, and one product plus a ReLU mask for the next δ. Every gradient has the shape of its weight.
+
+**Gradient checking** every parameter of that network:
+
+```python cell
+def numeric_grads(net, X, y, h=1e-5):
+    grads = []
+    for W in net.W + net.b:
+        g = np.zeros_like(W)
+        for i in np.ndindex(W.shape):
+            old = W[i]
+            W[i] = old + h
+            up = net.loss(X, y)
+            W[i] = old - h
+            down = net.loss(X, y)
+            W[i] = old
+            g[i] = (up - down) / (2 * h)
+        grads.append(g)
+    return grads
+
+def relative_error(a, b):
+    a, b = np.concatenate([g.ravel() for g in a]), np.concatenate([g.ravel() for g in b])
+    return np.linalg.norm(a - b) / (np.linalg.norm(a) + np.linalg.norm(b))
+
+num = numeric_grads(net, Xb, yb)
+net.loss(Xb, yb)
+bp = net.backward(yb)
+n_params = sum(w.size for w in net.W + net.b)
+print(f"{n_params} parameters, {2 * n_params} extra forward passes | relative error {relative_error(num, bp[0] + bp[1]):.1e}")
+```
+
+- A relative error of $2.7 \times 10^{-11}$: the backward pass is right. The numerical check needed 2 forward passes per parameter (246 here); backprop got all 123 gradients from one forward and one backward pass.
+- The biases start at 0.01, not 0, for a reason found while writing this lesson: with zero biases, one of the 16 examples switched off every first-layer unit, so the next layer received exactly $z = 0$, ReLU's kink. There the numerical slope is meaningless (half of 0 and half of 1), and the check reported $7.8 \times 10^{-3}$ for a correct backprop.
+
+**Same gradients as PyTorch** on the same weights, and the cost of each pass:
+
+```python cell
+layers = []
+for W, b in zip(net.W, net.b):
+    lin = torch.nn.Linear(*W.shape).double()
+    with torch.no_grad():
+        lin.weight.copy_(torch.tensor(W.T))
+        lin.bias.copy_(torch.tensor(b))
+    layers += [lin, torch.nn.ReLU()]
+torch_net = torch.nn.Sequential(*layers[:-1])                     # no ReLU after the last layer
+torch.nn.functional.cross_entropy(torch_net(torch.tensor(Xb)), torch.tensor(yb)).backward()
+diff = max(np.abs(lin.weight.grad.numpy().T - g).max() for lin, g in zip(torch_net[::2], bp[0]))
+print(f"max |NumPy dW − autograd dW| = {diff:.1e}")
+
+sizes, batch = [784, 512, 256, 10], 128
+forward_flops = sum(2 * batch * m * k for m, k in zip(sizes[:-1], sizes[1:]))
+print(f"MNIST-sized MLP, batch {batch}: forward ≈ {forward_flops / 1e6:.0f} MFLOPs, backward ≈ {2 * forward_flops / 1e6:.0f} MFLOPs (two products per layer)")
+print(f"numerical gradients instead: {sum((m + 1) * k for m, k in zip(sizes[:-1], sizes[1:])) * 2:,} forward passes per step")
+```
+
+- Our NumPy backward and PyTorch's autograd agree to about $10^{-16}$. The cost comparison is the reason backprop made deep learning possible: about 3 forward passes' worth of work per training step, against over a million forward passes for numerical gradients of a modest MLP.
+
+**Training the NumPy MLP**: from-scratch backprop learns a non-linear boundary:
+
+```python cell
+import matplotlib.pyplot as plt
+from sklearn.datasets import make_moons
+
+Xm, ym = make_moons(400, noise=0.15, random_state=0)
+mlp = NumpyMLP([2, 16, 16, 2], seed=0)
+lr, history = 0.5, []
+for step in range(600):
+    history.append(mlp.loss(Xm, ym))
+    dW, db = mlp.backward(ym)
+    for l in range(len(mlp.W)):
+        mlp.W[l] -= lr * dW[l]
+        mlp.b[l] -= lr * db[l]
+accuracy = (mlp.forward(Xm).argmax(axis=1) == ym).mean()
+print(f"loss {history[0]:.3f} → {history[-1]:.3f} | training accuracy {accuracy:.3f}")
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8, 3.3))
+ax1.plot(history, color="C0")
+ax1.set_xlabel("step")
+ax1.set_ylabel("cross-entropy")
+ax1.set_title("Full-batch gradient descent")
+gx, gy = np.meshgrid(np.linspace(-1.5, 2.5, 120), np.linspace(-1, 1.5, 100))
+proba = mlp.forward(np.c_[gx.ravel(), gy.ravel()])[:, 1].reshape(gx.shape)
+ax2.contourf(gx, gy, proba, levels=[0, 0.5, 1], colors=["C3", "C0"], alpha=0.25)
+ax2.scatter(*Xm[ym == 0].T, s=8, color="C3")
+ax2.scatter(*Xm[ym == 1].T, s=8, color="C0")
+ax2.set_title("Learned decision boundary")
+plt.tight_layout()
+plt.show()
+```
+
+- No library gradients anywhere: 600 steps of the backward pass we wrote bend the boundary around the two moons. Lab F does the same on MNIST, then switches to PyTorch.
+
+## Applications & trade-offs
+
+- **Everywhere**: every neural network trained with gradients (CNNs, transformers, diffusion models) uses backprop through its graph. Frameworks generate it automatically, so you write only the forward pass.
+- **Reverse vs forward mode**: reverse mode (backprop) costs about one extra pass per **output**, forward mode one per **input**. A loss is one number and a network has millions of inputs (parameters), so reverse mode wins.
+- **Memory**: reverse mode needs the cached forward activations (lesson 34); checkpointing trades compute for memory.
+- **What backprop doesn't fix**: it computes exact gradients of whatever you wrote. If gradients vanish or explode with depth (lesson 37), backprop faithfully reports tiny or huge numbers; the fixes are architectural.
+
+## Common mistakes
+
+<Callout type="warning" title="Forgetting the 1/n of a mean loss">
+
+If the loss is a mean over the batch but the backward pass uses a sum, every gradient is $n$ times too
+large, which acts like a learning rate $n$ times too big. Gradient checking catches it at once:
+
+</Callout>
+
+```python cell
+class NoMeanMLP(NumpyMLP):
+    def backward(self, y):                              # the same backward without "delta /= n"
+        dW, db = super().backward(y)
+        return [g * len(y) for g in dW], [g * len(y) for g in db]
+
+wrong = NoMeanMLP([5, 8, 6, 3])
+num_w = numeric_grads(wrong, Xb, yb)
+wrong.loss(Xb, yb)
+bad = wrong.backward(yb)
+print(f"relative error without 1/n: {relative_error(num_w, bad[0] + bad[1]):.2f}  (correct implementation: ~1e-11)")
+```
+
+A relative error near 1 means the gradients are badly off (here mostly by a factor 16, the batch size).
+Fix: divide δ at the output by $n$ if the loss is a mean, or use a summed loss consistently with a
+smaller learning rate.
+
+<Callout type="warning" title="Using the activation's derivative at the wrong point">
+
+$g'$ must be evaluated at the **pre-activation** $Z$ cached in the forward pass. For ReLU, testing the
+output $A > 0$ happens to give the same mask, which hides the mistake. For sigmoid, $\sigma'(A)$
+instead of $\sigma'(Z)$ is a real bug that still lets training "sort of work":
+
+</Callout>
+
+```python cell
+zs = np.array([-2.0, 0.0, 3.0])
+s = sigmoid(zs)
+print("σ'(z) =", (s * (1 - s)).round(4), "| wrong σ'(σ(z)) =", (sigmoid(s) * (1 - sigmoid(s))).round(4))
+```
+
+The wrong version is never far from 0.24 whatever $z$ is, so the network is trained with gradients
+that ignore saturation. A gradient check shows a relative error around $10^{-1}$. Fix: cache $Z$ and
+compute $g'(Z)$; for sigmoid the shortcut $\sigma'(z) = a(1 - a)$ uses the cached **output** $a$, written as such.
+
+<Callout type="warning" title="Gradient checking in float32">
+
+Central differences subtract two nearly equal losses. In float32 (7 significant digits) the rounding
+error swamps the difference and a correct implementation looks suspicious:
+
+</Callout>
+
+```python cell
+net32 = NumpyMLP([5, 8, 6, 3])
+net32.W = [w.astype(np.float32) for w in net32.W]
+net32.b = [b.astype(np.float32) for b in net32.b]
+X32 = Xb.astype(np.float32)
+num32 = numeric_grads(net32, X32, yb, h=1e-3)
+net32.loss(X32, yb)
+bp32 = net32.backward(yb)
+print(f"same correct code, float32: relative error {relative_error(num32, bp32[0] + bp32[1]):.1e} | float64: {relative_error(num, bp[0] + bp[1]):.1e}")
+```
+
+The same correct code scores about $10^{-4}$ in float32 against $10^{-11}$ in float64: in float32 you can't tell a subtle bug from rounding. Fix: gradient-check in float64 (as above), on a small network and batch, with dropout off and away
+from ReLU kinks (a $z$ within $h$ of 0 gives a wrong numerical slope, not a wrong backprop).
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: in the worked example, why is the gradient of W1[1,0] (from x2 to hidden unit 1) exactly twice that of W1[0,0]?">
+
+$\partial\mathcal{L}/\partial W^{[1]}_{ij} = x_i\,\delta^{[1]}_j$: both weights feed the same unit (same $\delta^{[1]}_1 = -0.2597$), and $x_2 = 2$ is twice $x_1 = 1$.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: a hidden ReLU unit has z = −0.3 for an example. What gradient do its incoming weights get from that example?">
+
+Zero. ReLU's slope at $-0.3$ is 0, so $\delta = 0$ for that unit and $dW = x_i \cdot 0$. (The gradient from other examples in the batch can still be non-zero.)
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: a layer maps 256 → 128 with a batch of 32. What are the shapes of δ, A_prev and dW?">
+
+$\delta^{[l]}$: $(32, 128)$; $A^{[l-1]}$: $(32, 256)$; $dW = A^{[l-1]\top}\delta^{[l]}$: $(256, 128)$, the same as $W$.
+
+</Reveal>
+
+## Say it in an interview
+
+> "Backprop is reverse-mode automatic differentiation: after a forward pass that caches activations, you start
+> from the loss, compute the error at the output (for softmax with cross-entropy that's prediction minus one-hot
+> label), and walk back layer by layer. Each layer's weight gradient is its input transposed times its delta,
+> and the delta for the layer below is the delta times the transposed weights, times the activation derivative.
+> It costs about two forward passes regardless of the number of parameters, which is what makes training large
+> networks feasible. I verify hand-written gradients with central-difference gradient checking in float64."
+
+<KeyTakeaways>
+
+- Backprop = the chain rule applied in reverse over the graph, reusing the forward pass's cached values.
+- Output: $\delta^{[L]} = (A^{[L]} - Y)/n$; weights: $dW^{[l]} = A^{[l-1]\top}\delta^{[l]}$; send back: $\delta^{[l-1]} = (\delta^{[l]}W^{[l]\top}) \odot g'(Z^{[l-1]})$.
+- Every gradient has the shape of its parameter; values used twice get summed gradients.
+- Cost ≈ 2 forward passes for all gradients at once, versus 2 per parameter numerically.
+- Gradient-check in float64 with central differences: relative error ≈ $10^{-7}$ or less means correct.
+
+</KeyTakeaways>
+
+<References>
+
+- David Rumelhart, Geoffrey Hinton, Ronald Williams, ["Learning representations by back-propagating errors"](https://doi.org/10.1038/323533a0), Nature (1986).
+- Michael Nielsen, [_Neural Networks and Deep Learning_, chapter 2: How the backpropagation algorithm works](http://neuralnetworksanddeeplearning.com/chap2.html) (2015).
+- Stanford CS231n, [Backpropagation, intuitions](https://cs231n.github.io/optimization-2/) and [gradient checks](https://cs231n.github.io/neural-networks-3/#gradcheck).
+- Andrej Karpathy, ["Yes you should understand backprop"](https://karpathy.medium.com/yes-you-should-understand-backprop-e2f06eab496b) (2016).
+- Atılım Güneş Baydin et al., ["Automatic Differentiation in Machine Learning: a Survey"](https://arxiv.org/abs/1502.05767), JMLR (2018).
+
+</References>

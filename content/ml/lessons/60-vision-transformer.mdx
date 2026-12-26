@@ -1,0 +1,384 @@
+---
+title: Vision Transformer (ViT)
+summary: "Treating an image as a sentence of patches: cutting it into P×P patches, embedding each with one linear layer (a strided convolution), adding a [CLS] token and position embeddings, and running a transformer encoder. Self-attention in one page, why ViTs need more data than CNNs (inductive bias, measured on MNIST at three dataset sizes), DeiT and Swin in brief, and when to choose a ViT or a CNN."
+estimatedMinutes: 25
+difficulty: hard
+section: Modern architectures & generative models
+hardware: cpu-gpu
+objectives:
+  - Turn an image into a sequence of patch tokens and compute their number and size
+  - Explain the roles of the patch embedding, the [CLS] token and the position embeddings
+  - Compute scaled dot-product self-attention by hand for a few tokens
+  - Explain inductive bias and why a ViT needs more data than a CNN to match it
+prerequisites:
+  - Convolution fundamentals
+  - Classic architectures & ImageNet
+  - Training, fine-tuning & transfer learning
+tags:
+  [
+    vit,
+    vision-transformer,
+    patches,
+    self-attention,
+    cls-token,
+    position-embedding,
+    inductive-bias,
+    deit,
+    swin,
+  ]
+---
+
+## Analogy
+
+A CNN reads a photo like a detective with a magnifying glass: it looks at small neighbourhoods first
+and only slowly builds up the whole picture, layer by layer. A Vision Transformer cuts the photo into a
+grid of postage stamps, lays them out in a row like words in a sentence, and lets every stamp look at
+every other stamp from the very first layer: "this stamp with a wheel matters because of that stamp
+with a headlight, far away".
+
+Where it breaks down: the detective was _told_ that nearby pixels belong together; the ViT has to
+learn even that from data. With few photos, the detective wins.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Patch**: a $P \times P$ square of the image. A $224 \times 224$ image with $P = 16$ becomes a $14 \times 14$ grid: **196 patches**, each flattened to $16 \cdot 16 \cdot 3 = 768$ numbers.
+- **Patch embedding**: one linear layer applied to every flattened patch, giving a $D$-dimensional **token**. It's exactly a convolution with kernel size $P$ and stride $P$.
+- **[CLS] token**: an extra learned vector put in front of the patch tokens. After the encoder, its output summarises the image and feeds the classification head (borrowed from BERT).
+- **Position embedding**: a learned vector per position, added to each token. Without it, attention can't tell where a patch was: the model would see a bag of patches.
+- **Self-attention**: every token builds its new value as a weighted average of all tokens' values, with weights from how well its **query** matches their **keys**. **Multi-head**: several attention maps in parallel, each in a smaller subspace.
+- **Transformer encoder block**: LayerNorm → multi-head self-attention → residual add, then LayerNorm → MLP → residual add. ViT stacks 12 of them (ViT-B).
+- **Inductive bias**: assumptions built into the architecture. CNNs assume locality and translation equivariance (lesson 41); ViTs assume almost nothing about images, so they need more data to learn those regularities, and can learn better ones when data is plentiful.
+- **DeiT**: a ViT trained on ImageNet-1k alone, made possible by heavy augmentation, regularisation and distillation from a CNN teacher. **Swin**: attention inside local windows that shift between layers, with a CNN-like pyramid of resolutions: cheaper on large images and good for detection and segmentation.
+
+</Callout>
+
+## See it
+
+<PatchEmbedViz />
+
+What to notice: the image never enters the transformer as pixels. It's cut into a grid, each patch
+becomes one token, the [CLS] token joins the front, and a position embedding is added to every token.
+From then on the encoder only sees a sequence of 17 vectors: the same data structure a language model
+reads.
+
+## The formulas
+
+<Formula title="Patches and tokens">
+
+$$
+N = \frac{H W}{P^2},
+\qquad
+\mathbf{z}_0 = \big[\,\mathbf{x}_{\text{cls}};\ \mathbf{x}_1 E;\ \mathbf{x}_2 E;\ \dots;\ \mathbf{x}_N E\,\big] + E_{\text{pos}},
+\qquad
+E \in \mathbb{R}^{(P^2 C) \times D},\ E_{\text{pos}} \in \mathbb{R}^{(N+1) \times D}
+$$
+
+<InPlainWords>
+
+- An $H \times W$ image with $C$ channels gives $N$ patches; each flattened patch $\mathbf{x}_i$ (length $P^2 C$) is multiplied by the same matrix $E$, giving a $D$-dimensional token.
+- The learned [CLS] vector goes first, then a learned position vector is added to each of the $N + 1$ tokens. $\mathbf{z}_0$ is the encoder's input: $N + 1$ rows of length $D$.
+- Smaller patches mean more tokens: $P = 8$ on the same image gives $784$ tokens, and attention costs grow with the **square** of the number of tokens.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Scaled dot-product attention">
+
+$$
+\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\!\left(\frac{Q K^\top}{\sqrt{d_k}}\right) V,
+\qquad
+Q = Z W_Q,\ K = Z W_K,\ V = Z W_V
+$$
+
+<InPlainWords>
+
+- Each token asks a question (its query row of $Q$) and advertises what it contains (its key row of $K$). $QK^\top$ scores every query against every key: an $(N+1) \times (N+1)$ table.
+- Dividing by $\sqrt{d_k}$ keeps the scores from growing with the dimension, which would make the softmax nearly one-hot and its gradients tiny. Softmax turns each row into weights that sum to 1.
+- Each token's output is the weighted average of all tokens' values $V$. Multi-head attention does this $h$ times with separate $W_Q, W_K, W_V$ of width $D/h$ and concatenates the results. (Lesson 50 goes deeper.)
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="token counts, parameters and one attention table">
+
+- **ViT-B/16 on 224×224×3**: $N = 224^2 / 16^2 = 196$ patches of $16 \cdot 16 \cdot 3 = 768$ numbers; with [CLS], 197 tokens of $D = 768$. The patch embedding has $768 \cdot 768 + 768 = 590{,}592$ parameters, under 1% of ViT-B's 86.6 million.
+- **Attention, three tokens** $(1, 0), (0, 1), (1, 1)$ with $Q = K = $ these rows and $d_k = 2$: token 1's scores are $(1, 0, 1)/\sqrt{2} = (0.707, 0, 0.707)$; softmax gives weights $(0.401, 0.198, 0.401)$: it attends equally to itself and to token 3 (both share its first coordinate) and least to token 2.
+- **MNIST tiny ViT**: $28 \times 28$ with $P = 7$: $N = 16$ patches of 49 pixels, 17 tokens.
+
+Cells 1–4 compute these.
+
+</WorkedExample>
+
+## Algorithm
+
+ViT forward pass and training:
+
+1. **Patchify and embed**: a convolution with kernel $P$ and stride $P$ maps $(B, C, H, W)$ to $(B, D, H/P, W/P)$; flatten the grid to $(B, N, D)$.
+2. **Prepend [CLS] and add position embeddings**: $(B, N+1, D)$.
+3. **Encoder**: $L$ blocks of pre-norm multi-head self-attention and MLP, each with a residual connection; the shape stays $(B, N+1, D)$.
+4. **Head**: LayerNorm on the [CLS] output, then a linear layer to the class logits (or average all patch tokens instead of using [CLS]).
+5. **Train**: AdamW with warm-up and cosine decay, strong augmentation (RandAugment, Mixup, CutMix) and weight decay. In practice: start from a pretrained checkpoint and fine-tune (lesson 40); when fine-tuning at a higher resolution, interpolate the position embeddings to the new grid.
+
+## Code
+
+**Patchify by hand**: reshape and permute, nothing more:
+
+```python cell
+import time
+import numpy as np
+import torch
+import torch.nn.functional as F
+from torch import nn
+
+def patchify(x, P):
+    """(B, C, H, W) → (B, N, P·P·C): cut into P×P patches, row by row, and flatten each."""
+    B, C, H, W = x.shape
+    x = x.reshape(B, C, H // P, P, W // P, P)          # split height and width into (grid, within-patch)
+    x = x.permute(0, 2, 4, 3, 5, 1)                     # (B, grid rows, grid cols, P, P, C)
+    return x.reshape(B, (H // P) * (W // P), P * P * C)
+
+img = torch.arange(16.0).reshape(1, 1, 4, 4)
+print("4×4 image:\n", img[0, 0].int().numpy())
+print("patchify(P=2) → tokens (one row per patch):\n", patchify(img, 2)[0].int().numpy())
+t = patchify(torch.zeros(1, 3, 224, 224), 16)
+print(f"224×224×3, P=16 → {tuple(t.shape)}: N = 224²/16² = {224**2 // 16**2} tokens of 16·16·3 = {16 * 16 * 3} numbers")
+```
+
+- Patch 1 is the top-left $2 \times 2$ square (0, 1, 4, 5), patch 2 the top-right one: the grid is read row by row, like text.
+
+**The patch embedding is a strided convolution**: the same weights give the same tokens:
+
+```python cell
+torch.manual_seed(0)
+D = 768
+linear = nn.Linear(16 * 16 * 3, D)
+conv = nn.Conv2d(3, D, kernel_size=16, stride=16)
+with torch.no_grad():                                   # the same weights, reordered from (P, P, C) to (C, P, P)
+    conv.weight.copy_(linear.weight.reshape(D, 16, 16, 3).permute(0, 3, 1, 2))
+    conv.bias.copy_(linear.bias)
+x = torch.randn(2, 3, 224, 224)
+a = linear(patchify(x, 16))
+b = conv(x).flatten(2).transpose(1, 2)
+print(f"Linear on patches {tuple(a.shape)} | Conv2d(k=16, s=16) {tuple(b.shape)} | max difference {(a - b).abs().max():.1e}")
+print(f"patch-embedding parameters: 768·768 + 768 = {sum(p.numel() for p in linear.parameters()):,}")
+```
+
+- The difference is floating-point rounding. Every ViT implementation uses the convolution form: it's one fast kernel instead of a reshape and a matrix multiplication.
+
+**Self-attention for three tokens**, the worked example:
+
+```python cell
+X = torch.tensor([[1.0, 0.0], [0.0, 1.0], [1.0, 1.0]])
+Q, K, V = X, X, torch.tensor([[1.0, 0.0], [0.0, 2.0], [3.0, 3.0]])
+scores = Q @ K.T / np.sqrt(2)
+A = scores.softmax(dim=-1)
+print("scores QKᵀ/√d:\n", scores.numpy().round(3))
+print("attention weights (rows sum to 1):\n", A.numpy().round(3))
+print("output A·V:\n", (A @ V).numpy().round(3))
+print("matches F.scaled_dot_product_attention:", torch.allclose(A @ V, F.scaled_dot_product_attention(Q[None], K[None], V[None])[0]))
+```
+
+- Token 3, $(1, 1)$, matches itself best (score 1.414), so it gives itself half its attention. In a real ViT, $Q$, $K$ and $V$ come from learned projections, so the model decides what "matching" means.
+
+**A tiny ViT** for 28×28 digits, with the shapes on the way through:
+
+```python cell
+class ViT(nn.Module):
+    def __init__(self, image=28, patch=7, c_in=1, dim=64, depth=4, heads=4, n_classes=10, pos=True):
+        super().__init__()
+        self.n = (image // patch) ** 2
+        self.embed = nn.Conv2d(c_in, dim, patch, stride=patch)           # patchify + linear projection
+        self.cls = nn.Parameter(torch.zeros(1, 1, dim))
+        self.pos = nn.Parameter(torch.randn(1, self.n + 1, dim) * 0.02) if pos else None
+        layer = nn.TransformerEncoderLayer(dim, heads, dim_feedforward=2 * dim, dropout=0.0,
+                                           activation="gelu", batch_first=True, norm_first=True)
+        self.encoder = nn.TransformerEncoder(layer, depth, enable_nested_tensor=False)
+        self.norm, self.head = nn.LayerNorm(dim), nn.Linear(dim, n_classes)
+
+    def forward(self, x, verbose=False):
+        patches = self.embed(x).flatten(2).transpose(1, 2)                # (B, N, dim)
+        tokens = torch.cat([self.cls.expand(len(x), -1, -1), patches], 1) # prepend [CLS]: (B, N + 1, dim)
+        if self.pos is not None:
+            tokens = tokens + self.pos
+        h = self.encoder(tokens)
+        if verbose:
+            print(f"image {tuple(x.shape)} → patch tokens {tuple(patches.shape)} → with [CLS] {tuple(tokens.shape)} → encoder {tuple(h.shape)}")
+        return self.head(self.norm(h[:, 0]))                              # classify from the [CLS] token
+
+torch.manual_seed(0)
+vit = ViT()
+print("logits", tuple(vit(torch.zeros(2, 1, 28, 28), verbose=True).shape), f"| tiny ViT parameters {sum(p.numel() for p in vit.parameters()):,}")
+from torchvision import models
+print(f"ViT-B/16 (torchvision, no weights downloaded): {sum(p.numel() for p in models.vit_b_16().parameters()):,} parameters")
+```
+
+- `norm_first=True` gives the pre-norm block that ViT uses (LayerNorm before attention and before the MLP), which trains more stably than the original Transformer's post-norm.
+
+**Inductive bias, measured**: a small CNN and the tiny ViT, same optimiser and steps, three dataset sizes:
+
+```python gpu cell
+from torchvision import datasets
+
+device = "cuda" if torch.cuda.is_available() else "cpu"
+torch.backends.cudnn.deterministic = True
+torch.backends.cudnn.benchmark = False
+torch.backends.cuda.enable_flash_sdp(False)              # the "math" attention kernel is deterministic
+torch.backends.cuda.enable_mem_efficient_sdp(False)
+
+mnist, mnist_test = datasets.MNIST("data", train=True, download=True), datasets.MNIST("data", train=False, download=True)
+prep = lambda d: ((d.data.float() / 255 - 0.1307) / 0.3081)[:, None].to(device)
+X_all, y_all, X_te, y_te = prep(mnist), mnist.targets.to(device), prep(mnist_test), mnist_test.targets.to(device)
+
+def small_cnn():
+    return nn.Sequential(nn.Conv2d(1, 32, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+                         nn.Conv2d(32, 64, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+                         nn.Conv2d(64, 64, 3, padding=1), nn.ReLU(), nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Linear(64, 10))
+
+def accuracy(model, X, y):
+    model.eval()
+    with torch.no_grad():
+        return sum((model(X[i:i + 1000]).argmax(1) == y[i:i + 1000]).sum().item() for i in range(0, len(X), 1000)) / len(X)
+
+def train(model, n, steps=2000):
+    g = torch.Generator(device=device).manual_seed(0)
+    opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.05)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=2e-3, total_steps=steps)
+    model.train()
+    for _ in range(steps):
+        idx = torch.randint(0, n, (128,), device=device, generator=g)
+        loss = F.cross_entropy(model(X_all[idx]), y_all[idx])
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+        sched.step()
+    return accuracy(model, X_te, y_te)
+
+for n in [1_000, 5_000, 60_000]:
+    torch.manual_seed(0)
+    cnn_model = small_cnn().to(device)
+    acc_cnn = train(cnn_model, n)
+    torch.manual_seed(0)
+    vit_model = ViT().to(device)
+    acc_vit = train(vit_model, n)
+    print(f"{n:>6,} training images: CNN {acc_cnn:.3f} | ViT {acc_vit:.3f}")
+print(f"parameters: CNN {sum(p.numel() for p in cnn_model.parameters()):,} | ViT {sum(p.numel() for p in vit_model.parameters()):,} | trained on {device}")
+```
+
+- With 1,000 images the CNN is far ahead (94.4% against 76.2%), although the ViT has more than twice its parameters: the CNN already "knows" that nearby pixels belong together and that a stroke means the same thing anywhere. The ViT must learn this from the data, and 1,000 digits aren't enough.
+- With all 60,000 images the gap closes (97.4% against 97.8%): the ViT has learned what the CNN was given. At ImageNet-21k or JFT scale (14 to 300 million images) ViTs pull ahead of CNNs; that's the finding of the original ViT paper.
+
+## Applications & trade-offs
+
+- **Image classification and backbones**: ViT and its variants (DeiT, Swin, BEiT, DINOv2) are the standard pretrained vision backbones; a ViT-B/16 pretrained on a large dataset fine-tunes well to small ones (lesson 40), which sidesteps the data problem above.
+- **Multimodal models**: CLIP's image encoder and the vision encoder in most vision-language models (lesson 53) are ViTs, because their tokens can be fed straight into a language model.
+- **Detection and segmentation**: Swin and plain ViTs with adapted heads (ViTDet, Mask2Former, SAM).
+- **Choosing**: small data and no good pretrained ViT → a CNN (or ConvNeXt); large data or a strong pretrained ViT → a ViT. Very high resolution → windowed attention (Swin) or a CNN, since attention cost grows with $N^2$.
+- **Costs**: halving $P$ quadruples $N$ and multiplies attention cost by about 16. ViT-B/16 at 224 costs about 17.6 GFLOPs per image, against 4.1 for ResNet-50.
+
+## Common mistakes
+
+<Callout type="warning" title="Changing the image size at inference">
+
+The position embeddings were learned for a fixed grid ($4 \times 4 + 1 = 17$ tokens here). A larger image
+gives more patch tokens, and the addition fails:
+
+</Callout>
+
+```python cell raises
+ViT()(torch.zeros(1, 1, 35, 35))
+```
+
+Fix: resize the image to the training size, or interpolate the position embeddings (reshape to the
+$4 \times 4$ grid, resize with `F.interpolate` to the new grid, flatten again), as ViT does when it
+fine-tunes at a higher resolution. Note that a size that isn't a multiple of $P$ (say $30 \times 30$)
+raises nothing: the strided convolution silently drops the leftover border pixels.
+
+<Callout type="warning" title="Forgetting the position embeddings">
+
+Self-attention is a weighted average over a set; it has no notion of order. Without position
+embeddings, shuffling the patches of an image doesn't change the output at all:
+
+</Callout>
+
+```python gpu cell
+torch.manual_seed(0)
+no_pos = ViT(pos=False).eval()
+order = torch.randperm(16)
+
+def shuffle_patches(x):
+    """Rearrange the 16 7×7 patches of each image in a fixed random order."""
+    p = x.reshape(len(x), 1, 4, 7, 4, 7).permute(0, 1, 2, 4, 3, 5).reshape(len(x), 1, 16, 7, 7)[:, :, order.to(x.device)]
+    return p.reshape(len(x), 1, 4, 4, 7, 7).permute(0, 1, 2, 4, 3, 5).reshape(len(x), 1, 28, 28)
+
+x = torch.randn(4, 1, 28, 28)
+with torch.no_grad():
+    print(f"ViT without position embeddings: largest change in logits after shuffling = {(no_pos(x) - no_pos(shuffle_patches(x))).abs().max():.1e}")
+print(f"trained ViT (with position embeddings): test accuracy {accuracy(vit_model, X_te, y_te):.3f} | on shuffled images {accuracy(vit_model, shuffle_patches(X_te), y_te):.3f}")
+```
+
+Without positions the model sees a bag of patches: a 6 and a 9 made of the same strokes in a different
+arrangement can look the same to it. The trained ViT, which has position embeddings, does use the
+arrangement: its test accuracy falls from 97.8% to 58.6% on shuffled images. Fix: always add position embeddings (learned,
+as in ViT, or sinusoidal or relative ones).
+
+<Callout type="warning" title="Training a ViT from scratch on a small dataset">
+
+Cell 5 showed it: with 1,000 images the ViT trails the CNN by 18 points (76.2% against 94.4%). A ViT from scratch on a
+few thousand images is the wrong tool. Fix: fine-tune a pretrained ViT, use a CNN, or, if you must
+train from scratch, use DeiT's recipe (heavy augmentation, regularisation, distillation).
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: a 384×384 RGB image with 16×16 patches. How many tokens enter the encoder, and how long is each flattened patch?">
+
+$384^2 / 16^2 = 24 \times 24 = 576$ patches plus [CLS] = 577 tokens; each patch has $16 \cdot 16 \cdot 3 = 768$ numbers. Compared with 224×224 (197 tokens), attention costs about $(577/197)^2 \approx 8.6$ times more.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why divide by √d_k in attention?">
+
+Dot products of random $d_k$-dimensional vectors have a variance that grows with $d_k$. Large scores push the softmax towards a one-hot vector, where its gradients are almost zero. Dividing by $\sqrt{d_k}$ keeps the scores' variance near 1.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: a team has 3,000 labelled X-ray images. ViT-B/16 from scratch or a ResNet-50? And if a ViT pretrained on a large dataset is available?">
+
+From scratch: the ResNet-50, whose locality and translation-equivariance assumptions make up for the small dataset. With a pretrained ViT: fine-tuning it is a strong option, since the data-hungry part (learning visual features) was done during pre-training.
+
+</Reveal>
+
+## Say it in an interview
+
+> "A Vision Transformer cuts an image into fixed-size patches, say 16 by 16, flattens each and projects it
+> with one shared linear layer, which is a strided convolution, so a 224 image becomes 196 tokens. It
+> prepends a learned [CLS] token, adds learned position embeddings, and runs a standard pre-norm transformer
+> encoder; the [CLS] output feeds the classifier. Because every token attends to every other token from the
+> first layer, it has a global receptive field but very little inductive bias, so from scratch it needs much
+> more data than a CNN; on small datasets I'd fine-tune a pretrained ViT or use a CNN. Attention cost grows with
+> the square of the token count, which is why Swin uses windowed attention for high resolutions."
+
+<KeyTakeaways>
+
+- Image → $N = HW/P^2$ patches → shared linear embedding (a $P$-stride conv) → tokens.
+- Prepend [CLS], add position embeddings, run a transformer encoder; classify from [CLS].
+- Attention: $\mathrm{softmax}(QK^\top/\sqrt{d_k})V$, every token attends to every token.
+- Little inductive bias: ViTs need lots of data or pre-training; CNNs win on small data.
+- Cost grows with $N^2$: Swin's windows and larger patches keep it manageable.
+
+</KeyTakeaways>
+
+<References>
+
+- Alexey Dosovitskiy et al., ["An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale"](https://arxiv.org/abs/2010.11929), ICLR (2021).
+- Hugo Touvron et al., ["Training data-efficient image transformers & distillation through attention"](https://arxiv.org/abs/2012.12877) (DeiT), ICML (2021).
+- Ze Liu et al., ["Swin Transformer: Hierarchical Vision Transformer using Shifted Windows"](https://arxiv.org/abs/2103.14030), ICCV (2021).
+- Ashish Vaswani et al., ["Attention Is All You Need"](https://arxiv.org/abs/1706.03762), NeurIPS (2017).
+- PyTorch, [torchvision Vision Transformer models](https://pytorch.org/vision/stable/models/vision_transformer.html).
+
+</References>

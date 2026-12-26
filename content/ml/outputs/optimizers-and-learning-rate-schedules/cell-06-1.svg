@@ -1,0 +1,663 @@
+<svg role="img" aria-label="Figure: LR range test: pick a rate below the minimum" style="width:100%;height:auto;max-width:532px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 398.883281 239.72925" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="optimizers-and-learning-rate-schedules-c6-1-figure_1">
+  <g id="optimizers-and-learning-rate-schedules-c6-1-patch_1">
+   <path d="M 0 239.72925 
+L 398.883281 239.72925 
+L 398.883281 0 
+L 0 0 
+L 0 239.72925 
+z
+" style="fill: none"/>
+  </g>
+  <g id="optimizers-and-learning-rate-schedules-c6-1-axes_1">
+   <g id="optimizers-and-learning-rate-schedules-c6-1-patch_2">
+    <path d="M 34.563281 199.726125 
+L 391.683281 199.726125 
+L 391.683281 22.318125 
+L 34.563281 22.318125 
+L 34.563281 199.726125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="optimizers-and-learning-rate-schedules-c6-1-matplotlib.axis_1">
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_1">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_1">
+      <path d="M 50.796009 199.726125 
+L 50.796009 22.318125 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c6-1-p71a469ef09)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_2">
+      <defs>
+       <path id="optimizers-and-learning-rate-schedules-c6-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mb1acc0306a" x="50.796009" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c6-1-text_1">
+      <!-- $\mathdefault{10^{-4}}$ -->
+      <g style="fill: var(--ink)" transform="translate(39.046009 216.026125)">
+       <text>
+        <tspan x="0" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">−</tspan>
+        <tspan x="18.685547" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">4</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_2">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_3">
+      <path d="M 125.091953 199.726125 
+L 125.091953 22.318125 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c6-1-p71a469ef09)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_4">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mb1acc0306a" x="125.091953" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c6-1-text_2">
+      <!-- $\mathdefault{10^{-3}}$ -->
+      <g style="fill: var(--ink)" transform="translate(113.341953 216.126125)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">−</tspan>
+        <tspan x="18.685547" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">3</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_3">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_5">
+      <path d="M 199.387897 199.726125 
+L 199.387897 22.318125 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c6-1-p71a469ef09)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_6">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mb1acc0306a" x="199.387897" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c6-1-text_3">
+      <!-- $\mathdefault{10^{-2}}$ -->
+      <g style="fill: var(--ink)" transform="translate(187.637897 216.126125)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">−</tspan>
+        <tspan x="18.685547" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">2</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_4">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_7">
+      <path d="M 273.683841 199.726125 
+L 273.683841 22.318125 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c6-1-p71a469ef09)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_8">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mb1acc0306a" x="273.683841" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c6-1-text_4">
+      <!-- $\mathdefault{10^{-1}}$ -->
+      <g style="fill: var(--ink)" transform="translate(261.933841 216.026125)">
+       <text>
+        <tspan x="0" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.762187" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">−</tspan>
+        <tspan x="18.685547" y="-4.892187" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_5">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_9">
+      <path d="M 347.979785 199.726125 
+L 347.979785 22.318125 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c6-1-p71a469ef09)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_10">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mb1acc0306a" x="347.979785" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c6-1-text_5">
+      <!-- $\mathdefault{10^{0}}$ -->
+      <g style="fill: var(--ink)" transform="translate(339.179785 216.126125)">
+       <text>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">1</tspan>
+        <tspan x="6.362305" y="-0.674688" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+        <tspan x="12.820312" y="-4.804688" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--ink)">0</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_6">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_11">
+      <defs>
+       <path id="optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" d="M 0 0 
+L 0 2 
+" style="stroke: var(--muted); stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="39.287421" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_7">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_12">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="43.595988" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_8">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_13">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="47.396413" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_9">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_14">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="73.161316" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_10">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_15">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="86.244183" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_11">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_16">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="95.526624" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_12">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_17">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="102.726645" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_13">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_18">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="108.60949" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_14">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_19">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="113.583365" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_15">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_20">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="117.891932" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_16">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_21">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="121.692357" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_17">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_22">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="147.45726" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_18">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_23">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="160.540127" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_19">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_24">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="169.822568" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_20">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_25">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="177.022589" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_21">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_26">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="182.905434" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_22">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_27">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="187.879309" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_23">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_28">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="192.187876" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_24">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_29">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="195.988301" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_25">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_30">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="221.753204" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_26">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_31">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="234.836071" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_27">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_32">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="244.118512" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_28">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_33">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="251.318533" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_29">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_34">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="257.201378" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_30">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_35">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="262.175253" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_31">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_36">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="266.48382" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_32">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_37">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="270.284245" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_33">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_38">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="296.049148" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_34">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_39">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="309.132015" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_35">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_40">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="318.414456" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_36">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_41">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="325.614477" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_37">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_42">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="331.497322" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_38">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_43">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="336.471197" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_39">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_44">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="340.779764" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_40">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_45">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="344.580189" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_41">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_46">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="370.345092" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-xtick_42">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_47">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-mcbeabc0c5c" x="383.427959" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-text_6">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="213.123281" y="230.126906" transform="rotate(-0 213.123281 230.126906)">learning rate (log scale)</text>
+    </g>
+   </g>
+   <g id="optimizers-and-learning-rate-schedules-c6-1-matplotlib.axis_2">
+    <g id="optimizers-and-learning-rate-schedules-c6-1-ytick_1">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_48">
+      <path d="M 34.563281 181.390213 
+L 391.683281 181.390213 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c6-1-p71a469ef09)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_49">
+      <defs>
+       <path id="optimizers-and-learning-rate-schedules-c6-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-m1d6ed24c6e" x="34.563281" y="181.390213" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c6-1-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="27.563281" y="185.189041" transform="rotate(-0 27.563281 185.189041)">1</text>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-ytick_2">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_50">
+      <path d="M 34.563281 155.40208 
+L 391.683281 155.40208 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c6-1-p71a469ef09)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_51">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-m1d6ed24c6e" x="34.563281" y="155.40208" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c6-1-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="27.563281" y="159.200908" transform="rotate(-0 27.563281 159.200908)">2</text>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-ytick_3">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_52">
+      <path d="M 34.563281 129.413948 
+L 391.683281 129.413948 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c6-1-p71a469ef09)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_53">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-m1d6ed24c6e" x="34.563281" y="129.413948" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c6-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="27.563281" y="133.212776" transform="rotate(-0 27.563281 133.212776)">3</text>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-ytick_4">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_54">
+      <path d="M 34.563281 103.425816 
+L 391.683281 103.425816 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c6-1-p71a469ef09)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_55">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-m1d6ed24c6e" x="34.563281" y="103.425816" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c6-1-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="27.563281" y="107.224644" transform="rotate(-0 27.563281 107.224644)">4</text>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-ytick_5">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_56">
+      <path d="M 34.563281 77.437684 
+L 391.683281 77.437684 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c6-1-p71a469ef09)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_57">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-m1d6ed24c6e" x="34.563281" y="77.437684" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c6-1-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="27.563281" y="81.236512" transform="rotate(-0 27.563281 81.236512)">5</text>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-ytick_6">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_58">
+      <path d="M 34.563281 51.449551 
+L 391.683281 51.449551 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c6-1-p71a469ef09)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_59">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-m1d6ed24c6e" x="34.563281" y="51.449551" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c6-1-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="27.563281" y="55.248379" transform="rotate(-0 27.563281 55.248379)">6</text>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-ytick_7">
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_60">
+      <path d="M 34.563281 25.461419 
+L 391.683281 25.461419 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c6-1-p71a469ef09)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_61">
+      <g>
+       <use xlink:href="#optimizers-and-learning-rate-schedules-c6-1-m1d6ed24c6e" x="34.563281" y="25.461419" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="optimizers-and-learning-rate-schedules-c6-1-text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="27.563281" y="29.260247" transform="rotate(-0 27.563281 29.260247)">7</text>
+     </g>
+    </g>
+    <g id="optimizers-and-learning-rate-schedules-c6-1-text_14">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="14.798438" y="111.022125" transform="rotate(-90 14.798438 111.022125)">smoothed loss</text>
+    </g>
+   </g>
+   <g id="optimizers-and-learning-rate-schedules-c6-1-line2d_62">
+    <path d="M 50.796009 147.862933 
+L 53.917687 147.441706 
+L 57.039365 147.626575 
+L 60.161043 147.63779 
+L 63.282722 147.416377 
+L 66.4044 147.374103 
+L 69.526078 147.428003 
+L 72.647757 147.497802 
+L 75.769435 147.416117 
+L 78.891113 147.38304 
+L 82.012792 147.353544 
+L 85.13447 147.329855 
+L 88.256148 147.279835 
+L 91.377827 147.243418 
+L 94.499505 147.256032 
+L 97.621183 147.214391 
+L 100.742862 147.1864 
+L 103.86454 147.261685 
+L 106.986218 147.281116 
+L 110.107897 147.303388 
+L 113.229575 147.38363 
+L 116.351253 147.337995 
+L 119.472932 147.295061 
+L 122.59461 147.281835 
+L 125.716288 147.325241 
+L 128.837967 147.345647 
+L 131.959645 147.321531 
+L 135.081323 147.445594 
+L 138.203002 147.415954 
+L 141.32468 147.39762 
+L 144.446358 147.404363 
+L 147.568036 147.472601 
+L 150.689715 147.495921 
+L 153.811393 147.527103 
+L 156.933071 147.513291 
+L 160.05475 147.529555 
+L 163.176428 147.583544 
+L 166.298106 147.624591 
+L 169.419785 147.669544 
+L 172.541463 147.756989 
+L 175.663141 147.771201 
+L 178.78482 147.828478 
+L 181.906498 147.902015 
+L 185.028176 148.014193 
+L 188.149855 148.103606 
+L 191.271533 148.221298 
+L 194.393211 148.329703 
+L 197.51489 148.453767 
+L 200.636568 148.548016 
+L 203.758246 148.652458 
+L 206.879925 148.801272 
+L 210.001603 148.9838 
+L 213.123281 149.125247 
+L 216.24496 149.355797 
+L 219.366638 149.572163 
+L 222.488316 149.778757 
+L 225.609995 150.048075 
+L 228.731673 150.304998 
+L 231.853351 150.557805 
+L 234.97503 150.944231 
+L 238.096708 151.299052 
+L 241.218386 151.779281 
+L 244.340064 152.264233 
+L 247.461743 152.817811 
+L 250.583421 153.570065 
+L 253.705099 154.253664 
+L 256.826778 155.040074 
+L 259.948456 155.972355 
+L 263.070134 157.125314 
+L 266.191813 158.368832 
+L 269.313491 160.061161 
+L 272.435169 161.526717 
+L 275.556848 163.066995 
+L 278.678526 164.903114 
+L 281.800204 166.707953 
+L 284.921883 168.765208 
+L 288.043561 171.164357 
+L 291.165239 173.25407 
+L 294.286918 175.344121 
+L 297.408596 177.696165 
+L 300.530274 179.970269 
+L 303.651953 181.231307 
+L 306.773631 182.775995 
+L 309.895309 184.371893 
+L 313.016988 185.510092 
+L 316.138666 186.592096 
+L 319.260344 187.181874 
+L 322.382023 188.484657 
+L 325.503701 189.64088 
+L 328.625379 189.125228 
+L 331.747057 190.299257 
+L 334.868736 190.346502 
+L 337.990414 190.15086 
+L 341.112092 190.864995 
+L 344.233771 190.833094 
+L 347.355449 190.622124 
+L 350.477127 191.662125 
+L 353.598806 190.639618 
+L 356.720484 191.520528 
+L 359.842162 191.273158 
+L 362.963841 189.1967 
+L 366.085519 186.318178 
+L 369.207197 184.54636 
+L 372.328876 147.963741 
+L 375.450554 30.382125 
+" clip-path="url(#optimizers-and-learning-rate-schedules-c6-1-p71a469ef09)" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="optimizers-and-learning-rate-schedules-c6-1-patch_3">
+    <path d="M 34.563281 199.726125 
+L 34.563281 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="optimizers-and-learning-rate-schedules-c6-1-patch_4">
+    <path d="M 391.683281 199.726125 
+L 391.683281 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="optimizers-and-learning-rate-schedules-c6-1-patch_5">
+    <path d="M 34.563281 199.726125 
+L 391.683281 199.726125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="optimizers-and-learning-rate-schedules-c6-1-patch_6">
+    <path d="M 34.563281 22.318125 
+L 391.683281 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="optimizers-and-learning-rate-schedules-c6-1-text_15">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="213.123281" y="16.318125" transform="rotate(-0 213.123281 16.318125)">LR range test: pick a rate below the minimum</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="optimizers-and-learning-rate-schedules-c6-1-p71a469ef09">
+   <rect x="34.563281" y="22.318125" width="357.12" height="177.408"/>
+  </clipPath>
+ </defs>
+</svg>

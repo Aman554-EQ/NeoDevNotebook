@@ -1,0 +1,573 @@
+---
+title: Distillation, pruning & quantization
+summary: "Three ways to make a trained network smaller or faster. Knowledge distillation (soft targets, the temperature T, the T² factor, the KL + cross-entropy loss, and the 'dark knowledge' a student can learn about a class it never sees); pruning (magnitude, unstructured vs structured, iterative, the lottery ticket); quantization (scale and zero-point, symmetric vs asymmetric, per-tensor vs per-channel, static calibration, post-training vs quantization-aware training). Everything is built from scratch on a CPU and checked against PyTorch."
+estimatedMinutes: 35
+difficulty: hard
+section: Efficient models & metrics
+hardware: cpu
+objectives:
+  - Write the distillation loss with temperature, explain the T² factor, and train a student
+  - Prune a network by weight magnitude, unstructured and structured, and recover accuracy by fine-tuning
+  - Quantize weights and activations with scales and zero-points, and compare per-tensor and per-channel
+  - Choose between post-training quantization and quantization-aware training
+prerequisites:
+  - Building & training a CNN
+  - Probability & information theory
+  - LoRA & parameter-efficient fine-tuning
+tags:
+  [
+    knowledge-distillation,
+    temperature,
+    pruning,
+    lottery-ticket,
+    quantization,
+    int8,
+    ptq,
+    qat,
+    model-compression,
+  ]
+---
+
+## Analogy
+
+Three ways to fit an encyclopedia into a backpack. **Distillation**: an expert writes a short guide
+for a student, and doesn't just give the answers but explains how sure she is and what each answer
+could be confused with ("this looks like a coat, a little like a shirt, nothing like a shoe").
+**Pruning**: tear out the pages nobody reads. **Quantization**: print the same book in smaller type
+with fewer shades of grey: every page is still there, each one costs less paper.
+
+Where it breaks down: you can tear out most of the pages and still find almost every answer, but
+only if you reread the book afterwards (fine-tuning) and only if the publisher can actually bind a
+thinner book: a book with blank pages left in it (unstructured pruning) weighs the same.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Knowledge distillation**: train a small **student** to match a large **teacher**'s output distribution (its **soft targets**), not only the hard labels.
+- **Temperature** $T$: divide logits by $T$ before the softmax; $T > 1$ flattens the distribution and reveals the small probabilities ("dark knowledge": which wrong classes the teacher finds plausible).
+- **Pruning**: set weights to zero and remove them. **Magnitude pruning**: remove the smallest $|w|$. **Unstructured**: individual weights anywhere (sparse matrices). **Structured**: whole neurons, filters, heads or layers (the model actually gets smaller). **Global vs layer-wise**: one threshold for the whole network, or the same fraction per layer.
+- **Iterative pruning**: prune a little, fine-tune, repeat. **Lottery ticket hypothesis**: a large network contains a small subnetwork that, trained from the original initialisation, matches the full network.
+- **Quantization**: store and compute with low-precision integers (int8, int4) instead of 32-bit floats. **Scale** $s$ and **zero-point** $z$ map real numbers to integers: $q = \mathrm{round}(x/s) + z$.
+- **Symmetric** ($z = 0$, range $\pm\max|x|$) vs **asymmetric** (range $[\min x, \max x]$, a zero-point). **Per-tensor** (one scale) vs **per-channel** (one scale per output channel).
+- **Dynamic quantization**: weights quantized ahead of time, activation ranges computed on the fly. **Static**: activation ranges fixed beforehand from a **calibration** set.
+- **PTQ** (post-training quantization): quantize a trained model as is. **QAT** (quantization-aware training): simulate the rounding during training (fake quantization with a straight-through estimator), so the model learns to tolerate it.
+
+</Callout>
+
+## See it
+
+<QuantHistogramViz />
+
+What to notice: six weights snapped to the grid of an 8-, 4- and 2-bit integer. One large weight
+(1.27) sets the scale for all of them, so at 2 bits the small weights all round to zero. Per-channel
+scales give every output channel its own grid, which is why they survive low bit-widths far better.
+
+## The formulas
+
+<Formula title="The distillation loss">
+
+$$
+\mathcal{L} = \alpha\, T^2\, \mathrm{KL}\big(\mathrm{softmax}(z_t / T)\,\big\|\,\mathrm{softmax}(z_s / T)\big) + (1 - \alpha)\,\mathrm{CE}\big(y, \mathrm{softmax}(z_s)\big)
+$$
+
+<InPlainWords>
+
+- $z_t$, $z_s$: the teacher's and the student's logits. The first term pulls the student's softened distribution towards the teacher's; the second is the usual loss on the true labels. $\alpha$ weights them (0.5–0.9 is common).
+- The same $T$ is used for both softmaxes during training; the student is used at $T = 1$ afterwards.
+- Why $T^2$: the gradient of the soft term with respect to the student's logits scales like $1/T^2$. Multiplying by $T^2$ keeps its contribution comparable to the hard term whatever temperature you pick (cell 2 measures it).
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Quantization: scale, zero-point and error">
+
+$$
+q = \mathrm{clamp}\big(\mathrm{round}(x / s) + z,\ q_{\min},\ q_{\max}\big), \qquad \hat{x} = s\,(q - z),
+\qquad
+\text{symmetric: } s = \frac{\max|x|}{2^{b-1} - 1},\ z = 0; \quad \text{asymmetric: } s = \frac{\max x - \min x}{2^b - 1},\ z = \mathrm{round}\Big(-\frac{\min x}{s}\Big)
+$$
+
+<InPlainWords>
+
+- $b$ bits give $2^b$ integer levels; the scale $s$ is the real-valued step between levels. Rounding error is at most $s/2$ per value inside the range; values outside are clipped.
+- Symmetric suits weights (centred on 0). Asymmetric suits activations after a ReLU (all $\ge 0$): a symmetric range would waste half its levels on negative numbers that never occur.
+- One outlier inflates $\max|x|$ and so the step for every value sharing the scale. Per-channel scales (one per output row of $W$) confine each outlier to its own channel.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Pruning by magnitude">
+
+$$
+m_i = \mathbb{1}\big[\,|w_i| > \tau\,\big], \qquad w' = m \odot w, \qquad \tau = \text{the } p\text{-quantile of } |w|
+$$
+
+<InPlainWords>
+
+- Keep the weights whose magnitude is above the threshold; zero the rest. Choosing $\tau$ as the $p$-quantile removes a fraction $p$ (the **sparsity**).
+- Small weights contribute least to the outputs, so removing them changes the function least, as a first approximation. Fine-tuning afterwards lets the remaining weights compensate.
+- Zeros only save memory and time if they're stored and computed sparsely (unstructured, at high sparsity, with special kernels), or if whole rows and filters go (structured).
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="soft targets and an int4 weight">
+
+- **Temperature**: teacher logits $(4, 2, 0)$. At $T = 1$: softmax $= (0.867, 0.117, 0.016)$: nearly one-hot. At $T = 4$: logits $(1, 0.5, 0)$, softmax $= (0.506, 0.307, 0.186)$: now the student learns that class 2 is a much better wrong answer than class 3.
+- **Symmetric int4** ($b = 4$, levels $-7 \dots 7$) for the weights $(-0.62, -0.31, 0.05, 0.18, 0.45, 1.27)$: $s = 1.27 / 7 = 0.1814$; $q = \mathrm{round}(w / s) = (-3, -2, 0, 1, 2, 7)$; $\hat{w} = (-0.544, -0.363, 0, 0.181, 0.363, 1.27)$. The largest error is $|0.45 - 0.363| = 0.087$, just under $s/2 = 0.091$.
+- **Asymmetric uint8** for ReLU activations in $[0, 6]$: $s = 6/255 = 0.0235$, $z = 0$; $x = 2.5 \to q = \mathrm{round}(106.25) = 106 \to \hat{x} = 2.494$.
+- Cell 2 and cell 7 compute these.
+
+</WorkedExample>
+
+## Algorithm
+
+Distillation:
+
+1. Train (or download) the teacher; compute its logits on the transfer set (the training set, plus unlabelled data if you have it).
+2. Train the student on $\alpha T^2\,\mathrm{KL}$(soft) $+ (1 - \alpha)$ CE(hard), with $T$ between 1 and 10 (tune it).
+
+Pruning:
+
+1. Train the dense model. 2. Remove a fraction of weights by magnitude (globally, or whole filters by their L1 norm). 3. Fine-tune for a few epochs. 4. Repeat 2–3 with increasing sparsity (iterative pruning) until accuracy drops too far. 5. For structured pruning, rebuild the smaller layers; for unstructured, store sparse.
+
+Quantization:
+
+1. **PTQ**: choose bits and granularity; compute weight scales from the weights; for static activation quantization, run a few hundred calibration examples and record each activation's range. Evaluate.
+2. If the accuracy loss is too large, **QAT**: insert fake quantization (quantize then dequantize) in the forward pass, pass gradients straight through the rounding, fine-tune for an epoch or two.
+
+## Code
+
+**The teacher**: a CNN on Fashion-MNIST:
+
+```python cell
+import copy
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import torch
+import torch.nn.functional as F
+import torch.nn.utils.prune as prune
+from torch import nn
+from torchvision import datasets
+
+def load(train):
+    ds = datasets.FashionMNIST("data", train=train, download=True)
+    return ds.data.float().div(255).unsqueeze(1), ds.targets
+
+X, y = load(True)
+X_test, y_test = load(False)
+CLASSES = datasets.FashionMNIST.classes
+
+def fit(model, idx_all, loss_fn=None, epochs=1, lr=1e-3):
+    opt = torch.optim.Adam([p for p in model.parameters() if p.requires_grad], lr=lr)
+    g = torch.Generator().manual_seed(0)
+    model.train()
+    for _ in range(epochs):
+        for idx in idx_all[torch.randperm(len(idx_all), generator=g)].split(128):
+            out = model(X[idx])
+            loss = loss_fn(out, idx) if loss_fn else F.cross_entropy(out, y[idx])
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+    return model.eval()
+
+def accuracy(model, Xs=X_test, ys=y_test):
+    with torch.no_grad():
+        return (model(Xs).argmax(1) == ys).float().mean().item()
+
+count = lambda m: sum(p.numel() for p in m.parameters())
+everything = torch.arange(len(X))
+torch.manual_seed(0)
+teacher = nn.Sequential(nn.Conv2d(1, 32, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+                        nn.Conv2d(32, 64, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2), nn.Flatten(),
+                        nn.Linear(3136, 256), nn.ReLU(), nn.Dropout(0.3), nn.Linear(256, 10))
+fit(teacher, everything, epochs=4)
+print(f"teacher: {count(teacher):,} parameters ({count(teacher) * 4 / 1e6:.1f} MB in float32) | test accuracy {accuracy(teacher):.2%}")
+with torch.no_grad():
+    teacher_logits = torch.cat([teacher(X[i : i + 2000]) for i in range(0, len(X), 2000)])
+```
+
+**Temperature and the $T^2$ factor**: the worked example, and the size of the soft term's gradient:
+
+```python cell
+z = torch.tensor([4.0, 2.0, 0.0])
+for T in [1, 4]:
+    print(f"T = {T}: softmax(z / T) = {(z / T).softmax(0).numpy().round(3)}")
+
+g = torch.Generator().manual_seed(0)
+z_t, z_s = torch.randn(256, 10, generator=g) * 3, (torch.randn(256, 10, generator=g) * 3).requires_grad_(True)
+for T in [1, 2, 4, 8]:
+    kl = F.kl_div(F.log_softmax(z_s / T, 1), F.softmax(z_t / T, 1), reduction="batchmean")
+    (grad,) = torch.autograd.grad(kl, z_s)
+    print(f"T = {T}: gradient of the soft term {grad.norm():.4f} | × T² {grad.norm() * T**2:.4f}")
+```
+
+- Without the $T^2$, raising the temperature from 1 to 8 would shrink the soft term's gradient by a factor of about 45 here, and $\alpha$ would silently mean something different at each $T$. With it, the gradient stays of the same order across temperatures.
+
+**Distillation**: a small MLP student (102 thousand parameters, an eighth of the teacher), trained on
+hard labels or on the teacher's soft targets:
+
+```python cell
+def student():
+    torch.manual_seed(1)
+    return nn.Sequential(nn.Flatten(), nn.Linear(784, 128), nn.ReLU(), nn.Linear(128, 10))
+
+def kd_loss(T, alpha):
+    def loss(out, idx):
+        soft = F.kl_div(F.log_softmax(out / T, 1), F.softmax(teacher_logits[idx] / T, 1), reduction="batchmean")
+        return alpha * T**2 * soft + (1 - alpha) * F.cross_entropy(out, y[idx])
+    return loss
+
+hard = fit(student(), everything, epochs=6)
+print(f"student, hard labels: {accuracy(hard):.2%} ({count(hard):,} parameters)")
+for T in [1, 4]:
+    print(f"student, distilled, T = {T}, α = 0.9: {accuracy(fit(student(), everything, kd_loss(T, 0.9), epochs=6)):.2%}")
+```
+
+- On this dataset, with all 60,000 labels available, distillation doesn't help: $T = 1$ matches the hard-label student and $T = 4$ is almost a point worse. The hard labels already tell a 128-unit student most of what it can learn, and its small capacity is spent imitating the teacher's uncertainty. Distillation earns its keep when the student can learn _more from the teacher than from the labels_: the next cell, Lab H's "label a big unlabelled set" scenario, or language models trained on a teacher's full next-token distribution (DistilBERT, lesson 51).
+
+**Dark knowledge**: remove every _dress_ from the student's training set. The hard-label student
+never sees one; the distilled student only sees the teacher's soft predictions on the other classes:
+
+```python cell
+DRESS = CLASSES.index("Dress")
+no_dresses = torch.nonzero(y != DRESS).squeeze(1)
+with torch.no_grad():
+    teacher_on_dresses = (teacher(X_test[y_test == DRESS]).argmax(1) == DRESS).float().mean()
+print(f"training images without a single dress: {len(no_dresses):,} | teacher's accuracy on test dresses {teacher_on_dresses:.1%}")
+
+def dress_accuracy(model):
+    with torch.no_grad():
+        return (model(X_test[y_test == DRESS]).argmax(1) == DRESS).float().mean().item()
+
+hard_nd = fit(student(), no_dresses, epochs=6)
+print(f"hard labels:         test dresses recognised {dress_accuracy(hard_nd):6.1%} | all classes {accuracy(hard_nd):.2%}")
+for T in [1, 4]:
+    soft_nd = fit(student(), no_dresses, kd_loss(T, 1.0), epochs=6)   # α = 1: soft targets only
+    print(f"soft targets, T = {T}: test dresses recognised {dress_accuracy(soft_nd):6.1%} | all classes {accuracy(soft_nd):.2%}")
+```
+
+- The hard-label student can't predict a class it has never been told exists: 0%. The distilled student recognises over half of the dresses without ever seeing one, purely from the small probability the teacher gives "dress" when it looks at coats, shirts and tops. That is the information in soft targets that hard labels throw away (Hinton et al. ran the same experiment with the digit 3).
+- Here $T = 1$ worked better than $T = 4$ (57% against 49% of the dresses): this teacher's probabilities are soft enough already. The best temperature depends on how confident the teacher is; tune it on validation data.
+
+**Magnitude pruning**: remove a fraction of all weights globally, then fine-tune for one epoch:
+
+```python cell
+def prune_global(model, amount):
+    pruned = copy.deepcopy(model)
+    layers = [(m, "weight") for m in pruned if isinstance(m, (nn.Conv2d, nn.Linear))]
+    prune.global_unstructured(layers, pruning_method=prune.L1Unstructured, amount=amount)
+    return pruned
+
+def sparsity(model):
+    weights = [m.weight for m in model if isinstance(m, (nn.Conv2d, nn.Linear))]
+    return sum((w == 0).sum().item() for w in weights) / sum(w.numel() for w in weights)
+
+rows = []
+for amount in [0.5, 0.8, 0.9, 0.95, 0.98]:
+    pruned = prune_global(teacher, amount)
+    before = accuracy(pruned)
+    fit(pruned, everything, epochs=1, lr=3e-4)                          # pruned weights stay at 0 (the mask is kept)
+    rows.append({"weights removed": f"{amount:.0%}", "sparsity check": f"{sparsity(pruned):.1%}",
+                 "accuracy, pruned": f"{before:.2%}", "after 1 epoch of fine-tuning": f"{accuracy(pruned):.2%}"})
+print(f"dense teacher: {accuracy(teacher):.2%}")
+print(pd.DataFrame(rows).to_string(index=False))
+```
+
+- Half the weights can go without any loss, even before fine-tuning: most weights of a trained network are close to zero. After one epoch of fine-tuning, 50% and 80% sparsity are even slightly above the dense model (they got one more epoch of training). At 90% and beyond, accuracy collapses at first (73%, 63%, 44%), and one epoch brings most of it back. Real pipelines prune iteratively, a bit at a time, which does better still at high sparsity.
+
+**Structured pruning**: remove half of the second convolution's filters (the ones with the smallest
+L1 norm), and rebuild a genuinely smaller network:
+
+```python cell
+def shrink_conv2(model, keep_fraction):
+    conv1, conv2, fc1, fc2 = model[0], model[3], model[7], model[10]
+    keep = conv2.weight.abs().sum((1, 2, 3)).argsort(descending=True)[: int(conv2.out_channels * keep_fraction)].sort().values
+    small = nn.Sequential(nn.Conv2d(1, 32, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+                          nn.Conv2d(32, len(keep), 3, padding=1), nn.ReLU(), nn.MaxPool2d(2), nn.Flatten(),
+                          nn.Linear(len(keep) * 49, 256), nn.ReLU(), nn.Dropout(0.3), nn.Linear(256, 10))
+    with torch.no_grad():
+        small[0].load_state_dict(conv1.state_dict())
+        small[3].weight.copy_(conv2.weight[keep])
+        small[3].bias.copy_(conv2.bias[keep])
+        cols = (keep.view(-1, 1) * 49 + torch.arange(49)).flatten()   # fc1's inputs that came from the kept filters
+        small[7].weight.copy_(fc1.weight[:, cols]); small[7].bias.copy_(fc1.bias)
+        small[10].load_state_dict(fc2.state_dict())
+    return small.eval()
+
+def conv_macs(model):
+    return 28 * 28 * 1 * 32 * 9 + 14 * 14 * 32 * model[3].out_channels * 9 + model[7].in_features * 256 + 2560
+
+small = shrink_conv2(teacher, 0.5)
+print(f"dense:  {count(teacher):,} parameters | {conv_macs(teacher) / 1e6:.1f}M multiply-adds per image | {accuracy(teacher):.2%}")
+before = accuracy(small)
+fit(small, everything, epochs=1, lr=3e-4)
+print(f"pruned: {count(small):,} parameters | {conv_macs(small) / 1e6:.1f}M multiply-adds per image | {before:.2%} → {accuracy(small):.2%} after 1 epoch")
+```
+
+- Structured pruning gives a smaller dense network that runs faster on any hardware, with no sparse kernels needed: removing half the filters of the second convolution halves its compute and the first linear layer, so the whole network needs about half the multiply-adds. Here it cost 0.4 points before fine-tuning and nothing after; at higher ratios, structured pruning usually loses more than unstructured pruning at the same parameter count, because a whole filter is a much coarser unit than one weight.
+
+**Quantization from scratch**, checked against PyTorch's integer tensors:
+
+```python cell
+def quantize(x, bits, per_channel=False):
+    """Symmetric quantize-dequantize; per_channel = one scale per output row."""
+    qmax = 2 ** (bits - 1) - 1
+    amax = x.abs().amax(dim=tuple(range(1, x.dim())), keepdim=True) if per_channel else x.abs().max()
+    scale = amax / qmax
+    return (x / scale).round().clamp(-qmax, qmax) * scale
+
+w = torch.tensor([-0.62, -0.31, 0.05, 0.18, 0.45, 1.27])
+s = 1.27 / 7
+print(f"int4 worked example: scale {s:.4f} | q = {(w / s).round().int().tolist()} | ŵ = {quantize(w, 4).numpy().round(3)}")
+x_act = torch.tensor(2.5)
+s_act = 6 / 255
+print(f"uint8 activation: scale {s_act:.4f}, q = {int(torch.round(x_act / s_act))}, x̂ = {torch.round(x_act / s_act) * s_act:.3f}")
+
+W = teacher[7].weight.detach()                                          # the 256×3136 linear layer
+s_t = (W.abs().max() / 127).item()
+q_t = torch.quantize_per_tensor(W, s_t, 0, torch.qint8)
+q_c = torch.quantize_per_channel(W, W.abs().amax(1) / 127, torch.zeros(256, dtype=torch.long), 0, torch.qint8)
+print(f"matches torch.quantize_per_tensor: {torch.equal(q_t.dequantize(), quantize(W, 8))} | per_channel: {torch.equal(q_c.dequantize(), quantize(W, 8, True))}")
+print(f"int8 storage: {q_t.int_repr().element_size()} byte per weight (float32: {W.element_size()})")
+for bits in [8, 4]:
+    for pc in [False, True]:
+        print(f"  {bits}-bit {'per-channel' if pc else 'per-tensor '}: mean |error| {(quantize(W, bits, pc) - W).abs().mean():.2e}")
+```
+
+**Post-training quantization of all the weights**, at decreasing bit-widths:
+
+```python cell
+def quantize_weights(model, bits, per_channel):
+    q = copy.deepcopy(model)
+    with torch.no_grad():
+        for m in q:
+            if isinstance(m, (nn.Conv2d, nn.Linear)):
+                m.weight.copy_(quantize(m.weight, bits, per_channel))
+    return q
+
+rows = [{"bits": bits, "per-tensor": f"{accuracy(quantize_weights(teacher, bits, False)):.2%}",
+         "per-channel": f"{accuracy(quantize_weights(teacher, bits, True)):.2%}",
+         "weight storage": f"{count(teacher) * bits / 8 / 1e6:.2f} MB"} for bits in [8, 4, 3, 2]]
+print(f"float32: {accuracy(teacher):.2%}, {count(teacher) * 4 / 1e6:.2f} MB")
+print(pd.DataFrame(rows).to_string(index=False))
+```
+
+- 8 bits cost nothing, and 4 bits with per-channel scales about half a point (per-tensor: 1.5 points): a quarter or an eighth of the memory almost for free. Below that, per-channel scales make the difference: at 3 bits a single scale per layer destroys the model while per-channel keeps most of its accuracy.
+
+**Static activation quantization**: quantize every layer's input to 8 bits too, with ranges measured on
+a calibration set:
+
+```python cell
+class Quantized(nn.Module):
+    """Runs a model with int8-rounded weights and with each layer's input rounded to an int8 (or uint8) grid."""
+
+    def __init__(self, model, calibration):
+        super().__init__()
+        self.model = quantize_weights(model, 8, per_channel=True)
+        self.ranges = {}
+        hooks = [m.register_forward_pre_hook(self._record(i)) for i, m in enumerate(self.model) if isinstance(m, (nn.Conv2d, nn.Linear))]
+        with torch.no_grad():
+            self.model(calibration)                                    # observe the activation ranges once
+        for h in hooks:
+            h.remove()
+        for i, m in enumerate(self.model):
+            if isinstance(m, (nn.Conv2d, nn.Linear)):
+                m.register_forward_pre_hook(self._fake_quant(i))
+
+    def _record(self, i):
+        def hook(module, inputs):
+            self.ranges[i] = (inputs[0].min().item(), inputs[0].max().item())
+        return hook
+
+    def _fake_quant(self, i):
+        def hook(module, inputs):
+            lo, hi = self.ranges[i]
+            scale = (hi - lo) / 255                                    # asymmetric: 256 levels between min and max
+            zero_point = round(-lo / scale)
+            q = (inputs[0] / scale).round().add(zero_point).clamp(0, 255)
+            return ((q - zero_point) * scale,)
+        return hook
+
+    def forward(self, x):
+        return self.model(x)
+
+calibration = X[torch.randperm(len(X), generator=torch.Generator().manual_seed(0))[:1000]]
+int8_model = Quantized(teacher, calibration)
+print("activation ranges seen in calibration:", {k: tuple(round(v, 2) for v in r) for k, r in int8_model.ranges.items()})
+print(f"weights and activations in 8 bits: {accuracy(int8_model):.2%} (float32 {accuracy(teacher):.2%})")
+```
+
+- With both weights and activations on an 8-bit grid, every multiply can run in integer arithmetic (accumulated in int32), which is what makes int8 inference 2–4 times faster on CPUs and much faster on accelerators. The accuracy is unchanged.
+
+**Quantization-aware training**: the 2-bit model from the table above, fine-tuned for one epoch with
+the rounding simulated in the forward pass:
+
+```python cell
+class FakeQuant(torch.autograd.Function):
+    """Round in the forward pass; pass the gradient straight through (the straight-through estimator)."""
+
+    @staticmethod
+    def forward(ctx, w, bits):
+        return quantize(w, bits, per_channel=True)
+
+    @staticmethod
+    def backward(ctx, grad):
+        return grad, None
+
+class QuantizedWeight(nn.Module):
+    def forward(self, w):
+        return FakeQuant.apply(w, 2)
+
+from torch.nn.utils import parametrize
+
+qat = copy.deepcopy(teacher)
+for m in qat:
+    if isinstance(m, (nn.Conv2d, nn.Linear)):
+        parametrize.register_parametrization(m, "weight", QuantizedWeight())   # forward uses the rounded weight
+print(f"2-bit per-channel, post-training: {accuracy(qat):.2%}")
+fit(qat, everything, epochs=1, lr=1e-4)
+print(f"2-bit per-channel, after 1 epoch of QAT: {accuracy(qat):.2%}")
+```
+
+- After one epoch with the rounding in the loop, the 2-bit model recovers most of the accuracy that post-training quantization destroyed. The float weights keep training underneath (the gradient passes straight through the rounding); only their rounded values are ever used. QAT is the standard answer when PTQ loses too much, at the cost of a training run.
+
+## Applications & trade-offs
+
+- **Distillation**: DistilBERT (40% smaller, 97% of BERT's performance), small LLMs trained on large ones' outputs, on-device vision models, and compressing ensembles into one model. Needs a teacher and training compute; works best with a large transfer set.
+- **Pruning**: structured pruning (channels, attention heads, layers) for real speed-ups on standard hardware; unstructured sparsity needs sparse kernels or hardware support (e.g. 2:4 sparsity on NVIDIA GPUs) to pay off; the lottery ticket idea is mostly a research lens.
+- **Quantization**: the most used of the three. int8 for CPU and mobile inference (PyTorch's `torchao`, ONNX Runtime, TensorRT, TFLite), 4-bit weight-only formats for LLMs (GPTQ, AWQ, the LLM module), 8- and 4-bit floating-point formats on new GPUs.
+- **They combine**: distil, then prune, then quantize; Lab K does all three and measures each step.
+- **Measure on the target**: model size is easy to compute, latency is not; a 4× smaller model is only faster if the hardware and kernels support the format.
+
+## Common mistakes
+
+<Callout type="warning" title="Using the temperature for the teacher but not the student">
+
+Both softmaxes in the KL term must be at the same $T$. Soften only the teacher's, and the student is
+trained to _be_ that flat distribution at $T = 1$:
+
+</Callout>
+
+```python cell
+def mismatched_kd(out, idx, T=4):
+    return F.kl_div(F.log_softmax(out, 1), F.softmax(teacher_logits[idx] / T, 1), reduction="batchmean")
+
+def confidence(model):
+    with torch.no_grad():
+        return model(X_test).softmax(1).max(1).values.mean().item()
+
+right = fit(student(), everything, kd_loss(4, 1.0), epochs=6)
+wrong = fit(student(), everything, mismatched_kd, epochs=6)
+print(f"same T for both:   accuracy {accuracy(right):.2%} | average confidence {confidence(right):.2f}")
+print(f"T only on teacher: accuracy {accuracy(wrong):.2%} | average confidence {confidence(wrong):.2f}")
+```
+
+The mismatched student still ranks the classes well (its accuracy is even a little higher), but its
+probabilities are far too flat, an average confidence of 0.56 instead of 0.89, so
+every threshold, calibration and confidence-based decision built on it is off. Divide _both_ logits
+by $T$, multiply the KL by $T^2$, and use the student at $T = 1$.
+
+<Callout type="warning" title="Calibrating activation ranges on unrepresentative data">
+
+Static quantization fixes each activation's range from the calibration set. A common way to get it
+wrong is a calibration pipeline that preprocesses differently from inference, here images left in
+0–255 instead of scaled to 0–1:
+
+</Callout>
+
+```python cell
+for name, calib in [("1,000 training images", calibration), ("10 training images", X[:10]),
+                    ("the single darkest training image", X[X.mean((1, 2, 3)).argmin()].unsqueeze(0)),
+                    ("1,000 images left in 0–255", calibration * 255)]:
+    q = Quantized(teacher, calib)
+    print(f"calibrated on {name:<34}: last layer's input range {q.ranges[10][1]:8.2f} | accuracy {accuracy(q):.2%}")
+```
+
+At 8 bits, the _amount_ of calibration data hardly mattered here: even one dark image gave usable
+ranges, because 256 levels leave a lot of slack. The preprocessing mismatch is a different story:
+every range is stretched about 250 times, nearly all real activations fall into the lowest one or
+two levels, and accuracy drops to about a third. Calibrate with exactly the inference pipeline, on a
+few hundred real examples; at 4 bits and below, also use percentile ranges instead of the absolute
+min and max, so a single outlier doesn't stretch the scale.
+
+<Callout type="warning" title="Expecting unstructured pruning to shrink the model">
+
+`torch.nn.utils.prune` doesn't remove anything: it keeps the original weight _and_ a mask of the same
+size, and the zeros still take part in every dense multiplication:
+
+</Callout>
+
+```python cell
+pruned = prune_global(teacher, 0.9)
+size = lambda m: sum(t.numel() * t.element_size() for t in m.state_dict().values()) / 1e6
+print(f"dense teacher state_dict: {size(teacher):.2f} MB")
+print(f"after pruning 90%:       {size(pruned):.2f} MB, keys {[k for k in pruned.state_dict() if k.startswith('7.')]}")
+for m in pruned:
+    if isinstance(m, (nn.Conv2d, nn.Linear)):
+        prune.remove(m, "weight")                                      # make the zeros permanent, drop the mask
+print(f"after prune.remove:      {size(pruned):.2f} MB with {sparsity(pruned):.0%} zeros, still stored densely")
+nonzero = pruned[7].weight.to_sparse()
+print(f"layer 7 as a sparse tensor: {nonzero.values().numel():,} values + {nonzero.indices().numel():,} indices "
+      f"({(nonzero.values().numel() * 4 + nonzero.indices().numel() * 8) / 1e6:.2f} MB vs {pruned[7].weight.numel() * 4 / 1e6:.2f} MB dense)")
+```
+
+During pruning the model is _twice_ as big, and afterwards exactly as big as before. Savings need a
+sparse format (which pays off only at high sparsity: each kept value also needs its index) and sparse
+kernels, or structured pruning that removes whole rows, filters and heads.
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: a layer's weights lie in [−0.5, 2.0]. What are the symmetric int8 scale and the asymmetric uint8 scale and zero-point?">
+
+Symmetric: $s = 2.0 / 127 = 0.01575$, $z = 0$ (the range $[-0.5, 0]$ uses only 32 of the 127 negative levels). Asymmetric: $s = 2.5 / 255 = 0.0098$, $z = \mathrm{round}(0.5 / 0.0098) = 51$; it uses all 256 levels.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why do soft targets help a student more than one-hot labels?">
+
+They carry more information per example: how similar the teacher thinks each wrong class is. A shirt labelled "shirt, a bit like a T-shirt and a coat, nothing like a sandal" teaches the student the structure between classes, which the dress experiment shows it can use even for a class it never saw.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: you need a model 4× smaller with less than 0.5 points of accuracy loss, quickly. What do you try first?">
+
+Post-training int8 quantization (weights, then static activations with a good calibration set): 4× smaller, no training, usually well under a point of loss. If you need more, try 4-bit weights per-channel, then QAT, structured pruning with fine-tuning, or distillation into a smaller architecture.
+
+</Reveal>
+
+## Say it in an interview
+
+> "Distillation trains a small student on a big teacher's softened outputs: both logits divided by a temperature,
+> a KL term multiplied by T squared to keep its gradient scale, plus the usual cross-entropy; the soft targets
+> carry information about which classes are similar. Pruning removes weights by magnitude, then fine-tunes;
+> unstructured sparsity only pays off with sparse kernels, structured pruning of channels or heads gives real
+> speed-ups. Quantization maps floats to integers with a scale and zero-point, symmetric for weights, asymmetric
+> for ReLU activations, per-channel to contain outliers; int8 post-training quantization with calibration is
+> usually nearly free, and if lower bit-widths lose too much I'd use quantization-aware training with a
+> straight-through estimator."
+
+<KeyTakeaways>
+
+- Distillation: $\alpha T^2\,\mathrm{KL}(p_t^T \| p_s^T) + (1-\alpha)\mathrm{CE}$, same $T$ for both; soft targets carry dark knowledge.
+- Magnitude pruning removes most weights at little cost if you fine-tune; only structured pruning shrinks a dense model.
+- Quantization: $q = \mathrm{round}(x/s) + z$; per-channel scales and good calibration data matter most.
+- int8 PTQ is nearly free; very low bit-widths need QAT with a straight-through estimator.
+- Compress in stages and measure accuracy, size and real latency after each.
+
+</KeyTakeaways>
+
+<References>
+
+- Geoffrey Hinton, Oriol Vinyals, Jeff Dean, ["Distilling the Knowledge in a Neural Network"](https://arxiv.org/abs/1503.02531) (2015).
+- Song Han, Huizi Mao, William Dally, ["Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding"](https://arxiv.org/abs/1510.00149), ICLR (2016).
+- Jonathan Frankle, Michael Carbin, ["The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks"](https://arxiv.org/abs/1803.03635), ICLR (2019).
+- Benoit Jacob et al., ["Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference"](https://arxiv.org/abs/1712.05877), CVPR (2018); Raghuraman Krishnamoorthi, ["Quantizing deep convolutional networks for efficient inference: A whitepaper"](https://arxiv.org/abs/1806.08342) (2018).
+- PyTorch, [`torch.nn.utils.prune` tutorial](https://docs.pytorch.org/tutorials/intermediate/pruning_tutorial.html) and [`torchao` quantization](https://docs.pytorch.org/ao/stable/index.html).
+
+</References>

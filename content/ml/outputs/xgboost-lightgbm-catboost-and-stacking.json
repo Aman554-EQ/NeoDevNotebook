@@ -1,0 +1,158 @@
+{
+  "module": "ml",
+  "lesson": "xgboost-lightgbm-catboost-and-stacking",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "fbd70663e107139e",
+      "stdout": "leaf values: left 1.200, right -1.250 | gain 6.6625\nordered target statistics: [0.5   0.5   0.75  0.833 0.25  0.625]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "c4ec458fdcc4e686",
+      "stdout": " Node Feature  Split       Gain  Cover\n    0      f0   10.0  13.325001    7.0\n    1    Leaf   <NA>        1.2    4.0\n    2    Leaf   <NA>      -1.25    3.0\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.67,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "e0f1dbf30fdb3110",
+      "stdout": "",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "model",
+          "trees used",
+          "test accuracy",
+          "test ROC AUC"
+        ],
+        "index": [
+          "5",
+          "4",
+          "3",
+          "1",
+          "2",
+          "0"
+        ],
+        "rows": [
+          [
+            "CatBoost",
+            "1715",
+            "0.8838",
+            "0.943"
+          ],
+          [
+            "LightGBM",
+            "591",
+            "0.878",
+            "0.9424"
+          ],
+          [
+            "XGBoost",
+            "1153",
+            "0.8706",
+            "0.9366"
+          ],
+          [
+            "random forest",
+            "300",
+            "0.8636",
+            "0.9338"
+          ],
+          [
+            "HistGradientBoosting",
+            "231",
+            "0.849",
+            "0.9221"
+          ],
+          [
+            "logistic regression",
+            "–",
+            "0.6222",
+            "0.667"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 17.48,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "8052821d9f7622c3",
+      "stdout": "naive target encoding + LightGBM   train AUC 0.924 | test AUC 0.679 | gap +0.244\nLightGBM native categorical        train AUC 0.793 | test AUC 0.717 | gap +0.076\nout-of-fold TargetEncoder + LightGBM train AUC 0.823 | test AUC 0.741 | gap +0.082\nCatBoost ordered target stats      train AUC 0.859 | test AUC 0.755 | gap +0.105\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 10.16,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "eeaca771dfc2dcaa",
+      "stdout": "{'cpu': 0.9949, 'cuda': 0.9949}\nGPU used: NVIDIA GeForce RTX 5060 Ti\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 8.26,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 6,
+      "hash": "a60867f79559f81d",
+      "stdout": "lgbm  test AUC 0.9379\nrf    test AUC 0.9384\nknn   test AUC 0.9152\nstack test AUC 0.9431 | meta-model weights [4.43 2.6  2.29]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 18.41,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "578c18c7ae950776",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "ValueError: pandas dtypes must be int, float or bool.\nFields with bad pandas dtypes: city: str",
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "f30ca7bf3d19e779",
+      "stdout": "accuracy 0.963\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "warnings": [
+        "UserWarning: WARNING: C:\\actions-runner\\_work\\xgboost\\xgboost\\src\\common\\error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.\nPotential solutions:\n- Use a data structure that matches the device ordinal in the booster.\n- Set the device for booster before call to inplace_predict.\n\nThis warning will only be shown once.\n"
+      ],
+      "seconds": 0.29,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    }
+  ]
+}

@@ -33,6 +33,7 @@ Thumbs.db
 src/components/viz/__generated__/
 .cache/
 .venv-verify/
+.venv-ml/
 .pytest_cache/
 *.sqlite3
 projects/**/staticfiles/

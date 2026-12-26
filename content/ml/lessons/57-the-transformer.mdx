@@ -1,0 +1,458 @@
+---
+title: The Transformer (overview)
+summary: "Attention without recurrence: scaled dot-product self-attention, softmax(QKᵀ/√d_k)V, written from scratch and checked against PyTorch; multi-head attention; sinusoidal positional encodings and why a transformer needs them; the encoder block, the masked decoder block and cross-attention; and why transformers replaced RNNs (every position in parallel, a one-step path between any two tokens) at the price of cost that grows with the square of the length."
+estimatedMinutes: 30
+difficulty: hard
+section: Sequence models & attention
+hardware: cpu
+objectives:
+  - Compute scaled dot-product attention by hand and explain the √d_k factor
+  - Implement multi-head self-attention and a causal mask, and check them against PyTorch
+  - Explain why a transformer needs positional encodings and build the sinusoidal ones
+  - Describe the encoder and decoder blocks and compare a transformer's cost with an RNN's
+prerequisites:
+  - Encoder–decoder & attention
+  - Regularisation for deep nets
+tags:
+  [
+    transformer,
+    self-attention,
+    multi-head-attention,
+    positional-encoding,
+    causal-mask,
+    layer-norm,
+    encoder,
+    decoder,
+  ]
+---
+
+## Analogy
+
+In lesson 49, the decoder held a meeting with the encoder's notes at every step. A transformer
+turns every token into a participant in one big meeting: each token asks a question (its **query**),
+every token holds up a label saying what it can answer (its **key**), and each token collects the
+answers (**values**) of the tokens whose labels match its question best. Everyone does this at the
+same time, and the meeting is repeated over several rounds (layers), each starting from what the
+previous round learned.
+
+Where it breaks down: the meeting has no seating plan. Attention by itself doesn't know who sits
+where; shuffle the tokens and every token collects the same answers. Word order has to be added to
+the tokens themselves, as **positional encodings**, or "dog bites man" and "man bites dog" look the
+same.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Self-attention**: attention where queries, keys and values all come from the same sequence: each token's new representation is a weighted average of all tokens' values. **Cross-attention**: queries from one sequence (the decoder), keys and values from another (the encoder's output), as in lesson 49.
+- **Query, key, value**: three linear projections of each token, $Q = XW_Q$, $K = XW_K$, $V = XW_V$. Scores compare queries with keys; the output averages values.
+- **Scaled dot-product attention**: $\mathrm{softmax}(QK^\top / \sqrt{d_k})\,V$.
+- **Multi-head attention**: $h$ attention operations in parallel, each on its own $d_k = d_{\text{model}} / h$ slice, concatenated and projected; different heads can attend to different things.
+- **Positional encoding**: a vector added to each token embedding that depends on its position (fixed sinusoids, or learned vectors), because attention is otherwise blind to order.
+- **Encoder block**: self-attention, then a position-wise feed-forward network (an MLP applied to each token), each wrapped in a residual connection and **layer normalisation** (lesson 43).
+- **Decoder block**: **masked** (causal) self-attention, where a token may only attend to earlier positions, then cross-attention to the encoder, then the feed-forward network.
+- **Causal mask**: sets the scores of future positions to $-\infty$, so generation can't peek ahead; it makes training on a whole sequence equal to predicting one token at a time.
+
+</Callout>
+
+## See it
+
+<AttentionBasicViz />
+
+What to notice: three tokens, each comparing its query with every key. Dividing by $\sqrt{d_k}$
+shrinks the scores before the softmax. The causal mask then removes the upper triangle, so token 1
+can only look at itself and token 2 at tokens 1 and 2. Each output row is a mix of value vectors,
+weighted by its row of the attention matrix.
+
+## The formulas
+
+<Formula title="Scaled dot-product attention">
+
+$$
+\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\!\Big(\frac{QK^\top}{\sqrt{d_k}} + M\Big) V,
+\qquad M_{ij} = \begin{cases} 0 & \text{allowed} \\ -\infty & \text{masked} \end{cases}
+$$
+
+<InPlainWords>
+
+- $Q$ is $n \times d_k$ (one query per token), $K$ is $m \times d_k$, $V$ is $m \times d_v$. $QK^\top$ is the $n \times m$ table of every query against every key; the softmax turns each row into weights; multiplying by $V$ averages the values with them.
+- Why $\sqrt{d_k}$: if the entries of $q$ and $k$ have variance 1, their dot product has variance $d_k$. With $d_k = 64$ the scores spread over tens of units and the softmax becomes nearly one-hot, where its gradient is almost zero. Dividing by $\sqrt{d_k}$ brings the variance back to 1.
+- $M$ masks padding (lesson 49) or future positions (causal mask): $e^{-\infty} = 0$, so masked positions get exactly zero weight.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Multi-head attention">
+
+$$
+\mathrm{MultiHead}(X) = [\mathrm{head}_1; \dots; \mathrm{head}_h]\, W_O,
+\qquad \mathrm{head}_i = \mathrm{Attention}(X W_Q^{(i)}, X W_K^{(i)}, X W_V^{(i)})
+$$
+
+<InPlainWords>
+
+- Split the model width $d_{\text{model}}$ into $h$ heads of $d_k = d_{\text{model}} / h$. Each head attends independently, with its own projections; the results are concatenated back to $d_{\text{model}}$ and mixed by $W_O$.
+- The cost is about the same as one head of full width, but the model can attend to several positions for several reasons at once (one head following syntax, another coreference). Parameters: $4 d_{\text{model}}^2$ (plus biases), whatever $h$ is.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Sinusoidal positional encoding">
+
+$$
+PE_{(p,\,2i)} = \sin\!\big(p / 10000^{2i/d}\big), \qquad PE_{(p,\,2i+1)} = \cos\!\big(p / 10000^{2i/d}\big)
+$$
+
+<InPlainWords>
+
+- Position $p$ gets a vector of sines and cosines at $d/2$ frequencies, from one cycle every $2\pi$ positions down to one every $2\pi \cdot 10000$. It is added to the token embedding.
+- Low dimensions change fast (they tell neighbours apart), high ones slowly (they tell distant regions apart), like the hands of a clock.
+- For any offset $k$, $PE_{p+k}$ is a fixed rotation of $PE_p$, so dot products between encodings depend on the distance, which attention can use. Learned position embeddings (BERT, GPT-2) and rotary embeddings (RoPE, most modern LLMs) are the common alternatives.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="An encoder block (pre-LN, as in most modern transformers)">
+
+$$
+X' = X + \mathrm{MultiHead}(\mathrm{LN}(X)), \qquad
+X'' = X' + \mathrm{FFN}(\mathrm{LN}(X')), \qquad \mathrm{FFN}(x) = W_2\,\mathrm{GELU}(W_1 x + b_1) + b_2
+$$
+
+<InPlainWords>
+
+- Two sub-layers, each added back to its input (residual). Attention mixes information _between_ tokens; the feed-forward network (width usually $4 d_{\text{model}}$) processes each token on its own.
+- The original paper applied LayerNorm after each residual addition (post-LN); putting it before (pre-LN) trains more stably without a long learning-rate warm-up, and is what this lesson's model uses.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="attention over three tokens, d_k = 2">
+
+- Queries $Q = \big[(1,0), (0,1), (1,1)\big]$, keys $K = \big[(1,1), (0,1), (1,0)\big]$, values $V = \big[(1,2), (3,4), (5,6)\big]$.
+- Scores $QK^\top$: token 1: $(1, 0, 1)$; token 2: $(1, 1, 0)$; token 3: $(2, 1, 1)$. Scaled by $1/\sqrt{2}$: $(0.707, 0, 0.707)$, $(0.707, 0.707, 0)$, $(1.414, 0.707, 0.707)$.
+- Softmax of token 3's row: $e^{1.414}, e^{0.707}, e^{0.707} = 4.113, 2.028, 2.028$, so weights $(0.5035, 0.2483, 0.2483)$ and output $0.5035 \cdot (1,2) + 0.2483 \cdot (3,4) + 0.2483 \cdot (5,6) = (2.4895, 3.4895)$.
+- With the causal mask, token 1 can see only itself: its output is $V_1 = (1, 2)$. Cell 1 computes all rows.
+
+</WorkedExample>
+
+## Algorithm
+
+A transformer encoder (for classification, tagging, or as the encoder of a seq2seq model):
+
+1. Token embeddings ($n \times d_{\text{model}}$), scaled by $\sqrt{d_{\text{model}}}$, plus positional encodings.
+2. $N$ encoder blocks: multi-head self-attention (padding masked), then the FFN, each with a residual and LayerNorm.
+3. A final LayerNorm; a head on each token (tagging) or on a pooled / [CLS] token (classification).
+
+A transformer decoder (for generation):
+
+1. Embeddings of the tokens so far, plus positions.
+2. $N$ decoder blocks: causal self-attention, cross-attention to the encoder (encoder–decoder models only), the FFN.
+3. A linear layer to vocabulary logits at every position. Training: all positions at once, with the causal mask and the targets shifted by one. Generation: one token at a time, appending each prediction.
+
+## Code
+
+**Scaled dot-product attention from scratch**, on the worked example, with and without the causal
+mask, checked against PyTorch:
+
+```python cell
+import numpy as np
+import matplotlib.pyplot as plt
+import torch
+import torch.nn.functional as F
+from torch import nn
+
+def attention(Q, K, V, mask=None):
+    """mask: True where attention is NOT allowed."""
+    scores = Q @ K.T / np.sqrt(K.shape[1])
+    if mask is not None:
+        scores = np.where(mask, -np.inf, scores)
+    weights = np.exp(scores - scores.max(1, keepdims=True))
+    weights /= weights.sum(1, keepdims=True)
+    return weights @ V, weights
+
+Q = np.array([[1.0, 0.0], [0.0, 1.0], [1.0, 1.0]])
+K = np.array([[1.0, 1.0], [0.0, 1.0], [1.0, 0.0]])
+V = np.array([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]])
+causal = np.triu(np.ones((3, 3), dtype=bool), k=1)                    # True above the diagonal: the future
+for name, mask in [("no mask", None), ("causal", causal)]:
+    out, w = attention(Q, K, V, mask)
+    print(f"{name}: weights\n{w.round(4)}\noutputs\n{out.round(4)}")
+    torch_out = F.scaled_dot_product_attention(*(torch.tensor(a) for a in (Q, K, V)), is_causal=mask is not None)
+    print("matches F.scaled_dot_product_attention:", np.allclose(out, torch_out.numpy()))
+```
+
+**Why $\sqrt{d_k}$**: dot products of random unit-variance vectors, with and without the scaling:
+
+```python cell
+g = torch.Generator().manual_seed(0)
+for d_k in [4, 64, 512]:
+    q, k = torch.randn(1000, d_k, generator=g), torch.randn(1000, 10, d_k, generator=g)
+    raw = (k @ q.unsqueeze(2)).squeeze(2)                              # 1000 queries × 10 keys
+    for name, s in [("raw", raw), ("÷√d_k", raw / np.sqrt(d_k))]:
+        print(f"d_k = {d_k:>3}, {name:>5}: score std {s.std():6.2f} | average largest softmax weight {s.softmax(1).max(1).values.mean():.3f}")
+```
+
+- Without scaling, the scores' spread grows like $\sqrt{d_k}$ (2, 8, 23) and the softmax picks one key almost exclusively: on average 95% of the weight goes to one of the 10 keys at $d_k = 512$. A near one-hot softmax passes almost no gradient to the other keys (the third mistake below). With scaling, the spread stays at 1 and the softmax behaves the same at every width.
+
+**Multi-head attention from scratch**, checked against `nn.MultiheadAttention` with the same weights:
+
+```python cell
+def multi_head(X, W_q, W_k, W_v, W_o, heads):
+    n, d = X.shape
+    d_k = d // heads
+    split = lambda M: (X @ M.T).view(n, heads, d_k).transpose(0, 1)    # (heads, n, d_k)
+    q, k, v = split(W_q), split(W_k), split(W_v)
+    weights = (q @ k.transpose(1, 2) / d_k**0.5).softmax(-1)          # (heads, n, n)
+    out = (weights @ v).transpose(0, 1).reshape(n, d)                  # concatenate the heads
+    return out @ W_o.T, weights
+
+torch.manual_seed(0)
+d_model, heads, n = 16, 4, 5
+mha = nn.MultiheadAttention(d_model, heads, bias=False, batch_first=True)
+X = torch.randn(n, d_model)
+W_q, W_k, W_v = mha.in_proj_weight.detach().chunk(3)
+mine, mine_w = multi_head(X, W_q, W_k, W_v, mha.out_proj.weight.detach(), heads)
+theirs, theirs_w = mha(X[None], X[None], X[None], average_attn_weights=False)
+print(f"scratch = nn.MultiheadAttention (to 1e-6): output {torch.allclose(mine, theirs[0], atol=1e-6)}, weights {torch.allclose(mine_w, theirs_w[0], atol=1e-6)}")
+print(f"{heads} heads of d_k = {d_model // heads}; parameters {sum(p.numel() for p in mha.parameters())} = 4 · d_model² = {4 * d_model**2}")
+```
+
+**The causal mask in practice**: change the last token of a sequence and see which outputs change:
+
+```python cell
+torch.manual_seed(0)
+layer = nn.TransformerEncoderLayer(d_model=16, nhead=4, dim_feedforward=32, dropout=0.0, batch_first=True)
+x = torch.randn(1, 6, 16)
+x_changed = x.clone()
+x_changed[0, -1] += 5.0                                                # edit only token 6
+mask = nn.Transformer.generate_square_subsequent_mask(6)               # −inf above the diagonal
+with torch.no_grad():
+    for name, m in [("no mask", None), ("causal mask", mask)]:
+        diff = (layer(x, src_mask=m, is_causal=m is not None) - layer(x_changed, src_mask=m, is_causal=m is not None)).abs().amax(2)[0]
+        print(f"{name:>11}: change in each token's output {diff.numpy().round(3)}")
+print("mask:\n", mask)
+```
+
+- Without a mask, editing token 6 changes every output: every token attends to every other. With the causal mask, tokens 1–5 are unaffected, so a model trained this way never uses the future, and the prediction at position $t$ can be trained in parallel with all the others.
+
+**Positional encodings**:
+
+```python cell
+def sinusoidal(n, d):
+    pos = torch.arange(n).unsqueeze(1)
+    freq = 10000 ** (torch.arange(0, d, 2) / d)
+    pe = torch.zeros(n, d)
+    pe[:, 0::2], pe[:, 1::2] = torch.sin(pos / freq), torch.cos(pos / freq)
+    return pe
+
+pe = sinusoidal(64, 32)
+sims = pe @ pe.T
+print("dot product with position 10, at offsets 0, 1, 2, 5, 20:", [round(sims[10, 10 + k].item(), 2) for k in [0, 1, 2, 5, 20]])
+print("dot product with position 30, at the same offsets:      ", [round(sims[30, 30 + k].item(), 2) for k in [0, 1, 2, 5, 20]])
+fig, ax = plt.subplots(figsize=(6.4, 2.8))
+ax.imshow(pe.T, aspect="auto", cmap="RdBu")
+ax.set_xlabel("position")
+ax.set_ylabel("dimension")
+ax.set_title("sinusoidal positional encoding, d = 32")
+plt.show()
+```
+
+- The dot product between two encodings depends only on their distance, not on where they are: position 10 vs 11 gives the same value as 30 vs 31. That is what lets attention learn relative patterns ("look two tokens back") that work anywhere in the sequence.
+
+**Attention is blind to order without them**: shuffle the tokens, and the outputs shuffle the same way:
+
+```python cell
+perm = torch.tensor([3, 0, 5, 1, 4, 2])
+with torch.no_grad():
+    out, out_shuffled = layer(x), layer(x[:, perm])
+    print("self-attention layer, no positions: output of shuffled input = shuffled output:", torch.allclose(out[:, perm], out_shuffled, atol=1e-6))
+    pos = sinusoidal(6, 16).unsqueeze(0)
+    print("with positional encodings added:", torch.allclose(layer(x + pos)[:, perm], layer(x[:, perm] + pos), atol=1e-6))
+```
+
+- This property is called permutation equivariance. It is useful for sets (point clouds, lesson 52's patches before their position embeddings) and fatal for language. The first mistake below shows what it does to training.
+
+**Why transformers replaced RNNs**: the operations that must happen one after another, and the
+work, for a sequence of $n$ tokens of width $d$:
+
+```python cell
+print(f"{'n':>6} {'d':>5} | sequential steps: RNN, transformer layer | multiply-adds: RNN n·d², attention n²·d")
+for n, d in [(128, 512), (1024, 512), (8192, 512)]:
+    print(f"{n:>6} {d:>5} | {n:>16,}, {1:>17} | {n * d * d:>14,} vs {n * n * d:>16,}")
+nn_transformer = nn.Transformer(d_model=512, nhead=8, num_encoder_layers=6, num_decoder_layers=6, dim_feedforward=2048, batch_first=True)
+enc_layer, dec_layer = nn_transformer.encoder.layers[0], nn_transformer.decoder.layers[0]
+count = lambda m: sum(p.numel() for p in m.parameters())
+print(f"'Attention is all you need' base model: {count(nn_transformer) / 1e6:.1f}M parameters | "
+      f"encoder block {count(enc_layer):,} | decoder block {count(dec_layer):,} (adds cross-attention)")
+```
+
+- An RNN needs $n$ steps in a row, each waiting for the previous one; a transformer layer processes all $n$ positions in one batch of matrix multiplications, which is what GPUs are built for. Any two tokens are one attention step apart, instead of $n$ RNN steps.
+- The price is the $n^2$ term: at 8,192 tokens, attention's score matrix costs more than the rest of the layer. That's why long-context models use efficient attention kernels (FlashAttention) and variants (sliding windows, sparse or linear attention), covered in the LLM module.
+- The base model has 44M parameters without embeddings (the paper's 65M includes a shared 37,000-token embedding). A decoder block is larger than an encoder block by one attention module, the cross-attention.
+
+## Applications & trade-offs
+
+- **Everywhere**: language (BERT, GPT, T5, lesson 51; all LLMs), vision (ViT, lesson 52; DETR for detection), speech (Whisper), images from text (diffusion transformers), proteins (AlphaFold), time series, recommendations, RL (decision transformers).
+- **Strengths**: parallel training over the sequence; direct long-range interactions; scales remarkably well with data and compute; one architecture for many modalities.
+- **Weaknesses**: $O(n^2)$ time and memory in the sequence length; no built-in notion of order or locality (it must be added or learned), so it needs more data than an RNN or CNN on small problems (lesson 52 measured this for images); autoregressive generation is still sequential, one token per step (the LLM module covers the KV cache that makes it affordable).
+- **Encoder vs decoder vs both**: encoder-only for understanding tasks, decoder-only for generation, encoder–decoder for transformations of one sequence into another (lesson 51).
+
+## Common mistakes
+
+<Callout type="warning" title="Forgetting the positional encoding">
+
+A tiny transformer (2 encoder blocks, 4 heads) learns to reverse a sequence of 12 digits. Train it
+with and without positional encodings:
+
+</Callout>
+
+```python cell
+N, DIGITS = 12, 10
+
+class TinyTransformer(nn.Module):
+    def __init__(self, positions, d=64):
+        super().__init__()
+        self.emb = nn.Embedding(DIGITS, d)
+        self.register_buffer("pe", sinusoidal(N, d) if positions else torch.zeros(N, d))
+        block = nn.TransformerEncoderLayer(d, nhead=4, dim_feedforward=128, dropout=0.0, batch_first=True, norm_first=True)
+        self.encoder = nn.TransformerEncoder(block, num_layers=2, enable_nested_tensor=False)
+        self.out = nn.Linear(d, DIGITS)
+
+    def forward(self, x):
+        return self.out(self.encoder(self.emb(x) * self.emb.embedding_dim**0.5 + self.pe))
+
+def train_reversal(positions, steps=2000):
+    torch.manual_seed(0)
+    model = TinyTransformer(positions)
+    opt = torch.optim.Adam(model.parameters(), lr=3e-3)
+    g = torch.Generator().manual_seed(0)
+    for _ in range(steps):
+        x = torch.randint(0, DIGITS, (128, N), generator=g)
+        loss = F.cross_entropy(model(x).reshape(-1, DIGITS), x.flip(1).reshape(-1))
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+    x = torch.randint(0, DIGITS, (2000, N), generator=torch.Generator().manual_seed(1))
+    with torch.no_grad():
+        pred = model(x).argmax(2)
+    return (pred == x.flip(1)).float().mean().item(), (pred == x.flip(1)).all(1).float().mean().item()
+
+for positions in [True, False]:
+    token_acc, seq_acc = train_reversal(positions)
+    print(f"positional encoding {'on ' if positions else 'off'}: digit accuracy {token_acc:.1%} | whole sequence right {seq_acc:.1%}")
+```
+
+With positions, the model learns the reversal almost perfectly in 2,000 steps (99.9% of digits, 99.0%
+of whole sequences). Without them, every position sees the same set of digits, so the model can't
+tell which one belongs where: it beats chance (10%) only by guessing digits that occur somewhere in
+the sequence, reaching 26%, and never gets a whole sequence right. Add positional information (sinusoidal, learned, or rotary) to every
+transformer that works on ordered data.
+
+<Callout type="warning" title="Mixing up PyTorch's two boolean mask conventions">
+
+`nn.MultiheadAttention` (and `nn.Transformer*`) read a boolean mask as "True = _not_ allowed".
+`F.scaled_dot_product_attention` reads it as "True = allowed". The same mask gives opposite results:
+
+</Callout>
+
+```python cell
+x4 = torch.randn(1, 4, 8, generator=torch.Generator().manual_seed(0))
+future = torch.triu(torch.ones(4, 4, dtype=torch.bool), diagonal=1)   # True above the diagonal: the future
+reference = F.scaled_dot_product_attention(x4, x4, x4, is_causal=True)  # the intended causal result
+
+mha = nn.MultiheadAttention(8, 1, bias=False, batch_first=True)
+with torch.no_grad():                                                  # identity projections, so both
+    mha.in_proj_weight.copy_(torch.eye(8).repeat(3, 1))                # APIs compute plain attention
+    mha.out_proj.weight.copy_(torch.eye(8))
+    out_mha, _ = mha(x4, x4, x4, attn_mask=future)
+out_sdpa = F.scaled_dot_product_attention(x4, x4, x4, attn_mask=future)
+print("nn.MultiheadAttention(attn_mask=future) = causal attention:", torch.allclose(out_mha, reference, atol=1e-6))
+print("F.scaled_dot_product_attention(attn_mask=future) = causal attention:", torch.allclose(out_sdpa, reference, atol=1e-6))
+print("SDPA's output for the last token (nothing allowed):", out_sdpa[0, -1].numpy())
+```
+
+With SDPA's convention, the "causal" mask lets each token attend only to the _future_, and the last
+token, with nothing allowed, silently gets an output of zeros (a hand-written softmax would give
+NaN). No error is raised either way. Prefer `is_causal=True`, or float masks of 0 and $-\infty$
+that mean the same everywhere, and test a new mask by perturbing a future token as in cell 4.
+
+<Callout type="warning" title="Dropping the √d_k scaling">
+
+Without it, the softmax saturates as the width grows, and the gradient reaches only the one or two
+keys with the top scores:
+
+</Callout>
+
+```python cell
+for d_k in [16, 256]:
+    q = torch.randn(64, d_k, generator=torch.Generator().manual_seed(1))
+    k = torch.randn(64, d_k, generator=torch.Generator().manual_seed(2))
+    for scaled in [True, False]:
+        scores = (q @ k.T / (d_k**0.5 if scaled else 1.0)).requires_grad_(True)
+        w = scores.softmax(1)
+        (w * torch.randn(64, 64, generator=torch.Generator().manual_seed(3))).sum().backward()
+        g = scores.grad.abs()
+        reached = (g > 0.01 * g.max(1, keepdim=True).values).float().mean()   # > 1% of the row's largest
+        print(f"d_k = {d_k:>3}, {'scaled  ' if scaled else 'unscaled'}: mean largest weight {w.max(1).values.mean():.3f} | "
+              f"keys that receive a gradient {reached:.0%}")
+```
+
+At $d_k = 256$, the unscaled softmax gives 91% of its weight to one key, and only 6% of the keys
+receive any meaningful gradient: the model can hardly learn to attend elsewhere. Scaled, both widths
+behave the same (about 0.10 on the largest weight, gradient for nearly 90% of the keys). If you write
+attention by hand, divide by $\sqrt{d_k}$ (or use `F.scaled_dot_product_attention`, which does it).
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: d_model = 768 with 12 heads. What is d_k, and how many parameters do the attention projections have?">
+
+$d_k = 768 / 12 = 64$. The four projections ($W_Q, W_K, W_V, W_O$) have $4 \cdot 768^2 = 2{,}359{,}296$ weights (plus $4 \cdot 768$ biases), whatever the number of heads.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why can a decoder-only transformer be trained on a whole sequence at once, when generation is one token at a time?">
+
+The causal mask makes position $t$'s output depend only on tokens $1..t$, exactly what it would see during generation. So one forward pass computes the next-token predictions for all positions in parallel, each against its shifted target.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: doubling the sequence length from 4,096 to 8,192 tokens: how does the attention cost change, and the feed-forward cost?">
+
+Attention's score matrix has $n^2$ entries: 4 times the work and memory. The feed-forward network processes each token independently: 2 times. At long lengths, attention dominates.
+
+</Reveal>
+
+## Say it in an interview
+
+> "A transformer replaces recurrence with self-attention: each token is projected to a query, key and value, and
+> its output is softmax of Q K-transpose over root d_k, times V, so every token mixes information from every
+> other in one step. The root d_k keeps the softmax from saturating as the width grows. Multi-head attention runs
+> several of these in parallel on slices of the model width. Attention is order-blind, so positional encodings are
+> added. A block is attention plus a position-wise MLP, each with a residual and LayerNorm; decoders use a causal
+> mask, and encoder–decoders add cross-attention. It trains in parallel over the sequence and has a one-step path
+> between any two tokens, which is why it replaced RNNs; the cost is quadratic in the sequence length."
+
+<KeyTakeaways>
+
+- Attention $= \mathrm{softmax}(QK^\top/\sqrt{d_k})V$; the $\sqrt{d_k}$ keeps the softmax from saturating.
+- Multi-head: $h$ heads of width $d_{\text{model}}/h$, concatenated and projected; $4 d_{\text{model}}^2$ weights.
+- Attention is permutation-equivariant: add positional encodings, or the model can't use order.
+- Encoder block: attention + FFN with residuals and LayerNorm; decoder: causal mask + cross-attention.
+- Parallel over positions and one hop between any two tokens; $O(n^2)$ in the length.
+
+</KeyTakeaways>
+
+<References>
+
+- Ashish Vaswani et al., ["Attention Is All You Need"](https://arxiv.org/abs/1706.03762), NeurIPS (2017).
+- Ruibin Xiong et al., ["On Layer Normalization in the Transformer Architecture"](https://arxiv.org/abs/2002.04745) (pre-LN vs post-LN), ICML (2020).
+- Jay Alammar, ["The Illustrated Transformer"](https://jalammar.github.io/illustrated-transformer/) (2018); Harvard NLP, ["The Annotated Transformer"](https://nlp.seas.harvard.edu/annotated-transformer/).
+- Jianlin Su et al., ["RoFormer: Enhanced Transformer with Rotary Position Embedding"](https://arxiv.org/abs/2104.09864) (2021).
+- PyTorch, [`torch.nn.functional.scaled_dot_product_attention`](https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html) and [`torch.nn.MultiheadAttention`](https://docs.pytorch.org/docs/stable/generated/torch.nn.MultiheadAttention.html).
+
+</References>

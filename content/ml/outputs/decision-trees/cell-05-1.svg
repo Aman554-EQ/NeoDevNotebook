@@ -1,0 +1,487 @@
+<svg role="img" aria-label="Figure: Regression trees: piecewise-constant fits" style="width:100%;height:auto;max-width:537px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 402.802812 223.926125" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="decision-trees-c5-1-figure_1">
+  <g id="decision-trees-c5-1-patch_1">
+   <path d="M 0 223.926125 
+L 402.802812 223.926125 
+L 402.802812 0 
+L 0 0 
+L 0 223.926125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="decision-trees-c5-1-axes_1">
+   <g id="decision-trees-c5-1-patch_2">
+    <path d="M 38.482813 199.726125 
+L 395.602813 199.726125 
+L 395.602813 22.318125 
+L 38.482813 22.318125 
+L 38.482813 199.726125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="decision-trees-c5-1-PathCollection_1">
+    <defs>
+     <path id="decision-trees-c5-1-mcf511b2e66" d="M 0 1.581139 
+C 0.419323 1.581139 0.821528 1.41454 1.118034 1.118034 
+C 1.41454 0.821528 1.581139 0.419323 1.581139 0 
+C 1.581139 -0.419323 1.41454 -0.821528 1.118034 -1.118034 
+C 0.821528 -1.41454 0.419323 -1.581139 0 -1.581139 
+C -0.419323 -1.581139 -0.821528 -1.41454 -1.118034 -1.118034 
+C -1.41454 -0.821528 -1.581139 -0.419323 -1.581139 0 
+C -1.581139 0.419323 -1.41454 0.821528 -1.118034 1.118034 
+C -0.821528 1.41454 -0.419323 1.581139 0 1.581139 
+z
+" style="stroke: var(--accent)"/>
+    </defs>
+    <g clip-path="url(#decision-trees-c5-1-pb8c7bc017b)">
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="55.604606" y="102.140034" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="60.081312" y="73.143459" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="63.90965" y="90.733518" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="65.619249" y="98.748464" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="68.017781" y="92.897493" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="71.604492" y="97.531874" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="73.729918" y="97.448789" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="81.991503" y="65.507172" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="84.178929" y="63.91124" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="88.965062" y="50.648788" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="95.06467" y="70.174287" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="98.575234" y="37.639593" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="103.504452" y="58.04525" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="111.742935" y="30.382125" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="119.163702" y="51.420858" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="119.489136" y="54.979549" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="128.463285" y="40.596739" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="129.594581" y="30.919841" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="132.427917" y="41.186445" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="142.303023" y="50.594015" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="151.688597" y="62.132791" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="152.018367" y="62.983744" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="155.436975" y="41.199786" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="159.211901" y="37.069967" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="163.837471" y="53.686613" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="164.419955" y="65.104512" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="170.875377" y="45.810994" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="173.250215" y="73.785465" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="179.278202" y="71.881185" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="180.980648" y="57.178355" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="181.856428" y="92.871498" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="186.055133" y="64.784251" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="191.942867" y="82.476911" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="192.767946" y="74.940674" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="197.685985" y="82.463651" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="200.920262" y="82.668378" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="204.071285" y="80.247244" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="212.444197" y="107.598078" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="217.008988" y="86.47041" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="225.274209" y="104.597172" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="230.503386" y="109.180213" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="231.205864" y="106.073823" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="240.265297" y="120.612636" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="243.123087" y="122.91158" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="247.657746" y="136.801757" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="251.662602" y="158.864455" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="254.503113" y="145.724125" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="256.070656" y="154.797258" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="257.036079" y="163.556492" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="258.958361" y="144.708997" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="261.508047" y="156.77167" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="264.828556" y="164.827735" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="265.8901" y="165.729459" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="272.436804" y="153.89048" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="272.881731" y="153.041778" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="277.279861" y="143.565205" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="278.2229" y="160.236249" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="288.950009" y="150.919972" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="291.549914" y="147.008054" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="291.601497" y="150.080033" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="310.250583" y="191.662125" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="313.245834" y="147.065305" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="318.74742" y="155.688546" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="319.586105" y="154.276435" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="325.037247" y="152.032641" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="333.075735" y="146.582306" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="334.9505" y="145.943627" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="339.270129" y="150.715522" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="343.491808" y="165.785204" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="343.747155" y="143.763785" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="351.045787" y="145.222195" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="355.72048" y="117.508022" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="357.957013" y="131.762852" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="358.291052" y="126.878185" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="360.576843" y="135.72893" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="362.794417" y="129.151844" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="364.627683" y="121.027625" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="373.148191" y="129.136802" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="377.778143" y="101.999296" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#decision-trees-c5-1-mcf511b2e66" x="378.464278" y="106.136568" style="fill: var(--accent); stroke: var(--accent)"/>
+    </g>
+   </g>
+   <g id="decision-trees-c5-1-matplotlib.axis_1">
+    <g id="decision-trees-c5-1-xtick_1">
+     <g id="decision-trees-c5-1-line2d_1">
+      <path d="M 54.71554 199.726125 
+L 54.71554 22.318125 
+" clip-path="url(#decision-trees-c5-1-pb8c7bc017b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="decision-trees-c5-1-line2d_2">
+      <defs>
+       <path id="decision-trees-c5-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#decision-trees-c5-1-mb1acc0306a" x="54.71554" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="decision-trees-c5-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="54.71554" y="214.323781" transform="rotate(-0 54.71554 214.323781)">0.0</text>
+     </g>
+    </g>
+    <g id="decision-trees-c5-1-xtick_2">
+     <g id="decision-trees-c5-1-line2d_3">
+      <path d="M 119.646449 199.726125 
+L 119.646449 22.318125 
+" clip-path="url(#decision-trees-c5-1-pb8c7bc017b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="decision-trees-c5-1-line2d_4">
+      <g>
+       <use xlink:href="#decision-trees-c5-1-mb1acc0306a" x="119.646449" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="decision-trees-c5-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="119.646449" y="214.323781" transform="rotate(-0 119.646449 214.323781)">0.2</text>
+     </g>
+    </g>
+    <g id="decision-trees-c5-1-xtick_3">
+     <g id="decision-trees-c5-1-line2d_5">
+      <path d="M 184.577358 199.726125 
+L 184.577358 22.318125 
+" clip-path="url(#decision-trees-c5-1-pb8c7bc017b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="decision-trees-c5-1-line2d_6">
+      <g>
+       <use xlink:href="#decision-trees-c5-1-mb1acc0306a" x="184.577358" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="decision-trees-c5-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="184.577358" y="214.323781" transform="rotate(-0 184.577358 214.323781)">0.4</text>
+     </g>
+    </g>
+    <g id="decision-trees-c5-1-xtick_4">
+     <g id="decision-trees-c5-1-line2d_7">
+      <path d="M 249.508267 199.726125 
+L 249.508267 22.318125 
+" clip-path="url(#decision-trees-c5-1-pb8c7bc017b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="decision-trees-c5-1-line2d_8">
+      <g>
+       <use xlink:href="#decision-trees-c5-1-mb1acc0306a" x="249.508267" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="decision-trees-c5-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="249.508267" y="214.323781" transform="rotate(-0 249.508267 214.323781)">0.6</text>
+     </g>
+    </g>
+    <g id="decision-trees-c5-1-xtick_5">
+     <g id="decision-trees-c5-1-line2d_9">
+      <path d="M 314.439176 199.726125 
+L 314.439176 22.318125 
+" clip-path="url(#decision-trees-c5-1-pb8c7bc017b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="decision-trees-c5-1-line2d_10">
+      <g>
+       <use xlink:href="#decision-trees-c5-1-mb1acc0306a" x="314.439176" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="decision-trees-c5-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="314.439176" y="214.323781" transform="rotate(-0 314.439176 214.323781)">0.8</text>
+     </g>
+    </g>
+    <g id="decision-trees-c5-1-xtick_6">
+     <g id="decision-trees-c5-1-line2d_11">
+      <path d="M 379.370085 199.726125 
+L 379.370085 22.318125 
+" clip-path="url(#decision-trees-c5-1-pb8c7bc017b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="decision-trees-c5-1-line2d_12">
+      <g>
+       <use xlink:href="#decision-trees-c5-1-mb1acc0306a" x="379.370085" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="decision-trees-c5-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="379.370085" y="214.323781" transform="rotate(-0 379.370085 214.323781)">1.0</text>
+     </g>
+    </g>
+   </g>
+   <g id="decision-trees-c5-1-matplotlib.axis_2">
+    <g id="decision-trees-c5-1-ytick_1">
+     <g id="decision-trees-c5-1-line2d_13">
+      <path d="M 38.482813 194.942899 
+L 395.602813 194.942899 
+" clip-path="url(#decision-trees-c5-1-pb8c7bc017b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="decision-trees-c5-1-line2d_14">
+      <defs>
+       <path id="decision-trees-c5-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#decision-trees-c5-1-m1d6ed24c6e" x="38.482813" y="194.942899" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="decision-trees-c5-1-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="31.482813" y="198.741727" transform="rotate(-0 31.482813 198.741727)">−1.5</text>
+     </g>
+    </g>
+    <g id="decision-trees-c5-1-ytick_2">
+     <g id="decision-trees-c5-1-line2d_15">
+      <path d="M 38.482813 164.555912 
+L 395.602813 164.555912 
+" clip-path="url(#decision-trees-c5-1-pb8c7bc017b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="decision-trees-c5-1-line2d_16">
+      <g>
+       <use xlink:href="#decision-trees-c5-1-m1d6ed24c6e" x="38.482813" y="164.555912" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="decision-trees-c5-1-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="31.482813" y="168.35474" transform="rotate(-0 31.482813 168.35474)">−1.0</text>
+     </g>
+    </g>
+    <g id="decision-trees-c5-1-ytick_3">
+     <g id="decision-trees-c5-1-line2d_17">
+      <path d="M 38.482813 134.168925 
+L 395.602813 134.168925 
+" clip-path="url(#decision-trees-c5-1-pb8c7bc017b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="decision-trees-c5-1-line2d_18">
+      <g>
+       <use xlink:href="#decision-trees-c5-1-m1d6ed24c6e" x="38.482813" y="134.168925" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="decision-trees-c5-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="31.482813" y="137.967753" transform="rotate(-0 31.482813 137.967753)">−0.5</text>
+     </g>
+    </g>
+    <g id="decision-trees-c5-1-ytick_4">
+     <g id="decision-trees-c5-1-line2d_19">
+      <path d="M 38.482813 103.781939 
+L 395.602813 103.781939 
+" clip-path="url(#decision-trees-c5-1-pb8c7bc017b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="decision-trees-c5-1-line2d_20">
+      <g>
+       <use xlink:href="#decision-trees-c5-1-m1d6ed24c6e" x="38.482813" y="103.781939" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="decision-trees-c5-1-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="31.482813" y="107.580767" transform="rotate(-0 31.482813 107.580767)">0.0</text>
+     </g>
+    </g>
+    <g id="decision-trees-c5-1-ytick_5">
+     <g id="decision-trees-c5-1-line2d_21">
+      <path d="M 38.482813 73.394952 
+L 395.602813 73.394952 
+" clip-path="url(#decision-trees-c5-1-pb8c7bc017b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="decision-trees-c5-1-line2d_22">
+      <g>
+       <use xlink:href="#decision-trees-c5-1-m1d6ed24c6e" x="38.482813" y="73.394952" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="decision-trees-c5-1-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="31.482813" y="77.19378" transform="rotate(-0 31.482813 77.19378)">0.5</text>
+     </g>
+    </g>
+    <g id="decision-trees-c5-1-ytick_6">
+     <g id="decision-trees-c5-1-line2d_23">
+      <path d="M 38.482813 43.007965 
+L 395.602813 43.007965 
+" clip-path="url(#decision-trees-c5-1-pb8c7bc017b)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="decision-trees-c5-1-line2d_24">
+      <g>
+       <use xlink:href="#decision-trees-c5-1-m1d6ed24c6e" x="38.482813" y="43.007965" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="decision-trees-c5-1-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="31.482813" y="46.806793" transform="rotate(-0 31.482813 46.806793)">1.0</text>
+     </g>
+    </g>
+   </g>
+   <g id="decision-trees-c5-1-line2d_25">
+    <path d="M 54.71554 93.234804 
+L 77.486901 93.234804 
+L 78.137511 62.907805 
+L 227.777883 62.907805 
+L 228.428493 148.646441 
+L 353.345673 148.646441 
+L 353.996283 122.147791 
+L 379.370085 122.147791 
+L 379.370085 122.147791 
+" clip-path="url(#decision-trees-c5-1-pb8c7bc017b)" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="decision-trees-c5-1-line2d_26">
+    <path d="M 54.71554 102.140034 
+L 57.317981 102.140034 
+L 57.968591 73.143459 
+L 61.872253 73.143459 
+L 62.522864 90.733518 
+L 64.474694 90.733518 
+L 65.125305 98.748464 
+L 66.426525 98.748464 
+L 67.077136 92.897493 
+L 69.679577 92.897493 
+L 70.330187 97.531874 
+L 77.486901 97.448789 
+L 78.137511 65.507172 
+L 82.691783 65.507172 
+L 83.342393 63.91124 
+L 85.944835 63.91124 
+L 86.595445 50.648788 
+L 91.800328 50.648788 
+L 92.450938 70.174287 
+L 96.3546 70.174287 
+L 97.00521 42.022322 
+L 115.222299 42.022322 
+L 115.872909 53.200203 
+L 123.680233 53.200203 
+L 124.330843 35.75829 
+L 130.836946 35.75829 
+L 131.487557 41.186445 
+L 137.343049 41.186445 
+L 137.99366 50.594015 
+L 146.451594 50.594015 
+L 147.102204 62.558267 
+L 153.608307 62.558267 
+L 154.258917 39.134876 
+L 161.415631 39.134876 
+L 162.066241 54.867373 
+L 171.825396 54.867373 
+L 172.476006 73.785465 
+L 175.729058 73.785465 
+L 176.379668 71.881185 
+L 179.63272 71.881185 
+L 180.28333 57.178355 
+L 180.93394 57.178355 
+L 181.584551 92.871498 
+L 183.536381 92.871498 
+L 184.186992 64.784251 
+L 188.741264 64.784251 
+L 189.391874 82.476911 
+L 191.994316 82.476911 
+L 192.644926 74.940674 
+L 194.596757 74.940674 
+L 195.247367 82.566014 
+L 202.40408 82.566014 
+L 203.054691 80.247244 
+L 207.608963 80.247244 
+L 208.259573 107.598078 
+L 214.115066 107.598078 
+L 214.765676 86.47041 
+L 220.621169 86.47041 
+L 221.27178 104.597172 
+L 227.777883 104.597172 
+L 228.428493 109.180213 
+L 230.380324 109.180213 
+L 231.030934 106.073823 
+L 235.585206 106.073823 
+L 236.235817 120.612636 
+L 241.440699 120.612636 
+L 242.091309 122.91158 
+L 245.344361 122.91158 
+L 245.994971 136.801757 
+L 249.248023 136.801757 
+L 249.898633 154.070499 
+L 262.910839 154.070499 
+L 263.56145 161.482558 
+L 272.019384 161.482558 
+L 272.669994 148.303491 
+L 277.224266 148.303491 
+L 277.874877 152.061077 
+L 300.646238 152.061077 
+L 301.296848 191.662125 
+L 311.706613 191.662125 
+L 312.357223 152.265731 
+L 328.622481 152.265731 
+L 329.273091 147.747152 
+L 340.984077 147.747152 
+L 341.634687 165.785204 
+L 343.586518 165.785204 
+L 344.237128 143.763785 
+L 346.83957 143.763785 
+L 347.49018 145.222195 
+L 353.345673 145.222195 
+L 353.996283 117.508022 
+L 356.598724 117.508022 
+L 357.249335 131.762852 
+L 357.899945 131.762852 
+L 358.550555 126.878185 
+L 359.201166 126.878185 
+L 359.851776 135.72893 
+L 361.152997 135.72893 
+L 361.803607 129.151844 
+L 363.104827 129.151844 
+L 363.755438 121.027625 
+L 368.30971 121.027625 
+L 368.96032 129.136802 
+L 374.815813 129.136802 
+L 375.466423 101.999296 
+L 378.068865 101.999296 
+L 378.719475 106.136568 
+L 379.370085 106.136568 
+L 379.370085 106.136568 
+" clip-path="url(#decision-trees-c5-1-pb8c7bc017b)" style="fill: none; stroke: var(--hard); stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="decision-trees-c5-1-patch_3">
+    <path d="M 38.482813 199.726125 
+L 38.482813 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="decision-trees-c5-1-patch_4">
+    <path d="M 395.602813 199.726125 
+L 395.602813 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="decision-trees-c5-1-patch_5">
+    <path d="M 38.482813 199.726125 
+L 395.602813 199.726125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="decision-trees-c5-1-patch_6">
+    <path d="M 38.482813 22.318125 
+L 395.602813 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="decision-trees-c5-1-text_13">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="217.042813" y="16.318125" transform="rotate(-0 217.042813 16.318125)">Regression trees: piecewise-constant fits</text>
+   </g>
+   <g id="decision-trees-c5-1-legend_1">
+    <g id="decision-trees-c5-1-line2d_27">
+     <path d="M 233.941875 35.416562 
+L 243.941875 35.416562 
+L 253.941875 35.416562 
+" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="decision-trees-c5-1-text_14">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="261.941875" y="38.916562" transform="rotate(-0 261.941875 38.916562)">max_depth 2 (4 leaves)</text>
+    </g>
+    <g id="decision-trees-c5-1-line2d_28">
+     <path d="M 233.941875 50.417344 
+L 243.941875 50.417344 
+L 253.941875 50.417344 
+" style="fill: none; stroke: var(--hard); stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="decision-trees-c5-1-text_15">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: var(--ink)" x="261.941875" y="53.917344" transform="rotate(-0 261.941875 53.917344)">max_depth 8 (55 leaves)</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="decision-trees-c5-1-pb8c7bc017b">
+   <rect x="38.482813" y="22.318125" width="357.12" height="177.408"/>
+  </clipPath>
+ </defs>
+</svg>

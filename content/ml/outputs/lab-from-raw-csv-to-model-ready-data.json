@@ -1,0 +1,451 @@
+{
+  "module": "ml",
+  "lesson": "lab-from-raw-csv-to-model-ready-data",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "52a48730a389473b",
+      "stdout": "numpy 2.5.4 | pandas 3.1.1 | scikit-learn 1.9.1 | torch 2.11.0+cu128\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.36,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "7e622e702fc40c31",
+      "stdout": "rows, columns: (731, 7)\n",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "date",
+          "weather",
+          "temp_c",
+          "humidity",
+          "wind_kmh",
+          "holiday",
+          "rentals"
+        ],
+        "index": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "2023-01-01",
+            "mist",
+            "3.4",
+            "73.0",
+            "4.7",
+            "1",
+            "1874"
+          ],
+          [
+            "2023-01-02",
+            "mist",
+            "-0.7",
+            "79.0",
+            "19.8",
+            "0",
+            "2283"
+          ],
+          [
+            "2023-01-03",
+            "clear",
+            "4.6",
+            "70.0",
+            "3.0",
+            "0",
+            "3303"
+          ],
+          [
+            "2023-01-04",
+            "mist",
+            "5.1",
+            "76.0",
+            "2.5",
+            "0",
+            "3142"
+          ],
+          [
+            "2023-01-05",
+            "mist",
+            "-3.6",
+            "75.0",
+            "10.9",
+            "0",
+            "1886"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 0.03,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "20b9f6960b6ee7aa",
+      "stdout": "date        datetime64[us]\nweather                str\ntemp_c             float64\nhumidity           float64\nwind_kmh           float64\nholiday              int64\nrentals              int64\n",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "date",
+          "temp_c",
+          "humidity",
+          "wind_kmh",
+          "holiday",
+          "rentals"
+        ],
+        "index": [
+          "count",
+          "mean",
+          "min",
+          "25%",
+          "50%",
+          "75%",
+          "max",
+          "std"
+        ],
+        "rows": [
+          [
+            "731",
+            "725.0",
+            "716.0",
+            "731.0",
+            "731.0",
+            "731.0"
+          ],
+          [
+            "2024-01-01",
+            "11.99",
+            "65.28",
+            "12.15",
+            "0.01",
+            "4455.17"
+          ],
+          [
+            "2023-01-01",
+            "-4.9",
+            "20.0",
+            "0.2",
+            "0.0",
+            "494.0"
+          ],
+          [
+            "2023-07-02 12:00:00",
+            "5.3",
+            "57.0",
+            "5.8",
+            "0.0",
+            "3303.0"
+          ],
+          [
+            "2024-01-01",
+            "11.7",
+            "65.0",
+            "10.3",
+            "0.0",
+            "4522.0"
+          ],
+          [
+            "2024-07-01 12:00:00",
+            "18.3",
+            "74.0",
+            "16.2",
+            "0.0",
+            "5678.5"
+          ],
+          [
+            "2024-12-31",
+            "99.0",
+            "100.0",
+            "57.4",
+            "1.0",
+            "8065.0"
+          ],
+          [
+            "NaN",
+            "8.85",
+            "13.7",
+            "9.05",
+            "0.12",
+            "1514.72"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "4af602782d563c0f",
+      "stdout": "mean rentals by weather: {'clear': 4963.0, 'mist': 3669.0, 'rain': 2334.0, 'snow': 1020.0}\n",
+      "result": null,
+      "images": [
+        "cell-04-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.11,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "5f3b01c057ef45c1",
+      "stdout": "impossible temperatures set to missing: 2\nmissing values now: {'temp_c': 8, 'humidity': 15}\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "7103a06b348ce683",
+      "stdout": "",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "date",
+          "day_of_week",
+          "is_weekend",
+          "month",
+          "days_since_start"
+        ],
+        "index": [
+          "728",
+          "729",
+          "730"
+        ],
+        "rows": [
+          [
+            "2024-12-29",
+            "6",
+            "1",
+            "12",
+            "728"
+          ],
+          [
+            "2024-12-30",
+            "0",
+            "0",
+            "12",
+            "729"
+          ],
+          [
+            "2024-12-31",
+            "1",
+            "0",
+            "12",
+            "730"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "7115e4e5d50ff5d6",
+      "stdout": "train 547 days  2023-01-01 → 2024-06-30\nval    92 days  2024-07-01 → 2024-09-30\ntest   92 days  2024-10-01 → 2024-12-31\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "82fccea9f3222e5d",
+      "stdout": "features after preprocessing: ['num__temp_c', 'num__humidity', 'num__wind_kmh', 'num__days_since_start', 'weather__weather_clear', 'weather__weather_mist', 'weather__weather_rain', 'weather__weather_snow', 'bin__holiday', 'bin__is_weekend']\ntraining matrix shape: (547, 10)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.18,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "657f3317a44750ee",
+      "stdout": "baseline 'always the training mean':   MAE =   1975 bikes/day\nbaseline 'mean of weekday or weekend': MAE =   1974 bikes/day\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 10,
+      "hash": "4d34389f512626d8",
+      "stdout": "linear model: validation MAE = 251 bikes/day\n",
+      "result": {
+        "kind": "table",
+        "columns": [
+          ""
+        ],
+        "index": [
+          "weather__weather_snow",
+          "weather__weather_rain",
+          "bin__holiday",
+          "bin__is_weekend",
+          "num__wind_kmh",
+          "num__humidity",
+          "num__days_since_start",
+          "weather__weather_mist",
+          "weather__weather_clear",
+          "num__temp_c"
+        ],
+        "rows": [
+          [
+            "-833.0"
+          ],
+          [
+            "-677.0"
+          ],
+          [
+            "-487.0"
+          ],
+          [
+            "-377.0"
+          ],
+          [
+            "-148.0"
+          ],
+          [
+            "10.0"
+          ],
+          [
+            "205.0"
+          ],
+          [
+            "534.0"
+          ],
+          [
+            "976.0"
+          ],
+          [
+            "1161.0"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 11,
+      "hash": "8b39cb1e2101a162",
+      "stdout": "",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "date",
+          "weather",
+          "temp_c",
+          "rentals",
+          "predicted",
+          "error"
+        ],
+        "index": [
+          "577",
+          "584",
+          "614",
+          "607",
+          "630"
+        ],
+        "rows": [
+          [
+            "2024-07-31",
+            "clear",
+            "NaN",
+            "7021",
+            "4713.0",
+            "2308.0"
+          ],
+          [
+            "2024-08-07",
+            "mist",
+            "NaN",
+            "5841",
+            "3961.0",
+            "1880.0"
+          ],
+          [
+            "2024-09-06",
+            "rain",
+            "16.3",
+            "3325",
+            "4219.0",
+            "-894.0"
+          ],
+          [
+            "2024-08-30",
+            "rain",
+            "20.9",
+            "4134",
+            "4758.0",
+            "-624.0"
+          ],
+          [
+            "2024-09-22",
+            "mist",
+            "21.2",
+            "5155",
+            "5714.0",
+            "-559.0"
+          ]
+        ]
+      },
+      "images": [
+        "cell-11-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.07,
+      "device": "cpu"
+    },
+    {
+      "index": 12,
+      "hash": "45ca8403bff1e7b2",
+      "stdout": "test MAE = 223 bikes/day over 92 days\nfor scale: mean daily rentals in the test period = 4086\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 13,
+      "hash": "fa2eb8e37cd3b139",
+      "stdout": "tensors: (547, 10) (547,) | one batch: (64, 10) | steps per epoch: 9\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

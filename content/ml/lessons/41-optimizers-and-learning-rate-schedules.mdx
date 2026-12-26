@@ -1,0 +1,500 @@
+---
+title: Optimizers & learning-rate schedules
+summary: "From plain SGD to Adam and AdamW: momentum, Nesterov, AdaGrad, RMSProp, Adam's bias correction and AdamW's decoupled weight decay, each written from scratch and checked against torch.optim; then learning-rate schedules (step, exponential, cosine, warmup, one-cycle) and the LR range test."
+estimatedMinutes: 30
+difficulty: hard
+section: Neural networks & deep learning
+hardware: cpu
+objectives:
+  - Write the update rules of SGD, momentum, RMSProp and Adam and explain what problem each one fixes
+  - Compute Adam's bias-corrected first step by hand and explain why the correction exists
+  - Explain the difference between Adam with L2 regularisation and AdamW
+  - Choose and implement a learning-rate schedule (warmup + cosine, one-cycle) and find a learning rate with a range test
+prerequisites:
+  - Gradient descent
+  - Backpropagation
+  - PyTorch essentials for this module
+tags: [optimizers, sgd, momentum, rmsprop, adam, adamw, learning-rate-schedule, warmup, cosine]
+---
+
+## Analogy
+
+Plain gradient descent is a **hiker in fog** who looks only at the slope under their feet and takes a
+step of fixed length downhill. In a long, narrow valley they waste their time bouncing from wall to
+wall, because the steep direction (across the valley) dominates the gentle one (along it).
+
+**Momentum** gives the hiker a heavy rolling ball's inertia: bounces across the valley cancel out,
+steps along it add up. **RMSProp and Adam** give the hiker adjustable boots: short steps in directions
+that have been steep, long steps in directions that have been gentle. A **schedule** is the hiker's
+plan for the day: careful at the start (warmup), big strides in the middle, small precise steps at the end.
+
+Where it breaks down: a hiker sees a 2D landscape; a network's loss lives in millions of dimensions,
+where narrow valleys and flat saddle regions are the norm, not the exception.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **SGD**: $\theta \leftarrow \theta - \alpha g$ with $g$ the mini-batch gradient. Its learning rate is capped by the **steepest** direction; gentle directions then crawl.
+- **Condition number**: the ratio of the steepest to the gentlest curvature. High condition number = long narrow valley = slow SGD.
+- **Momentum**: keep a running sum of past gradients (a velocity) and step along it. **Nesterov momentum**: evaluate the gradient after the look-ahead step.
+- **AdaGrad / RMSProp**: divide each parameter's step by the root of its (accumulated / recent average of) squared gradients: per-parameter, adaptive learning rates.
+- **Adam**: momentum (first moment $m$) + RMSProp (second moment $v$) + **bias correction**. **AdamW**: Adam with **decoupled weight decay**, the default for transformers.
+- **Learning-rate schedule**: $\alpha$ as a function of the step: step decay, exponential, **cosine**, linear **warmup**, **one-cycle**.
+- **LR range test**: train briefly while increasing $\alpha$ exponentially; pick a value a bit below where the loss starts to blow up.
+
+</Callout>
+
+## See it
+
+<OptimizerRaceViz />
+
+What to notice: SGD's learning rate can't go above 0.2 here without diverging across the valley, so
+it crawls along the floor. Momentum builds up speed along the valley; RMSProp and Adam rescale each
+direction so both shrink at a similar rate. The surface is $f(x, y) = 0.05x^2 + 5y^2$, a valley 100
+times steeper across than along.
+
+## The formulas
+
+<Formula title="Momentum and Nesterov">
+
+$$
+\mathbf{v}_t = \beta\,\mathbf{v}_{t-1} + \mathbf{g}_t,
+\qquad
+\theta_t = \theta_{t-1} - \alpha\,\mathbf{v}_t
+\qquad\Big(\text{Nesterov: } \theta_t = \theta_{t-1} - \alpha\,(\mathbf{g}_t + \beta\,\mathbf{v}_t)\Big)
+$$
+
+<InPlainWords>
+
+- The velocity is a decaying sum of all past gradients; with $\beta = 0.9$ it remembers roughly the last 10. Gradients that keep the same sign (along the valley) add up to a step up to $1/(1 - \beta) = 10$ times bigger; gradients that flip sign (across it) cancel.
+- Nesterov's version looks one momentum step ahead before correcting, which damps overshooting. This is how PyTorch's `SGD(momentum=0.9, nesterov=True)` implements it.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="AdaGrad and RMSProp">
+
+$$
+\text{AdaGrad: } \mathbf{s}_t = \mathbf{s}_{t-1} + \mathbf{g}_t^2,
+\qquad
+\text{RMSProp: } \mathbf{s}_t = \rho\,\mathbf{s}_{t-1} + (1 - \rho)\,\mathbf{g}_t^2,
+\qquad
+\theta_t = \theta_{t-1} - \frac{\alpha\,\mathbf{g}_t}{\sqrt{\mathbf{s}_t} + \epsilon}
+$$
+
+<InPlainWords>
+
+- Squares and roots are element-wise: every parameter gets its own scale. A parameter whose gradients have been large takes smaller steps, and vice versa.
+- AdaGrad sums squared gradients forever, so its steps shrink towards zero (good for sparse features, too slow for deep nets). RMSProp keeps a moving average instead (decay $\rho \approx 0.9$–$0.99$), so the scale tracks recent gradients. $\epsilon \approx 10^{-8}$ avoids division by zero.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Adam, with bias correction">
+
+$$
+\begin{aligned}
+\mathbf{m}_t &= \beta_1\mathbf{m}_{t-1} + (1 - \beta_1)\,\mathbf{g}_t, &
+\mathbf{v}_t &= \beta_2\mathbf{v}_{t-1} + (1 - \beta_2)\,\mathbf{g}_t^2 \\
+\hat{\mathbf{m}}_t &= \frac{\mathbf{m}_t}{1 - \beta_1^t}, &
+\hat{\mathbf{v}}_t &= \frac{\mathbf{v}_t}{1 - \beta_2^t}, \qquad
+\theta_t = \theta_{t-1} - \alpha\,\frac{\hat{\mathbf{m}}_t}{\sqrt{\hat{\mathbf{v}}_t} + \epsilon}
+\end{aligned}
+$$
+
+<InPlainWords>
+
+- $\mathbf{m}$ is a moving average of gradients (momentum), $\mathbf{v}$ of squared gradients (RMSProp's scale). Defaults: $\beta_1 = 0.9$, $\beta_2 = 0.999$, $\alpha = 10^{-3}$.
+- Both averages start at 0, so early on they're biased towards 0; dividing by $1 - \beta^t$ removes the bias exactly (for constant gradients). Without it, the first steps would have the wrong size.
+- $\hat m / \sqrt{\hat v}$ is roughly "gradient divided by its typical size", so each parameter's step is about $\alpha$ in size, whatever the scale of its gradient. That makes Adam forgiving of badly scaled problems and of the learning rate.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="L2 regularisation vs decoupled weight decay (AdamW)">
+
+$$
+\text{Adam + L2: } \mathbf{g}_t \leftarrow \mathbf{g}_t + \lambda\theta_{t-1},
+\qquad
+\text{AdamW: } \theta_t = \theta_{t-1} - \alpha\Big(\frac{\hat{\mathbf{m}}_t}{\sqrt{\hat{\mathbf{v}}_t} + \epsilon} + \lambda\,\theta_{t-1}\Big)
+$$
+
+<InPlainWords>
+
+- For plain SGD, adding $\lambda\theta$ to the gradient and shrinking the weights by $\alpha\lambda\theta$ are the same thing. For Adam they're not: in "Adam + L2" the decay term goes through the division by $\sqrt{\hat v}$, so parameters with large gradients get almost no decay.
+- AdamW applies the decay directly to the weights, outside the adaptive scaling, so every weight shrinks by the same fraction $\alpha\lambda$ per step. It generalises better and is the standard optimizer for transformers. In PyTorch, `Adam(weight_decay=…)` is the L2 version; `AdamW(weight_decay=…)` is the decoupled one.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Warmup + cosine schedule">
+
+$$
+\alpha_t =
+\begin{cases}
+\alpha_{\max}\,\dfrac{t}{T_w} & t < T_w \quad\text{(linear warmup)} \\[2mm]
+\alpha_{\min} + \tfrac12(\alpha_{\max} - \alpha_{\min})\Big(1 + \cos\Big(\pi\,\dfrac{t - T_w}{T - T_w}\Big)\Big) & T_w \le t \le T
+\end{cases}
+$$
+
+<InPlainWords>
+
+- Warm up linearly for $T_w$ steps (often 1–5% of training), then follow half a cosine from $\alpha_{\max}$ down to $\alpha_{\min}$ at the last step $T$.
+- Warmup protects the first steps, when Adam's second-moment estimate is still noisy and the weights are random, from huge updates. The cosine decay keeps the rate high for long, then lands softly, so the final steps fine-tune instead of bouncing.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="Adam's first step, with and without bias correction">
+
+One parameter, first gradient $g_1 = 0.5$, defaults $\beta_1 = 0.9$, $\beta_2 = 0.999$, $\alpha = 0.001$:
+
+- $m_1 = 0.9 \cdot 0 + 0.1 \cdot 0.5 = 0.05$; $v_1 = 0.999 \cdot 0 + 0.001 \cdot 0.25 = 0.00025$.
+- Corrected: $\hat m_1 = 0.05 / (1 - 0.9) = 0.5$, $\hat v_1 = 0.00025 / (1 - 0.999) = 0.25$. Step $= 0.001 \cdot 0.5 / \sqrt{0.25} = 0.001$: exactly $\alpha$, as intended.
+- Uncorrected: $0.001 \cdot 0.05 / \sqrt{0.00025} = 0.001 \cdot 0.05 / 0.01581 = 0.00316$: 3.16 times too big, because $v$ is biased towards 0 much more than $m$ is.
+
+**Cosine schedule**: $\alpha_{\max} = 0.1$, $\alpha_{\min} = 0$, no warmup, $T = 100$. At $t = 50$: $\tfrac12 \cdot 0.1 \cdot (1 + \cos\tfrac{\pi}{2}) = 0.05$; at $t = 25$: $0.05 \cdot (1 + 0.7071) = 0.0854$.
+
+Cell 2 checks the Adam numbers against `torch.optim.Adam`; cell 4 prints the schedule.
+
+</WorkedExample>
+
+## Algorithm
+
+What `optimizer.step()` does for Adam(W), per parameter tensor $\theta$ with gradient $g$:
+
+1. $t \leftarrow t + 1$.
+2. (AdamW) $\theta \leftarrow \theta - \alpha\lambda\theta$. (Adam + L2 instead: $g \leftarrow g + \lambda\theta$.)
+3. $m \leftarrow \beta_1 m + (1 - \beta_1)g$; $v \leftarrow \beta_2 v + (1 - \beta_2)g^2$.
+4. $\theta \leftarrow \theta - \alpha\,\frac{m / (1 - \beta_1^t)}{\sqrt{v / (1 - \beta_2^t)} + \epsilon}$.
+
+With a scheduler: after each `optimizer.step()`, call `scheduler.step()` to set the next $\alpha$
+(per step for warmup/cosine/one-cycle; per epoch for step decay, if you define it in epochs).
+
+Practical defaults: **AdamW**, $\alpha = 10^{-3}$ (small nets) to $3 \cdot 10^{-4}$ (transformers),
+weight decay 0.01–0.1, warmup + cosine. **SGD + momentum 0.9 (Nesterov)** with a larger rate and a schedule
+is still competitive for CNNs, and often generalises slightly better.
+
+## Code
+
+**The race from the visual**, every optimizer written from scratch:
+
+```python cell
+import numpy as np
+import torch
+
+f = lambda p: 0.05 * p[0] ** 2 + 5 * p[1] ** 2              # a valley 100× steeper across (y) than along (x)
+grad = lambda p: np.array([0.1 * p[0], 10 * p[1]])
+start = np.array([-4.0, 1.0])
+
+def run(kind, lr, steps=40, beta=0.9, rho=0.9, b1=0.9, b2=0.999, eps=1e-8):
+    p, v, s, m = start.copy(), np.zeros(2), np.zeros(2), np.zeros(2)
+    path = [p.copy()]
+    for t in range(1, steps + 1):
+        g = grad(p)
+        if kind == "sgd":
+            p = p - lr * g
+        elif kind == "momentum":
+            v = beta * v + g
+            p = p - lr * v
+        elif kind == "rmsprop":
+            s = rho * s + (1 - rho) * g**2
+            p = p - lr * g / (np.sqrt(s) + eps)
+        elif kind == "adam":
+            m = b1 * m + (1 - b1) * g
+            s = b2 * s + (1 - b2) * g**2
+            p = p - lr * (m / (1 - b1**t)) / (np.sqrt(s / (1 - b2**t)) + eps)
+        path.append(p.copy())
+    return np.array(path)
+
+settings = {"sgd": 0.19, "momentum": 0.05, "rmsprop": 0.1, "adam": 0.3}
+paths = {k: run(k, lr) for k, lr in settings.items()}
+for k, path in paths.items():
+    print(f"{k:>8} (lr {settings[k]}): f after 10 / 20 / 40 steps = {f(path[10]):.4f} / {f(path[20]):.4f} / {f(path[40]):.5f} | end at ({path[-1][0]:+.3f}, {path[-1][1]:+.3f})")
+print(f"SGD with lr 0.21 (above 2 / 10): f after 40 steps = {f(run('sgd', 0.21)[-1]):.1f}")
+
+opt_cls = {"sgd": lambda q, lr: torch.optim.SGD([q], lr), "momentum": lambda q, lr: torch.optim.SGD([q], lr, momentum=0.9),
+           "rmsprop": lambda q, lr: torch.optim.RMSprop([q], lr, alpha=0.9), "adam": lambda q, lr: torch.optim.Adam([q], lr)}
+for k, make in opt_cls.items():
+    q = torch.tensor(start, requires_grad=True)
+    opt = make(q, settings[k])
+    for _ in range(40):
+        opt.zero_grad()
+        (0.05 * q[0] ** 2 + 5 * q[1] ** 2).backward()
+        opt.step()
+    print(f"torch.optim {k:>8}: max difference from ours {np.abs(q.detach().numpy() - paths[k][-1]).max():.1e}")
+```
+
+- After 40 steps: momentum ends lowest (0.0036) even though it overshoots in the middle (its loss rises between steps 10 and 20 as the ball rolls past the minimum and back); RMSProp descends steadily (0.0075); Adam reaches 0.035; SGD, at the largest rate it can survive, is still at 0.174, stuck far out along the valley floor.
+- SGD's step along $y$ is multiplied by $1 - 10\alpha$ each time, so any $\alpha > 0.2$ makes it grow: the steep direction caps the rate, and the gentle direction ($1 - 0.1\alpha$ per step) then barely moves. With 0.21 it has already diverged.
+- Each from-scratch optimizer matches `torch.optim` to rounding error (note `alpha=0.9` for RMSprop: PyTorch calls $\rho$ `alpha` and defaults it to 0.99).
+
+**Adam's bias correction**, the worked example:
+
+```python cell
+g1, b1, b2, lr = 0.5, 0.9, 0.999, 0.001
+m1, v1 = (1 - b1) * g1, (1 - b2) * g1**2
+corrected = lr * (m1 / (1 - b1)) / (np.sqrt(v1 / (1 - b2)) + 1e-8)
+uncorrected = lr * m1 / (np.sqrt(v1) + 1e-8)
+print(f"m1 = {m1}, v1 = {v1:.5f} | first step: corrected {corrected:.5f}, uncorrected {uncorrected:.5f} ({uncorrected / corrected:.2f}× too big)")
+
+w = torch.tensor([1.0], requires_grad=True)
+opt = torch.optim.Adam([w], lr=lr)
+(0.5 * w).sum().backward()                      # gradient 0.5
+opt.step()
+print(f"torch.optim.Adam first step: {1.0 - w.item():.5f}")
+```
+
+**Adam + L2 vs AdamW**: who actually gets decayed:
+
+```python cell
+def run_decay(cls, wd, steps=300, lr=0.01):
+    """1,000 weights with noisy gradients of scale 10 and 1,000 with scale 0.01, all starting at 1."""
+    gen = torch.Generator().manual_seed(0)
+    w = torch.ones(2000, requires_grad=True)
+    scale = torch.cat([torch.full((1000,), 10.0), torch.full((1000,), 0.01)])
+    opt = cls([w], lr=lr, weight_decay=wd)
+    for _ in range(steps):
+        w.grad = scale * torch.randn(2000, generator=gen)      # pure noise: no signal, only decay should pull
+        opt.step()
+    return w.detach()
+
+no_decay = run_decay(torch.optim.Adam, wd=0.0)
+for cls in [torch.optim.Adam, torch.optim.AdamW]:
+    shrink = no_decay - run_decay(cls, wd=0.1)
+    print(f"{cls.__name__:>5}(weight_decay=0.1): mean pull towards 0 after 300 steps | large-gradient weights {shrink[:1000].mean():.3f} | small-gradient weights {shrink[1000:].mean():.3f}")
+```
+
+- Same noise, with and without decay, so the difference is the decay's effect alone. AdamW pulls every weight towards 0 by the same amount, about $1 - (1 - \alpha\lambda)^{300} = 0.26$ of its value. Adam's L2 term is divided by $\sqrt{\hat v}$ like the rest of the gradient: weights with large gradients get almost no decay (0.03), and weights with tiny gradients are pulled all the way to zero (1.01, their whole starting value), as if the decay were the only gradient they had. The regularisation strength then depends on the gradient scale, which is not what `weight_decay=0.1` was meant to say.
+
+**Schedules**: what `torch.optim.lr_scheduler` produces over 100 steps:
+
+```python cell
+import matplotlib.pyplot as plt
+from torch.optim import lr_scheduler
+
+def lrs(make, steps=100, base=0.1):
+    opt = torch.optim.SGD([torch.zeros(1, requires_grad=True)], lr=base)
+    sched = make(opt)
+    out = []
+    for _ in range(steps):
+        out.append(opt.param_groups[0]["lr"])
+        opt.step()
+        sched.step()
+    return out
+
+warm = 10
+schedules = {
+    "step (×0.5 every 30)": lambda o: lr_scheduler.StepLR(o, step_size=30, gamma=0.5),
+    "exponential (×0.97)": lambda o: lr_scheduler.ExponentialLR(o, gamma=0.97),
+    "cosine": lambda o: lr_scheduler.CosineAnnealingLR(o, T_max=100),
+    "warmup 10 + cosine": lambda o: lr_scheduler.SequentialLR(o, [lr_scheduler.LinearLR(o, 0.1, 1.0, total_iters=warm), lr_scheduler.CosineAnnealingLR(o, T_max=100 - warm)], milestones=[warm]),
+    "one-cycle": lambda o: lr_scheduler.OneCycleLR(o, max_lr=0.1, total_steps=100),
+}
+fig, ax = plt.subplots(figsize=(6.4, 3.4))
+for (name, make), colour in zip(schedules.items(), ["C3", "C4", "C0", "C1", "C2"]):
+    values = lrs(make)
+    ax.plot(values, label=name, color=colour, lw=1.8)
+    print(f"{name:>22}: lr at step 0, 5, 25, 50, 99 = {[round(values[t], 4) for t in (0, 5, 25, 50, 99)]}")
+ax.set_xlabel("step")
+ax.set_ylabel("learning rate")
+ax.legend(fontsize=8)
+ax.set_title("Learning-rate schedules over 100 steps")
+plt.show()
+```
+
+- The cosine values at steps 25 and 50 are the worked example's 0.0854 and 0.05. Warmup starts at a tenth of the rate and climbs for 10 steps; one-cycle rises to its peak and then anneals to almost zero.
+
+**On a real network**: an MLP on handwritten digits with four optimizers:
+
+```python cell
+from sklearn.datasets import load_digits
+from sklearn.model_selection import train_test_split
+from torch import nn
+
+X, y = load_digits(return_X_y=True)
+X_tr, X_va, y_tr, y_va = train_test_split(X / 16.0, y, test_size=0.3, stratify=y, random_state=0)
+X_tr, X_va = torch.tensor(X_tr, dtype=torch.float32), torch.tensor(X_va, dtype=torch.float32)
+y_tr, y_va = torch.tensor(y_tr), torch.tensor(y_va)
+
+def train(make_opt, epochs=15, batch=64):
+    torch.manual_seed(0)
+    model = nn.Sequential(nn.Linear(64, 128), nn.ReLU(), nn.Linear(128, 10))
+    opt = make_opt(model.parameters())
+    gen = torch.Generator().manual_seed(0)
+    for _ in range(epochs):
+        for idx in torch.randperm(len(X_tr), generator=gen).split(batch):
+            loss = nn.functional.cross_entropy(model(X_tr[idx]), y_tr[idx])
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+    with torch.no_grad():
+        return nn.functional.cross_entropy(model(X_tr), y_tr).item(), (model(X_va).argmax(1) == y_va).float().mean().item()
+
+for name, make in {
+    "SGD lr 0.05": lambda p: torch.optim.SGD(p, lr=0.05),
+    "SGD + Nesterov 0.9, lr 0.05": lambda p: torch.optim.SGD(p, lr=0.05, momentum=0.9, nesterov=True),
+    "Adam lr 1e-3": lambda p: torch.optim.Adam(p, lr=1e-3),
+    "AdamW lr 1e-3, wd 0.01": lambda p: torch.optim.AdamW(p, lr=1e-3, weight_decay=0.01),
+}.items():
+    tr_loss, va_acc = train(make)
+    print(f"{name:>28}: train loss {tr_loss:.4f} | validation accuracy {va_acc:.3f}")
+```
+
+- Same network, same data order, 15 epochs. Plain SGD at 0.05 is still far from converged (train loss 0.556, 90.4%). Nesterov momentum at the same rate is the best here (0.069, 97.2%): momentum multiplies the effective step by up to 10. Adam and AdamW at their default rate land in between (94.8%); with 15 epochs and 1,257 images, weight decay 0.01 barely changes anything. On this problem a tuned SGD + momentum wins; Adam's advantage is that its default works almost everywhere without tuning.
+
+**The LR range test**: one short run with the rate growing exponentially:
+
+```python cell
+torch.manual_seed(0)
+model = nn.Sequential(nn.Linear(64, 128), nn.ReLU(), nn.Linear(128, 10))
+opt = torch.optim.SGD(model.parameters(), lr=1e-4, momentum=0.9)
+rates = np.geomspace(1e-4, 10, 120)
+gen = torch.Generator().manual_seed(1)
+losses, smooth = [], 0.0
+for i, lr in enumerate(rates):
+    for group in opt.param_groups:
+        group["lr"] = lr
+    idx = torch.randint(0, len(X_tr), (64,), generator=gen)
+    loss = nn.functional.cross_entropy(model(X_tr[idx]), y_tr[idx])
+    opt.zero_grad()
+    loss.backward()
+    opt.step()
+    smooth = 0.9 * smooth + 0.1 * loss.item()
+    losses.append(smooth / (1 - 0.9 ** (i + 1)))              # bias-corrected moving average
+    if not np.isfinite(losses[-1]) or losses[-1] > 4 * min(losses):
+        break
+best = rates[int(np.argmin(losses))]
+print(f"lowest smoothed loss at lr ≈ {best:.3f}; the loss blew up at lr ≈ {rates[len(losses) - 1]:.2f} | suggested lr ≈ {best / 10:.3f}–{best / 3:.3f}")
+fig, ax = plt.subplots(figsize=(6.4, 3.2))
+ax.plot(rates[: len(losses)], losses, color="C0")
+ax.set_xscale("log")
+ax.set_xlabel("learning rate (log scale)")
+ax.set_ylabel("smoothed loss")
+ax.set_title("LR range test: pick a rate below the minimum")
+plt.show()
+```
+
+- The loss falls slowly at tiny rates, fastest somewhere in the middle, and explodes when the rate is too big. The usual rule: take a rate somewhat below the point of lowest loss (between a tenth and a third of it), or use the minimum as the peak of a one-cycle schedule.
+
+## Applications & trade-offs
+
+- **AdamW + warmup + cosine** trains nearly every transformer, including LLMs (with $\beta_2 = 0.95$ for stability at scale). **SGD + Nesterov + step or cosine decay** remains common for ResNet-style CNNs on ImageNet.
+- **Adaptive methods** (Adam) converge fast with little tuning and handle sparse or badly scaled gradients; they use 2 extra numbers of memory per parameter (that's why the LLM module's 7B-parameter models need ~56 GB just for Adam's state in float32).
+- **SGD** uses less memory and sometimes generalises better, but needs a carefully tuned rate and schedule.
+- **Learning rate** matters more than the choice of optimizer: always tune it first, on a log scale.
+
+## Common mistakes
+
+<Callout type="warning" title="Calling scheduler.step() before optimizer.step()">
+
+Since PyTorch 1.1 the order is optimizer first, scheduler second. The other way round skips the first
+value of the schedule, and PyTorch warns:
+
+</Callout>
+
+```python cell
+opt = torch.optim.SGD([torch.zeros(1, requires_grad=True)], lr=0.1)
+sched = lr_scheduler.StepLR(opt, step_size=1, gamma=0.5)
+sched.step()
+opt.step()
+print("lr after the wrong order:", opt.param_groups[0]["lr"])
+```
+
+Fix: in each training step, `loss.backward(); optimizer.step(); scheduler.step()`.
+
+<Callout type="warning" title="Stepping a one-cycle schedule more times than it was built for">
+
+`OneCycleLR` (and cosine schedules defined by step count) need the exact number of steps,
+`epochs × len(loader)`. Getting it wrong either ends training mid-cycle or crashes:
+
+</Callout>
+
+```python cell raises
+opt = torch.optim.SGD([torch.zeros(1, requires_grad=True)], lr=0.1)
+sched = lr_scheduler.OneCycleLR(opt, max_lr=0.1, total_steps=10)
+for _ in range(11):
+    opt.step()
+    sched.step()
+```
+
+Fix: `OneCycleLR(opt, max_lr, epochs=epochs, steps_per_epoch=len(loader))`, stepped once per batch.
+
+<Callout type="warning" title="Reusing SGD's learning rate for Adam">
+
+Adam's steps are about $\alpha$ in size for every parameter, so rates that suit SGD (0.1) are far too
+large for it:
+
+</Callout>
+
+```python cell
+for lr in [1e-3, 1e-1, 1.0]:
+    tr_loss, va_acc = train(lambda p: torch.optim.Adam(p, lr=lr))
+    print(f"Adam lr {lr}: train loss {tr_loss:.4f}, validation accuracy {va_acc:.3f}")
+```
+
+At 0.1 this small network still trains (Adam's normalised steps are forgiving), but at 1.0 it collapses to chance level (10% on 10 digits). Deeper networks fall over much earlier. Fix: start Adam/AdamW around $10^{-3}$ (or $3 \cdot 10^{-4}$ for large models) and run a range test;
+start SGD around 0.01–0.1.
+
+<Callout type="warning" title="Expecting Adam's weight_decay to behave like AdamW's">
+
+`torch.optim.Adam(weight_decay=0.01)` is L2 regularisation through the adaptive scaling (cell 3), not
+decoupled weight decay. Papers that say "Adam with weight decay 0.1" almost always mean AdamW. Use
+`torch.optim.AdamW`.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: with momentum β = 0.9 and a constant gradient g, how big does the velocity get?">
+
+$v = g(1 + 0.9 + 0.81 + \dots) = g / (1 - 0.9) = 10g$: steps along a consistent slope become 10 times larger than plain SGD's.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why does Adam need bias correction, and when does it stop mattering?">
+
+$m$ and $v$ start at 0, so early averages are pulled towards 0 (by a factor $1 - \beta^t$). The correction undoes this; once $\beta^t \approx 0$ (after ~50 steps for $\beta_1 = 0.9$, a few thousand for $\beta_2 = 0.999$) it has no effect.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why warm up the learning rate when training a transformer with Adam?">
+
+At the start Adam's $\hat v$ is estimated from very few gradients and the weights are random, so full-size steps can be erratic and push the model into a bad region (or to NaN). A short linear warmup lets the statistics settle before the rate is large.
+
+</Reveal>
+
+## Say it in an interview
+
+> "SGD's learning rate is limited by the steepest direction, so ill-conditioned problems crawl. Momentum averages
+> gradients so oscillations cancel and consistent directions accelerate; RMSProp divides by a running RMS of the
+> gradient so each parameter gets its own step size; Adam combines both with bias correction for the zero
+> initialisation. AdamW decouples weight decay from the adaptive scaling, which matters because L2 inside Adam
+> barely regularises parameters with large gradients. In practice I use AdamW with linear warmup and cosine decay,
+> pick the peak rate with an LR range test, and tune the learning rate before anything else."
+
+<KeyTakeaways>
+
+- SGD's rate is capped by the steepest direction; momentum, RMSProp and Adam each fix part of that.
+- Adam = momentum + per-parameter scaling + bias correction; its steps are about $\alpha$ for every parameter.
+- AdamW applies weight decay directly to the weights; Adam's `weight_decay` is L2 through the scaling.
+- Warmup + cosine (or one-cycle) is the default schedule; step the scheduler after the optimizer.
+- Find the learning rate with a range test, on a log scale; it matters more than the optimizer.
+
+</KeyTakeaways>
+
+<References>
+
+- Diederik Kingma, Jimmy Ba, ["Adam: A Method for Stochastic Optimization"](https://arxiv.org/abs/1412.6980), ICLR (2015).
+- Ilya Loshchilov, Frank Hutter, ["Decoupled Weight Decay Regularization"](https://arxiv.org/abs/1711.05101) (AdamW), ICLR (2019), and ["SGDR: Stochastic Gradient Descent with Warm Restarts"](https://arxiv.org/abs/1608.03983) (cosine annealing), ICLR (2017).
+- Ilya Sutskever, James Martens, George Dahl, Geoffrey Hinton, ["On the importance of initialization and momentum in deep learning"](https://proceedings.mlr.press/v28/sutskever13.html), ICML (2013).
+- Leslie Smith, ["Cyclical Learning Rates for Training Neural Networks"](https://arxiv.org/abs/1506.01186) (the LR range test), WACV (2017).
+- Sebastian Ruder, ["An overview of gradient descent optimization algorithms"](https://www.ruder.io/optimizing-gradient-descent/) (2016); PyTorch, [`torch.optim`](https://pytorch.org/docs/stable/optim.html).
+
+</References>

@@ -1,0 +1,507 @@
+<svg role="img" aria-label="Figure: Elbow: inertia vs k; Silhouette vs k" style="width:100%;height:auto;max-width:732px" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 549.05 237.926906" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="k-means-clustering-c4-1-figure_1">
+  <g id="k-means-clustering-c4-1-patch_1">
+   <path d="M 0 237.926906 
+L 549.05 237.926906 
+L 549.05 -0 
+L 0 -0 
+L 0 237.926906 
+z
+" style="fill: none"/>
+  </g>
+  <g id="k-means-clustering-c4-1-axes_1">
+   <g id="k-means-clustering-c4-1-patch_2">
+    <path d="M 39.65 199.726125 
+L 267.922727 199.726125 
+L 267.922727 22.318125 
+L 39.65 22.318125 
+L 39.65 199.726125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="k-means-clustering-c4-1-matplotlib.axis_1">
+    <g id="k-means-clustering-c4-1-xtick_1">
+     <g id="k-means-clustering-c4-1-line2d_1">
+      <path d="M 50.026033 199.726125 
+L 50.026033 22.318125 
+" clip-path="url(#k-means-clustering-c4-1-pd6c19995a0)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-means-clustering-c4-1-line2d_2">
+      <defs>
+       <path id="k-means-clustering-c4-1-mb1acc0306a" d="M 0 0 
+L 0 3.5 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#k-means-clustering-c4-1-mb1acc0306a" x="50.026033" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-means-clustering-c4-1-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="50.026033" y="214.323781" transform="rotate(-0 50.026033 214.323781)">2</text>
+     </g>
+    </g>
+    <g id="k-means-clustering-c4-1-xtick_2">
+     <g id="k-means-clustering-c4-1-line2d_3">
+      <path d="M 84.61281 199.726125 
+L 84.61281 22.318125 
+" clip-path="url(#k-means-clustering-c4-1-pd6c19995a0)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-means-clustering-c4-1-line2d_4">
+      <g>
+       <use xlink:href="#k-means-clustering-c4-1-mb1acc0306a" x="84.61281" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-means-clustering-c4-1-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="84.61281" y="214.323781" transform="rotate(-0 84.61281 214.323781)">3</text>
+     </g>
+    </g>
+    <g id="k-means-clustering-c4-1-xtick_3">
+     <g id="k-means-clustering-c4-1-line2d_5">
+      <path d="M 119.199587 199.726125 
+L 119.199587 22.318125 
+" clip-path="url(#k-means-clustering-c4-1-pd6c19995a0)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-means-clustering-c4-1-line2d_6">
+      <g>
+       <use xlink:href="#k-means-clustering-c4-1-mb1acc0306a" x="119.199587" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-means-clustering-c4-1-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="119.199587" y="214.323781" transform="rotate(-0 119.199587 214.323781)">4</text>
+     </g>
+    </g>
+    <g id="k-means-clustering-c4-1-xtick_4">
+     <g id="k-means-clustering-c4-1-line2d_7">
+      <path d="M 153.786364 199.726125 
+L 153.786364 22.318125 
+" clip-path="url(#k-means-clustering-c4-1-pd6c19995a0)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-means-clustering-c4-1-line2d_8">
+      <g>
+       <use xlink:href="#k-means-clustering-c4-1-mb1acc0306a" x="153.786364" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-means-clustering-c4-1-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="153.786364" y="214.323781" transform="rotate(-0 153.786364 214.323781)">5</text>
+     </g>
+    </g>
+    <g id="k-means-clustering-c4-1-xtick_5">
+     <g id="k-means-clustering-c4-1-line2d_9">
+      <path d="M 188.37314 199.726125 
+L 188.37314 22.318125 
+" clip-path="url(#k-means-clustering-c4-1-pd6c19995a0)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-means-clustering-c4-1-line2d_10">
+      <g>
+       <use xlink:href="#k-means-clustering-c4-1-mb1acc0306a" x="188.37314" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-means-clustering-c4-1-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="188.37314" y="214.323781" transform="rotate(-0 188.37314 214.323781)">6</text>
+     </g>
+    </g>
+    <g id="k-means-clustering-c4-1-xtick_6">
+     <g id="k-means-clustering-c4-1-line2d_11">
+      <path d="M 222.959917 199.726125 
+L 222.959917 22.318125 
+" clip-path="url(#k-means-clustering-c4-1-pd6c19995a0)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-means-clustering-c4-1-line2d_12">
+      <g>
+       <use xlink:href="#k-means-clustering-c4-1-mb1acc0306a" x="222.959917" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-means-clustering-c4-1-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="222.959917" y="214.323781" transform="rotate(-0 222.959917 214.323781)">7</text>
+     </g>
+    </g>
+    <g id="k-means-clustering-c4-1-xtick_7">
+     <g id="k-means-clustering-c4-1-line2d_13">
+      <path d="M 257.546694 199.726125 
+L 257.546694 22.318125 
+" clip-path="url(#k-means-clustering-c4-1-pd6c19995a0)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-means-clustering-c4-1-line2d_14">
+      <g>
+       <use xlink:href="#k-means-clustering-c4-1-mb1acc0306a" x="257.546694" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-means-clustering-c4-1-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="257.546694" y="214.323781" transform="rotate(-0 257.546694 214.323781)">8</text>
+     </g>
+    </g>
+    <g id="k-means-clustering-c4-1-text_8">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="153.786364" y="228.324562" transform="rotate(-0 153.786364 228.324562)">k</text>
+    </g>
+   </g>
+   <g id="k-means-clustering-c4-1-matplotlib.axis_2">
+    <g id="k-means-clustering-c4-1-ytick_1">
+     <g id="k-means-clustering-c4-1-line2d_15">
+      <path d="M 39.65 166.706925 
+L 267.922727 166.706925 
+" clip-path="url(#k-means-clustering-c4-1-pd6c19995a0)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-means-clustering-c4-1-line2d_16">
+      <defs>
+       <path id="k-means-clustering-c4-1-m1d6ed24c6e" d="M 0 0 
+L -3.5 0 
+" style="stroke: var(--muted); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#k-means-clustering-c4-1-m1d6ed24c6e" x="39.65" y="166.706925" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-means-clustering-c4-1-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="32.65" y="170.505753" transform="rotate(-0 32.65 170.505753)">1000</text>
+     </g>
+    </g>
+    <g id="k-means-clustering-c4-1-ytick_2">
+     <g id="k-means-clustering-c4-1-line2d_17">
+      <path d="M 39.65 130.372617 
+L 267.922727 130.372617 
+" clip-path="url(#k-means-clustering-c4-1-pd6c19995a0)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-means-clustering-c4-1-line2d_18">
+      <g>
+       <use xlink:href="#k-means-clustering-c4-1-m1d6ed24c6e" x="39.65" y="130.372617" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-means-clustering-c4-1-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="32.65" y="134.171445" transform="rotate(-0 32.65 134.171445)">2000</text>
+     </g>
+    </g>
+    <g id="k-means-clustering-c4-1-ytick_3">
+     <g id="k-means-clustering-c4-1-line2d_19">
+      <path d="M 39.65 94.038309 
+L 267.922727 94.038309 
+" clip-path="url(#k-means-clustering-c4-1-pd6c19995a0)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-means-clustering-c4-1-line2d_20">
+      <g>
+       <use xlink:href="#k-means-clustering-c4-1-m1d6ed24c6e" x="39.65" y="94.038309" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-means-clustering-c4-1-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="32.65" y="97.837137" transform="rotate(-0 32.65 97.837137)">3000</text>
+     </g>
+    </g>
+    <g id="k-means-clustering-c4-1-ytick_4">
+     <g id="k-means-clustering-c4-1-line2d_21">
+      <path d="M 39.65 57.704001 
+L 267.922727 57.704001 
+" clip-path="url(#k-means-clustering-c4-1-pd6c19995a0)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-means-clustering-c4-1-line2d_22">
+      <g>
+       <use xlink:href="#k-means-clustering-c4-1-m1d6ed24c6e" x="39.65" y="57.704001" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-means-clustering-c4-1-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="32.65" y="61.502829" transform="rotate(-0 32.65 61.502829)">4000</text>
+     </g>
+    </g>
+   </g>
+   <g id="k-means-clustering-c4-1-line2d_23">
+    <path d="M 50.026033 30.382125 
+L 84.61281 131.607337 
+L 119.199587 184.755879 
+L 153.786364 186.715254 
+L 188.37314 188.484184 
+L 222.959917 190.063578 
+L 257.546694 191.662125 
+" clip-path="url(#k-means-clustering-c4-1-pd6c19995a0)" style="fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="k-means-clustering-c4-1-mee49a13921" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: var(--accent)"/>
+    </defs>
+    <g clip-path="url(#k-means-clustering-c4-1-pd6c19995a0)">
+     <use xlink:href="#k-means-clustering-c4-1-mee49a13921" x="50.026033" y="30.382125" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#k-means-clustering-c4-1-mee49a13921" x="84.61281" y="131.607337" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#k-means-clustering-c4-1-mee49a13921" x="119.199587" y="184.755879" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#k-means-clustering-c4-1-mee49a13921" x="153.786364" y="186.715254" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#k-means-clustering-c4-1-mee49a13921" x="188.37314" y="188.484184" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#k-means-clustering-c4-1-mee49a13921" x="222.959917" y="190.063578" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#k-means-clustering-c4-1-mee49a13921" x="257.546694" y="191.662125" style="fill: var(--accent); stroke: var(--accent)"/>
+    </g>
+   </g>
+   <g id="k-means-clustering-c4-1-patch_3">
+    <path d="M 39.65 199.726125 
+L 39.65 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="k-means-clustering-c4-1-patch_4">
+    <path d="M 267.922727 199.726125 
+L 267.922727 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="k-means-clustering-c4-1-patch_5">
+    <path d="M 39.65 199.726125 
+L 267.922727 199.726125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="k-means-clustering-c4-1-patch_6">
+    <path d="M 39.65 22.318125 
+L 267.922727 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="k-means-clustering-c4-1-text_13">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="153.786364" y="16.318125" transform="rotate(-0 153.786364 16.318125)">Elbow: inertia vs k</text>
+   </g>
+  </g>
+  <g id="k-means-clustering-c4-1-axes_2">
+   <g id="k-means-clustering-c4-1-patch_7">
+    <path d="M 313.577273 199.726125 
+L 541.85 199.726125 
+L 541.85 22.318125 
+L 313.577273 22.318125 
+L 313.577273 199.726125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="k-means-clustering-c4-1-matplotlib.axis_3">
+    <g id="k-means-clustering-c4-1-xtick_8">
+     <g id="k-means-clustering-c4-1-line2d_24">
+      <path d="M 323.953306 199.726125 
+L 323.953306 22.318125 
+" clip-path="url(#k-means-clustering-c4-1-p8067f93a21)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-means-clustering-c4-1-line2d_25">
+      <g>
+       <use xlink:href="#k-means-clustering-c4-1-mb1acc0306a" x="323.953306" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-means-clustering-c4-1-text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="323.953306" y="214.323781" transform="rotate(-0 323.953306 214.323781)">2</text>
+     </g>
+    </g>
+    <g id="k-means-clustering-c4-1-xtick_9">
+     <g id="k-means-clustering-c4-1-line2d_26">
+      <path d="M 358.540083 199.726125 
+L 358.540083 22.318125 
+" clip-path="url(#k-means-clustering-c4-1-p8067f93a21)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-means-clustering-c4-1-line2d_27">
+      <g>
+       <use xlink:href="#k-means-clustering-c4-1-mb1acc0306a" x="358.540083" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-means-clustering-c4-1-text_15">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="358.540083" y="214.323781" transform="rotate(-0 358.540083 214.323781)">3</text>
+     </g>
+    </g>
+    <g id="k-means-clustering-c4-1-xtick_10">
+     <g id="k-means-clustering-c4-1-line2d_28">
+      <path d="M 393.12686 199.726125 
+L 393.12686 22.318125 
+" clip-path="url(#k-means-clustering-c4-1-p8067f93a21)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-means-clustering-c4-1-line2d_29">
+      <g>
+       <use xlink:href="#k-means-clustering-c4-1-mb1acc0306a" x="393.12686" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-means-clustering-c4-1-text_16">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="393.12686" y="214.323781" transform="rotate(-0 393.12686 214.323781)">4</text>
+     </g>
+    </g>
+    <g id="k-means-clustering-c4-1-xtick_11">
+     <g id="k-means-clustering-c4-1-line2d_30">
+      <path d="M 427.713636 199.726125 
+L 427.713636 22.318125 
+" clip-path="url(#k-means-clustering-c4-1-p8067f93a21)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-means-clustering-c4-1-line2d_31">
+      <g>
+       <use xlink:href="#k-means-clustering-c4-1-mb1acc0306a" x="427.713636" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-means-clustering-c4-1-text_17">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="427.713636" y="214.323781" transform="rotate(-0 427.713636 214.323781)">5</text>
+     </g>
+    </g>
+    <g id="k-means-clustering-c4-1-xtick_12">
+     <g id="k-means-clustering-c4-1-line2d_32">
+      <path d="M 462.300413 199.726125 
+L 462.300413 22.318125 
+" clip-path="url(#k-means-clustering-c4-1-p8067f93a21)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-means-clustering-c4-1-line2d_33">
+      <g>
+       <use xlink:href="#k-means-clustering-c4-1-mb1acc0306a" x="462.300413" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-means-clustering-c4-1-text_18">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="462.300413" y="214.323781" transform="rotate(-0 462.300413 214.323781)">6</text>
+     </g>
+    </g>
+    <g id="k-means-clustering-c4-1-xtick_13">
+     <g id="k-means-clustering-c4-1-line2d_34">
+      <path d="M 496.88719 199.726125 
+L 496.88719 22.318125 
+" clip-path="url(#k-means-clustering-c4-1-p8067f93a21)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-means-clustering-c4-1-line2d_35">
+      <g>
+       <use xlink:href="#k-means-clustering-c4-1-mb1acc0306a" x="496.88719" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-means-clustering-c4-1-text_19">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="496.88719" y="214.323781" transform="rotate(-0 496.88719 214.323781)">7</text>
+     </g>
+    </g>
+    <g id="k-means-clustering-c4-1-xtick_14">
+     <g id="k-means-clustering-c4-1-line2d_36">
+      <path d="M 531.473967 199.726125 
+L 531.473967 22.318125 
+" clip-path="url(#k-means-clustering-c4-1-p8067f93a21)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-means-clustering-c4-1-line2d_37">
+      <g>
+       <use xlink:href="#k-means-clustering-c4-1-mb1acc0306a" x="531.473967" y="199.726125" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-means-clustering-c4-1-text_20">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="531.473967" y="214.323781" transform="rotate(-0 531.473967 214.323781)">8</text>
+     </g>
+    </g>
+    <g id="k-means-clustering-c4-1-text_21">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="427.713636" y="228.324562" transform="rotate(-0 427.713636 228.324562)">k</text>
+    </g>
+   </g>
+   <g id="k-means-clustering-c4-1-matplotlib.axis_4">
+    <g id="k-means-clustering-c4-1-ytick_5">
+     <g id="k-means-clustering-c4-1-line2d_38">
+      <path d="M 313.577273 169.478023 
+L 541.85 169.478023 
+" clip-path="url(#k-means-clustering-c4-1-p8067f93a21)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-means-clustering-c4-1-line2d_39">
+      <g>
+       <use xlink:href="#k-means-clustering-c4-1-m1d6ed24c6e" x="313.577273" y="169.478023" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-means-clustering-c4-1-text_22">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="306.577273" y="173.276851" transform="rotate(-0 306.577273 173.276851)">0.4</text>
+     </g>
+    </g>
+    <g id="k-means-clustering-c4-1-ytick_6">
+     <g id="k-means-clustering-c4-1-line2d_40">
+      <path d="M 313.577273 129.72431 
+L 541.85 129.72431 
+" clip-path="url(#k-means-clustering-c4-1-p8067f93a21)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-means-clustering-c4-1-line2d_41">
+      <g>
+       <use xlink:href="#k-means-clustering-c4-1-m1d6ed24c6e" x="313.577273" y="129.72431" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-means-clustering-c4-1-text_23">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="306.577273" y="133.523138" transform="rotate(-0 306.577273 133.523138)">0.5</text>
+     </g>
+    </g>
+    <g id="k-means-clustering-c4-1-ytick_7">
+     <g id="k-means-clustering-c4-1-line2d_42">
+      <path d="M 313.577273 89.970598 
+L 541.85 89.970598 
+" clip-path="url(#k-means-clustering-c4-1-p8067f93a21)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-means-clustering-c4-1-line2d_43">
+      <g>
+       <use xlink:href="#k-means-clustering-c4-1-m1d6ed24c6e" x="313.577273" y="89.970598" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-means-clustering-c4-1-text_24">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="306.577273" y="93.769426" transform="rotate(-0 306.577273 93.769426)">0.6</text>
+     </g>
+    </g>
+    <g id="k-means-clustering-c4-1-ytick_8">
+     <g id="k-means-clustering-c4-1-line2d_44">
+      <path d="M 313.577273 50.216885 
+L 541.85 50.216885 
+" clip-path="url(#k-means-clustering-c4-1-p8067f93a21)" style="fill: none; stroke: var(--rule); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="k-means-clustering-c4-1-line2d_45">
+      <g>
+       <use xlink:href="#k-means-clustering-c4-1-m1d6ed24c6e" x="313.577273" y="50.216885" style="fill: var(--muted); stroke: var(--muted); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k-means-clustering-c4-1-text_25">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: var(--ink)" x="306.577273" y="54.015713" transform="rotate(-0 306.577273 54.015713)">0.7</text>
+     </g>
+    </g>
+   </g>
+   <g id="k-means-clustering-c4-1-line2d_46">
+    <path d="M 323.953306 78.939648 
+L 358.540083 70.568311 
+L 393.12686 30.382125 
+L 427.713636 71.587553 
+L 462.300413 117.745408 
+L 496.88719 154.831128 
+L 531.473967 191.662125 
+" clip-path="url(#k-means-clustering-c4-1-p8067f93a21)" style="fill: none; stroke: var(--medium); stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="k-means-clustering-c4-1-md59ae46916" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: var(--medium)"/>
+    </defs>
+    <g clip-path="url(#k-means-clustering-c4-1-p8067f93a21)">
+     <use xlink:href="#k-means-clustering-c4-1-md59ae46916" x="323.953306" y="78.939648" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#k-means-clustering-c4-1-md59ae46916" x="358.540083" y="70.568311" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#k-means-clustering-c4-1-md59ae46916" x="393.12686" y="30.382125" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#k-means-clustering-c4-1-md59ae46916" x="427.713636" y="71.587553" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#k-means-clustering-c4-1-md59ae46916" x="462.300413" y="117.745408" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#k-means-clustering-c4-1-md59ae46916" x="496.88719" y="154.831128" style="fill: var(--medium); stroke: var(--medium)"/>
+     <use xlink:href="#k-means-clustering-c4-1-md59ae46916" x="531.473967" y="191.662125" style="fill: var(--medium); stroke: var(--medium)"/>
+    </g>
+   </g>
+   <g id="k-means-clustering-c4-1-patch_8">
+    <path d="M 313.577273 199.726125 
+L 313.577273 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="k-means-clustering-c4-1-patch_9">
+    <path d="M 541.85 199.726125 
+L 541.85 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="k-means-clustering-c4-1-patch_10">
+    <path d="M 313.577273 199.726125 
+L 541.85 199.726125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="k-means-clustering-c4-1-patch_11">
+    <path d="M 313.577273 22.318125 
+L 541.85 22.318125 
+" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="k-means-clustering-c4-1-text_26">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: var(--ink)" x="427.713636" y="16.318125" transform="rotate(-0 427.713636 16.318125)">Silhouette vs k</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="k-means-clustering-c4-1-pd6c19995a0">
+   <rect x="39.65" y="22.318125" width="228.272727" height="177.408"/>
+  </clipPath>
+  <clipPath id="k-means-clustering-c4-1-p8067f93a21">
+   <rect x="313.577273" y="22.318125" width="228.272727" height="177.408"/>
+  </clipPath>
+ </defs>
+</svg>

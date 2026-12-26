@@ -1,0 +1,103 @@
+{
+  "module": "ml",
+  "lesson": "k-means-clustering",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "e9d1bd83e55553f3",
+      "stdout": "inertia per iteration: [8616.6 1737.2  504.1  503.3]\nours 503.25 | scikit-learn 503.25 | same centroids: True\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.71,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "25b268c4b0dafc24",
+      "stdout": "final centroids: [2. 9.] | assignments: [0 0 0 1 1 1] | inertia per step: [150.    27.28   4.  ]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "dd18c63f19ab491c",
+      "stdout": "random init, 1 run:  best 613 | median 1175 | worst 3336\nk-means++, 1 run:    best 613 | median 644 | worst 684\nk-means++, n_init=10: 613\nshare of single random runs stuck above the best by >5%: 94%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.48,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "5bbe2f19d67fb918",
+      "stdout": "k:           [2, 3, 4, 5, 6, 7, 8]\ninertia:     [4752. 1966.  503.  449.  401.  357.  313.]\nsilhouette:  [0.628 0.649 0.75  0.646 0.53  0.437 0.344]\n",
+      "result": null,
+      "images": [
+        "cell-04-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.21,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "a484c97b06ff33a5",
+      "stdout": "original                        ARI vs true blobs 1.000\nfeature 2 × 100                 ARI vs true blobs 0.930\nfeature 2 × 100, standardised   ARI vs true blobs 1.000\ntwo moons                       ARI 0.274\nstretched blobs                 ARI 0.577\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.14,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "1f88cdb77d36e614",
+      "stdout": "KMeans inertia 353,550 | MiniBatchKMeans 354,309 (+0.21%)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.61,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "3f8b799e472f41bd",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "ValueError: n_samples=6 should be >= n_clusters=10.",
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "f7335a1a3db653ca",
+      "stdout": "same label in both runs: 0% of points | adjusted Rand index: 1.000\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    }
+  ]
+}

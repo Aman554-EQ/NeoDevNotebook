@@ -1,0 +1,387 @@
+{
+  "module": "ml",
+  "lesson": "lab-house-prices-from-scratch",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "d347d4880be91a30",
+      "stdout": "numpy 2.5.4 | pandas 3.1.1 | scikit-learn 1.9.1\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.39,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "124ded7b9be96746",
+      "stdout": "",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "area_m2",
+          "bedrooms",
+          "age_years",
+          "distance_km",
+          "neighbourhood",
+          "condition",
+          "garage",
+          "price"
+        ],
+        "index": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "115.0",
+            "2",
+            "60",
+            "22.4",
+            "Docklands",
+            "fair",
+            "False",
+            "97000.0"
+          ],
+          [
+            "128.0",
+            "5",
+            "32",
+            "15.2",
+            "Hillcrest",
+            "good",
+            "False",
+            "160000.0"
+          ],
+          [
+            "104.0",
+            "3",
+            "46",
+            "2.5",
+            "Docklands",
+            "fair",
+            "True",
+            "130000.0"
+          ],
+          [
+            "84.0",
+            "3",
+            "18",
+            "2.2",
+            "Riverside",
+            "poor",
+            "True",
+            "157000.0"
+          ],
+          [
+            "98.0",
+            "3",
+            "7",
+            "1.2",
+            "Riverside",
+            "excellent",
+            "True",
+            "212000.0"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "a54dbc17be1f87bd",
+      "stdout": "(1500, 8) | missing values: 0\n{'Riverside': 436, 'Hillcrest': 421, 'Docklands': 374, 'Old Town': 269}\n",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "area_m2",
+          "bedrooms",
+          "age_years",
+          "distance_km",
+          "price"
+        ],
+        "index": [
+          "count",
+          "mean",
+          "std",
+          "min",
+          "25%",
+          "50%",
+          "75%",
+          "max"
+        ],
+        "rows": [
+          [
+            "1500.0",
+            "1500.0",
+            "1500.0",
+            "1500.0",
+            "1500.0"
+          ],
+          [
+            "119.69",
+            "3.14",
+            "39.59",
+            "7.26",
+            "171982.67"
+          ],
+          [
+            "42.77",
+            "1.29",
+            "23.33",
+            "6.75",
+            "138801.08"
+          ],
+          [
+            "40.0",
+            "1.0",
+            "0.0",
+            "0.5",
+            "44000.0"
+          ],
+          [
+            "89.75",
+            "2.0",
+            "20.0",
+            "2.5",
+            "112750.0"
+          ],
+          [
+            "112.0",
+            "3.0",
+            "39.0",
+            "5.1",
+            "148000.0"
+          ],
+          [
+            "142.0",
+            "4.0",
+            "60.0",
+            "9.7",
+            "206000.0"
+          ],
+          [
+            "310.0",
+            "7.0",
+            "80.0",
+            "35.0",
+            "3060000.0"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "10b1f7a4be72c8ac",
+      "stdout": "price per m²: median $1,314, 99.5th percentile $2,966, max $23,359\n",
+      "result": null,
+      "images": [
+        "cell-04-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.05,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "3ed9e030e415daa6",
+      "stdout": "flagged as data-entry errors: 6 rows\n      area_m2 neighbourhood     price\n125     131.0     Riverside  3.06e+06\n173     109.0     Riverside  1.54e+06\n681     102.0     Riverside  1.17e+06\n772     194.0     Riverside  2.39e+06\n917     136.0     Hillcrest  1.91e+06\n1031    103.0     Hillcrest  1.42e+06\ntrain 896 | validation 299 | test 299\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.07,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "bc4a2dfc2a2ff72e",
+      "stdout": "baseline 'predict the training median $147,000': validation RMSE $78,632 | MAE $57,749\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "9424a9f6e73f32c9",
+      "stdout": "from scratch: [ 54.95   0.75 -14.35 -29.31   5.2 ] 164.7\nscikit-learn: [ 54.95   0.75 -14.35 -29.31   5.2 ] 164.7\nvalidation RMSE $40,641 | MAE $30,799\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.06,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "13e19767c47e786a",
+      "stdout": "lr = 0.003: cost after 200 steps = 5237\nlr = 0.03 : cost after 200 steps = 706\nlr = 0.3  : cost after 200 steps = 690.9\nlr = 1.0  : cost after 200 steps = 690.9\nlr = 1.6  : cost after 200 steps = 1.247e+116\n",
+      "result": null,
+      "images": [
+        "cell-08-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.03,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "b2f623157840709c",
+      "stdout": "more features: validation RMSE $27,084 | MAE $19,955\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.04,
+      "device": "cpu"
+    },
+    {
+      "index": 10,
+      "hash": "7b5b66bf872372f4",
+      "stdout": "log target:    validation RMSE $22,164 | MAE $16,290\n",
+      "result": null,
+      "images": [
+        "cell-10-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.1,
+      "device": "cpu"
+    },
+    {
+      "index": 11,
+      "hash": "68415075e4d59e66",
+      "stdout": "",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "model",
+          "features",
+          "non-zero",
+          "validation RMSE ($)"
+        ],
+        "index": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "rows": [
+          [
+            "step 10: log target, no interactions",
+            "11",
+            "11",
+            "22164"
+          ],
+          [
+            "interactions, no penalty",
+            "77",
+            "76",
+            "22910"
+          ],
+          [
+            "interactions + ridge α=0.1",
+            "77",
+            "74",
+            "22896"
+          ],
+          [
+            "interactions + ridge α=1",
+            "77",
+            "74",
+            "22815"
+          ],
+          [
+            "interactions + ridge α=10",
+            "77",
+            "74",
+            "22591"
+          ],
+          [
+            "interactions + ridge α=100",
+            "77",
+            "74",
+            "23788"
+          ],
+          [
+            "interactions + lasso α=0.0003",
+            "77",
+            "62",
+            "22466"
+          ],
+          [
+            "interactions + lasso α=0.001",
+            "77",
+            "43",
+            "22371"
+          ],
+          [
+            "interactions + lasso α=0.003",
+            "77",
+            "29",
+            "22385"
+          ],
+          [
+            "interactions + lasso α=0.01",
+            "77",
+            "16",
+            "23701"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 0.2,
+      "device": "cpu"
+    },
+    {
+      "index": 12,
+      "hash": "e18c65ad949bfd62",
+      "stdout": "chosen on validation: step 10: log target, no interactions (RMSE $22,164)\nlargest validation misses:\n      area_m2  age_years  distance_km neighbourhood  condition     price      pred  pct_error\n294     124.0         73         13.0     Riverside       good   84000.0  112784.0       34.0\n1405    176.0         57          5.0     Docklands  excellent  152000.0  203615.0       34.0\n336     168.0         70          2.0     Hillcrest       fair  182000.0  243634.0       34.0\n249      96.0         75          1.0      Old Town       poor  226000.0  152819.0      -32.0\n\nTEST (once): RMSE $21,507 | MAE $15,371 | median error 7.8% | 90% of estimates within 19.7%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 13,
+      "hash": "b32bcd1abdf4fd1e",
+      "stdout": "vs Riverside, and per condition grade (%):\nhood__neighbourhood_Old Town     19.7\nhood__neighbourhood_Hillcrest    10.5\nhood__neighbourhood_Docklands    -7.4\ncond__condition                   6.4\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

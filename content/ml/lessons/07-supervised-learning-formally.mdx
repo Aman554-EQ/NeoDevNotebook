@@ -1,0 +1,373 @@
+---
+title: Supervised learning, formally
+summary: The recipe behind every supervised model, made precise. Hypothesis class, loss and cost, empirical risk minimisation, the generalisation gap, model capacity, and four ways to fit the same linear model (closed form, gradient descent, PyTorch, scikit-learn) that all agree.
+estimatedMinutes: 30
+difficulty: simple
+section: Foundations
+hardware: cpu
+objectives:
+  - Name the three parts of every supervised learner (model, loss, optimizer) and the choice behind each
+  - Distinguish loss from cost, and empirical risk from true risk
+  - Explain empirical risk minimisation and why the training error underestimates the error on new data
+  - Relate model capacity to underfitting and overfitting with train and test errors
+  - Fit one linear model four ways (normal equation, NumPy gradient descent, PyTorch, scikit-learn) and get the same answer
+prerequisites:
+  - The training vocabulary
+tags: [supervised-learning, erm, generalisation, capacity, linear-regression, recipe]
+---
+
+## Analogy
+
+A tailor making a suit. The **hypothesis class** is every suit the tailor knows how to sew (a
+simple tailor: only straight cuts; a master: thousands of patterns). The **loss** is how badly a
+suit fits when you try it on. **Training** is adjusting the measurements until the fit is good.
+
+The catch: you'll wear the suit walking, sitting and climbing stairs, not just standing still at the
+fitting. A suit tailored to fit perfectly in one exact pose may be terrible in every other. Fitting
+the training data is easy; fitting **new** data is the actual goal. The gap between the two is the
+**generalisation gap**.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Hypothesis class** (model family) $\mathcal{H}$: the set of functions the model can represent, e.g. all lines $f(x) = wx + b$.
+- **Hypothesis** $f_\theta \in \mathcal{H}$: one specific function, picked by its parameters $\theta$.
+- **Loss** $L(\hat{y}, y)$: the error on **one** example. **Cost** $J(\theta)$: the **average** loss over the training set. (Many people say "loss" for both.)
+- **Empirical risk**: the cost on the training data. **True risk** (expected risk): the average loss over all data the model will ever see, which we can't compute and estimate with a test set.
+- **Empirical risk minimisation (ERM)**: choose $\theta$ that minimises the empirical risk. Every supervised method is ERM plus choices.
+- **Generalisation gap**: true risk minus empirical risk, estimated as test error minus training error.
+- **Capacity**: how complex the functions in $\mathcal{H}$ can be. Too little → **underfitting** (high training error). Too much → **overfitting** (low training error, high test error).
+- **Inductive bias**: the assumptions built into the model family (a line assumes a straight trend). There is no model that is best for every problem (the "no free lunch" theorem); the right bias is problem-specific.
+
+</Callout>
+
+Every supervised method is three choices:
+
+| Choice        | Question it answers                 | Examples                                                  |
+| ------------- | ----------------------------------- | --------------------------------------------------------- |
+| **Model**     | which functions can we represent?   | linear, polynomial, tree, neural network                  |
+| **Loss**      | how do we score a wrong prediction? | squared error, absolute error, cross-entropy, hinge       |
+| **Optimizer** | how do we find good parameters?     | closed form, gradient descent, Adam, greedy tree building |
+
+## See it
+
+<RecipeViz />
+
+## The formulas
+
+<Formula title="True risk, empirical risk, and the gap between them">
+
+$$
+R(f) = \mathbb{E}_{(x, y) \sim \mathcal{D}}\big[L(f(x), y)\big],
+\qquad
+\hat{R}_n(f) = \frac{1}{n}\sum_{i=1}^{n} L\big(f(x^{(i)}), y^{(i)}\big),
+\qquad
+\text{gap} = R(\hat{f}) - \hat{R}_n(\hat{f})
+$$
+
+<InPlainWords>
+
+- $\mathcal{D}$ is the (unknown) process that generates real data. $R(f)$ is the model's average loss on all of it: what we care about.
+- $\hat{R}_n(f)$ is the average loss on our $n$ training examples: what we can compute.
+- ERM picks $\hat{f}$ by minimising $\hat{R}_n$. Because $\hat{f}$ was chosen to do well on _these_ $n$ points, $\hat{R}_n(\hat{f})$ is optimistic. The gap is how optimistic.
+- A test set, unseen during training, gives an unbiased estimate of $R(\hat{f})$.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Linear regression's cost and its closed-form solution">
+
+$$
+J(w, b) = \frac{1}{n}\sum_{i=1}^{n}\big(w^\top x^{(i)} + b - y^{(i)}\big)^2,
+\qquad
+\hat{\theta} = (X_1^\top X_1)^{-1} X_1^\top y
+$$
+
+<InPlainWords>
+
+- $J$ is the mean squared error of a linear model, the cost every recipe below minimises.
+- $X_1$ is $X$ with a column of 1s added, so the bias $b$ becomes one more weight in $\hat{\theta}$.
+- Setting the gradient of $J$ to zero gives this formula (the **normal equation**): an exact answer in one step. It costs about $O(d^3)$, fine for hundreds of features, too slow for millions, which is when gradient descent wins. Lesson 08 derives it.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="a memoriser versus a line">
+
+Training data: $(1, 3), (2, 5), (3, 7), (4, 9.4)$. New (test) points: $(2.5, 6.1)$ and $(3.5, 7.9)$.
+
+- **Memoriser**: "predict the $y$ of the nearest training $x$." Training error: exactly 0.
+  On the test points it predicts 5 (nearest $x = 2$) and 7 (nearest $x = 3$): squared errors $1.21$
+  and $0.81$, **test MSE = 1.01**.
+- **Line** $\hat{y} = 2x + 1$: training errors $0, 0, 0, 0.4$, so **train MSE = 0.04**. Test
+  predictions $6$ and $8$: squared errors $0.01$ and $0.01$, **test MSE = 0.01**.
+
+The memoriser wins on training data and loses badly on new data. Its gap is 1.01; the line's is −0.03
+(test happened to be slightly easier). Lower training error is not the goal. Cell 7 runs this.
+
+</WorkedExample>
+
+## Algorithm
+
+The supervised-learning recipe:
+
+1. **Choose the model family** from what you know about the problem (linear trend? interactions? images?).
+2. **Choose the loss** from the noise and the cost of errors (squared error for Gaussian noise; absolute error if outliers shouldn't dominate; cross-entropy for classes).
+3. **Choose the optimizer**: closed form if one exists and fits in memory; otherwise gradient descent or a variant.
+4. **Minimise the cost on training data** (ERM).
+5. **Estimate the true risk on held-out data**; compare with the training error to diagnose under- or overfitting.
+6. **Adjust capacity** (features, model size, regularisation) using the validation set, then test once.
+
+## Code
+
+**The data**: 12 noisy training points around $y = 2x + 1$, and 1,000 test points from the same process.
+
+```python cell
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(3)
+def sample(n):
+    x = rng.uniform(0, 1, n)
+    return x, 2 * x + 1 + rng.normal(0, 0.25, n)
+
+x_train, y_train = sample(12)
+x_test, y_test = sample(1000)
+X1 = np.column_stack([x_train, np.ones_like(x_train)])        # add the column of 1s for the bias
+print("X1 shape:", X1.shape, "| first row:", X1[0].round(3))
+```
+
+**Recipe 1: closed form** (the normal equation, solved stably with least squares):
+
+```python cell
+theta_closed, *_ = np.linalg.lstsq(X1, y_train, rcond=None)     # solves X1 θ ≈ y
+w_c, b_c = theta_closed
+mse = lambda w, b, x, y: np.mean((w * x + b - y) ** 2)
+print(f"closed form: w = {w_c:.4f}, b = {b_c:.4f}, train MSE = {mse(w_c, b_c, x_train, y_train):.4f}")
+```
+
+- `lstsq` solves the same equations as $(X^\top X)^{-1} X^\top y$ without forming the inverse, which is more accurate numerically.
+
+**Recipe 2: gradient descent from scratch**, the general-purpose optimizer:
+
+```python cell
+w, b, lr = 0.0, 0.0, 0.5
+costs = []
+for step in range(2000):
+    err = w * x_train + b - y_train
+    costs.append(np.mean(err ** 2))
+    grad_w = 2 * np.mean(err * x_train)          # ∂J/∂w
+    grad_b = 2 * np.mean(err)                     # ∂J/∂b
+    w, b = w - lr * grad_w, b - lr * grad_b
+print(f"gradient descent: w = {w:.4f}, b = {b:.4f} after 2000 steps")
+print("matches the closed form:", np.allclose([w, b], theta_closed, atol=1e-4))
+
+fig, ax = plt.subplots(figsize=(6.4, 3.0))
+ax.plot(costs)
+ax.set_yscale("log")
+ax.set_xlabel("step")
+ax.set_ylabel("training cost J (MSE)")
+ax.set_title("Gradient descent lowers the cost step by step")
+plt.show()
+```
+
+- The gradients come from the chain rule (lesson 04): $\partial J/\partial w = \frac{2}{n}\sum e_i x_i$, $\partial J/\partial b = \frac{2}{n}\sum e_i$.
+- The cost falls quickly, then flattens at the minimum. The flat part is the noise in the data.
+
+**Recipe 3: PyTorch.** Same model, same loss, same optimizer, written with the library's building blocks:
+
+```python cell
+import torch
+from torch import nn
+
+torch.manual_seed(0)
+xt = torch.tensor(x_train, dtype=torch.float32).unsqueeze(1)    # (12, 1)
+yt = torch.tensor(y_train, dtype=torch.float32)
+model = nn.Linear(1, 1)                                          # the model
+loss_fn = nn.MSELoss()                                           # the loss
+opt = torch.optim.SGD(model.parameters(), lr=0.5)                # the optimizer
+for step in range(2000):
+    loss = loss_fn(model(xt).squeeze(1), yt)
+    opt.zero_grad()
+    loss.backward()
+    opt.step()
+print(f"PyTorch: w = {model.weight.item():.4f}, b = {model.bias.item():.4f}")
+```
+
+**Recipe 4: scikit-learn**, which uses a least-squares solver internally:
+
+```python cell
+from sklearn.linear_model import LinearRegression
+
+sk = LinearRegression().fit(x_train.reshape(-1, 1), y_train)
+print(f"scikit-learn: w = {sk.coef_[0]:.4f}, b = {sk.intercept_:.4f}")
+print(f"true process:  w = 2.0000, b = 1.0000")
+print(f"train MSE {mse(w_c, b_c, x_train, y_train):.4f} | test MSE (≈ true risk) {mse(w_c, b_c, x_test, y_test):.4f} | noise variance {0.25**2:.4f}")
+```
+
+- All four recipes find the same line (to 4 decimals): $w = 1.6986$, $b = 1.1207$. It isn't $w = 2, b = 1$: with 12 noisy points, the best line for _this sample_ differs noticeably from the true one.
+- The test MSE is higher than the train MSE: the generalisation gap, small here because a line has low capacity.
+
+**Capacity.** Polynomials of degree 1, 3 and 9 fitted to 12 points from a curved process (Ng's classic example):
+
+```python cell
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import PolynomialFeatures
+
+rng = np.random.default_rng(1)
+xc = np.sort(rng.uniform(0, 1, 12))
+yc = np.sin(2 * np.pi * xc) + rng.normal(0, 0.2, 12)
+xc_test = rng.uniform(0, 1, 500)
+yc_test = np.sin(2 * np.pi * xc_test) + rng.normal(0, 0.2, 500)
+
+grid = np.linspace(0, 1, 300)
+fig, ax = plt.subplots()
+ax.scatter(xc, yc, color="C3", zorder=3, label="12 training points")
+for degree in [1, 3, 9]:
+    poly = make_pipeline(PolynomialFeatures(degree), LinearRegression()).fit(xc.reshape(-1, 1), yc)
+    train_mse = np.mean((poly.predict(xc.reshape(-1, 1)) - yc) ** 2)
+    test_mse = np.mean((poly.predict(xc_test.reshape(-1, 1)) - yc_test) ** 2)
+    print(f"degree {degree}: train MSE {train_mse:.3f} | test MSE {test_mse:.3f} | gap {test_mse - train_mse:+.3f}")
+    ax.plot(grid, poly.predict(grid.reshape(-1, 1)), label=f"degree {degree}")
+ax.set_ylim(-2, 2)
+ax.set_xlabel("x")
+ax.set_ylabel("y")
+ax.set_title("Too little capacity underfits, too much overfits")
+ax.legend()
+plt.show()
+```
+
+- **Degree 1** underfits: a line can't follow the wave; both errors are high.
+- **Degree 3** follows the wave: test MSE 0.054, close to the noise level of 0.04 (its training MSE, 0.007, is optimistic as always).
+- **Degree 9** bends through nearly every training point: the lowest training error and a much higher test error. Lesson 13 shows how regularisation tames it.
+
+**The worked example**: the memoriser versus the line.
+
+```python cell
+from sklearn.neighbors import KNeighborsRegressor
+
+xw = np.array([[1.0], [2.0], [3.0], [4.0]])
+yw = np.array([3.0, 5.0, 7.0, 9.4])
+xw_test = np.array([[2.5], [3.5]])
+yw_test = np.array([6.1, 7.9])
+
+memoriser = KNeighborsRegressor(n_neighbors=1).fit(xw, yw)          # nearest training point's y
+line = lambda x: 2 * x.ravel() + 1
+for name, predict in [("memoriser", memoriser.predict), ("line 2x+1", line)]:
+    train = np.mean((predict(xw) - yw) ** 2)
+    test = np.mean((predict(xw_test) - yw_test) ** 2)
+    print(f"{name:10s} train MSE {train:.2f} | test MSE {test:.2f}")
+```
+
+- 1-nearest-neighbour regression returns the stored label of the closest training point, so its training error is always 0. That says nothing about new data. (With a tie, scikit-learn picks the first stored point, here $x = 2$ for 2.5.)
+
+**Why the training error is optimistic, measured.** Repeat the whole experiment on 200 fresh training sets:
+
+```python cell
+gaps = []
+for trial in range(200):
+    xs = rng.uniform(0, 1, 12)
+    ys = np.sin(2 * np.pi * xs) + rng.normal(0, 0.2, 12)
+    poly = make_pipeline(PolynomialFeatures(5), LinearRegression()).fit(xs.reshape(-1, 1), ys)
+    tr = np.mean((poly.predict(xs.reshape(-1, 1)) - ys) ** 2)
+    te = np.mean((poly.predict(xc_test.reshape(-1, 1)) - yc_test) ** 2)
+    gaps.append(te - tr)
+gaps = np.array(gaps)
+print(f"degree 5, 12 points: test minus train MSE is positive in {np.mean(gaps > 0):.0%} of 200 runs (median gap {np.median(gaps):.3f})")
+```
+
+- In every one of the 200 runs the model looks better on its training data than on new data. This is not bad luck; it is what fitting does. Always report held-out performance.
+
+## Applications & trade-offs
+
+- **Closed form vs iterative.** Normal equation: exact, no learning rate, $O(nd^2 + d^3)$; only for linear least squares. Gradient descent: works for any differentiable model and scales to huge $n$ and $d$ with mini-batches.
+- **Choosing the loss is choosing what "wrong" means.** Squared error punishes big misses heavily and chases outliers; absolute error is robust; asymmetric (quantile) losses fit when under-predicting costs more than over-predicting (stock levels). Lesson 12 has the catalogue.
+- **Capacity has to match the data.** More data supports more capacity; with 12 points, a degree-9 polynomial is reckless, with 12,000 it may be fine.
+- **Inductive bias is a feature.** CNNs assume nearby pixels matter together; that assumption is why they learn images from far less data than an MLP.
+
+## Common mistakes
+
+<Callout type="warning" title="Passing a 1-D array where scikit-learn expects a matrix">
+
+scikit-learn's `X` is always 2-D, `(n_samples, n_features)`, even with one feature:
+
+</Callout>
+
+```python cell raises
+LinearRegression().fit(x_train, y_train)
+```
+
+Fix: `x_train.reshape(-1, 1)` (one column, as many rows as needed).
+
+<Callout type="warning" title="Choosing a model by its training error">
+
+The degree-9 polynomial had the best training error and the worst test error. Model selection
+always uses held-out data: a validation set or cross-validation (lesson 17).
+
+</Callout>
+
+<Callout type="warning" title="Optimising one thing, reporting another">
+
+If the business metric is mean absolute percentage error but the model minimises MSE, a model with
+lower MSE can be worse on the metric that matters. Align the loss with the metric where you can, and
+always report the metric.
+
+</Callout>
+
+<Callout type="warning" title="Treating the learned parameters as the truth">
+
+The fitted $w$ was close to, but not, 2: it's an estimate from a noisy sample. With different data
+you'd get a slightly different line. Small datasets give uncertain parameters; don't over-interpret them.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: what is the difference between the loss and the cost?">
+
+The loss scores one example; the cost (objective) is the average loss over the training set, plus any regularisation term. Training minimises the cost.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: training MSE 0.01, validation MSE 0.95. Under- or overfitting? Two fixes?">
+
+Overfitting (a large gap). Reduce capacity (simpler model, fewer features), add regularisation, or get more training data.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: training MSE 0.90 and validation MSE 0.95, noise variance about 0.04. What now?">
+
+Underfitting: both errors are far above the noise level and close to each other. Add capacity (more
+features, a more flexible model) or train longer.
+
+</Reveal>
+
+## Say it in an interview
+
+> "Supervised learning is empirical risk minimisation: pick a hypothesis class, a loss and an
+> optimizer, and minimise the average training loss. But we care about the true risk on unseen data,
+> and the training error underestimates it, so model selection uses held-out data and we control
+> capacity to balance under- and overfitting."
+
+<KeyTakeaways>
+
+- Every supervised learner = **model** (hypothesis class) + **loss** + **optimizer**.
+- **ERM** minimises the training (empirical) risk; the goal is low **true** risk on new data.
+- Training error is **optimistic**; the generalisation gap is estimated with held-out data.
+- **Capacity** must match the data: too little underfits, too much overfits.
+- One problem, four solvers (normal equation, NumPy GD, PyTorch, scikit-learn), one answer.
+
+</KeyTakeaways>
+
+<References>
+
+- Vladimir N. Vapnik, ["An Overview of Statistical Learning Theory"](https://doi.org/10.1109/72.788640), IEEE Transactions on Neural Networks (1999): risk, empirical risk minimisation and capacity.
+- Andrew Ng, [CS229 lecture notes](https://cs229.stanford.edu/main_notes.pdf), part I (linear regression, LMS, the normal equations).
+- Trevor Hastie, Robert Tibshirani, Jerome Friedman, [_The Elements of Statistical Learning_](https://hastie.su.domains/ElemStatLearn/) (free PDF), chapters 2 and 7.
+- David H. Wolpert, ["The Lack of A Priori Distinctions Between Learning Algorithms"](https://doi.org/10.1162/neco.1996.8.7.1341), Neural Computation (1996): the no-free-lunch theorem.
+- Andrew Ng, [Machine Learning Specialization](https://www.coursera.org/specializations/machine-learning-introduction), course 1, weeks 1–3.
+
+</References>

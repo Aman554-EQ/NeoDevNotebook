@@ -1,0 +1,140 @@
+{
+  "module": "ml",
+  "lesson": "training-in-practice",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "dfb1c859c8d78a99",
+      "stdout": "device cuda | initial loss 2.311 vs ln 10 = 2.303\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.78,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 2,
+      "hash": "463dacfc6fca83f2",
+      "stdout": "correct model, 32 examples, 200 steps: loss 0.0012\nbuggy model, same batch and steps: loss 2.0318\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.75,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 3,
+      "hash": "2e3358a87ac4d23b",
+      "stdout": "baseline (logistic regression, 10k images): train-dev 0.896 | dev 0.411\n{'train': '2.58%', 'train-dev': '3.34%', 'dev': '51.10%'}\navoidable bias 2.38% | variance 0.76% | data mismatch 47.76%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 6.41,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 4,
+      "hash": "e29184439d97ad8f",
+      "stdout": "after adding simulated noisy training images: train-dev error 2.34% | dev error 4.34%\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 6.69,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 5,
+      "hash": "5012a7e6efc19399",
+      "stdout": "217 errors out of 5000; the five most common confusions:\n4 → 9    18\n5 → 3    10\n7 → 2     9\n7 → 9     9\n3 → 7     7\n",
+      "result": {
+        "kind": "table",
+        "columns": [
+          "5",
+          "9",
+          "8",
+          "4"
+        ],
+        "index": [
+          "error rate"
+        ],
+        "rows": [
+          [
+            "0.079",
+            "0.06",
+            "0.059",
+            "0.058"
+          ]
+        ]
+      },
+      "images": [],
+      "error": null,
+      "seconds": 0.02,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 6,
+      "hash": "f4a9c82cf7c0e636",
+      "stdout": "batch   256: peak memory float32     227 MiB | bfloat16 autocast     247 MiB (layer outputs are torch.bfloat16)\nbatch  4096: peak memory float32     442 MiB | bfloat16 autocast     352 MiB (layer outputs are torch.bfloat16)\nbatch 16384: peak memory float32    1219 MiB | bfloat16 autocast     764 MiB (layer outputs are torch.bfloat16)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.8,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 7,
+      "hash": "06ae8dd217670289",
+      "stdout": "float16 mixed precision: train-dev accuracy 0.967 (float32 run: 0.967) | loss scale now 65536\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 4.24,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 8,
+      "hash": "5fe203262ef70943",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "RuntimeError: Expected all tensors to be on the same device, but got mat1 is on cpu, different from other tensors on cuda:0 (when checking argument in method wrapper_CUDA_addmm)",
+      "seconds": 0.01,
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    {
+      "index": 9,
+      "hash": "2f91e3b0beb72fa9",
+      "stdout": "training loss after 300 full-batch steps: 0.018 | accuracy on the real test set 0.095\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.91,
+      "device": "cpu"
+    },
+    {
+      "index": 10,
+      "hash": "ad35dd6a50ab97eb",
+      "stdout": "gradient 1e-03: float16 1.00e-03 | bfloat16 9.99e-04\ngradient 1e-05: float16 1.00e-05 | bfloat16 1.00e-05\ngradient 1e-07: float16 1.19e-07 | bfloat16 1.00e-07\ngradient 1e-08: float16 0.00e+00 | bfloat16 1.00e-08\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}

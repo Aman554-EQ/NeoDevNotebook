@@ -1,0 +1,119 @@
+{
+  "module": "ml",
+  "lesson": "gradient-descent",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "eaf45684b616bcf3",
+      "stdout": "analytic gradient at (0, 0): [-5.585 -3.59 ]\nnumerical gradient at (0, 0): [-5.585 -3.59 ]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "435f880d3b7b6b04",
+      "stdout": "before: J = 6.333 | ∂J/∂w = -7.667, ∂J/∂b = -3.333\nafter one step: w = 0.767, b = 0.333, J = 1.283\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "3db3bfcd60818be8",
+      "stdout": "converged after 407 steps\nw = 2.1174, b = 0.6256, J = 0.008630\nnormal equation (lesson 08): w = 2.1174, b = 0.6256\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "073d778dcc59b271",
+      "stdout": "lr = 0.05: J after 40 steps = 0.02077\nlr = 0.3: J after 40 steps = 0.01083\nlr = 0.6: J after 40 steps = 0.009264\nlr = 0.7: J after 40 steps = 1.322e+07\n",
+      "result": null,
+      "images": [
+        "cell-04-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "ea024cd7bd6aa187",
+      "stdout": "Hessian eigenvalues [0.0841 3.1399] → largest stable learning rate 2/λmax = 0.6370\nlr = 0.63: converged after 603 steps, J = 0.00863\nlr = 0.64: cost rose at step 1: learning rate too big, J = 7.177\nsteps needed at a good rate scale with λmax/λmin = 37.3\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "afc77f036b87a20e",
+      "stdout": "batch (2000)     lr 0.3 :     10 updates in 10 epochs | excess cost after 1 epoch 3.07e-02, after 10 8.67e-03\nmini-batch (32)  lr 0.1 :    630 updates in 10 epochs | excess cost after 1 epoch 4.91e-03, after 10 2.65e-05\nstochastic (1)   lr 0.01:  20000 updates in 10 epochs | excess cost after 1 epoch 9.50e-04, after 10 7.91e-06\n",
+      "result": null,
+      "images": [
+        "cell-06-1.svg"
+      ],
+      "error": null,
+      "seconds": 0.23,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "501daacb1feb47e3",
+      "stdout": "SGDRegressor: w = 2.095, b = 0.599 | least squares: w = 2.098, b = 0.602\nautograd at (0.5, 0.2): (-4.193000, -2.690000)\nour formula at (0.5, 0.2): (-4.193000, -2.690000)\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.52,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "f847b42557d11e4b",
+      "stdout": "after 2000 steps with lr = 1.0: w = nan, b = nan, J = nan\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "warnings": [
+        "RuntimeWarning: overflow encountered in reduce",
+        "RuntimeWarning: invalid value encountered in scalar subtract"
+      ],
+      "seconds": 0.02,
+      "device": "cpu"
+    },
+    {
+      "index": 9,
+      "hash": "e619a771f658b0da",
+      "stdout": "sorted, no shuffle  : w = 1.905, b = 1.114, J − J_min = 3.11e-02\nshuffled each epoch : w = 2.084, b = 0.619, J − J_min = 4.34e-05\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    }
+  ]
+}

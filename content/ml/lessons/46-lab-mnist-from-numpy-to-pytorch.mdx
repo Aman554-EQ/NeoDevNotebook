@@ -1,0 +1,409 @@
+---
+title: "Lab F: MNIST, from NumPy to PyTorch"
+summary: "Build a handwritten-digit classifier twice. First a two-layer network written from scratch in NumPy (forward pass, backpropagation, mini-batch SGD), gradient-checked; then the same network in PyTorch, verified to give the same numbers; then improved with Adam, dropout, BatchNorm and a cosine schedule, with every hyperparameter explained where it's set, error analysis, and one final test."
+estimatedMinutes: 50
+difficulty: medium
+section: Neural networks & deep learning
+kind: lab
+hardware: cpu
+objectives:
+  - Implement and train a two-layer MLP from scratch in NumPy, including backprop and mini-batch SGD
+  - Reproduce the same network in PyTorch and verify both give identical results
+  - Improve the model with Adam, dropout, BatchNorm and a learning-rate schedule, comparing loss curves
+  - Analyse errors with a confusion matrix and report a single, final test score
+prerequisites:
+  - Backpropagation
+  - PyTorch essentials for this module
+  - Optimizers & learning-rate schedules
+  - Regularisation for deep nets
+tags: [lab, mnist, numpy, pytorch, mlp, backpropagation, adam, dropout, batchnorm]
+---
+
+## Goal
+
+MNIST is 70,000 grey-scale images of handwritten digits, 28 × 28 pixels each, labelled 0–9. It's the
+"hello world" of deep learning because it's small enough to train on a laptop CPU in seconds and hard
+enough that the difference between a careless and a careful network shows.
+
+You'll write every part of a neural network yourself once, so that nothing PyTorch does later is
+magic, then switch to PyTorch and use its tools to make the network better. Along the way, every
+hyperparameter (batch size, epochs, steps, learning rate) is set in one place and explained there.
+
+<KaggleSettings accelerator="None" internet="On" runtime="about 2 minutes" />
+
+Internet is needed once, to download MNIST (about 11 MB).
+
+## Steps
+
+### Step 1: Setup
+
+```python cell
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import torch
+from torch import nn
+
+SEED = 0
+np.random.seed(SEED)
+torch.manual_seed(SEED)
+torch.set_num_threads(4)                     # reproducible CPU timings and results across machines with many cores
+print("numpy", np.__version__, "| torch", torch.__version__)
+```
+
+### Step 2: Load the data and look at it
+
+```python cell
+from torchvision import datasets
+
+train_full = datasets.MNIST("data", train=True, download=True)
+test_set = datasets.MNIST("data", train=False, download=True)
+X_all = train_full.data.numpy().reshape(-1, 784).astype(np.float32) / 255.0     # pixels 0–255 → 0–1
+y_all = train_full.targets.numpy()
+X_test = test_set.data.numpy().reshape(-1, 784).astype(np.float32) / 255.0
+y_test = test_set.targets.numpy()
+
+rng = np.random.default_rng(SEED)
+perm = rng.permutation(len(X_all))
+X_train, y_train = X_all[perm[:50_000]], y_all[perm[:50_000]]
+X_val, y_val = X_all[perm[50_000:]], y_all[perm[50_000:]]
+print(f"train {X_train.shape}, validation {X_val.shape}, test {X_test.shape} | pixel range {X_train.min()}–{X_train.max()}")
+print("class counts in train:", np.bincount(y_train).tolist())
+
+fig, axes = plt.subplots(2, 8, figsize=(8, 2.4))
+for ax, i in zip(axes.ravel(), range(16)):
+    ax.imshow(X_train[i].reshape(28, 28), cmap="gray_r")
+    ax.set_title(str(y_train[i]), fontsize=9)
+    ax.axis("off")
+plt.tight_layout()
+plt.show()
+```
+
+- Each image becomes a row of 784 numbers between 0 and 1 (lesson 02: scale your inputs). 50,000 images for training, 10,000 for validation (choosing models and epochs), and the official 10,000 test images, touched **once**, in step 11.
+- The classes are roughly balanced (about 5,000 each), so accuracy is a reasonable metric and the chance level is 10%.
+
+### Step 3: Baselines
+
+```python cell
+from sklearn.linear_model import LogisticRegression
+
+majority = np.bincount(y_train).argmax()
+print(f"always predict {majority}: validation accuracy {np.mean(y_val == majority):.3f}")
+logreg = LogisticRegression(max_iter=200).fit(X_train[:10_000], y_train[:10_000])
+print(f"logistic regression (10,000 images): validation accuracy {logreg.score(X_val, y_val):.3f}")
+```
+
+- Any network must beat a linear model on raw pixels. If it doesn't, something is wrong with it, not with the data.
+
+### Step 4: A two-layer network in NumPy
+
+784 inputs → 128 ReLU units → 10 logits, softmax + cross-entropy (lessons 32–35):
+
+```python cell
+class MLP:
+    def __init__(self, d_in=784, d_hidden=128, d_out=10, seed=SEED):
+        rng = np.random.default_rng(seed)
+        self.W1 = rng.normal(0, np.sqrt(2 / d_in), (d_in, d_hidden)).astype(np.float32)        # He init (lesson 37)
+        self.b1 = np.zeros(d_hidden, dtype=np.float32)
+        self.W2 = rng.normal(0, np.sqrt(2 / d_hidden), (d_hidden, d_out)).astype(np.float32)
+        self.b2 = np.zeros(d_out, dtype=np.float32)
+
+    def forward(self, X):
+        self.X = X
+        self.Z1 = X @ self.W1 + self.b1
+        self.A1 = np.maximum(0, self.Z1)
+        Z2 = self.A1 @ self.W2 + self.b2
+        Z2 = Z2 - Z2.max(axis=1, keepdims=True)                   # stable softmax
+        self.P = np.exp(Z2) / np.exp(Z2).sum(axis=1, keepdims=True)
+        return self.P
+
+    def loss(self, X, y):
+        P = self.forward(X)
+        return -np.mean(np.log(P[np.arange(len(y)), y] + 1e-12))
+
+    def backward(self, y):
+        n = len(y)
+        d2 = self.P.copy()
+        d2[np.arange(n), y] -= 1
+        d2 /= n                                                   # δ2 = (P − one-hot) / n
+        self.dW2, self.db2 = self.A1.T @ d2, d2.sum(axis=0)
+        d1 = (d2 @ self.W2.T) * (self.Z1 > 0)                     # δ1 = δ2 W2ᵀ ⊙ ReLU'(Z1)
+        self.dW1, self.db1 = self.X.T @ d1, d1.sum(axis=0)
+
+    def params(self):
+        return [("W1", self.W1, self.dW1), ("b1", self.b1, self.db1), ("W2", self.W2, self.dW2), ("b2", self.b2, self.db2)]
+
+net = MLP()
+print(f"parameters: {sum(p.size for p in [net.W1, net.b1, net.W2, net.b2]):,}")
+print(f"initial loss on 1,000 images {net.loss(X_train[:1000], y_train[:1000]):.3f} (ln 10 = {np.log(10):.3f})")
+```
+
+- $784 \cdot 128 + 128 + 128 \cdot 10 + 10 = 101{,}770$ parameters. The initial loss is close to $\ln 10$: the sanity check from lesson 39 passes.
+
+### Step 5: Check the gradients before training
+
+```python cell
+def grad_check(net, X, y, h=1e-6, samples=20, seed=SEED):
+    """Compare backprop with central differences on random entries of every parameter (in float64)."""
+    rng = np.random.default_rng(seed)
+    for name in ["W1", "b1", "W2", "b2"]:
+        setattr(net, name, getattr(net, name).astype(np.float64))
+    net.loss(X, y)
+    net.backward(y)
+    nums, bps = [], []
+    for name, p, g in net.params():
+        for _ in range(samples):
+            i = tuple(rng.integers(0, s) for s in p.shape)
+            old = p[i]
+            p[i] = old + h
+            up = net.loss(X, y)
+            p[i] = old - h
+            down = net.loss(X, y)
+            p[i] = old
+            nums.append((up - down) / (2 * h))
+            bps.append(g[i])
+    nums, bps = np.array(nums), np.array(bps)
+    return np.linalg.norm(nums - bps) / (np.linalg.norm(nums) + np.linalg.norm(bps))
+
+check_net = MLP(seed=1)
+print(f"relative error over 80 sampled gradients: {grad_check(check_net, X_train[:64].astype(np.float64), y_train[:64]):.1e}")
+```
+
+- Sampling 20 entries per parameter keeps the check fast (160 forward passes instead of 200,000). The relative error is the norm-based one from lesson 35 (comparing each entry on its own is misleading here: border pixels are 0 in every image, so their weights' true gradient is exactly 0 and any rounding looks like a 100% error). Far below $10^{-6}$ means the backward pass is right; now it's safe to train.
+
+### Step 6: Train it with mini-batch SGD
+
+All the training hyperparameters, in one place:
+
+```python cell
+BATCH_SIZE = 128                       # examples per gradient step
+EPOCHS = 5                             # full passes over the 50,000 training images
+LR = 0.1                               # SGD learning rate
+steps_per_epoch = int(np.ceil(len(X_train) / BATCH_SIZE))
+print(f"{steps_per_epoch} steps per epoch × {EPOCHS} epochs = {steps_per_epoch * EPOCHS} gradient steps")
+
+def accuracy_np(net, X, y):
+    return np.mean(net.forward(X).argmax(axis=1) == y)
+
+net = MLP()
+np_history = {"train loss": [], "val loss": [], "val acc": []}
+order_rng = np.random.default_rng(SEED)
+for epoch in range(EPOCHS):
+    order = order_rng.permutation(len(X_train))
+    running = []
+    for start in range(0, len(X_train), BATCH_SIZE):
+        idx = order[start:start + BATCH_SIZE]
+        running.append(net.loss(X_train[idx], y_train[idx]))
+        net.backward(y_train[idx])
+        for _, p, g in net.params():
+            p -= LR * g                                           # the SGD update, in place
+    np_history["train loss"].append(np.mean(running))
+    np_history["val loss"].append(net.loss(X_val, y_val))
+    np_history["val acc"].append(accuracy_np(net, X_val, y_val))
+    print(f"epoch {epoch + 1}: train loss {np_history['train loss'][-1]:.4f} | val loss {np_history['val loss'][-1]:.4f} | val acc {np_history['val acc'][-1]:.4f}")
+```
+
+- 391 steps per epoch: the last batch has $50{,}000 - 390 \cdot 128 = 80$ images. Training loss is the average over the epoch's batches (computed while the weights were still changing); validation loss is computed once at the end of the epoch.
+- A network written in about 40 lines of NumPy beats logistic regression after the first epoch.
+
+### Step 7: The same network in PyTorch, giving the same numbers
+
+Copy the NumPy network's initial weights into PyTorch, feed the same batches in the same order, and
+compare the losses step by step:
+
+```python cell
+start = MLP()                                                     # the same initial weights as step 6
+torch_net = nn.Sequential(nn.Linear(784, 128), nn.ReLU(), nn.Linear(128, 10))
+with torch.no_grad():
+    torch_net[0].weight.copy_(torch.tensor(start.W1.T))
+    torch_net[0].bias.copy_(torch.tensor(start.b1))
+    torch_net[2].weight.copy_(torch.tensor(start.W2.T))
+    torch_net[2].bias.copy_(torch.tensor(start.b2))
+opt = torch.optim.SGD(torch_net.parameters(), lr=LR)
+
+order = np.random.default_rng(SEED).permutation(len(X_train))
+diffs = []
+for step, s in enumerate(range(0, 100 * BATCH_SIZE, BATCH_SIZE)):
+    idx = order[s:s + BATCH_SIZE]
+    np_loss = start.loss(X_train[idx], y_train[idx])
+    start.backward(y_train[idx])
+    for _, p, g in start.params():
+        p -= LR * g
+    xb, yb = torch.tensor(X_train[idx]), torch.tensor(y_train[idx])
+    loss = nn.functional.cross_entropy(torch_net(xb), yb)
+    opt.zero_grad()
+    loss.backward()
+    opt.step()
+    diffs.append(abs(np_loss - loss.item()))
+print(f"first 100 steps: largest |NumPy loss − PyTorch loss| = {max(diffs):.1e} | loss at step 100: NumPy {np_loss:.5f}, PyTorch {loss.item():.5f}")
+```
+
+- The same mathematics gives the same numbers, up to float32 rounding. From here on, PyTorch writes the backward pass for us, so we can change the architecture freely.
+
+### Step 8: Improve it with PyTorch's tools
+
+Four versions, each adding one thing, trained with the same data order and budget:
+
+```python cell
+from torch.utils.data import DataLoader, TensorDataset
+
+train_ds = TensorDataset(torch.tensor(X_train), torch.tensor(y_train))
+X_val_t, y_val_t = torch.tensor(X_val), torch.tensor(y_val)
+
+def build(kind):
+    torch.manual_seed(SEED)
+    if kind in ("SGD", "Adam"):
+        return nn.Sequential(nn.Linear(784, 128), nn.ReLU(), nn.Linear(128, 10))
+    if kind == "Adam + dropout":
+        return nn.Sequential(nn.Linear(784, 256), nn.ReLU(), nn.Dropout(0.2), nn.Linear(256, 10))
+    return nn.Sequential(nn.Linear(784, 256), nn.BatchNorm1d(256), nn.ReLU(), nn.Dropout(0.2), nn.Linear(256, 10))
+
+def run(kind, epochs=EPOCHS):
+    model = build(kind)
+    loader = DataLoader(train_ds, batch_size=BATCH_SIZE, shuffle=True, generator=torch.Generator().manual_seed(SEED))
+    if kind == "SGD":
+        opt = torch.optim.SGD(model.parameters(), lr=LR)
+    else:
+        opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)                   # lesson 36's defaults
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs * len(loader)) if "cosine" in kind else None
+    history = {"train loss": [], "val loss": [], "val acc": []}
+    for _ in range(epochs):
+        model.train()
+        running = []
+        for xb, yb in loader:
+            loss = nn.functional.cross_entropy(model(xb), yb)
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+            if sched:
+                sched.step()                                     # per step: the cosine runs over all 1,955 steps
+            running.append(loss.item())
+        model.eval()
+        with torch.no_grad():
+            out = model(X_val_t)
+        history["train loss"].append(np.mean(running))
+        history["val loss"].append(nn.functional.cross_entropy(out, y_val_t).item())
+        history["val acc"].append((out.argmax(1) == y_val_t).float().mean().item())
+    return model, history
+
+models, histories = {}, {"NumPy SGD (step 6)": np_history}
+for kind in ["SGD", "Adam", "Adam + dropout", "Adam + BatchNorm + dropout + cosine"]:
+    models[kind], histories[kind] = run(kind)
+pd.DataFrame({k: {"final train loss": h["train loss"][-1], "final val loss": h["val loss"][-1], "final val acc": h["val acc"][-1], "best val acc": max(h["val acc"])} for k, h in histories.items()}).T.round(4)
+```
+
+- What each row adds: **SGD** is the PyTorch twin of the NumPy network. **Adam** (AdamW, lr $10^{-3}$) adapts the step per parameter. **Dropout 0.2** on a wider 256-unit layer regularises the extra capacity. **BatchNorm** keeps the hidden layer's scale steady and the **cosine** schedule anneals the learning rate to zero by the last step.
+
+- The ladder: SGD 94.6% → Adam 96.5% → Adam with dropout and a wider layer 97.3% → plus BatchNorm and a cosine schedule 97.5%. Each change helps; the first (the optimizer) helps most with only 5 epochs. Training loss falls further than validation loss in the last row, but the gap is small: at this budget the network isn't overfitting yet.
+
+### Step 9: Compare the loss curves
+
+```python cell
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.6, 3.3))
+for (name, h), colour in zip(histories.items(), ["C5", "C3", "C1", "C2", "C0"]):
+    epochs = range(1, len(h["val loss"]) + 1)
+    ax1.plot(epochs, h["train loss"], color=colour, lw=1.6, label=name)
+    ax2.plot(epochs, h["val acc"], color=colour, lw=1.6, marker="o", ms=3)
+ax1.set_xlabel("epoch")
+ax1.set_ylabel("training loss")
+ax1.legend(fontsize=7)
+ax2.set_xlabel("epoch")
+ax2.set_ylabel("validation accuracy")
+plt.tight_layout()
+plt.show()
+```
+
+- The PyTorch SGD run (94.6%) ends a little below the NumPy one (95.3%) although the architecture, learning rate and budget are the same. The difference is the **initialisation**: our NumPy network uses He init, while `nn.Linear`'s default draws smaller weights (variance $1/(3n_{\text{in}})$ instead of $2/n_{\text{in}}$, lesson 37), so it starts slower. Step 7 showed that with identical starting weights the two agree to $10^{-7}$. Every training curve still slopes downwards at epoch 5: the budget, not the model, is the limit here; "try it yourself" 1 tests that.
+
+### Step 10: Error analysis on the validation set
+
+```python cell
+from sklearn.metrics import confusion_matrix
+
+best_name = max((k for k in models), key=lambda k: histories[k]["val acc"][-1])
+best = models[best_name].eval()
+with torch.no_grad():
+    val_pred = best(X_val_t).argmax(1).numpy()
+cm = confusion_matrix(y_val, val_pred)
+off = cm.copy()
+np.fill_diagonal(off, 0)
+pairs = sorted(((off[i, j], i, j) for i in range(10) for j in range(10) if off[i, j]), reverse=True)[:5]
+print(f"best model: {best_name} | {off.sum()} validation errors of {len(y_val)}")
+print("most common confusions (true → predicted: count):", [f"{i}→{j}: {c}" for c, i, j in pairs])
+
+wrong = np.where(val_pred != y_val)[0][:8]
+fig, axes = plt.subplots(1, 8, figsize=(8, 1.5))
+for ax, i in zip(axes, wrong):
+    ax.imshow(X_val[i].reshape(28, 28), cmap="gray_r")
+    ax.set_title(f"{y_val[i]}→{val_pred[i]}", fontsize=9)
+    ax.axis("off")
+plt.tight_layout()
+plt.show()
+```
+
+- Looking at the misclassified images is the most informative minute of any project: some are genuinely ambiguous (a human would hesitate), some are sloppy but readable, which the model should get right. A network that sees pixels as an unordered list of 784 numbers can't use the fact that neighbouring pixels belong together; that's what convolutions add (lesson 41).
+
+### Step 11: Test once, and predict
+
+```python cell
+X_test_t = torch.tensor(X_test)
+with torch.no_grad():
+    test_acc = (best(X_test_t).argmax(1).numpy() == y_test).mean()
+    probs = torch.softmax(best(X_test_t[:1]), dim=1)[0]
+print(f"{best_name}: TEST accuracy {test_acc:.4f} (validation was {histories[best_name]['val acc'][-1]:.4f})")
+print(f"first test image (label {y_test[0]}): predicted {probs.argmax().item()} with probability {probs.max():.3f} | top-3 {torch.topk(probs, 3).indices.tolist()}")
+```
+
+- One number, measured once, on images the model never influenced. If it's close to the validation score, the validation set was a fair stand-in; that's the point of having both.
+
+## Try it yourself
+
+1. Train the best model for 15 epochs instead of 5 (set `epochs=15` in `run`). Does validation accuracy keep rising? Where does the cosine schedule's last-epoch advantage come from?
+2. In step 6, try `LR = 1.0` and `LR = 0.01`. Which fails, and how does each failure look in the loss?
+3. Remove the `/= n` in the NumPy `backward` and rerun step 5. What does the gradient check report?
+4. Replace ReLU with sigmoid in the NumPy network (and its derivative in `backward`). How much slower does it learn in 5 epochs?
+
+## Checkpoint questions
+
+<Reveal kind="hint" label="Why does step 7 copy W1.T rather than W1 into the PyTorch layer?">
+
+Our NumPy weights are stored as (inputs, outputs) because we compute `X @ W`; `nn.Linear` stores its weight as (outputs, inputs) and computes `X @ W.T`.
+
+</Reveal>
+
+<Reveal kind="hint" label="With batch size 128 and 50,000 images, how many gradient steps are in 5 epochs, and why isn't it 50,000 × 5 / 128 exactly?">
+
+$\lceil 50{,}000 / 128 \rceil = 391$ steps per epoch, so 1,955 steps. The last batch of each epoch is partial (80 images) but still one step.
+
+</Reveal>
+
+<Reveal kind="hint" label="Why is the model chosen by validation accuracy and only then evaluated on the test set?">
+
+Choosing among models uses the score you choose by; if that were the test score, the reported test accuracy would be optimistically biased. The test set must not influence any decision.
+
+</Reveal>
+
+<Reveal kind="hint" label="The BatchNorm model must be put in eval() mode before computing validation accuracy. What would go wrong otherwise?">
+
+BatchNorm would normalise with the statistics of the validation batch instead of the running averages from training, and dropout would stay on, so predictions would depend on the batch and be noisier and usually worse.
+
+</Reveal>
+
+<KeyTakeaways>
+
+- A complete neural network (forward, backprop, SGD) is about 40 lines of NumPy; gradient-check it before training.
+- PyTorch with the same weights and batches gives the same numbers: autograd runs the backprop you wrote.
+- Set and explain batch size, epochs and learning rate in one place; steps per epoch $= \lceil n / \text{batch} \rceil$.
+- Adam, dropout, BatchNorm and a schedule each add a little; compare them with the same data order and budget.
+- Choose by validation, report the test score once, and look at the mistakes.
+
+</KeyTakeaways>
+
+<References>
+
+- Yann LeCun, Corinna Cortes, Christopher Burges, [The MNIST database of handwritten digits](https://yann.lecun.org/exdb/mnist/) (1998).
+- Yann LeCun, Léon Bottou, Yoshua Bengio, Patrick Haffner, ["Gradient-Based Learning Applied to Document Recognition"](https://doi.org/10.1109/5.726791), Proceedings of the IEEE (1998).
+- Michael Nielsen, [_Neural Networks and Deep Learning_, chapter 1: Using neural nets to recognize handwritten digits](http://neuralnetworksanddeeplearning.com/chap1.html) (2015).
+- PyTorch, [torchvision MNIST dataset](https://pytorch.org/vision/stable/generated/torchvision.datasets.MNIST.html) and [Training a classifier](https://pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html).
+
+</References>

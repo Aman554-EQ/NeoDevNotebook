@@ -1,0 +1,368 @@
+---
+title: Dimensionality reduction
+summary: "Fewer numbers, same information. PCA as variance maximisation, from the covariance matrix's eigenvectors and from the SVD, explained variance and how many components to keep, reconstruction, whitening, and the non-linear maps t-SNE and UMAP: what they preserve and what they don't."
+estimatedMinutes: 28
+difficulty: medium
+section: Unsupervised & semi-supervised
+hardware: cpu
+objectives:
+  - Compute PCA by hand from the covariance matrix and via the SVD, and match scikit-learn
+  - Choose the number of components from the explained-variance curve and measure reconstruction error
+  - Use PCA correctly in a pipeline (scaling, fitting on training data only) and explain whitening
+  - Use t-SNE (and UMAP) for visualisation, knowing which distances in the picture mean something
+prerequisites:
+  - Linear algebra for ML
+  - k-means clustering
+tags: [pca, svd, eigenvectors, explained-variance, whitening, t-sne, umap, dimensionality-reduction]
+---
+
+## Analogy
+
+Photograph a flat, tilted dinner plate. From most angles the photo shows an ellipse that captures the
+plate almost perfectly; from edge-on you see a line and lose nearly everything. The plate is a 3D
+object that really only has 2 dimensions of interest, and the best camera angle is the one where it
+looks **as spread out as possible**.
+
+PCA finds that angle automatically: the directions in which the data is most spread out (has the most
+variance), so you can describe each point with fewer numbers and lose as little as possible.
+
+Where it breaks down: PCA's "camera" can only rotate and flatten. If the data lies on a curved
+surface (a rolled-up sheet), no flat view captures it; that's what t-SNE and UMAP try to do.
+
+## Fundamentals & key terms
+
+<Callout type="intuition" title="Key terms">
+
+- **Dimensionality reduction**: represent each example with fewer features while keeping what matters (variance, neighbourhoods).
+- **Principal components**: orthogonal directions of maximum variance, ordered: PC1 has the most, PC2 the most of what's left, and so on.
+- **Covariance matrix** $\Sigma = \frac{1}{m-1}X_c^\top X_c$: feature variances on the diagonal, covariances off it ($X_c$ = centred data).
+- **Eigenvectors / eigenvalues** of $\Sigma$: the principal directions and the variance along each (lesson 03).
+- **SVD**: $X_c = U S V^\top$; the rows of $V^\top$ are the principal directions, $S^2/(m-1)$ the variances. How PCA is computed in practice.
+- **Explained variance ratio**: each component's share of the total variance.
+- **Reconstruction**: map the reduced representation back to the original space; the error is the variance you dropped.
+- **Whitening**: rescale the components to unit variance, so the transformed features are uncorrelated with variance 1.
+- **t-SNE, UMAP**: non-linear methods that preserve **local neighbourhoods**, used mainly for 2D visualisation.
+
+</Callout>
+
+Lesson 18 showed the curse of dimensionality. Reducing dimensions fights it, speeds up models, removes
+noise, and makes data visible. Andrew Ng covers PCA in the original course; it's also the backbone of
+many other techniques (whitening, latent semantic analysis, eigenfaces).
+
+## See it
+
+<PcaProjectionViz />
+
+What to notice: the arrows are the eigenvectors of the covariance matrix, longest first. The third
+direction carries less than 1% of the variance, so projecting onto the first two barely moves any point.
+
+## The formulas
+
+<Formula title="PCA as variance maximisation">
+
+$$
+\mathbf{w}_1 = \arg\max_{\lVert\mathbf{w}\rVert = 1}\ \operatorname{Var}(X_c\mathbf{w}) = \arg\max_{\lVert\mathbf{w}\rVert = 1}\ \mathbf{w}^\top\Sigma\,\mathbf{w}
+\quad\Longrightarrow\quad
+\Sigma\mathbf{w}_1 = \lambda_1\mathbf{w}_1
+$$
+
+<InPlainWords>
+
+- Project every centred point onto a unit direction $\mathbf{w}$; the variance of those projections is $\mathbf{w}^\top\Sigma\mathbf{w}$. Find the direction that maximises it.
+- With a Lagrange multiplier for $\lVert\mathbf{w}\rVert = 1$, the solution is an eigenvector of $\Sigma$, and the variance achieved is its eigenvalue. So PC1 is the eigenvector with the largest eigenvalue; PC2 the next, orthogonal to PC1; and so on.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="PCA via the SVD, projection and reconstruction">
+
+$$
+X_c = U S V^\top,
+\quad
+\lambda_j = \frac{s_j^2}{m - 1},
+\quad
+Z = X_c V_k,
+\quad
+\hat{X} = Z V_k^\top + \boldsymbol\mu
+$$
+
+<InPlainWords>
+
+- The SVD of the centred data gives the same directions (columns of $V$) without forming $\Sigma$; it's more accurate numerically and what scikit-learn uses.
+- $V_k$ holds the first $k$ directions. $Z$ (shape $m \times k$) is the reduced data: the coordinates along the components.
+- Reconstruction goes back: $\hat{X}$ is the closest point to $X$ in the $k$-dimensional subspace. The mean squared reconstruction error equals the sum of the dropped eigenvalues (scaled by $(m-1)/m$): you lose exactly the variance you threw away.
+
+</InPlainWords>
+
+</Formula>
+
+<Formula title="Explained variance and whitening">
+
+$$
+\text{EVR}_j = \frac{\lambda_j}{\sum_{i}\lambda_i},
+\qquad
+Z_{\text{white}} = X_c V_k\,\operatorname{diag}\big(\lambda_1^{-1/2}, \dots, \lambda_k^{-1/2}\big)
+$$
+
+<InPlainWords>
+
+- Keep enough components to reach a target share of variance (e.g. 95%), or look for an elbow in the curve.
+- Whitening divides each component by its standard deviation: the result has an identity covariance matrix. It helps some algorithms (ICA, older image pipelines) but amplifies noisy low-variance directions.
+
+</InPlainWords>
+
+</Formula>
+
+<WorkedExample title="PCA of four points by hand">
+
+Points $(2, 0), (0, 1), (-2, 0), (0, -1)$: already centred.
+
+- Covariance (divide by $m - 1 = 3$): $\operatorname{Var}(x) = (4 + 0 + 4 + 0)/3 = 2.667$, $\operatorname{Var}(y) = (0 + 1 + 0 + 1)/3 = 0.667$, covariance 0.
+- $\Sigma$ is diagonal, so the eigenvectors are the axes: PC1 = $(1, 0)$ with $\lambda_1 = 2.667$, PC2 = $(0, 1)$ with $\lambda_2 = 0.667$.
+- Explained variance: $2.667/3.333 = 80\%$ and $20\%$.
+- Keep only PC1: the points become $2, 0, -2, 0$; reconstructed they're $(2, 0), (0, 0), (-2, 0), (0, 0)$, an average squared error of $(0 + 1 + 0 + 1)/4 = 0.5 = 0.667 \times 3/4$, the dropped variance.
+
+Cell 2 checks every number.
+
+</WorkedExample>
+
+## Algorithm
+
+PCA:
+
+1. Standardise the features if they're in different units (otherwise the largest-unit feature becomes PC1).
+2. Centre the data (subtract the training mean).
+3. Compute the SVD of the centred training data (or the eigen-decomposition of its covariance).
+4. Choose $k$ from the explained-variance curve.
+5. Transform: $Z = (X - \boldsymbol\mu)V_k$, for training **and** new data, with the training $\boldsymbol\mu$ and $V_k$.
+
+## Code
+
+**PCA from scratch, two ways, against scikit-learn:**
+
+```python cell
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.decomposition import PCA
+
+rng = np.random.default_rng(8)
+directions = np.array([[0.8, 0.5, 0.33], [-0.45, 0.82, -0.35], [0.4, 0.27, -0.88]])
+X = rng.normal(size=(500, 3)) * [1.1, 0.45, 0.08] @ directions        # long, thinner, almost flat
+Xc = X - X.mean(axis=0)
+
+cov = Xc.T @ Xc / (len(X) - 1)
+eigvals, eigvecs = np.linalg.eigh(cov)                                 # ascending order
+order = np.argsort(eigvals)[::-1]
+eigvals, eigvecs = eigvals[order], eigvecs[:, order]
+
+U, S, Vt = np.linalg.svd(Xc, full_matrices=False)
+sk = PCA().fit(X)
+print("eigenvalues of the covariance:", eigvals.round(4))
+print("from the SVD, s²/(m−1):       ", (S ** 2 / (len(X) - 1)).round(4))
+print("scikit-learn explained_variance_:", sk.explained_variance_.round(4))
+print("explained variance ratio:", sk.explained_variance_ratio_.round(4))
+print("same directions (up to sign):", np.allclose(np.abs(eigvecs.T), np.abs(sk.components_), atol=1e-6))
+```
+
+- Three routes, one answer. Eigenvectors have no preferred sign (both $\mathbf{w}$ and $-\mathbf{w}$ are valid), so libraries can disagree on signs; compare absolute values.
+
+**The worked example:**
+
+```python cell
+P = np.array([[2.0, 0.0], [0.0, 1.0], [-2.0, 0.0], [0.0, -1.0]])
+pca1 = PCA(n_components=1).fit(P)
+Z = pca1.transform(P)
+P_hat = pca1.inverse_transform(Z)
+print("explained variance:", pca1.explained_variance_.round(3), "| ratio:", PCA().fit(P).explained_variance_ratio_.round(3))
+print("reduced:", Z.ravel().round(3), "| reconstructed:", P_hat.round(3).tolist())
+print(f"mean squared reconstruction error {np.mean(np.sum((P - P_hat) ** 2, axis=1)):.3f}")
+```
+
+**How many components?** Handwritten digits: 8×8 images, 64 features.
+
+```python cell
+from sklearn.datasets import load_digits
+
+digits = load_digits()
+pca_d = PCA().fit(digits.data)
+cum = np.cumsum(pca_d.explained_variance_ratio_)
+for target in [0.5, 0.8, 0.9, 0.95, 0.99]:
+    print(f"{target:.0%} of the variance needs {int(np.searchsorted(cum, target)) + 1:2d} of 64 components")
+fig, ax = plt.subplots(figsize=(6.0, 3.0))
+ax.plot(np.arange(1, 65), cum, marker=".")
+ax.axhline(0.95, ls="--", color="C3")
+ax.set_xlabel("number of components")
+ax.set_ylabel("cumulative explained variance")
+ax.set_title("Digits: most of the variance in few components")
+plt.show()
+```
+
+- 95% of the variance fits in well under half the features: neighbouring pixels are strongly correlated, so 64 numbers describe much less than 64 independent things.
+
+**Reconstruction**: one digit rebuilt from 5, 15 and 40 components.
+
+```python cell
+fig, axes = plt.subplots(1, 4, figsize=(7, 2))
+img = digits.data[0]
+for ax, k in zip(axes, [5, 15, 40, 64]):
+    p = PCA(n_components=k).fit(digits.data)
+    rebuilt = p.inverse_transform(p.transform(img[None]))[0]
+    ax.imshow(rebuilt.reshape(8, 8), cmap="gray_r")
+    ax.set_title(f"{k} comp. (err {np.mean((rebuilt - img) ** 2):.1f})", fontsize=8)
+    ax.axis("off")
+fig.suptitle("Reconstruction improves as components are added")
+plt.show()
+```
+
+- With 5 components the digit is a blur of "average zero-ish shapes"; by 15 it's recognisable. Compression: 15 numbers instead of 64.
+
+**PCA before a classifier**, inside a pipeline:
+
+```python cell
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+for k in [5, 10, 20, 40, None]:
+    steps = [StandardScaler()] + ([PCA(n_components=k)] if k else []) + [LogisticRegression(max_iter=5000)]
+    acc = cross_val_score(make_pipeline(*steps), digits.data, digits.target, cv=5).mean()
+    print(f"{('PCA ' + str(k)) if k else 'all 64 features':16s} CV accuracy {acc:.3f}")
+```
+
+- With 20 components accuracy is close to using all 64; with 5, too much is thrown away. Because PCA is inside the pipeline, it's refitted on each training fold (lesson 17). It helps most when there are many correlated or noisy features, or when a model is slow in high dimensions.
+
+**Whitening:**
+
+```python cell
+Zw = PCA(n_components=3, whiten=True).fit_transform(X)
+print("covariance after whitening:\n", np.cov(Zw.T).round(3))
+```
+
+- Uncorrelated features with variance 1 each: the third component, tiny before, is now as large as the others, including its noise.
+
+**t-SNE: a map of the digits:**
+
+```python cell
+from sklearn.manifold import TSNE
+
+emb = TSNE(n_components=2, perplexity=30, init="pca", random_state=0).fit_transform(digits.data)
+pc2 = PCA(n_components=2).fit_transform(digits.data)
+fig, axes = plt.subplots(1, 2, figsize=(9, 4))
+for ax, data, title in [(axes[0], pc2, "PCA (2 components)"), (axes[1], emb, "t-SNE")]:
+    for d in range(10):
+        m = digits.target == d
+        ax.scatter(*data[m].T, s=4, color=f"C{d % 6}")
+        ax.annotate(str(d), data[m].mean(axis=0), fontsize=11, weight="bold")
+    ax.set_title(title)
+fig.suptitle("Ten digit classes, never shown to either method")
+plt.show()
+```
+
+- PCA's best flat view overlaps most digits: two linear directions can't separate ten classes. t-SNE, which only tries to keep each point's nearest neighbours nearby, pulls them into ten clear islands, without seeing a label.
+- In a t-SNE plot, **which points are together** is meaningful; the **sizes of clusters** and the **distances between clusters** are not (t-SNE stretches dense regions and compresses sparse ones). Use it to look, not to measure. UMAP (`umap-learn`, not installed here) gives similar pictures faster, keeps somewhat more global structure, and can transform new points, which t-SNE can't.
+
+## Applications & trade-offs
+
+- **PCA**: compression and denoising, speeding up models, removing multicollinearity before regression, visualising high-dimensional data, eigenfaces, latent semantic analysis (SVD of a word–document matrix), and analysing embeddings (lesson 48).
+- **Strengths of PCA**: fast, deterministic, invertible, has a `transform` for new data, and its components are interpretable as feature mixes.
+- **Limits of PCA**: linear only; maximises variance, which isn't always what matters for a task (a low-variance direction can be the one that separates classes); sensitive to scaling and outliers.
+- **t-SNE / UMAP**: for visual exploration of embeddings and clusters; not for distances, densities or as general-purpose features. Results depend on perplexity / `n_neighbors` and the random seed.
+
+## Common mistakes
+
+<Callout type="warning" title="Asking for more components than features">
+
+The 3D cloud has 3 features, so at most 3 components exist:
+
+</Callout>
+
+```python cell raises
+PCA(n_components=10).fit(X)
+```
+
+Fix: at most $\min(m, d)$ components; to keep a share of variance instead, pass a fraction:
+`PCA(n_components=0.95)`.
+
+<Callout type="warning" title="PCA on unscaled features">
+
+PCA maximises variance, so a feature measured in large units **is** PC1, whatever its importance:
+
+</Callout>
+
+```python cell
+from sklearn.datasets import load_wine
+
+wine = load_wine()
+raw = PCA(n_components=2).fit(wine.data)
+scaled = make_pipeline(StandardScaler(), PCA(n_components=2)).fit(wine.data)
+top = lambda comp: wine.feature_names[int(np.argmax(np.abs(comp)))]
+print(f"raw:    PC1 explains {raw.explained_variance_ratio_[0]:.1%}; its largest weight is on '{top(raw.components_[0])}' ({np.abs(raw.components_[0]).max():.3f})")
+print(f"scaled: PC1 explains {scaled[-1].explained_variance_ratio_[0]:.1%}; its largest weight is on '{top(scaled[-1].components_[0])}' ({np.abs(scaled[-1].components_[0]).max():.3f})")
+```
+
+Unscaled, PC1 is almost purely proline (values in the hundreds to thousands) and "explains" nearly all
+the variance, which only reflects its units. Standardise first unless the features share units.
+
+<Callout type="warning" title="Fitting PCA on all the data before splitting">
+
+The components then carry information from the test rows (leakage, lesson 02). Put PCA in the
+`Pipeline` so it's fitted on training data only, as the classifier cell does.
+
+</Callout>
+
+<Callout type="warning" title="Reading distances off a t-SNE plot">
+
+"Cluster A is twice as far from B as from C" and "cluster A is bigger" are not supported by t-SNE.
+Check such claims in the original space or with PCA.
+
+</Callout>
+
+## Practice
+
+<Reveal kind="hint" label="Quick check: eigenvalues 6, 3, 1. Explained variance of each, and how many components for 90%?">
+
+60%, 30%, 10%. Two components give 90%.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: why are principal components orthogonal?">
+
+They're eigenvectors of the symmetric covariance matrix, and eigenvectors of a symmetric matrix with different eigenvalues are orthogonal. Each new component maximises variance subject to being orthogonal to the previous ones.
+
+</Reveal>
+
+<Reveal kind="hint" label="Quick check: classes are separated along a direction with tiny variance. Will PCA to 2 components keep that information?">
+
+Probably not: PCA keeps high-variance directions and doesn't know the labels. A supervised method (e.g. linear discriminant analysis) or no reduction would be better.
+
+</Reveal>
+
+## Say it in an interview
+
+> "PCA finds orthogonal directions of maximum variance: the eigenvectors of the covariance matrix,
+> computed in practice from the SVD of the centred data. I standardise first, pick the number of
+> components from the explained-variance curve, and fit it inside the pipeline. Reconstruction error is
+> the variance I drop. For visualising non-linear structure I'd use t-SNE or UMAP, which preserve local
+> neighbourhoods but not global distances or cluster sizes."
+
+<KeyTakeaways>
+
+- PCA = the eigenvectors of the covariance matrix (via the SVD), ordered by variance.
+- Keep $k$ components by explained variance; the reconstruction error is the dropped variance.
+- Standardise first and fit PCA inside the pipeline; signs of components are arbitrary.
+- Whitening gives unit-variance, uncorrelated features but amplifies noise.
+- t-SNE / UMAP preserve neighbourhoods for visualisation; don't read distances or sizes off them.
+
+</KeyTakeaways>
+
+<References>
+
+- Karl Pearson, ["On Lines and Planes of Closest Fit to Systems of Points in Space"](https://doi.org/10.1080/14786440109462720), Philosophical Magazine (1901); Harold Hotelling, ["Analysis of a complex of statistical variables into principal components"](https://doi.org/10.1037/h0071325) (1933).
+- Jonathon Shlens, ["A Tutorial on Principal Component Analysis"](https://arxiv.org/abs/1404.1100) (2014).
+- Laurens van der Maaten, Geoffrey Hinton, ["Visualizing Data using t-SNE"](https://jmlr.org/papers/v9/vandermaaten08a.html), JMLR (2008); Leland McInnes, John Healy, James Melville, ["UMAP"](https://arxiv.org/abs/1802.03426) (2018).
+- Martin Wattenberg, Fernanda Viégas, Ian Johnson, ["How to Use t-SNE Effectively"](https://distill.pub/2016/misread-tsne/), Distill (2016).
+- scikit-learn user guide, [PCA](https://scikit-learn.org/stable/modules/decomposition.html#pca) and [Manifold learning](https://scikit-learn.org/stable/modules/manifold.html).
+
+</References>

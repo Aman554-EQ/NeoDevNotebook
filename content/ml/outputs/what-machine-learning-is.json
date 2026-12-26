@@ -1,0 +1,101 @@
+{
+  "module": "ml",
+  "lesson": "what-machine-learning-is",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cells": [
+    {
+      "index": 1,
+      "hash": "14ab30c19f9a79f6",
+      "stdout": "w = 2.0: average loss = 1.000\nw = 2.5: average loss = 0.167\nbest w among 9 candidates: 2.5\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 2,
+      "hash": "788d5b7b96a85475",
+      "stdout": "train accuracy: 0.893\ntest accuracy:  0.92\nprediction for a new point (1, 4): 0\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 1.52,
+      "device": "cpu"
+    },
+    {
+      "index": 3,
+      "hash": "76a492e8aca35542",
+      "stdout": "first 10 cluster ids: [0 1 0 1 0 1 1 0 1 1]\nfirst 10 true labels: [0 1 0 1 0 0 1 0 1 1]\nagreement with the true labels (ARI, 1 = perfect): 0.618\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.15,
+      "device": "cpu"
+    },
+    {
+      "index": 4,
+      "hash": "c8be776ab01232ba",
+      "stdout": "labelled training samples: 26 of 225\nlabelled-only model, test accuracy: 0.907\nself-training model, test accuracy: 0.92\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.03,
+      "device": "cpu"
+    },
+    {
+      "index": 5,
+      "hash": "e387cfcab237a4b3",
+      "stdout": "first input: [0.    0.1   0.199] → target: 0.296\nlargest error on the last 47 points: 3.69e-15\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 6,
+      "hash": "7560d616ea18d328",
+      "stdout": "estimated win rates: [0.14 0.53 0.7 ]\ntimes each machine was played: [  88   66 1846]\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.01,
+      "device": "cpu"
+    },
+    {
+      "index": 7,
+      "hash": "541f6b68b336c558",
+      "stdout": "accuracy on its own training data: 1.0\naccuracy on unseen test data:      0.722\n",
+      "result": null,
+      "images": [],
+      "error": null,
+      "seconds": 0.0,
+      "device": "cpu"
+    },
+    {
+      "index": 8,
+      "hash": "cd5fdb791a0cf914",
+      "stdout": "",
+      "result": null,
+      "images": [],
+      "error": "ValueError: Unknown label type: continuous. Maybe you are trying to fit a classifier, which expects discrete classes on a regression target with continuous values.",
+      "seconds": 0.0,
+      "device": "cpu"
+    }
+  ]
+}
